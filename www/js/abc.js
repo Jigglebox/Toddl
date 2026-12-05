@@ -9,6 +9,11 @@
    left shows the letter just finished; one in the top right shows
    the letter coming next.
 
+   Along the bottom runs the whole alphabet. Tap a letter there —
+   or press and slide along the strip, the letter under the finger
+   popping up large — and the game jumps straight to it. So A is
+   always one touch away, and any letter can be picked at will.
+
    Montessori notes:
      - letter shapes are learned through the hand: each stroke is
        something the child touches, like sandpaper letters
@@ -100,6 +105,10 @@
   var pointers = {};         // pointerId -> last {x, y}
   var chipPrev = null;
   var chipNext = null;
+  var strip = null;          // the alphabet along the bottom
+  var picks = [];
+  var scrubId = null;        // the finger sliding along the strip, if any
+  var scrubAt = -1;
   var timers = [];
   var paletteShift = 0;
 
@@ -121,12 +130,13 @@
     var rect = stage.getBoundingClientRect();
     var W = rect.width, H = rect.height;
 
-    // as tall as the stage comfortably allows, never wider than it
-    var unit = Math.min(H * 0.6 / 100, W * 0.5 / def.w);
+    // as tall as the stage comfortably allows (the alphabet strip owns
+    // the bottom edge), never wider than it
+    var unit = Math.min(H * 0.54 / 100, W * 0.5 / def.w);
     var boxW = (def.w + PAD * 2) * unit;
     var boxH = (100 + PAD * 2) * unit;
     var left = (W - boxW) / 2;
-    var top = H * 0.57 - boxH / 2;
+    var top = H * 0.5 - boxH / 2;
 
     holder = document.createElement('div');
     holder.className = 'abc-holder' + (entering ? ' is-entering' : '');
@@ -395,6 +405,7 @@
     later(function () {
       if (!stage) return;
       updateChips(true);
+      updateStrip();
       buildLetter(ORDER[index], true);
       ToddlAudio.warm([ORDER[index].toLowerCase(), ORDER[(index + 1) % ORDER.length].toLowerCase()]);
     }, 380);
@@ -416,6 +427,103 @@
         c.classList.add('is-pop');
       });
     }
+  }
+
+  /* ---------- the alphabet strip ----------
+     All 26 letters along the bottom. A tap picks one; pressing and
+     sliding scrubs along them, the letter under the finger popping up
+     large (the keys are small, so the pop-up is what the eye follows),
+     and lifting jumps to it. Touches that begin on the strip never
+     reach the big letter. */
+
+  function buildStrip() {
+    strip = document.createElement('div');
+    strip.className = 'abc-strip';
+    picks = ORDER.map(function (letter) {
+      var p = document.createElement('span');
+      p.className = 'abc-pick';
+      p.textContent = letter;
+      strip.appendChild(p);
+      return p;
+    });
+    strip.addEventListener('pointerdown', stripDown);
+    strip.addEventListener('pointermove', stripMove);
+    strip.addEventListener('pointerup', stripUp);
+    strip.addEventListener('pointercancel', stripCancel);
+    stage.appendChild(strip);
+    updateStrip();
+  }
+
+  function updateStrip() {
+    for (var i = 0; i < picks.length; i++) {
+      picks[i].classList.toggle('is-current', i === index);
+    }
+  }
+
+  function pickAt(e) {
+    var first = picks[0].getBoundingClientRect();
+    var last = picks[picks.length - 1].getBoundingClientRect();
+    var t = (e.clientX - first.left) / (last.right - first.left);
+    return Math.max(0, Math.min(ORDER.length - 1, Math.floor(t * ORDER.length)));
+  }
+
+  function hover(i) {
+    if (i === scrubAt) return;
+    if (scrubAt >= 0) picks[scrubAt].classList.remove('is-hover');
+    scrubAt = i;
+    if (i >= 0) {
+      picks[i].classList.add('is-hover');
+      ToddlAudio.flowerNote(Math.round(i / 25 * 9), true);   // a soft run of notes, low to high
+    }
+  }
+
+  function stripDown(e) {
+    e.preventDefault();
+    e.stopPropagation();               // this touch is for the strip, not the letter
+    if (scrubId !== null) return;
+    scrubId = e.pointerId;
+    try { strip.setPointerCapture(e.pointerId); } catch (err) { /* ok */ }
+    hover(pickAt(e));
+  }
+
+  function stripMove(e) {
+    if (e.pointerId !== scrubId) return;
+    e.stopPropagation();
+    hover(pickAt(e));
+  }
+
+  function stripUp(e) {
+    if (e.pointerId !== scrubId) return;
+    e.stopPropagation();
+    var chosen = scrubAt;
+    scrubId = null;
+    hover(-1);
+    if (chosen >= 0) jumpTo(chosen);
+  }
+
+  function stripCancel(e) {
+    if (e.pointerId !== scrubId) return;
+    scrubId = null;
+    hover(-1);
+  }
+
+  // Straight to any letter, fresh — whatever was half done is put away.
+  function jumpTo(i) {
+    if (!stage) return;
+    timers.forEach(function (id) { window.clearTimeout(id); });
+    timers = [];
+    layer.innerHTML = '';
+    holder = null;
+    strokes = [];
+    pointers = {};
+    index = i;
+    saveProgress();
+    paletteShift++;
+    updateChips(true);
+    updateStrip();
+    buildLetter(ORDER[index], true);
+    ToddlAudio.warm([ORDER[index].toLowerCase(), ORDER[(index + 1) % ORDER.length].toLowerCase()]);
+    if (window.ToddlFlow) ToddlFlow.extend();
   }
 
   /* ---------- lifecycle ---------- */
@@ -445,6 +553,7 @@
     stage.appendChild(chipPrev);
     stage.appendChild(chipNext);
     updateChips(false);
+    buildStrip();
 
     stage.addEventListener('pointerdown', onDown);
     stage.addEventListener('pointermove', onMove);
@@ -475,6 +584,10 @@
     pointers = {};
     chipPrev = null;
     chipNext = null;
+    strip = null;
+    picks = [];
+    scrubId = null;
+    scrubAt = -1;
   }
 
   window.ToddlAbc = { start: start, stop: stop };

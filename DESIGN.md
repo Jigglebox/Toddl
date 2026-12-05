@@ -252,6 +252,12 @@ display only, so a stray tap can't skip the alphabet about.
 
 - The alphabet runs A to Z, wraps, and **carries on from where the
   child left off**, across visits and across app launches.
+- **The whole alphabet runs along the bottom.** Tap a letter there to
+  jump straight to it, or press and slide along the strip: the letter
+  under the finger pops up large (the keys are small on a phone, so the
+  pop-up is what the eye follows) and lifting goes to it. A is always
+  one touch away, so nobody has to play through to Z to start again.
+  Touches that begin on the strip never color the big letter.
 - A single game of ABC simply keeps walking the alphabet; Shuffle Play
   moves on after three letters.
 - No order to the lines, no wrong touch, no timer — a digital cousin of
