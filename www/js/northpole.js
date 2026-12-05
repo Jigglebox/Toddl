@@ -344,11 +344,12 @@
       '<linearGradient id="npA2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a6e6" stop-opacity="0"/><stop offset="0.5" stop-color="#c9a6e6" stop-opacity="0.36"/><stop offset="1" stop-color="#9be3c0" stop-opacity="0"/></linearGradient>' +
       '<radialGradient id="npMoon"><stop offset="0" stop-color="#fff8dc" stop-opacity="0.55"/><stop offset="1" stop-color="#fff8dc" stop-opacity="0"/></radialGradient>' +
       '</defs>';
-    // aurora ribbons: each is drawn to meet itself at the tile's edge
-    out += '<path class="np-aurora" d="M0 46 C' + (w * 0.2) + ' 22 ' + (w * 0.34) + ' 60 ' + (w * 0.5) + ' 40 C' + (w * 0.68) + ' 18 ' + (w * 0.84) + ' 62 ' + w + ' 46 V78 C' +
-      (w * 0.84) + ' 94 ' + (w * 0.68) + ' 52 ' + (w * 0.5) + ' 72 C' + (w * 0.34) + ' 92 ' + (w * 0.2) + ' 54 0 78 Z" fill="url(#npA1)"/>';
-    out += '<path class="np-aurora" style="animation-delay:-7s" d="M0 30 C' + (w * 0.16) + ' 44 ' + (w * 0.3) + ' 12 ' + (w * 0.5) + ' 28 C' + (w * 0.7) + ' 44 ' + (w * 0.86) + ' 14 ' + w + ' 30 V58 C' +
-      (w * 0.86) + ' 44 ' + (w * 0.7) + ' 72 ' + (w * 0.5) + ' 56 C' + (w * 0.3) + ' 42 ' + (w * 0.16) + ' 72 0 58 Z" fill="url(#npA2)"/>';
+    // aurora ribbons: each thins away to nothing at the tile's edges, so
+    // no see-through edge ever lands on the seam between two tiles
+    out += '<path class="np-aurora" d="M0 62 C' + (w * 0.2) + ' 22 ' + (w * 0.34) + ' 60 ' + (w * 0.5) + ' 40 C' + (w * 0.68) + ' 18 ' + (w * 0.84) + ' 62 ' + w + ' 62 C' +
+      (w * 0.84) + ' 94 ' + (w * 0.68) + ' 52 ' + (w * 0.5) + ' 72 C' + (w * 0.34) + ' 92 ' + (w * 0.2) + ' 54 0 62 Z" fill="url(#npA1)"/>';
+    out += '<path class="np-aurora" style="animation-delay:-7s" d="M0 44 C' + (w * 0.16) + ' 44 ' + (w * 0.3) + ' 12 ' + (w * 0.5) + ' 28 C' + (w * 0.7) + ' 44 ' + (w * 0.86) + ' 14 ' + w + ' 44 C' +
+      (w * 0.86) + ' 44 ' + (w * 0.7) + ' 72 ' + (w * 0.5) + ' 56 C' + (w * 0.3) + ' 42 ' + (w * 0.16) + ' 72 0 44 Z" fill="url(#npA2)"/>';
     for (var i = 0; i < 90; i++) {
       var sx = r() * w, sy = TOP + r() * (96 - TOP), sr = 0.25 + r() * 0.5;
       var tw = r() < 0.4;
