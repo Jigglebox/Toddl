@@ -39,6 +39,8 @@
 
   var PIECES_PER_ROUND = 3;
   var ROUNDS_PER_VISIT = 2;   // after this many puzzles, flow to the next game
+  var ROUND_END_MS = 1700;    // stars + chime before the next puzzle
+  var FINAL_LINGER_MS = 800;  // single-game mode: extra beat before reset (~2.5s total)
 
   var stage = null;
   var board = null;
@@ -294,12 +296,12 @@
     roundTimer = window.setTimeout(function () {
       if (!board) return;
       if (roundsDone >= ROUNDS_PER_VISIT && window.ToddlFlow) {
-        ToddlFlow.next();
+        ToddlFlow.next(FINAL_LINGER_MS);
         return;
       }
       board.innerHTML = '';
       layoutRound();
-    }, 1700);
+    }, ROUND_END_MS);
   }
 
   function scatterStars() {

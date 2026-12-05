@@ -137,7 +137,9 @@
      simply continues. */
 
   window.ToddlFlow = {
-    next: function () {
+    // lingerMs: optional override for how long a finished round stays
+    // up in single-game mode before resetting (default ROUND_LINGER_MS).
+    next: function (lingerMs) {
       if (!activeGame) return;
       if (mode === 'single') {
         // Stay on this game: let the finished round be enjoyed, then reset.
@@ -145,7 +147,7 @@
         restartTimer = window.setTimeout(function () {
           restartTimer = null;
           restartGame();
-        }, ROUND_LINGER_MS);
+        }, lingerMs != null ? lingerMs : ROUND_LINGER_MS);
         return;
       }
       openGame(pickShuffle(activeGame), true);
