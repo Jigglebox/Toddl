@@ -1077,6 +1077,21 @@ button {
 }
 .shape-piece.is-placed .piece-details { opacity: 1; }
 
+/* Toppers (the snowman's hat) drop from the sky after the details
+   appear: ~1.6s after landing, inside the 2s round-end pause. */
+.piece-topper { opacity: 0; }
+.shape-piece.is-placed .piece-topper {
+  animation: topper-drop 0.9s 0.7s both;
+}
+
+@keyframes topper-drop {
+  0%   { opacity: 0; transform: translateY(-320px); animation-timing-function: cubic-bezier(0.5, 0, 1, 1); }
+  10%  { opacity: 1; }
+  70%  { transform: translateY(0); animation-timing-function: ease-out; }
+  82%  { transform: translateY(-8px); animation-timing-function: ease-in; }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
 .shape-piece.is-placed svg {
   animation: placed-glow 0.9s var(--ease-gentle);
 }
