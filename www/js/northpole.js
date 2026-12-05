@@ -257,6 +257,7 @@
      its left hinge and is drawn on the moving layer. Both are in the
      building's own units, the doorstep at (0, 0). */
   var DOOR_R = 11;
+  var DOOR_OPEN = 'scaleX(0.14)';
 
   function arch(r) {
     return 'M' + (-r) + ' 0 V-18 A' + r + ' ' + r + ' 0 0 1 ' + r + ' -18 V0 Z';
@@ -596,7 +597,7 @@
     function anim(cls, name, dur, ease) {
       return '.' + cls + '{animation:' + name + ' ' + dur.toFixed(3) + 's ' + ease + ' infinite}';
     }
-    var open = 'transform:scaleX(0.14)', shut = 'transform:scaleX(1)';
+    var open = 'transform:' + DOOR_OPEN, shut = 'transform:scaleX(1)';
     var css = keyframes('np-walk', T, [
         [0, at(0)], [tStep, at(W.step, 1)], [t1 - tStep, at(d1 - W.step, 1)], [t1, at(d1)],
         [t2, at(d1)], [t2 + tStep, at(d1 + W.step, 1)], [t3 - tStep, at(w - W.step, 1)], [t3, at(w)], [T, at(w)]
@@ -619,12 +620,34 @@
         }).join('') + '</g></g>';
     }).join('');
     return wrap(w, '<style>' + css + '</style>' +
-      '<g transform="translate(' + VILLAGE.home + ' ' + VILLAGE.ground + ')">' + door(RED, WREATH) + '</g>' +
+      doorSpot('workshop', VILLAGE.home, door(RED, WREATH)) +
       // the stables door keeps the same beat, shifted to when elves get there
-      '<g transform="translate(' + VILLAGE.stables + ' ' + VILLAGE.ground + ')">' + door(WOOD, BARN_BRACE, ((t1 % rest) - rest).toFixed(3)) + '</g>' +
+      doorSpot('stables', VILLAGE.stables, door(WOOD, BARN_BRACE, ((t1 % rest) - rest).toFixed(3))) +
       // walkers heading home cross the tile's right edge, so the street
       // is walked twice: again one tile to the left, to bring them round
       walkers + '<g transform="translate(' + (-w) + ' 0)">' + walkers + '</g>');
+  }
+
+  /* A door a child can tap (bubbles.js listens). Each one stands in a
+     group named for it, with an unpainted box over the doorway to find
+     it by, since the door itself narrows as it swings. A tapped door
+     opens and an elf (doorElf) pops out to wave, drawn into that same
+     group just in front of the door. */
+  function doorSpot(name, x, doorMarkup) {
+    return '<g data-door="' + name + '" transform="translate(' + x + ' ' + VILLAGE.ground + ')">' +
+      '<rect class="np-door-hit" x="' + (-DOOR_R - 2) + '" y="' + (-DOOR_R - 20) + '" width="' + (DOOR_R * 2 + 4) +
+        '" height="' + (DOOR_R + 20) + '" fill="none"/>' +
+      doorMarkup + '</g>';
+  }
+
+  var DOOR_ELVES = [
+    { tunic: GREEN, hat: RED }, { tunic: RED, hat: GREEN },
+    { tunic: GREEN, hat: GOLD }, { tunic: RED, hat: GOLD }
+  ];
+
+  function doorElf(i) {
+    var o = DOOR_ELVES[i % DOOR_ELVES.length];
+    return elf(0, 1.2, { tunic: o.tunic, hat: o.hat, pose: 'wave', s: WALK.scale });
   }
 
   // Close drifts sliding by in front, with a candy cane or two.
@@ -644,6 +667,8 @@
     treeline: treeline,
     village: village,
     villageLife: villageLife,
+    doorElf: doorElf,
+    DOOR_OPEN: DOOR_OPEN,
     drifts: drifts,
     VILLAGE: VILLAGE,
     SCALE: SCALE
