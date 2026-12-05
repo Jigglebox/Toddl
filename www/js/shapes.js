@@ -39,8 +39,8 @@
 
   var PIECES_PER_ROUND = 3;
   var ROUNDS_PER_VISIT = 2;   // after this many puzzles, flow to the next game
-  var ROUND_END_MS = 1700;    // stars + chime before the next puzzle
-  var FINAL_LINGER_MS = 800;  // single-game mode: extra beat before reset (~2.5s total)
+  var ROUND_END_MS = 2000;    // stars + chime + last piece's details reveal
+  var FINAL_LINGER_MS = 800;  // single-game mode: extra beat before reset (~2.8s total)
 
   var stage = null;
   var board = null;
@@ -82,28 +82,90 @@
   }
 
   // Painted-on details drawn over a piece's fill (not its slot outline).
+  // Hidden while the child drags the plain silhouette; they fade in once
+  // the piece lands home (see .piece-details in style.css).
   var DETAIL_INK = '#2f2a26';
+  var CREAM = '#fff7e0';
+  var PINK = '#e6b8b0', GOLD = '#ecd9a0', BLUE = '#a8bfd4', LILAC = '#c5b6d4', BERRY = '#d9675e';
+
+  function dot(cx, cy, r, fill) {
+    return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + fill + '"/>';
+  }
+
+  function line(d, stroke, width, extra) {
+    return '<path d="' + d + '" fill="none" stroke="' + stroke + '" stroke-width="' + width +
+           '" stroke-linecap="round" stroke-linejoin="round"' + (extra || '') + '/>';
+  }
+
+  // A friendly face: glinting eyes, rosy cheeks, a smile. s scales it.
+  function face(cx, cy, s) {
+    var ex = 7 * s, r = 3 * s;
+    return dot(cx - ex, cy, r, DETAIL_INK) + dot(cx + ex, cy, r, DETAIL_INK) +
+      dot(cx - ex + r * 0.35, cy - r * 0.35, r * 0.32, '#ffffff') +
+      dot(cx + ex + r * 0.35, cy - r * 0.35, r * 0.32, '#ffffff') +
+      '<circle cx="' + (cx - 12 * s) + '" cy="' + (cy + 6 * s) + '" r="' + (3.6 * s) + '" fill="#e88f86" opacity="0.45"/>' +
+      '<circle cx="' + (cx + 12 * s) + '" cy="' + (cy + 6 * s) + '" r="' + (3.6 * s) + '" fill="#e88f86" opacity="0.45"/>' +
+      line('M' + (cx - 5 * s) + ' ' + (cy + 6 * s) + ' Q' + cx + ' ' + (cy + 11 * s) + ' ' +
+           (cx + 5 * s) + ' ' + (cy + 6 * s), DETAIL_INK, 2.2 * s);
+  }
+
+  // A soft white highlight so each finished piece looks a little glossy.
+  function shine(d) { return line(d, '#ffffff', 4, ' opacity="0.55"'); }
+
   var SHAPE_DETAILS = {
+    circle:   face(50, 48, 1.3) + shine('M24 38 Q26 28 34 22'),
+    square:   face(50, 48, 1.3) + shine('M20 30 V22 H28'),
+    triangle: face(50, 64, 0.95) + shine('M40 34 L32 48'),
+    star:     face(50, 54, 0.9),
+    heart:    face(50, 42, 1.05) + shine('M20 30 Q20 20 30 18'),
+    tree:
+      line('M36 40 Q50 47 64 39', CREAM, 2.2) +
+      line('M26 66 Q50 76 76 65', CREAM, 2.2) +
+      dot(44, 28, 3.4, BERRY) + dot(58, 46, 3.4, GOLD) + dot(37, 53, 3.4, BLUE) +
+      dot(63, 63, 3.4, PINK) + dot(30, 78, 3.4, GOLD) + dot(51, 80, 3.4, BERRY) + dot(71, 79, 3.4, LILAC),
+    bell:
+      line('M19 66 Q50 74 81 66', '#cda265', 3) +
+      '<ellipse cx="42" cy="27" rx="9" ry="4.2" fill="#87a371" transform="rotate(-20 42 27)"/>' +
+      '<ellipse cx="58" cy="27" rx="9" ry="4.2" fill="#87a371" transform="rotate(20 58 27)"/>' +
+      dot(46.5, 29, 3.2, BERRY) + dot(53.5, 29, 3.2, BERRY) + dot(50, 24.5, 3.2, BERRY) +
+      shine('M30 42 Q27 50 28 58'),
+    ornament:
+      '<rect x="41" y="6" width="18" height="11" rx="2" fill="#d4b96a"/>' +
+      line('M45 8 V15 M50 8 V15 M55 8 V15', '#b89a4c', 1.4) +
+      line('M8 50 L18 42 L28 50 L38 42 L50 50 L62 42 L72 50 L82 42 L92 50', CREAM, 3) +
+      dot(24, 68, 2.8, GOLD) + dot(37, 70, 2.8, GOLD) + dot(50, 71, 2.8, GOLD) +
+      dot(63, 70, 2.8, GOLD) + dot(76, 68, 2.8, GOLD) +
+      shine('M24 36 Q30 28 38 26'),
+    present:
+      '<rect x="44" y="38" width="12" height="54" fill="' + PINK + '"/>' +
+      '<rect x="10" y="57" width="80" height="11" fill="' + PINK + '"/>' +
+      '<path d="M42 38 C28 36 18 30 22 19 C26 8 44 14 50 31 C56 14 74 8 78 19 C82 30 72 36 58 38 Z" fill="' + PINK + '"/>' +
+      line('M10 48 H90', '#7f9db8', 2.5) +
+      dot(50, 35, 5, '#cf9188'),
+    stocking:
+      '<rect x="27" y="4" width="44" height="16" rx="5" fill="#ffffff"/>' +
+      line('M30 30 H68 M30 40 H68', CREAM, 3.2) +
+      '<ellipse cx="82" cy="82" rx="12" ry="11" fill="#ffffff" opacity="0.85"/>' +
+      '<ellipse cx="38" cy="82" rx="10" ry="9" fill="#ffffff" opacity="0.85"/>',
     snowman:
       // coal eyes with a glint, carrot nose, gentle smile
-      '<circle cx="43" cy="21" r="2.8" fill="' + DETAIL_INK + '"/>' +
-      '<circle cx="57" cy="21" r="2.8" fill="' + DETAIL_INK + '"/>' +
-      '<circle cx="44" cy="20" r="0.9" fill="#ffffff"/>' +
-      '<circle cx="58" cy="20" r="0.9" fill="#ffffff"/>' +
+      dot(43, 21, 2.8, DETAIL_INK) + dot(57, 21, 2.8, DETAIL_INK) +
+      dot(44, 20, 0.9, '#ffffff') + dot(58, 20, 0.9, '#ffffff') +
       '<path d="M49 25.5 L63 28.5 L49 30.5 Z" fill="#ec9a52" stroke="#d27f3a" stroke-width="1" stroke-linejoin="round"/>' +
-      '<path d="M42 33 Q50 39.5 58 33" fill="none" stroke="' + DETAIL_INK + '" stroke-width="2.4" stroke-linecap="round"/>' +
+      line('M42 33 Q50 39.5 58 33', DETAIL_INK, 2.4) +
       // three coal buttons down the body
-      '<circle cx="50" cy="51" r="3.2" fill="' + DETAIL_INK + '"/>' +
-      '<circle cx="50" cy="63" r="3.2" fill="' + DETAIL_INK + '"/>' +
-      '<circle cx="50" cy="75" r="3.2" fill="' + DETAIL_INK + '"/>'
+      dot(50, 51, 3.2, DETAIL_INK) + dot(50, 63, 3.2, DETAIL_INK) + dot(50, 75, 3.2, DETAIL_INK)
   };
 
+  var clipSeq = 0;
+
   function makeShapeSvg(name, size, className, fill, edge) {
-    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('viewBox', '0 0 100 100');
     svg.setAttribute('width', size);
     svg.setAttribute('height', size);
-    var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    var path = document.createElementNS(NS, 'path');
     path.setAttribute('d', shapePath(name));
     path.setAttribute('class', className);
     if (fill) path.setAttribute('fill', fill);
@@ -113,9 +175,20 @@
     }
     svg.appendChild(path);
     if (fill && SHAPE_DETAILS[name]) {
-      var detail = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-      detail.innerHTML = SHAPE_DETAILS[name];
+      // Clip details to the silhouette so nothing spills past the edge.
+      var clipId = 'shape-clip-' + (++clipSeq);
+      var detail = document.createElementNS(NS, 'g');
+      detail.setAttribute('class', 'piece-details');
+      detail.innerHTML =
+        '<clipPath id="' + clipId + '"><path d="' + shapePath(name) + '"/></clipPath>' +
+        '<g clip-path="url(#' + clipId + ')">' + SHAPE_DETAILS[name] + '</g>';
       svg.appendChild(detail);
+      // Redraw the edge on top so details tuck neatly under it.
+      if (edge) {
+        var rim = path.cloneNode();
+        rim.setAttribute('fill', 'none');
+        svg.appendChild(rim);
+      }
     }
     return svg;
   }
