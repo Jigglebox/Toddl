@@ -127,6 +127,13 @@
   var DROP_EVERY_MS = 32;
   var END_IDLE_MS = 12000;
   var END_BUDGET = 10;
+  // a grown crop that keeps getting water dances: a bouncy sway
+  // that swells in while the water lands and settles out after
+  var DANCE_HZ = 2.2;                      // sways per second
+  var DANCE_EASE = 6;                      // how fast it swells in / settles (per s)
+  var DANCE_TILT = 10;                     // degrees each way
+  var DANCE_HOP = 7;                       // % of the plant's height
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
 
   // Start from the real season, then move along one each visit.
   var seasonIndex = (function () {
@@ -293,7 +300,8 @@
       i: i, crop: crop, x: x, el: el, plant: plant, inner: inner,
       wet: el.querySelector('.g-wet'),
       gauge: gauge, gaugeFill: gsvg.fill, fullH: fullH,
-      need: need, size: size, water: 0, ripe: false, number: 0, happyUntil: 0
+      need: need, size: size, water: 0, ripe: false, number: 0, happyUntil: 0,
+      dance: 0, dancePhase: 0
     };
     el.dataset.need = need.toFixed(2);
     el.dataset.size = size.toFixed(2);
@@ -354,12 +362,13 @@
   }
 
   function water(bed, dt) {
+    // happy to be watered: it wiggles (or, once grown, dances) as long
+    // as water is landing
+    bed.happyUntil = Date.now() + 220;
     if (bed.ripe) return;
     var before = bed.water;
     bed.water = Math.min(1, bed.water + dt / bed.need);
     renderBed(bed);
-    // happy to be watered: it wiggles as long as water is landing
-    bed.happyUntil = Date.now() + 220;
 
     for (var i = 0; i < MARKS.length; i++) {
       if (before < MARKS[i] && bed.water >= MARKS[i]) {
@@ -402,6 +411,26 @@
   function plantTop(bed) {
     var bottom = geo.soilTop + geo.bh * 0.3;
     return bottom - bed.fullH * (0.22 + 0.78 * easeOut(bed.water));
+  }
+
+  /* A grown crop's dance: tilt side to side and hop on every beat.
+     Its strength eases toward 1 while watered and back to 0 after,
+     so it starts and stops smoothly. Drives the individual rotate /
+     translate / scale properties of the inner wrapper, which stack
+     with the growth transform there and the sway and boing on the
+     character inside. */
+  function dance(bed, watered, dt) {
+    var target = watered && !(calm && calm.matches) ? 1 : 0;
+    if (!bed.dance && !target) return;
+    bed.dance += (target - bed.dance) * Math.min(1, dt * DANCE_EASE);
+    if (!target && bed.dance < 0.01) bed.dance = 0;
+    bed.dancePhase = (bed.dancePhase + dt * DANCE_HZ * Math.PI) % (2 * Math.PI);
+    var a = bed.dance, sway = Math.sin(bed.dancePhase), beat = Math.abs(Math.cos(bed.dancePhase));
+    var st = bed.inner.style;
+    st.rotate = a ? (a * DANCE_TILT * sway).toFixed(2) + 'deg' : '';
+    st.translate = a ? '0 ' + (-a * DANCE_HOP * beat).toFixed(2) + '%' : '';
+    var squash = a * 0.06 * (1 - beat);           // lands wide, lifts tall
+    st.scale = a ? (1 + squash).toFixed(3) + ' ' + (1 - squash).toFixed(3) : '';
   }
 
   function boing(bed) {
@@ -556,10 +585,13 @@
 
     var nowMs = Date.now();
     for (var bi = 0; bi < beds.length; bi++) {
-      var happy = nowMs < beds[bi].happyUntil;
-      if (happy !== beds[bi].plant.classList.contains('is-happy')) {
-        beds[bi].plant.classList.toggle('is-happy', happy);
+      var b = beds[bi];
+      var watered = nowMs < b.happyUntil;
+      var happy = watered && !b.ripe;
+      if (happy !== b.plant.classList.contains('is-happy')) {
+        b.plant.classList.toggle('is-happy', happy);
       }
+      dance(b, watered && b.ripe, dt);
     }
 
     // a quiet garden: the can glows again as a gentle nudge
