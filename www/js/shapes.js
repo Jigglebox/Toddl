@@ -29,7 +29,7 @@
     { name: 'bell',     fill: '#e8c193', edge: '#cda265' },
     { name: 'ornament', fill: '#d99a90', edge: '#c07d72' },
     { name: 'present',  fill: '#a8bfd4', edge: '#7f9db8' },
-    { name: 'stocking', fill: '#c5b6d4', edge: '#a08fb8' },
+    { name: 'stocking', fill: '#d98278', edge: '#bc6359' },
     { name: 'snowman',  fill: '#f7fafc', edge: '#b4c5d6' }
   ];
 
@@ -74,7 +74,8 @@
         return 'M10 38 H42 C28 36 18 30 22 19 C26 8 44 14 50 31 C56 14 74 8 78 19 ' +
                'C82 30 72 36 58 38 H90 V92 H10 Z';
       case 'stocking':
-        return 'M30 6 H68 V48 C84 54 94 66 92 78 C90 90 78 95 66 93 L44 89 C35 87 30 80 30 71 Z';
+        // wide fluffy cuff on top, then the leg and a curled-up toe
+        return 'M24 6 H74 V24 H68 V48 C84 54 94 66 92 78 C90 90 78 95 66 93 L44 89 C35 87 30 80 30 71 V24 H24 Z';
       case 'snowman':
         return 'M34.3 38.4 A20 20 0 1 1 65.7 38.4 A30 30 0 1 1 34.3 38.4 Z';
     }
@@ -143,10 +144,16 @@
       line('M10 48 H90', '#7f9db8', 2.5) +
       dot(50, 35, 5, '#cf9188'),
     stocking:
-      '<rect x="27" y="4" width="44" height="16" rx="5" fill="#ffffff"/>' +
-      line('M30 30 H68 M30 40 H68', CREAM, 3.2) +
-      '<ellipse cx="82" cy="82" rx="12" ry="11" fill="#ffffff" opacity="0.85"/>' +
-      '<ellipse cx="38" cy="82" rx="10" ry="9" fill="#ffffff" opacity="0.85"/>',
+      // fluffy white cuff with a holly sprig, a snowflake, white heel and toe
+      '<rect x="20" y="2" width="58" height="22" fill="#ffffff"/>' +
+      line('M30 10 h0.1 M40 16 h0.1 M58 9 h0.1 M66 17 h0.1 M34 19 h0.1', '#dfe6ee', 3) +
+      '<ellipse cx="44" cy="13" rx="7" ry="3.4" fill="#87a371" transform="rotate(-20 44 13)"/>' +
+      '<ellipse cx="56" cy="13" rx="7" ry="3.4" fill="#87a371" transform="rotate(20 56 13)"/>' +
+      dot(47.5, 15, 2.6, BERRY) + dot(52.5, 15, 2.6, BERRY) + dot(50, 11, 2.6, BERRY) +
+      line('M24 24 H74', '#dfe6ee', 2) +
+      line('M49 36 V54 M41 40 L57 50 M41 50 L57 40', '#ffffff', 2.6) +
+      '<ellipse cx="83" cy="83" rx="12" ry="11" fill="#ffffff"/>' +
+      '<ellipse cx="37" cy="83" rx="10" ry="9" fill="#ffffff"/>',
     snowman:
       // coal eyes with a glint, carrot nose, gentle smile
       dot(43, 21, 2.8, DETAIL_INK) + dot(57, 21, 2.8, DETAIL_INK) +
