@@ -374,6 +374,7 @@
     var letter = ORDER[index];
     holder.classList.add('is-done');
     ToddlAudio.chime();
+    if (window.ToddlTheme) ToddlTheme.twinkle();
     ToddlAudio.say(letter, { interrupt: true });
     starBurst();
 

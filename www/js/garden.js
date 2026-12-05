@@ -456,6 +456,7 @@
     if (!stage) return;
     done = true;
     ToddlAudio.chime();
+    if (window.ToddlTheme) ToddlTheme.twinkle();
     beds.forEach(function (bed, i) {
       later(function () { if (stage) { boing(bed); ToddlAudio.flowerNote(i + 2, true); } }, 300 + i * 140);
     });

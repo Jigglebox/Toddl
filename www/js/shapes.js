@@ -363,6 +363,7 @@
     if (!allPlaced) return;
 
     ToddlAudio.chime();
+    if (window.ToddlTheme) ToddlTheme.twinkle();
     scatterStars();
     roundsDone++;
 

@@ -145,6 +145,29 @@
     return el;
   }
 
+  /* ---------- the lights twinkle to cheer ----------
+     Every game calls this the moment it is completed. It flips
+     a class on <html> so every bulb on screen (the garland and the
+     tree) sparkles quickly for a couple of seconds, then settles
+     back to its slow breathing. Short enough to finish inside the
+     quickest end pause. Outside Christmas there are no bulbs, so
+     it quietly does nothing. */
+
+  var TWINKLE_MS = 2200;
+  var twinkleTimer = null;
+
+  function twinkle() {
+    var root = document.documentElement;
+    if (twinkleTimer) window.clearTimeout(twinkleTimer);
+    root.classList.remove('xmas-twinkle');
+    void root.offsetWidth;            // restart if already twinkling
+    root.classList.add('xmas-twinkle');
+    twinkleTimer = window.setTimeout(function () {
+      twinkleTimer = null;
+      root.classList.remove('xmas-twinkle');
+    }, TWINKLE_MS);
+  }
+
   /* ---------- falling snow ---------- */
 
   function snow(count) {
@@ -251,6 +274,7 @@
     hatMarkup: hatMarkup,
     nextHatColor: nextHatColor,
     garland: garland,
+    twinkle: twinkle,
     snow: snow,
     tree: tree,
     treeMarkup: treeMarkup,
