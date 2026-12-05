@@ -27,7 +27,7 @@
     { name: 'tree',     say: 'christmas tree', fill: '#a3bd8e', edge: '#87a371' },
     { name: 'star',     fill: '#ecd9a0', edge: '#d4b96a' },
     { name: 'bell',     fill: '#e8c193', edge: '#cda265' },
-    { name: 'ornament', fill: '#d99a90', edge: '#c07d72' },
+    { name: 'ornament', fill: '#c5b6d4', edge: '#a08fb8' },
     { name: 'present',  fill: '#a8bfd4', edge: '#7f9db8' },
     { name: 'stocking', fill: '#d98278', edge: '#bc6359' },
     { name: 'snowman',  fill: '#f7fafc', edge: '#b4c5d6' }
