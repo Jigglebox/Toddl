@@ -192,21 +192,29 @@
     var cx = bubble.x + bubble.size / 2;
     var cy = bubble.y + bubble.size / 2;
 
-    // The hat outlives its bubble: it tumbles down to the snow.
+    // The hat outlives its bubble: it drifts down to the snow, rocking
+    // as it goes. It keeps its exact size and spot so nothing jumps, and
+    // the drop is timed to its height so a hat from a low bubble doesn't
+    // streak past the bottom as an unreadable red blur.
     if (bubble.hat) {
-      var hr = bubble.hat.getBoundingClientRect();
-      var sr = stage.getBoundingClientRect();
       var falling = bubble.hat;
+      var hr = falling.getBoundingClientRect();     // includes the tilt
+      var sr = stage.getBoundingClientRect();
+      var hw = falling.offsetWidth, hh = falling.offsetHeight;
+      var hatTop = hr.top - sr.top + (hr.height - hh) / 2;
+      var hatFall = sr.height - hatTop + 20;
+      var hatDur = Math.max(1.6, hatFall / 130);   // ~130 px/s, never rushed
       falling.classList.remove('bubble-hat');
       falling.classList.add('hat-fall');
-      falling.style.left = (hr.left - sr.left) + 'px';
-      falling.style.top = (hr.top - sr.top) + 'px';
-      falling.style.width = hr.width + 'px';
-      falling.style.setProperty('--fall', (sr.height - (hr.top - sr.top) + 40) + 'px');
+      falling.style.left = (hr.left - sr.left + (hr.width - hw) / 2) + 'px';
+      falling.style.top = hatTop + 'px';
+      falling.style.width = hw + 'px';
+      falling.style.animationDuration = hatDur + 's';
+      falling.style.setProperty('--fall', hatFall + 'px');
       falling.style.setProperty('--dx', ((Math.random() - 0.5) * 70) + 'px');
-      falling.style.setProperty('--rot', (Math.random() < 0.5 ? -1 : 1) * (120 + Math.random() * 160) + 'deg');
+      falling.style.setProperty('--rot', (Math.random() < 0.5 ? -1 : 1) * (18 + Math.random() * 22) + 'deg');
       layer.appendChild(falling);
-      window.setTimeout(function () { remove(falling); }, 1900);
+      window.setTimeout(function () { remove(falling); }, hatDur * 1000 + 100);
     }
 
     // Ripple ring where the film burst
