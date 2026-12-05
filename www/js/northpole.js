@@ -91,6 +91,9 @@
     var s = o.s || 1;
     var held = '';
     var rightArm;
+    // left arm hangs at the side, unless both hands are busy
+    var leftArm = '<path d="M-3 -8.2 L-4.6 -4.8" stroke="' + tunic + '" stroke-width="2" stroke-linecap="round"/>' +
+      '<circle cx="-4.8" cy="-4.4" r="1.05" fill="' + SKIN + '"/>';
     if (o.pose === 'wave') {
       rightArm = '<g class="np-wave"><path d="M3 -8.4 L6.6 -12" stroke="' + tunic + '" stroke-width="2" stroke-linecap="round"/>' +
         '<circle cx="7" cy="-12.6" r="1.15" fill="' + SKIN + '"/></g>';
@@ -100,6 +103,9 @@
         '<path d="M7.2 -9.8 L9.4 -13.4" stroke="#9c7b5d" stroke-width="0.8" stroke-linecap="round"/>' +
         '<rect x="7.8" y="-15.4" width="3.6" height="2.2" rx="0.5" fill="#8d97a6" transform="rotate(32 9.6 -14.3)"/></g>';
     } else if (o.pose === 'carry') {
+      // both arms reach forward to the present; the left one runs behind the
+      // tunic, so only the two hands on the present show
+      leftArm = '<path d="M-3 -8.2 L3.2 -6.8" stroke="' + tunic + '" stroke-width="2" stroke-linecap="round"/>';
       rightArm = '<path d="M3 -8.2 L5.4 -6.6" stroke="' + tunic + '" stroke-width="2" stroke-linecap="round"/>';
       held = present(5.6, -5.2, 5.2, 4.4, o.gift || '#8ab4dc', GOLD) +
         '<circle cx="3.4" cy="-6.6" r="1.05" fill="' + SKIN + '"/><circle cx="7.8" cy="-6.6" r="1.05" fill="' + SKIN + '"/>';
@@ -115,8 +121,7 @@
       '<path d="M-3.6 0 Q-3.6 -1.5 -1.6 -1.4 Q-0.4 -1.3 -0.5 0 Z" fill="' + tunicDeep + '"/>' +
       '<path d="M0.5 0 Q0.4 -1.4 1.8 -1.4 Q4 -1.6 4.2 -0.4 Q3.6 0 3 0 Z" fill="' + tunicDeep + '"/>' +
       // left arm, tunic, collar, belt
-      '<path d="M-3 -8.2 L-4.6 -4.8" stroke="' + tunic + '" stroke-width="2" stroke-linecap="round"/>' +
-      '<circle cx="-4.8" cy="-4.4" r="1.05" fill="' + SKIN + '"/>' +
+      leftArm +
       '<path d="M-3.4 -9.6 Q0 -10.6 3.4 -9.6 L4.6 -2.8 Q0 -1.6 -4.6 -2.8 Z" fill="' + tunic + '"/>' +
       '<rect x="-4.3" y="-5.4" width="8.6" height="1.3" rx="0.4" fill="' + INK + '" opacity="0.75"/>' +
       '<rect x="-0.9" y="-5.7" width="1.8" height="1.9" rx="0.4" fill="' + GOLD + '"/>' +
@@ -151,8 +156,10 @@
       '<path d="M-9.4 -3.4 Q0 -0.2 9.4 -3.4 L9 -0.6 Q0 2.4 -9 -0.6 Z" fill="' + CREAM + '"/>' +
       '<path d="M-10 -9.6 Q0 -7.4 10 -9.6 L9.9 -6.6 Q0 -4.4 -9.9 -6.6 Z" fill="' + INK + '"/>' +
       '<rect x="-2.4" y="-9.9" width="4.8" height="4.2" rx="0.9" fill="' + GOLD + '"/><rect x="-1.1" y="-8.8" width="2.2" height="2" rx="0.4" fill="' + INK + '"/>' +
-      // waving arm
-      '<g class="np-wave" style="transform-origin: 7px -15px"><path d="M7 -15 Q11.6 -18 12 -23.4" fill="none" stroke="' + RED + '" stroke-width="4.2" stroke-linecap="round"/>' +
+      // waving arm: pivots on the shoulder (7, -15) in Santa's own units.
+      // view-box, not the fill-box the elves use, so the origin is that
+      // point rather than an offset from the arm's bounding box.
+      '<g class="np-wave" style="transform-box: view-box; transform-origin: 7px -15px"><path d="M7 -15 Q11.6 -18 12 -23.4" fill="none" stroke="' + RED + '" stroke-width="4.2" stroke-linecap="round"/>' +
       '<rect x="9.4" y="-25.6" width="5" height="2.4" rx="1.2" fill="' + CREAM + '" transform="rotate(-8 12 -24)"/>' +
       '<circle cx="12.4" cy="-27" r="2.2" fill="' + CREAM + '"/></g>' +
       // head, beard, face
