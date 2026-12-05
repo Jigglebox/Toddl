@@ -182,6 +182,7 @@
     song = null;
     clearHint();
     ToddlAudio.chime();
+    if (window.ToddlTheme) ToddlTheme.twinkle();
     // A little scatter of notes dances up from the keyboard.
     for (var i = 0; i < 4; i++) {
       var k = KEYS[Math.floor(Math.random() * KEYS.length)];

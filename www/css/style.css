@@ -1913,6 +1913,19 @@ button {
   50%      { opacity: 1; }
 }
 
+/* A game was completed: every bulb sparkles quickly for a moment.
+   Each bulb keeps its own animation-delay, so they flash out of step. */
+.xmas-twinkle .xmas-bulb { animation: bulb-twinkle 0.45s ease-in-out infinite alternate; }
+
+.xmas-twinkle .xmas-garland {
+  filter: drop-shadow(0 2px 3px rgba(91, 84, 76, 0.15)) drop-shadow(0 0 6px rgba(255, 226, 150, 0.7));
+}
+
+@keyframes bulb-twinkle {
+  0%   { opacity: 0.25; }
+  100% { opacity: 1; }
+}
+
 .xmas-tree {
   position: absolute;
   transform: translateX(-50%);

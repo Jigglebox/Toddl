@@ -312,6 +312,7 @@
     var done = items.every(function (i) { return i.sorted; });
     if (!done) return;
     ToddlAudio.chime();
+    if (window.ToddlTheme) ToddlTheme.twinkle();
     roundsDone++;
     roundTimer = window.setTimeout(function () {
       if (!stage) return;
