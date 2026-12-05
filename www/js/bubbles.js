@@ -576,6 +576,7 @@
     addTiled(0.3, 280, NP.mountains);
     addTiled(0.5, 250, NP.treeline);
     addTiled(0.8, NP.VILLAGE.width, NP.village, NP.VILLAGE.home + 22);
+    addTiled(0.8, NP.VILLAGE.width, NP.villageLife, NP.VILLAGE.home + 22);   // its doors and walking elves
     addTiled(1.15, 290, NP.drifts);
 
     for (var li = 0; li < pano.layers.length; li++) {

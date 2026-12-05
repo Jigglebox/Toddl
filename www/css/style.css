@@ -2181,3 +2181,23 @@ html[data-theme="christmas"] .scene-cloud svg ellipse { fill: #ffffff; }
   from { transform: rotate(-24deg); }
   to   { transform: rotate(14deg); }
 }
+
+/* Doors swing on their left hinge; the walking elves' paths and the
+   doors' beat are worked out in northpole.js (villageLife). */
+.np-door {
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+}
+
+/* a certain reindeer's nose */
+.np-nose { animation: np-nose 2.4s ease-in-out infinite; }
+
+@keyframes np-nose {
+  0%, 100% { fill: #e0453a; }
+  50%      { fill: #ff8a7a; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .np-walk, .np-walk-out, .np-walk-back, .np-door { animation: none !important; }
+  .np-walk-back { opacity: 0; }
+}
