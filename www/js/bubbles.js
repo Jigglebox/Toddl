@@ -313,8 +313,10 @@
     // smoothed / target master pan
     x: 0, y: 0, targetX: 0, targetY: 0,
     azBase: null,             // gyro azimuth when the galaxy opened
-    manualAz: 0, manualEl: 0, // drag-to-look state (no-gyro fallback)
+    manualAz: 0, manualEl: 0, // drag-to-look offset, added to the gyro
     dragging: false,
+    pointerId: null,
+    downX: 0, downY: 0, downAt: 0, moved: false, onBubble: false,
     dragLastX: 0, dragLastY: 0,
     lastInputAt: 0,
     sensorLive: false
@@ -526,7 +528,8 @@
      night: aurora overhead, mountains far off, and Santa's workshop
      glowing in the snow with the elves hard at work (the drawing lives
      in northpole.js). It pans exactly as the galaxy does — turn the
-     phone, or drag, and the whole village goes by in parallax. */
+     phone, or drag, and the whole village goes by in parallax. Tap
+     the workshop or stables door and an elf pops out to wave. */
 
   function enterNorthPole() {
     if (galaxyOn || !stage || !window.ToddlNorthPole) return;
@@ -770,17 +773,30 @@
     window.setTimeout(function () { remove(comet); }, 1800);
   }
 
-  /* ----- drag-to-look fallback (only when no gyroscope) ----- */
+  /* ----- drag to look, and tap ----- */
+  /* A finger dragged across the sky turns the view, gyroscope or not:
+     the drag is an offset added on top of wherever the phone points.
+     A touch that barely moves is a tap instead, which the North Pole
+     uses for its doors. Only the first finger down counts. */
+
+  var TAP_SLOP = 12;          // px a finger may wander and still be a tap
+  var TAP_MS = 600;
 
   function panoPointerDown(e) {
-    if (pano.sensorLive) return;
+    if (pano.dragging) return;
     pano.dragging = true;
-    pano.dragLastX = e.clientX;
-    pano.dragLastY = e.clientY;
+    pano.pointerId = e.pointerId;
+    pano.dragLastX = pano.downX = e.clientX;
+    pano.dragLastY = pano.downY = e.clientY;
+    pano.downAt = Date.now();
+    pano.moved = false;
+    // a bubble popped under this finger takes the tap
+    pano.onBubble = !!(e.target.closest && e.target.closest('.bubble'));
   }
 
   function panoPointerMove(e) {
-    if (!pano.dragging || pano.sensorLive) return;
+    if (!pano.dragging || e.pointerId !== pano.pointerId) return;
+    if (Math.abs(e.clientX - pano.downX) + Math.abs(e.clientY - pano.downY) > TAP_SLOP) pano.moved = true;
     pano.manualAz += (e.clientX - pano.dragLastX) * -1.4 / pano.pxPerRad;
     pano.manualEl += (e.clientY - pano.dragLastY) * 1.2 / pano.pxPerRadY;
     pano.manualEl = Math.max(-1.05, Math.min(1.05, pano.manualEl));
@@ -789,8 +805,74 @@
     pano.lastInputAt = Date.now();
   }
 
-  function panoPointerUp() {
+  function panoPointerUp(e) {
+    if (!pano.dragging || e.pointerId !== pano.pointerId) return;
     pano.dragging = false;
+    if (e.type === 'pointerup' && !pano.moved && !pano.onBubble &&
+        Date.now() - pano.downAt < TAP_MS && nightKind === 'northpole') {
+      tapDoor(e.clientX, e.clientY);
+    }
+  }
+
+  /* ----- North Pole doors: tap one and an elf pops out to wave -----
+     The elf is drawn into the door's own group on the sparse "live"
+     layer (see liftAnimations), and both the door and the elf move by
+     the Web Animations API, so the big still strip never repaints. The
+     door's open has no closing keyframe: it eases back into whatever
+     its walking-elf beat is doing by then, so that beat never skips. */
+
+  var DOOR_SHOW_MS = 5600;
+  var doorElfCount = 0;
+
+  function tapDoor(x, y) {
+    var hits = galaxyEl ? galaxyEl.querySelectorAll('.np-door-hit') : [];
+    for (var i = 0; i < hits.length; i++) {
+      var r = hits[i].getBoundingClientRect();
+      // a generous margin round the doorway, for small fingers
+      var pad = Math.max(24, r.width * 0.3);
+      if (x < r.left - pad || x > r.right + pad || y < r.top - pad || y > r.bottom + pad * 0.5) continue;
+      var spot = hits[i].closest('[data-door]');
+      var tile = spot.closest('.np-tile');
+      var live = tile && tile.querySelector('.np-live [data-door="' + spot.getAttribute('data-door') + '"]');
+      if (live) openDoor(live);
+      return;
+    }
+  }
+
+  function openDoor(group) {
+    var door = group.querySelector('.np-door');
+    if (!door || group.hasAttribute('data-busy') || !door.animate) return;
+    group.setAttribute('data-busy', '');
+    var NP = window.ToddlNorthPole;
+    var T = DOOR_SHOW_MS;
+    function at(ms) { return ms / T; }
+
+    ToddlAudio.tap();
+    door.animate([
+      { transform: NP.DOOR_OPEN, offset: at(450) },
+      { transform: NP.DOOR_OPEN, offset: at(5000) }
+    ], { duration: T, easing: 'ease-in-out' });
+
+    var holder = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    holder.innerHTML = '<g opacity="0">' + NP.doorElf(doorElfCount++) + '</g>';
+    var elfEl = holder.firstChild;
+    group.appendChild(elfEl);
+    var anim = elfEl.animate([
+      { opacity: 0, transform: 'translate(0px,0px)', offset: 0 },
+      { opacity: 0, transform: 'translate(0px,0px)', offset: at(300) },
+      { opacity: 1, transform: 'translate(0px,0px)', offset: at(800) },
+      { opacity: 1, transform: 'translate(0px,7px)', offset: at(1600) },
+      { opacity: 1, transform: 'translate(0px,7px)', offset: at(4200) },
+      { opacity: 1, transform: 'translate(0px,0px)', offset: at(4900) },
+      { opacity: 0, transform: 'translate(0px,0px)', offset: 1 }
+    ], { duration: T, easing: 'ease-in-out' });
+    window.setTimeout(function () {
+      if (galaxyOn) ToddlAudio.say('elf', { interrupt: true });
+    }, 1000);
+    anim.onfinish = function () {
+      remove(elfEl);
+      group.removeAttribute('data-busy');
+    };
   }
 
   function startParallax() {
@@ -821,10 +903,11 @@
     var az, el;
     var m = window.ToddlMotion ? ToddlMotion.get() : { active: false };
     if (m.active) {
-      // The phone is the window: turn it, the sky answers.
+      // The phone is the window: turn it, the sky answers. A drag
+      // nudges the view on top of that.
       pano.sensorLive = true;
-      az = m.azimuth - pano.azBase;
-      el = m.elevation;
+      az = m.azimuth - pano.azBase + pano.manualAz;
+      el = Math.max(-1.05, Math.min(1.05, m.elevation + pano.manualEl));
     } else {
       // No gyroscope: finger-look, and a slow self-turn when idle.
       if (!pano.dragging && Date.now() - pano.lastInputAt > 4000) {
