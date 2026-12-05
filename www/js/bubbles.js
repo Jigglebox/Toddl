@@ -192,21 +192,29 @@
     var cx = bubble.x + bubble.size / 2;
     var cy = bubble.y + bubble.size / 2;
 
-    // The hat outlives its bubble: it tumbles down to the snow.
+    // The hat outlives its bubble: it drifts down to the snow, rocking
+    // as it goes. It keeps its exact size and spot so nothing jumps, and
+    // the drop is timed to its height so a hat from a low bubble doesn't
+    // streak past the bottom as an unreadable red blur.
     if (bubble.hat) {
-      var hr = bubble.hat.getBoundingClientRect();
-      var sr = stage.getBoundingClientRect();
       var falling = bubble.hat;
+      var hr = falling.getBoundingClientRect();     // includes the tilt
+      var sr = stage.getBoundingClientRect();
+      var hw = falling.offsetWidth, hh = falling.offsetHeight;
+      var hatTop = hr.top - sr.top + (hr.height - hh) / 2;
+      var hatFall = sr.height - hatTop + 20;
+      var hatDur = Math.max(1.6, hatFall / 130);   // ~130 px/s, never rushed
       falling.classList.remove('bubble-hat');
       falling.classList.add('hat-fall');
-      falling.style.left = (hr.left - sr.left) + 'px';
-      falling.style.top = (hr.top - sr.top) + 'px';
-      falling.style.width = hr.width + 'px';
-      falling.style.setProperty('--fall', (sr.height - (hr.top - sr.top) + 40) + 'px');
+      falling.style.left = (hr.left - sr.left + (hr.width - hw) / 2) + 'px';
+      falling.style.top = hatTop + 'px';
+      falling.style.width = hw + 'px';
+      falling.style.animationDuration = hatDur + 's';
+      falling.style.setProperty('--fall', hatFall + 'px');
       falling.style.setProperty('--dx', ((Math.random() - 0.5) * 70) + 'px');
-      falling.style.setProperty('--rot', (Math.random() < 0.5 ? -1 : 1) * (120 + Math.random() * 160) + 'deg');
+      falling.style.setProperty('--rot', (Math.random() < 0.5 ? -1 : 1) * (18 + Math.random() * 22) + 'deg');
       layer.appendChild(falling);
-      window.setTimeout(function () { remove(falling); }, 1900);
+      window.setTimeout(function () { remove(falling); }, hatDur * 1000 + 100);
     }
 
     // Ripple ring where the film burst
@@ -568,6 +576,7 @@
     addTiled(0.3, 280, NP.mountains);
     addTiled(0.5, 250, NP.treeline);
     addTiled(0.8, NP.VILLAGE.width, NP.village, NP.VILLAGE.home + 22);
+    addTiled(0.8, NP.VILLAGE.width, NP.villageLife, NP.VILLAGE.home + 22);   // its doors and walking elves
     addTiled(1.15, 290, NP.drifts);
 
     for (var li = 0; li < pano.layers.length; li++) {
@@ -576,6 +585,7 @@
     galaxyEl.appendChild(ToddlTheme.snow(22));
 
     stage.insertBefore(galaxyEl, layer);
+    for (var si = 0; si < pano.layers.length; si++) liftAnimations(pano.layers[si].el);
 
     var motionNow = window.ToddlMotion ? ToddlMotion.get() : { azimuth: 0 };
     pano.azBase = motionNow.azimuth;
@@ -605,6 +615,123 @@
     if (window.ToddlFlow && ToddlFlow.extend) ToddlFlow.extend();
 
     startParallax();
+  }
+
+  /* ----- keeping the North Pole's little lives off the big layers -----
+     Each North Pole layer is a long SVG strip, several screens wide.
+     Anything inside it with a CSS animation (bulbs, smoke, glowing
+     windows, elves at work) repaints the strip around it on every
+     frame, and a strip repainting while it slides is what flickered.
+     So once the scene is in the page, each strip is split in two:
+       - a still SVG holding everything that never changes. It is
+         drawn once and then only moves, which is free;
+       - a sparse "live" SVG on its own compositor layer holding the
+         animated pieces plus whatever is drawn over them, so the
+         stacking reads exactly as before.
+     Nothing is paused; it just repaints a few small spots on a nearly
+     empty layer instead of the whole street. */
+
+  var SVG_SHAPES = 'path,rect,circle,ellipse,line,polyline,polygon,text,image,use';
+  var SVG_RESOURCES = 'defs,clipPath,mask,pattern,linearGradient,radialGradient,symbol,marker,filter';
+
+  function boxOf(el) {
+    var r = el.getBoundingClientRect();
+    return { l: r.left, t: r.top, r: r.right, b: r.bottom };
+  }
+
+  function growBox(a, b) {
+    a.l = Math.min(a.l, b.l); a.t = Math.min(a.t, b.t);
+    a.r = Math.max(a.r, b.r); a.b = Math.max(a.b, b.b);
+  }
+
+  function boxesMeet(a, b) {
+    return a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b;
+  }
+
+  // Topmost animated elements, in document order.
+  function animatedRoots(svg) {
+    var roots = [];
+    var all = svg.querySelectorAll('*');
+    for (var i = 0; i < all.length; i++) {
+      var n = all[i];
+      if (window.getComputedStyle(n).animationName === 'none') continue;
+      if (roots.length && roots[roots.length - 1].contains(n)) continue;
+      roots.push(n);
+    }
+    return roots;
+  }
+
+  // The area each root covers over one full cycle of its animations,
+  // seeking through the cycle and back (this doesn't pause anything).
+  function sweptBoxes(roots) {
+    var boxes = roots.map(boxOf);
+    var anims = [];
+    roots.forEach(function (r) {
+      if (r.getAnimations) anims = anims.concat(r.getAnimations({ subtree: true }));
+    });
+    var start = anims.map(function (a) { return a.currentTime; });
+    var STEPS = 8;
+    for (var s = 1; s <= STEPS; s++) {
+      anims.forEach(function (a, i) {
+        a.currentTime = start[i] + a.effect.getComputedTiming().duration * s / STEPS;
+      });
+      roots.forEach(function (r, i) { growBox(boxes[i], boxOf(r)); });
+    }
+    anims.forEach(function (a, i) { a.currentTime = start[i]; });
+    return boxes;
+  }
+
+  function liftAnimations(layerEl) {
+    var tiles = layerEl.children;
+    var svg = tiles[0] && tiles[0].querySelector('svg');
+    if (!svg) return;
+    var roots = animatedRoots(svg);
+    if (!roots.length) return;
+    var boxes = sweptBoxes(roots);
+
+    // Walk the drawing in paint order. Animated pieces lift, and so
+    // does any later shape that overlaps something already lifted.
+    var lifted = [];
+    var shapes = svg.querySelectorAll(SVG_SHAPES);
+    var seen = [];
+    for (var i = 0; i < shapes.length; i++) {
+      var el = shapes[i];
+      if (el.closest(SVG_RESOURCES)) continue;
+      var root = null;
+      for (var k = 0; k < roots.length; k++) {
+        if (roots[k].contains(el)) { root = k; break; }
+      }
+      if (root !== null) {
+        if (seen[root]) continue;
+        seen[root] = true;
+        roots[root].setAttribute('data-live', '');
+        lifted.push(boxes[root]);
+        continue;
+      }
+      var box = boxOf(el);
+      for (var j = 0; j < lifted.length; j++) {
+        if (boxesMeet(box, lifted[j])) {
+          el.setAttribute('data-live', '');
+          lifted.push(box);
+          break;
+        }
+      }
+    }
+
+    // The live copy keeps only what lifted; the still one keeps the rest.
+    var live = svg.cloneNode(true);
+    live.classList.add('np-live');
+    var drop = live.querySelectorAll(SVG_SHAPES);
+    for (var d = 0; d < drop.length; d++) {
+      var n = drop[d];
+      if (!n.closest('[data-live]') && !n.closest(SVG_RESOURCES)) n.parentNode.removeChild(n);
+    }
+    var gone = svg.querySelectorAll('[data-live]');
+    for (var g = 0; g < gone.length; g++) gone[g].parentNode.removeChild(gone[g]);
+    svg.parentNode.appendChild(live);
+
+    // Every tile of a layer is the same drawing.
+    for (var t = 1; t < tiles.length; t++) tiles[t].innerHTML = tiles[0].innerHTML;
   }
 
   function addOverlay(parent, className, x, y) {
@@ -730,11 +857,21 @@
       if (lx < 0) lx += period;
       var ly = pano.y * L.f + (pano.extraY * (1 - L.f)) / 2;
       var s = 1 + travel * 0.05 * Math.max(0, L.f - 0.6);
-      L.el.style.transformOrigin =
-        (lx + vw / 2) + 'px ' + (ly + pano.viewH / 2) + 'px';
-      L.el.style.transform =
-        'translate3d(' + (-lx) + 'px,' + (-ly) + 'px,0) scale(' + s + ')';
+      // Whole device pixels: a layer parked between pixels resamples its
+      // fine lines (planks, sign lettering) and they shimmer as it creeps.
+      var tf = 'translate3d(' + (-snapPx(lx)) + 'px,' + (-snapPx(ly)) + 'px,0)';
+      if (s !== 1) {
+        L.el.style.transformOrigin =
+          (lx + vw / 2) + 'px ' + (ly + pano.viewH / 2) + 'px';
+        tf += ' scale(' + s + ')';
+      }
+      if (tf !== L.tf) { L.el.style.transform = tf; L.tf = tf; }
     }
+  }
+
+  function snapPx(v) {
+    var dpr = window.devicePixelRatio || 1;
+    return Math.round(v * dpr) / dpr;
   }
 
   function tick(t) {

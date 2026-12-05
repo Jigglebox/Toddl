@@ -79,6 +79,23 @@
     return '';
   }
 
+  // Painted-on details drawn over a piece's fill (not its slot outline).
+  var DETAIL_INK = '#2f2a26';
+  var SHAPE_DETAILS = {
+    snowman:
+      // coal eyes with a glint, carrot nose, gentle smile
+      '<circle cx="43" cy="21" r="2.8" fill="' + DETAIL_INK + '"/>' +
+      '<circle cx="57" cy="21" r="2.8" fill="' + DETAIL_INK + '"/>' +
+      '<circle cx="44" cy="20" r="0.9" fill="#ffffff"/>' +
+      '<circle cx="58" cy="20" r="0.9" fill="#ffffff"/>' +
+      '<path d="M49 25.5 L63 28.5 L49 30.5 Z" fill="#ec9a52" stroke="#d27f3a" stroke-width="1" stroke-linejoin="round"/>' +
+      '<path d="M42 33 Q50 39.5 58 33" fill="none" stroke="' + DETAIL_INK + '" stroke-width="2.4" stroke-linecap="round"/>' +
+      // three coal buttons down the body
+      '<circle cx="50" cy="51" r="3.2" fill="' + DETAIL_INK + '"/>' +
+      '<circle cx="50" cy="63" r="3.2" fill="' + DETAIL_INK + '"/>' +
+      '<circle cx="50" cy="75" r="3.2" fill="' + DETAIL_INK + '"/>'
+  };
+
   function makeShapeSvg(name, size, className, fill, edge) {
     var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('viewBox', '0 0 100 100');
@@ -93,6 +110,11 @@
       path.setAttribute('stroke-width', '4');
     }
     svg.appendChild(path);
+    if (fill && SHAPE_DETAILS[name]) {
+      var detail = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      detail.innerHTML = SHAPE_DETAILS[name];
+      svg.appendChild(detail);
+    }
     return svg;
   }
 

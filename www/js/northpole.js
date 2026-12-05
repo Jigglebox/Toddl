@@ -82,7 +82,7 @@
 
   /* ---------- characters ---------- */
 
-  // A little elf, about 15 tall. opts: tunic, hat (colors), pose.
+  // A little elf, about 15 tall. opts: tunic, hat (colors), pose, step (a quick walking bob).
   function elf(x, y, o) {
     o = o || {};
     var tunic = o.tunic || GREEN, tunicDeep = o.tunic === RED ? RED_DEEP : GREEN_DEEP;
@@ -91,6 +91,9 @@
     var s = o.s || 1;
     var held = '';
     var rightArm;
+    // left arm hangs at the side, unless both hands are busy
+    var leftArm = '<path d="M-3 -8.2 L-4.6 -4.8" stroke="' + tunic + '" stroke-width="2" stroke-linecap="round"/>' +
+      '<circle cx="-4.8" cy="-4.4" r="1.05" fill="' + SKIN + '"/>';
     if (o.pose === 'wave') {
       rightArm = '<g class="np-wave"><path d="M3 -8.4 L6.6 -12" stroke="' + tunic + '" stroke-width="2" stroke-linecap="round"/>' +
         '<circle cx="7" cy="-12.6" r="1.15" fill="' + SKIN + '"/></g>';
@@ -100,6 +103,9 @@
         '<path d="M7.2 -9.8 L9.4 -13.4" stroke="#9c7b5d" stroke-width="0.8" stroke-linecap="round"/>' +
         '<rect x="7.8" y="-15.4" width="3.6" height="2.2" rx="0.5" fill="#8d97a6" transform="rotate(32 9.6 -14.3)"/></g>';
     } else if (o.pose === 'carry') {
+      // both arms reach forward to the present; the left one runs behind the
+      // tunic, so only the two hands on the present show
+      leftArm = '<path d="M-3 -8.2 L3.2 -6.8" stroke="' + tunic + '" stroke-width="2" stroke-linecap="round"/>';
       rightArm = '<path d="M3 -8.2 L5.4 -6.6" stroke="' + tunic + '" stroke-width="2" stroke-linecap="round"/>';
       held = present(5.6, -5.2, 5.2, 4.4, o.gift || '#8ab4dc', GOLD) +
         '<circle cx="3.4" cy="-6.6" r="1.05" fill="' + SKIN + '"/><circle cx="7.8" cy="-6.6" r="1.05" fill="' + SKIN + '"/>';
@@ -108,15 +114,14 @@
         '<circle cx="4.8" cy="-4.4" r="1.05" fill="' + SKIN + '"/>';
     }
     return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')' + flip + '">' +
-      '<g class="np-bob" style="animation-delay:' + (o.delay || 0) + 's">' +
+      '<g class="np-bob" style="animation-delay:' + (o.delay || 0) + 's' + (o.step ? ';animation-duration:0.5s' : '') + '">' +
       // legs in striped tights, curled shoes
       '<rect x="-2.3" y="-3.4" width="1.7" height="3" fill="' + CREAM + '"/><rect x="0.6" y="-3.4" width="1.7" height="3" fill="' + CREAM + '"/>' +
       '<rect x="-2.3" y="-2.4" width="1.7" height="0.8" fill="' + hat + '"/><rect x="0.6" y="-2.4" width="1.7" height="0.8" fill="' + hat + '"/>' +
       '<path d="M-3.6 0 Q-3.6 -1.5 -1.6 -1.4 Q-0.4 -1.3 -0.5 0 Z" fill="' + tunicDeep + '"/>' +
       '<path d="M0.5 0 Q0.4 -1.4 1.8 -1.4 Q4 -1.6 4.2 -0.4 Q3.6 0 3 0 Z" fill="' + tunicDeep + '"/>' +
       // left arm, tunic, collar, belt
-      '<path d="M-3 -8.2 L-4.6 -4.8" stroke="' + tunic + '" stroke-width="2" stroke-linecap="round"/>' +
-      '<circle cx="-4.8" cy="-4.4" r="1.05" fill="' + SKIN + '"/>' +
+      leftArm +
       '<path d="M-3.4 -9.6 Q0 -10.6 3.4 -9.6 L4.6 -2.8 Q0 -1.6 -4.6 -2.8 Z" fill="' + tunic + '"/>' +
       '<rect x="-4.3" y="-5.4" width="8.6" height="1.3" rx="0.4" fill="' + INK + '" opacity="0.75"/>' +
       '<rect x="-0.9" y="-5.7" width="1.8" height="1.9" rx="0.4" fill="' + GOLD + '"/>' +
@@ -151,8 +156,10 @@
       '<path d="M-9.4 -3.4 Q0 -0.2 9.4 -3.4 L9 -0.6 Q0 2.4 -9 -0.6 Z" fill="' + CREAM + '"/>' +
       '<path d="M-10 -9.6 Q0 -7.4 10 -9.6 L9.9 -6.6 Q0 -4.4 -9.9 -6.6 Z" fill="' + INK + '"/>' +
       '<rect x="-2.4" y="-9.9" width="4.8" height="4.2" rx="0.9" fill="' + GOLD + '"/><rect x="-1.1" y="-8.8" width="2.2" height="2" rx="0.4" fill="' + INK + '"/>' +
-      // waving arm
-      '<g class="np-wave" style="transform-origin: 7px -15px"><path d="M7 -15 Q11.6 -18 12 -23.4" fill="none" stroke="' + RED + '" stroke-width="4.2" stroke-linecap="round"/>' +
+      // waving arm: pivots on the shoulder (7, -15) in Santa's own units.
+      // view-box, not the fill-box the elves use, so the origin is that
+      // point rather than an offset from the arm's bounding box.
+      '<g class="np-wave" style="transform-box: view-box; transform-origin: 7px -15px"><path d="M7 -15 Q11.6 -18 12 -23.4" fill="none" stroke="' + RED + '" stroke-width="4.2" stroke-linecap="round"/>' +
       '<rect x="9.4" y="-25.6" width="5" height="2.4" rx="1.2" fill="' + CREAM + '" transform="rotate(-8 12 -24)"/>' +
       '<circle cx="12.4" cy="-27" r="2.2" fill="' + CREAM + '"/></g>' +
       // head, beard, face
@@ -185,6 +192,14 @@
       '<path d="M6.4 -11 Q8.4 -16 10.6 -18" fill="none" stroke="#b88a66" stroke-width="5" stroke-linecap="round"/>' +
       '<path d="M7.2 -13.8 Q9.2 -12 11 -13.6" fill="none" stroke="' + RED + '" stroke-width="1.5" stroke-linecap="round"/>' +
       '<circle cx="9.4" cy="-12" r="1" fill="' + GOLD + '"/>' +
+      reindeerHead() +
+      '</g></g>';
+  }
+
+  // The head and antlers alone, in the reindeer's own units (it sits
+  // around (11, -21)). nose: markup for a different nose.
+  function reindeerHead(nose) {
+    return (
       // antlers
       '<g fill="none" stroke="#8a6a50" stroke-width="0.9" stroke-linecap="round">' +
       '<path d="M9.8 -23 Q8.2 -27 9.6 -30 M9 -26.4 L6.6 -28 M9.3 -28.2 L11.4 -29.8"/>' +
@@ -192,11 +207,10 @@
       '<path d="M7.6 -21.4 L5.2 -23.4 L8.4 -23.2 Z" fill="#a67a5a"/>' +
       '<ellipse cx="11.4" cy="-20" rx="4.8" ry="4.2" fill="#c0926e"/>' +
       '<ellipse cx="14.6" cy="-18.6" rx="3" ry="2.5" fill="#e9d2b8"/>' +
-      '<circle cx="16.6" cy="-19.2" r="1.05" fill="' + INK + '"/>' +
+      (nose || '<circle cx="16.6" cy="-19.2" r="1.05" fill="' + INK + '"/>') +
       '<circle cx="11.6" cy="-21" r="0.75" fill="' + INK + '"/>' +
       '<ellipse cx="11" cy="-18.6" rx="1" ry="0.6" fill="#f2a59c" opacity="0.7"/>' +
-      '<path d="M14 -17.4 Q15 -16.8 15.9 -17.4" fill="none" stroke="' + INK + '" stroke-width="0.36" stroke-linecap="round"/>' +
-      '</g></g>';
+      '<path d="M14 -17.4 Q15 -16.8 15.9 -17.4" fill="none" stroke="' + INK + '" stroke-width="0.36" stroke-linecap="round"/>');
   }
 
   function snowman(x, y, s) {
@@ -238,6 +252,35 @@
     return out;
   }
 
+  /* Doors the walking elves use. The doorway (frame and the warm light
+     inside) is part of the still building; the door itself swings on
+     its left hinge and is drawn on the moving layer. Both are in the
+     building's own units, the doorstep at (0, 0). */
+  var DOOR_R = 11;
+
+  function arch(r) {
+    return 'M' + (-r) + ' 0 V-18 A' + r + ' ' + r + ' 0 0 1 ' + r + ' -18 V0 Z';
+  }
+
+  function doorway() {
+    return '<path d="' + arch(DOOR_R + 2) + '" fill="' + CREAM + '"/>' +
+      '<path d="' + arch(DOOR_R) + '" fill="#f6c87c"/>' +
+      '<path d="M' + (-DOOR_R) + ' 0 H' + DOOR_R + ' V-5 Q0 -8 ' + (-DOOR_R) + ' -5 Z" fill="#e8ac62" opacity="0.6"/>';
+  }
+
+  // decor: whatever hangs on the door (a wreath, a brace...)
+  function door(color, decor, delay) {
+    return '<g class="np-door" style="animation-delay:' + (delay || 0) + 's"><path d="' + arch(DOOR_R) + '" fill="' + color + '"/>' +
+      '<path d="' + arch(DOOR_R) + '" fill="none" stroke="#000000" stroke-opacity="0.15" stroke-width="0.7"/>' +
+      '<circle cx="7.4" cy="-10" r="0.95" fill="' + GOLD + '"/>' + (decor || '') + '</g>';
+  }
+
+  var WREATH = '<circle cx="0" cy="-19.6" r="4.6" fill="none" stroke="' + GREEN_DEEP + '" stroke-width="2.6"/>' +
+    '<circle cx="0" cy="-19.6" r="4.6" fill="none" stroke="' + GREEN + '" stroke-width="1.4" stroke-dasharray="1.4 1.4"/>' +
+    '<path d="M0 -15.2 L-2.4 -13 L0 -14 L2.4 -13 Z" fill="' + RED + '"/><circle cx="0" cy="-15" r="0.9" fill="' + RED_DEEP + '"/>';
+
+  var BARN_BRACE = '<path d="M-9 -2 H9 M-9 -2 L9 -20 M-9 -20 H9" fill="none" stroke="' + CREAM + '" stroke-width="1.4" stroke-linecap="round"/>';
+
   // Santa's workshop: a snug lodge, windows aglow, smoke from the chimney.
   function workshop(x, y) {
     var planks = '';
@@ -275,14 +318,8 @@
       '<text x="0" y="-34.7" text-anchor="middle" font-size="5.2" font-weight="700" fill="' + RED_DEEP + '" textLength="54" lengthAdjust="spacingAndGlyphs">SANTA\'S WORKSHOP</text>' +
       // windows
       win(-37, -26, 14, 14, 0) + win(23, -26, 14, 14, -2.1) +
-      // the door, with a wreath
-      '<path d="M-13 0 V-18 A13 13 0 0 1 13 -18 V0 Z" fill="' + CREAM + '"/>' +
-      '<path d="M-11 0 V-18 A11 11 0 0 1 11 -18 V0 Z" fill="' + RED + '"/>' +
-      '<path d="M0 -29 V0" stroke="' + RED_DEEP + '" stroke-width="0.7"/>' +
-      '<circle cx="-2.4" cy="-10" r="0.95" fill="' + GOLD + '"/><circle cx="2.4" cy="-10" r="0.95" fill="' + GOLD + '"/>' +
-      '<circle cx="0" cy="-19.6" r="4.6" fill="none" stroke="' + GREEN_DEEP + '" stroke-width="2.6"/>' +
-      '<circle cx="0" cy="-19.6" r="4.6" fill="none" stroke="' + GREEN + '" stroke-width="1.4" stroke-dasharray="1.4 1.4"/>' +
-      '<path d="M0 -15.2 L-2.4 -13 L0 -14 L2.4 -13 Z" fill="' + RED + '"/><circle cx="0" cy="-15" r="0.9" fill="' + RED_DEEP + '"/>' +
+      // the doorway; its door is drawn with the walking elves (villageLife)
+      doorway() +
       // snow piled at the foot of the walls
       '<path d="M-78 0 Q-70 -5 -60 -2 Q-52 -6 -44 -2.4 Q-36 -5.6 -26 -2 Q-18 -4 -14 0 Z" fill="#ffffff"/>' +
       '<path d="M14 0 Q20 -4.4 28 -2 Q38 -6 46 -2.4 Q52 -4 56 0 Z" fill="#ffffff"/>' +
@@ -300,6 +337,75 @@
       '<path d="M-3.4 0 V-6 A3.4 3.4 0 0 1 3.4 -6 V0 Z" fill="' + WOOD_DEEP + '"/><circle cx="1.6" cy="-4" r="0.5" fill="' + GOLD + '"/>' +
       '<circle cx="-7" cy="-7.6" r="2.7" fill="' + CREAM + '"/><circle class="np-glow" style="animation-delay:' + delay + 's" cx="-7" cy="-7.6" r="2" fill="#ffe3a0"/>' +
       '<circle cx="7" cy="-7.6" r="2.7" fill="' + CREAM + '"/><circle class="np-glow" style="animation-delay:' + (delay - 1) + 's" cx="7" cy="-7.6" r="2" fill="#ffe3a0"/>' +
+      '</g>';
+  }
+
+  // A plaque with a line or two of small lettering, centred on (0, y).
+  function plaque(y, w, lines, size) {
+    var h = lines.length * size * 1.25 + 2.6, out = '';
+    for (var i = 0; i < lines.length; i++) {
+      out += '<text x="0" y="' + (y + 1.3 + size * (1.25 * i + 0.95)).toFixed(2) + '" text-anchor="middle" font-size="' + size +
+        '" font-weight="700" fill="' + RED_DEEP + '" textLength="' + Math.min(w - 4, lines[i].length * size * 0.62).toFixed(1) +
+        '" lengthAdjust="spacingAndGlyphs">' + lines[i] + '</text>';
+    }
+    return '<rect x="' + (-w / 2) + '" y="' + y + '" width="' + w + '" height="' + h.toFixed(2) + '" rx="1.8" fill="' + CREAM + '"/>' +
+      '<rect x="' + (-w / 2) + '" y="' + y + '" width="' + w + '" height="' + h.toFixed(2) + '" rx="1.8" fill="none" stroke="' + RED + '" stroke-width="0.7"/>' + out;
+  }
+
+  // A stall's top half-door, open, with a reindeer looking out.
+  function stall(x, nose, flip) {
+    return '<g transform="translate(' + x + ' 0)">' +
+      '<rect x="-7" y="-25" width="14" height="11" rx="1" fill="#5b4448"/>' +
+      '<g transform="translate(' + (flip ? 7.4 : -7.4) + ' -4) scale(' + (flip ? -0.7 : 0.7) + ' 0.7)">' + reindeerHead(nose) + '</g>' +
+      '<rect x="-7.6" y="-14" width="15.2" height="14" fill="' + WOOD_DEEP + '"/>' +
+      '<path d="M-7.6 -14 L7.6 0 M7.6 -14 L-7.6 0" stroke="' + CREAM + '" stroke-width="1.1"/>' +
+      '<rect x="-7.6" y="-14" width="15.2" height="14" fill="none" stroke="' + CREAM + '" stroke-width="1.1"/>' +
+      '</g>';
+  }
+
+  /* On the far side of the loop from the workshop: the Reindeer Stables,
+     with the Sleigh Mechanic's garage built on. The walking elves come
+     and go through the stable door at (0, 0). */
+  function stables(x, y) {
+    var GLOW_NOSE = '<circle class="np-nose" cx="16.6" cy="-19.2" r="1.4" fill="#e0453a"/>';
+    return '<g transform="translate(' + x + ' ' + y + ')">' +
+      // a hay bale out front
+      '<rect x="-52" y="-7" width="13" height="7" rx="1.4" fill="' + GOLD + '"/>' +
+      '<path d="M-52 -4.6 H-39 M-49 -7 V0 M-42 -7 V0" stroke="' + GOLD_DEEP + '" stroke-width="0.6"/>' +
+      // the garage, behind the barn's right wall
+      '<rect x="34" y="-36" width="58" height="36" fill="' + WOOD + '"/>' +
+      '<path d="M32 -40 L96 -35 L96 -32 L32 -37 Z" fill="#b5564f"/>' +
+      '<path d="M30 -40.6 Q62 -42.4 98 -35.6 Q99 -32.4 95 -33.6 Q62 -38.6 32 -37.4 Q29 -38 30 -40.6 Z" fill="#ffffff"/>' +
+      '<rect x="41" y="-24" width="46" height="24" rx="1" fill="#4f4459"/>' +
+      '<path d="M41 -21 H87" stroke="#6a5c74" stroke-width="2"/>' +
+      // a wrench and a spare bell on the back wall
+      '<path d="M76 -18 L82 -12" stroke="#8d97a6" stroke-width="1.2" stroke-linecap="round"/><circle cx="82.6" cy="-11.4" r="1.4" fill="none" stroke="#8d97a6" stroke-width="0.9"/>' +
+      '<path d="M46 -12 Q46 -17 49 -17 Q52 -17 52 -12 Z" fill="' + GOLD + '"/>' +
+      // a sleigh up on blocks, and the mechanic's legs sticking out from under it
+      '<rect x="54" y="-4.2" width="4" height="4.2" fill="' + WOOD_DEEP + '"/><rect x="73" y="-4.2" width="4" height="4.2" fill="' + WOOD_DEEP + '"/>' +
+      '<g transform="translate(66 -3.4) scale(0.62)">' + sleigh(0, 0) + '</g>' +
+      '<rect x="70" y="-4.4" width="14" height="2" fill="' + CREAM + '"/><rect x="70" y="-1.8" width="14" height="2" fill="' + CREAM + '"/>' +
+      '<path d="M74 -4.4 V0.2 M78 -4.4 V0.2 M82 -4.4 V0.2" stroke="' + RED + '" stroke-width="1.1"/>' +
+      '<path d="M84 -4.6 Q86.4 -7.4 87.4 -5 Q87 -3.6 84 -2.4 Z M84 -2 Q86.4 -4.8 87.4 -2.4 Q87 -1 84 0.2 Z" fill="' + GREEN_DEEP + '"/>' +
+      '<g transform="translate(64 -30)">' + plaque(-4, 44, ['SLEIGH MECHANIC'], 4.2) + '</g>' +
+      // the barn
+      '<rect x="-36" y="-42" width="72" height="42" fill="#c96a5e"/>' +
+      '<path d="M-36 -42 V0 M36 -42 V0" stroke="' + CREAM + '" stroke-width="1.6"/>' +
+      '<path d="M-41 -41 L-30 -58 L0 -70 L30 -58 L41 -41 Z" fill="#8a5a4a"/>' +
+      '<path d="M-34 -42 L-25 -56 L0 -65.6 L25 -56 L34 -42 Z" fill="#d97c6c"/>' +
+      '<path d="M-44 -40 L-31.4 -60.4 L0 -73.4 L31.4 -60.4 L44 -40 Q43 -36.6 40 -38.6 L29.4 -56.6 L0 -68.4 L-29.4 -56.6 L-40 -38.6 Q-43 -36.6 -44 -40 Z" fill="#ffffff"/>' +
+      eaveLights(-30, -57.4, 0, -69.4, 5, 1) + eaveLights(0, -69.4, 30, -57.4, 5, 3) +
+      plaque(-56, 52, ['REINDEER STABLES'], 5.2) +
+      plaque(-40.6, 30, ['NO FLYING INDOORS'], 3) +
+      stall(-25, '', true) + stall(25, GLOW_NOSE) +
+      doorway() +
+      // the garage's safety record, on a post by the road
+      '<g transform="translate(104 0)"><rect x="-0.9" y="-14" width="1.8" height="14" fill="' + WOOD_DEEP + '"/>' +
+        plaque(-30, 26, ['DAYS SINCE LAST', 'CHIMNEY MISHAP'], 2.8) +
+        '<rect x="-5" y="-20.6" width="10" height="7.6" rx="1.4" fill="' + CREAM + '" stroke="' + RED + '" stroke-width="0.7"/>' +
+        '<text x="0" y="-14.4" text-anchor="middle" font-size="6.4" font-weight="700" fill="' + RED + '">0</text></g>' +
+      // snow at the foot of the walls
+      '<path d="M-56 0 Q-48 -4 -40 -1.6 Q-34 -4.4 -14 0 Z M14 0 Q24 -3.6 34 -1.6 Q38 -3 41 0 Z M89 0 Q95 -4 100 -1.4 Q110 -3.6 116 0 Z" fill="#ffffff"/>' +
       '</g>';
   }
 
@@ -392,23 +498,24 @@
   }
 
   /* The village: a long street that meets itself at the edges.
-     The workshop stands at x = VILLAGE.home. */
-  var VILLAGE = { width: 660, home: 118 };
+     The workshop stands at x = VILLAGE.home, the stables at
+     VILLAGE.stables, on the far side of the loop. */
+  var VILLAGE = { width: 880, home: 118, stables: 640, ground: 99.4 };
 
   function village(w) {
     var out = '', h = BOT;
     // the ground everybody stands on
-    out += '<path d="M0 ' + h + ' V99 Q60 96.4 120 98.4 Q200 101 290 98 Q380 95.6 470 98.6 Q560 101 ' + w + ' 99 V' + h + ' Z" fill="' + SNOW + '"/>';
-    out += '<path d="M0 ' + h + ' V112 Q110 106 240 111 Q380 116 500 109 Q590 105 ' + w + ' 112 V' + h + ' Z" fill="' + SNOW_SHADE + '" opacity="0.55"/>';
+    out += '<path d="M0 ' + h + ' V99 Q60 96.4 120 98.4 Q200 101 290 98 Q380 95.6 470 98.6 Q560 101 650 99.4 Q760 97.6 ' + w + ' 99 V' + h + ' Z" fill="' + SNOW + '"/>';
+    out += '<path d="M0 ' + h + ' V112 Q110 106 240 111 Q380 116 500 109 Q590 105 680 110 Q780 114 ' + w + ' 112 V' + h + ' Z" fill="' + SNOW_SHADE + '" opacity="0.55"/>';
     // a trodden path from the workshop door
     out += '<path d="M106 100 Q112 110 100 124 L140 124 Q128 110 130 100 Z" fill="' + SNOW_SHADE + '" opacity="0.7"/>';
 
     // pines behind the buildings
     out += pine(18, 99, 0.95, true) + pine(204, 99, 1.05, true) + pine(226, 99.4, 0.7, false) +
-           pine(436, 99, 0.9, false) + pine(452, 99.6, 1.15, true) + pine(642, 99, 0.8, false);
+           pine(436, 99, 0.9, false) + pine(452, 99.6, 1.15, true) + pine(862, 99, 0.8, false);
 
     // Santa's workshop and its crew
-    out += workshop(118, 99.4);
+    out += workshop(VILLAGE.home, VILLAGE.ground);
     out += santa(158, 103.4, 0.86);
     out += present(176, 104, 7, 6, '#8ab4dc', GOLD) + present(183.4, 104.4, 5.4, 4.6, RED, CREAM) + present(179.4, 98, 5, 4.4, GREEN, GOLD);
     // a workbench, with an elf hammering at a toy train
@@ -436,11 +543,88 @@
     out += reindeer(526, 104, 0.92, -0.6) + reindeer(552, 104.6, 0.92, -1.5);
     out += elf(468, 106.6, { tunic: GREEN, hat: RED, pose: 'carry', gift: '#d9a0a0', delay: -1.9, flip: true });
 
+    // the reindeer stables and the sleigh mechanic
+    out += stables(VILLAGE.stables, VILLAGE.ground);
+
     // the elves' cottages
-    out += cottage(598, 100.6, 0.95, RED_DEEP, -0.6) + cottage(630, 101.6, 0.74, GREEN_DEEP, -2.4);
-    out += elf(614, 106.2, { tunic: RED, hat: GREEN, s: 0.82, delay: -1.1 });
+    out += cottage(810, 100.6, 0.95, RED_DEEP, -0.6) + cottage(842, 101.6, 0.74, GREEN_DEEP, -2.4);
+    out += elf(826, 106.2, { tunic: RED, hat: GREEN, s: 0.82, delay: -1.1 });
 
     return wrap(w, out);
+  }
+
+  /* The village's moving layer, drawn over the still one: the two doors,
+     and elves walking the loop. Each walker leaves the workshop with a
+     present and walks the street to the stables; a different elf comes
+     back out and carries on round the loop to the workshop. All of it is
+     plain CSS keyframes, worked out here from the street's length so the
+     doors swing open just as somebody comes through. */
+  var WALK = {
+    speed: 10,      // units a second
+    step: 12,       // units to step down from a doorstep to the street
+    drop: 8.4,      // ...and how far down the street is
+    scale: 0.9,
+    fade: 0.8,      // seconds to appear from / vanish into a doorway
+    swing: 0.5,     // seconds a door takes to swing
+    held: 1.1       // seconds a door stays open either side of an elf
+  };
+  // [leaving the workshop, leaving the stables], one pair per walker
+  var WALKERS = [
+    [{ tunic: GREEN, hat: RED, pose: 'carry', gift: '#8ab4dc' }, { tunic: RED, hat: GREEN }],
+    [{ tunic: RED, hat: GOLD, pose: 'carry', gift: GREEN }, { tunic: GREEN, hat: GOLD, pose: 'wave' }],
+    [{ tunic: GREEN, hat: GOLD, pose: 'carry', gift: RED }, { tunic: RED, hat: RED }],
+    [{ tunic: RED, hat: GREEN, pose: 'carry', gift: GOLD }, { tunic: GREEN, hat: RED }]
+  ];
+
+  function keyframes(name, T, stops) {
+    return '@keyframes ' + name + '{' + stops.map(function (st) {
+      return (st[0] / T * 100).toFixed(3) + '%{' + st[1] + '}';
+    }).join('') + '}';
+  }
+
+  function villageLife(w) {
+    var W = WALK, n = WALKERS.length, d1 = VILLAGE.stables - VILLAGE.home;
+    var t1 = d1 / W.speed, tStep = W.step / W.speed;
+    // Each walker rests indoors for half the gap between walkers, so a
+    // door sees an elf come or go every `rest` seconds, on the beat.
+    var T = (w / W.speed) / (1 - 1 / n), rest = T / n / 2;
+    var t2 = t1 + rest, t3 = T - rest;
+    function at(x, down) { return 'transform:translate(' + x + 'px,' + (down ? W.drop : 0) + 'px)'; }
+    function shown(a, b) {
+      return [[0, 'opacity:0'], [a, 'opacity:0'], [a + W.fade, 'opacity:1'], [b - W.fade, 'opacity:1'], [b, 'opacity:0'], [T, 'opacity:0']];
+    }
+    function anim(cls, name, dur, ease) {
+      return '.' + cls + '{animation:' + name + ' ' + dur.toFixed(3) + 's ' + ease + ' infinite}';
+    }
+    var open = 'transform:scaleX(0.14)', shut = 'transform:scaleX(1)';
+    var css = keyframes('np-walk', T, [
+        [0, at(0)], [tStep, at(W.step, 1)], [t1 - tStep, at(d1 - W.step, 1)], [t1, at(d1)],
+        [t2, at(d1)], [t2 + tStep, at(d1 + W.step, 1)], [t3 - tStep, at(w - W.step, 1)], [t3, at(w)], [T, at(w)]
+      ]) +
+      keyframes('np-walk-out', T, shown(0, t1)) +
+      keyframes('np-walk-back', T, shown(t2, t3)) +
+      // a door's beat: open around an elf at 0 s, and again every `rest` seconds
+      keyframes('np-door-swing', rest, [
+        [0, open], [W.held, open], [W.held + W.swing, shut], [rest - W.held - W.swing, shut], [rest - W.held, open], [rest, open]
+      ]) +
+      anim('np-walk', 'np-walk', T, 'linear') + anim('np-walk-out', 'np-walk-out', T, 'linear') +
+      anim('np-walk-back', 'np-walk-back', T, 'linear') + anim('np-door', 'np-door-swing', rest, 'ease-in-out');
+
+    var walkers = WALKERS.map(function (pair, i) {
+      var delay = 'animation-delay:' + (-i * T / n).toFixed(3) + 's';
+      return '<g transform="translate(' + VILLAGE.home + ' ' + (VILLAGE.ground + 1.2) + ')"><g class="np-walk" style="' + delay + '">' +
+        pair.map(function (o, k) {
+          o.s = W.scale; o.step = true; o.delay = -i * 0.3;
+          return '<g class="' + (k ? 'np-walk-back' : 'np-walk-out') + '" style="' + delay + '">' + elf(0, 0, o) + '</g>';
+        }).join('') + '</g></g>';
+    }).join('');
+    return wrap(w, '<style>' + css + '</style>' +
+      '<g transform="translate(' + VILLAGE.home + ' ' + VILLAGE.ground + ')">' + door(RED, WREATH) + '</g>' +
+      // the stables door keeps the same beat, shifted to when elves get there
+      '<g transform="translate(' + VILLAGE.stables + ' ' + VILLAGE.ground + ')">' + door(WOOD, BARN_BRACE, ((t1 % rest) - rest).toFixed(3)) + '</g>' +
+      // walkers heading home cross the tile's right edge, so the street
+      // is walked twice: again one tile to the left, to bring them round
+      walkers + '<g transform="translate(' + (-w) + ' 0)">' + walkers + '</g>');
   }
 
   // Close drifts sliding by in front, with a candy cane or two.
@@ -459,6 +643,7 @@
     mountains: mountains,
     treeline: treeline,
     village: village,
+    villageLife: villageLife,
     drifts: drifts,
     VILLAGE: VILLAGE,
     SCALE: SCALE

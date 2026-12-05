@@ -153,152 +153,137 @@
     </svg>
   </button>
 
-  <!-- ===== Grown-ups panel (parent gate) ===== -->
+  <!-- ===== Grown-ups menu (parent gate) =====
+       Full screen: section tabs down the side, one section at a time. -->
   <section id="screen-parents" class="screen" aria-label="Grown-ups settings">
     <div class="parents-panel">
-      <h2>For grown-ups</h2>
-      <p class="parents-note">
-        Toddl is a set of calm, Montessori-inspired activities for children
-        around ages 1&ndash;3. There are no scores, timers, ads, or failure
-        states &mdash; just slow, repeatable cause-and-effect play.
-      </p>
-
-      <div class="setting-row">
-        <span class="setting-name">Gentle sounds</span>
-        <button class="toggle" id="toggle-sound" role="switch" aria-checked="true" aria-label="Gentle sounds">
-          <span class="toggle-knob"></span>
+      <nav class="parents-nav" role="tablist" aria-orientation="vertical" aria-label="Grown-ups sections">
+        <h2 class="parents-title">Grown-ups</h2>
+        <button class="parents-tab" role="tab" data-tab="games" aria-controls="tab-games" aria-selected="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>
+          Games
         </button>
-      </div>
-
-      <div class="setting-row">
-        <span class="setting-name">Spoken words</span>
-        <button class="toggle" id="toggle-voice" role="switch" aria-checked="true" aria-label="Spoken words">
-          <span class="toggle-knob"></span>
+        <button class="parents-tab" role="tab" data-tab="sound" aria-controls="tab-sound" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 H8 L13 5 V19 L8 14.5 H4 Z"/><path d="M16.5 9 a4 4 0 0 1 0 6"/><path d="M19 6.5 a7.5 7.5 0 0 1 0 11"/></svg>
+          Sound
         </button>
-      </div>
-
-      <div class="setting-row">
-        <span class="setting-name">Soft lullaby</span>
-        <button class="toggle" id="toggle-music" role="switch" aria-checked="true" aria-label="Soft lullaby">
-          <span class="toggle-knob"></span>
+        <button class="parents-tab" role="tab" data-tab="themes" aria-controls="tab-themes" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 V21 M4.2 7.5 L19.8 16.5 M4.2 16.5 L19.8 7.5"/><path d="M10 5 L12 7 L14 5 M10 19 L12 17 L14 19"/></svg>
+          Themes
         </button>
-      </div>
-
-      <h3 class="parents-subhead">Themes</h3>
-      <div class="setting-row">
-        <span class="setting-name">Christmas theme</span>
-        <button class="toggle" id="toggle-theme-christmas" role="switch" aria-checked="false" aria-label="Christmas theme">
-          <span class="toggle-knob"></span>
+        <button class="parents-tab" role="tab" data-tab="about" aria-controls="tab-about" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11 V16.5"/><path d="M12 7.6 V7.8"/></svg>
+          About
         </button>
-      </div>
-      <p class="parents-note parents-note-small">
-        Snowy scenes, Christmas lights, carols for the music and the
-        piano, the North Pole hiding in a Christmas tree bubble, and red
-        Santa hats all round. The whole theme is free.
-      </p>
+        <button id="btn-parents-done" class="parents-done">Done</button>
+      </nav>
 
-      <div class="theme-pack" id="pack-green">
-        <div class="setting-row">
-          <span class="setting-name">
-            Green Santa hats
-            <span class="pack-price" id="pack-price">$0.99</span>
-          </span>
-          <button id="btn-buy-green" class="parents-update pack-buy" aria-label="Buy the green Santa hats pack">Buy</button>
-          <button class="toggle" id="toggle-green-hats" role="switch" aria-checked="true" aria-label="Green Santa hats" hidden>
-            <span class="toggle-knob"></span>
-          </button>
+      <div class="parents-body">
+
+        <div class="parents-tabpanel" id="tab-games" role="tabpanel">
+          <h3 class="parents-subhead">Games in Shuffle Play</h3>
+          <p class="parents-note">Shuffle skips any game switched off. Games picked from the home screen always play.</p>
+          <div class="setting-list is-grid">
+            <div class="setting-row">
+              <span class="setting-name">Bubbles</span>
+              <button class="toggle" id="toggle-game-bubbles" role="switch" aria-checked="true" aria-label="Bubbles in Shuffle Play"><span class="toggle-knob"></span></button>
+            </div>
+            <div class="setting-row">
+              <span class="setting-name">Shapes</span>
+              <button class="toggle" id="toggle-game-shapes" role="switch" aria-checked="true" aria-label="Shapes in Shuffle Play"><span class="toggle-knob"></span></button>
+            </div>
+            <div class="setting-row">
+              <span class="setting-name">Colors</span>
+              <button class="toggle" id="toggle-game-colors" role="switch" aria-checked="true" aria-label="Colors in Shuffle Play"><span class="toggle-knob"></span></button>
+            </div>
+            <div class="setting-row">
+              <span class="setting-name">Garden</span>
+              <button class="toggle" id="toggle-game-garden" role="switch" aria-checked="true" aria-label="Garden in Shuffle Play"><span class="toggle-knob"></span></button>
+            </div>
+            <div class="setting-row">
+              <span class="setting-name">Piano</span>
+              <button class="toggle" id="toggle-game-piano" role="switch" aria-checked="true" aria-label="Piano in Shuffle Play"><span class="toggle-knob"></span></button>
+            </div>
+            <div class="setting-row">
+              <span class="setting-name">ABC</span>
+              <button class="toggle" id="toggle-game-abc" role="switch" aria-checked="true" aria-label="ABC in Shuffle Play"><span class="toggle-knob"></span></button>
+            </div>
+          </div>
         </div>
-        <div class="pack-hats" id="pack-hats" aria-hidden="true"></div>
-        <p class="parents-note parents-note-small">
-          <strong>The only difference:</strong> this pack adds green
-          Santa hats alongside the red ones. Everything else in the
-          Christmas theme is exactly the same, and already free.
-        </p>
-        <p class="pack-letter">
-          I enjoy making this game for my son. I will continue to add to
-          it as he grows up, and I don't want any features to be withheld
-          from anyone that wants to enjoy something I love sharing with
-          him. If you would like to support me, this pack simply adds
-          green hats along with the red Santa hats. Otherwise, the full
-          theme is provided for free to anyone that wants it. I hope you
-          enjoy the games with your little ones too. Thank you.
-        </p>
-        <p class="parents-note parents-note-small pack-status" id="pack-status" role="status"></p>
-        <button id="btn-restore-green" class="pack-restore">Restore purchase</button>
+
+        <div class="parents-tabpanel" id="tab-sound" role="tabpanel" hidden>
+          <h3 class="parents-subhead">Sound</h3>
+          <div class="setting-list">
+            <div class="setting-row">
+              <span class="setting-name">Gentle sounds <span class="setting-hint">Taps, pops and chimes</span></span>
+              <button class="toggle" id="toggle-sound" role="switch" aria-checked="true" aria-label="Gentle sounds"><span class="toggle-knob"></span></button>
+            </div>
+            <div class="setting-row">
+              <span class="setting-name">Spoken words <span class="setting-hint">Names of shapes, colors and letters</span></span>
+              <button class="toggle" id="toggle-voice" role="switch" aria-checked="true" aria-label="Spoken words"><span class="toggle-knob"></span></button>
+            </div>
+            <div class="setting-row">
+              <span class="setting-name">Soft lullaby <span class="setting-hint">Music-box notes in the background</span></span>
+              <button class="toggle" id="toggle-music" role="switch" aria-checked="true" aria-label="Soft lullaby"><span class="toggle-knob"></span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="parents-tabpanel" id="tab-themes" role="tabpanel" hidden>
+          <h3 class="parents-subhead">Themes</h3>
+          <div class="setting-list">
+            <div class="setting-row">
+              <span class="setting-name">Christmas theme <span class="setting-hint">Snow, lights, carols and red Santa hats. Free.</span></span>
+              <button class="toggle" id="toggle-theme-christmas" role="switch" aria-checked="false" aria-label="Christmas theme"><span class="toggle-knob"></span></button>
+            </div>
+          </div>
+
+          <div class="theme-pack" id="pack-green">
+            <div class="pack-main">
+              <div class="pack-hats" id="pack-hats" aria-hidden="true"></div>
+              <div class="setting-row">
+                <span class="setting-name">
+                  Green Santa hats
+                  <span class="pack-price" id="pack-price">$0.99</span>
+                  <span class="setting-hint">Adds green hats beside the red ones. Nothing else changes.</span>
+                </span>
+                <button id="btn-buy-green" class="parents-update pack-buy" aria-label="Buy the green Santa hats pack">Buy</button>
+                <button class="toggle" id="toggle-green-hats" role="switch" aria-checked="true" aria-label="Green Santa hats" hidden><span class="toggle-knob"></span></button>
+              </div>
+              <p class="parents-note pack-status" id="pack-status" role="status"></p>
+              <button id="btn-restore-green" class="pack-restore">Restore purchase</button>
+            </div>
+            <p class="pack-letter">
+              I enjoy making this game for my son. I will continue to add to
+              it as he grows up, and I don't want any features to be withheld
+              from anyone that wants to enjoy something I love sharing with
+              him. If you would like to support me, this pack simply adds
+              green hats along with the red Santa hats. Otherwise, the full
+              theme is provided for free to anyone that wants it. I hope you
+              enjoy the games with your little ones too. Thank you.
+            </p>
+          </div>
+        </div>
+
+        <div class="parents-tabpanel" id="tab-about" role="tabpanel" hidden>
+          <h3 class="parents-subhead">About Toddl</h3>
+          <p class="parents-note">
+            Calm, Montessori-inspired play for ages 1&ndash;3. No scores,
+            timers, ads or fail states.
+          </p>
+          <div class="setting-list">
+            <div class="setting-row">
+              <span class="setting-name"><span id="update-status">Checking for updates…</span> <span class="setting-hint">Works offline. Update fetches the newest version.</span></span>
+              <button id="btn-update" class="parents-update" aria-label="Update Toddl">Update</button>
+            </div>
+          </div>
+          <ul class="parents-tips">
+            <li>Sit with your child and name what they see. The games are made to be played together.</li>
+            <li>To lock the screen to Toddl, use Guided Access on iPhone (triple-click the side button) or app pinning on Android.</li>
+          </ul>
+        </div>
+
       </div>
-
-      <h3 class="parents-subhead">Games in Shuffle Play</h3>
-      <p class="parents-note parents-note-small">
-        Shuffle Play wanders from game to game by itself. Turn off any
-        game your child isn't enjoying and Shuffle will skip it. Picking
-        a single game from the home screen stays on that game, resetting
-        it after each round.
-      </p>
-
-      <div class="setting-row">
-        <span class="setting-name">Bubbles</span>
-        <button class="toggle" id="toggle-game-bubbles" role="switch" aria-checked="true" aria-label="Bubbles in Shuffle Play">
-          <span class="toggle-knob"></span>
-        </button>
-      </div>
-
-      <div class="setting-row">
-        <span class="setting-name">Shapes</span>
-        <button class="toggle" id="toggle-game-shapes" role="switch" aria-checked="true" aria-label="Shapes in Shuffle Play">
-          <span class="toggle-knob"></span>
-        </button>
-      </div>
-
-      <div class="setting-row">
-        <span class="setting-name">Colors</span>
-        <button class="toggle" id="toggle-game-colors" role="switch" aria-checked="true" aria-label="Colors in Shuffle Play">
-          <span class="toggle-knob"></span>
-        </button>
-      </div>
-
-      <div class="setting-row">
-        <span class="setting-name">Garden</span>
-        <button class="toggle" id="toggle-game-garden" role="switch" aria-checked="true" aria-label="Garden in Shuffle Play">
-          <span class="toggle-knob"></span>
-        </button>
-      </div>
-
-      <div class="setting-row">
-        <span class="setting-name">Piano</span>
-        <button class="toggle" id="toggle-game-piano" role="switch" aria-checked="true" aria-label="Piano in Shuffle Play">
-          <span class="toggle-knob"></span>
-        </button>
-      </div>
-
-      <div class="setting-row">
-        <span class="setting-name">ABC</span>
-        <button class="toggle" id="toggle-game-abc" role="switch" aria-checked="true" aria-label="ABC in Shuffle Play">
-          <span class="toggle-knob"></span>
-        </button>
-      </div>
-
-      <h3 class="parents-subhead">Updates</h3>
-      <div class="setting-row">
-        <span class="setting-name" id="update-status">Checking for updates…</span>
-        <button id="btn-update" class="parents-update" aria-label="Update Toddl">Update</button>
-      </div>
-      <p class="parents-note parents-note-small">
-        Toddl keeps a copy on the device so it works offline. Tap Update
-        to fetch the newest version straight from the web — no reinstall
-        needed.
-      </p>
-
-      <p class="parents-tip">
-        Tip: sit with your child and name what they see. The games are
-        designed to be played together.
-      </p>
-      <p class="parents-tip">
-        Little fingers wander: for a fully toddler-proof session, use
-        Guided Access on iPhone (triple-click the side button) or app
-        pinning on Android — the whole screen locks to Toddl.
-      </p>
-
-      <button id="btn-parents-done" class="parents-done">Done</button>
     </div>
   </section>
 
