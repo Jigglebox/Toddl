@@ -1069,6 +1069,14 @@ button {
 
 .shape-piece.is-placed { pointer-events: none; }
 
+/* Details (faces, ribbons, buttons) appear only once a piece is home,
+   just after the landing burst. */
+.piece-details {
+  opacity: 0;
+  transition: opacity 0.7s var(--ease-gentle) 0.4s;
+}
+.shape-piece.is-placed .piece-details { opacity: 1; }
+
 .shape-piece.is-placed svg {
   animation: placed-glow 0.9s var(--ease-gentle);
 }
