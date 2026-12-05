@@ -685,6 +685,8 @@
     pano.layers = [];
     pano.midLayer = null;
     pano.dragging = false;
+    pano.panning = false;
+    pano.movedAt = null;
   }
 
   // Called every frame while the galaxy is up.
@@ -713,8 +715,10 @@
     pano.targetY = Math.max(0, Math.min(pano.extraY,
       pano.extraY / 2 - el * pano.pxPerRadY));
 
-    pano.x += (pano.targetX - pano.x) * 0.09;
-    pano.y += (pano.targetY - pano.y) * 0.09;
+    var gapX = pano.targetX - pano.x, gapY = pano.targetY - pano.y;
+    pano.x += gapX * 0.09;
+    pano.y += gapY * 0.09;
+    setPanning(Math.abs(gapX) + Math.abs(gapY) > PAN_STILL_PX, t);
 
     // Per-layer parallax: each depth pans at its own rate; every
     // layer's content repeats with period dispW, so wrap per layer.
@@ -730,10 +734,37 @@
       if (lx < 0) lx += period;
       var ly = pano.y * L.f + (pano.extraY * (1 - L.f)) / 2;
       var s = 1 + travel * 0.05 * Math.max(0, L.f - 0.6);
-      L.el.style.transformOrigin =
-        (lx + vw / 2) + 'px ' + (ly + pano.viewH / 2) + 'px';
-      L.el.style.transform =
-        'translate3d(' + (-lx) + 'px,' + (-ly) + 'px,0) scale(' + s + ')';
+      // Whole device pixels: a layer parked between pixels resamples its
+      // fine lines (planks, sign lettering) and they shimmer as it creeps.
+      var tf = 'translate3d(' + (-snapPx(lx)) + 'px,' + (-snapPx(ly)) + 'px,0)';
+      if (s !== 1) {
+        L.el.style.transformOrigin =
+          (lx + vw / 2) + 'px ' + (ly + pano.viewH / 2) + 'px';
+        tf += ' scale(' + s + ')';
+      }
+      if (tf !== L.tf) { L.el.style.transform = tf; L.tf = tf; }
+    }
+  }
+
+  function snapPx(v) {
+    var dpr = window.devicePixelRatio || 1;
+    return Math.round(v * dpr) / dpr;
+  }
+
+  /* While the view is turning, the little animations drawn inside the
+     scene's SVG (bulbs, smoke, bobbing elves) hold still. Each of their
+     frames repaints the whole wide layer, and a layer repainting while
+     it slides is what flickers on a phone. They pick up again a moment
+     after the view settles. */
+  var PAN_STILL_PX = 6;          // gap to target under this counts as still
+  var PAN_SETTLE_MS = 300;
+
+  function setPanning(moving, t) {
+    if (moving) pano.movedAt = t;
+    var on = t - (pano.movedAt || -Infinity) < PAN_SETTLE_MS;
+    if (on !== pano.panning && galaxyEl) {
+      pano.panning = on;
+      galaxyEl.classList.toggle('is-panning', on);
     }
   }
 
