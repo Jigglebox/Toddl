@@ -2109,10 +2109,14 @@ html[data-theme="christmas"] .scene-cloud svg ellipse { fill: #ffffff; }
   font-family: inherit;
 }
 
-/* Hold the drawn-in animations still while the view turns (bubbles.js):
-   each of their frames repaints the whole wide tile, and repainting a
-   sliding layer is what made the workshop flicker. */
-.northpole.is-panning .np-tile * { animation-play-state: paused; }
+/* The animated pieces of a strip, lifted onto their own light layer
+   so the big still drawing under them never repaints (bubbles.js). */
+.np-tile .np-live {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
 
 .northpole .xmas-snow .g-flake { opacity: 0.9; }
 

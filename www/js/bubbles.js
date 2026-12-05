@@ -585,6 +585,7 @@
     galaxyEl.appendChild(ToddlTheme.snow(22));
 
     stage.insertBefore(galaxyEl, layer);
+    for (var si = 0; si < pano.layers.length; si++) liftAnimations(pano.layers[si].el);
 
     var motionNow = window.ToddlMotion ? ToddlMotion.get() : { azimuth: 0 };
     pano.azBase = motionNow.azimuth;
@@ -614,6 +615,123 @@
     if (window.ToddlFlow && ToddlFlow.extend) ToddlFlow.extend();
 
     startParallax();
+  }
+
+  /* ----- keeping the North Pole's little lives off the big layers -----
+     Each North Pole layer is a long SVG strip, several screens wide.
+     Anything inside it with a CSS animation (bulbs, smoke, glowing
+     windows, elves at work) repaints the strip around it on every
+     frame, and a strip repainting while it slides is what flickered.
+     So once the scene is in the page, each strip is split in two:
+       - a still SVG holding everything that never changes. It is
+         drawn once and then only moves, which is free;
+       - a sparse "live" SVG on its own compositor layer holding the
+         animated pieces plus whatever is drawn over them, so the
+         stacking reads exactly as before.
+     Nothing is paused; it just repaints a few small spots on a nearly
+     empty layer instead of the whole street. */
+
+  var SVG_SHAPES = 'path,rect,circle,ellipse,line,polyline,polygon,text,image,use';
+  var SVG_RESOURCES = 'defs,clipPath,mask,pattern,linearGradient,radialGradient,symbol,marker,filter';
+
+  function boxOf(el) {
+    var r = el.getBoundingClientRect();
+    return { l: r.left, t: r.top, r: r.right, b: r.bottom };
+  }
+
+  function growBox(a, b) {
+    a.l = Math.min(a.l, b.l); a.t = Math.min(a.t, b.t);
+    a.r = Math.max(a.r, b.r); a.b = Math.max(a.b, b.b);
+  }
+
+  function boxesMeet(a, b) {
+    return a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b;
+  }
+
+  // Topmost animated elements, in document order.
+  function animatedRoots(svg) {
+    var roots = [];
+    var all = svg.querySelectorAll('*');
+    for (var i = 0; i < all.length; i++) {
+      var n = all[i];
+      if (window.getComputedStyle(n).animationName === 'none') continue;
+      if (roots.length && roots[roots.length - 1].contains(n)) continue;
+      roots.push(n);
+    }
+    return roots;
+  }
+
+  // The area each root covers over one full cycle of its animations,
+  // seeking through the cycle and back (this doesn't pause anything).
+  function sweptBoxes(roots) {
+    var boxes = roots.map(boxOf);
+    var anims = [];
+    roots.forEach(function (r) {
+      if (r.getAnimations) anims = anims.concat(r.getAnimations({ subtree: true }));
+    });
+    var start = anims.map(function (a) { return a.currentTime; });
+    var STEPS = 8;
+    for (var s = 1; s <= STEPS; s++) {
+      anims.forEach(function (a, i) {
+        a.currentTime = start[i] + a.effect.getComputedTiming().duration * s / STEPS;
+      });
+      roots.forEach(function (r, i) { growBox(boxes[i], boxOf(r)); });
+    }
+    anims.forEach(function (a, i) { a.currentTime = start[i]; });
+    return boxes;
+  }
+
+  function liftAnimations(layerEl) {
+    var tiles = layerEl.children;
+    var svg = tiles[0] && tiles[0].querySelector('svg');
+    if (!svg) return;
+    var roots = animatedRoots(svg);
+    if (!roots.length) return;
+    var boxes = sweptBoxes(roots);
+
+    // Walk the drawing in paint order. Animated pieces lift, and so
+    // does any later shape that overlaps something already lifted.
+    var lifted = [];
+    var shapes = svg.querySelectorAll(SVG_SHAPES);
+    var seen = [];
+    for (var i = 0; i < shapes.length; i++) {
+      var el = shapes[i];
+      if (el.closest(SVG_RESOURCES)) continue;
+      var root = null;
+      for (var k = 0; k < roots.length; k++) {
+        if (roots[k].contains(el)) { root = k; break; }
+      }
+      if (root !== null) {
+        if (seen[root]) continue;
+        seen[root] = true;
+        roots[root].setAttribute('data-live', '');
+        lifted.push(boxes[root]);
+        continue;
+      }
+      var box = boxOf(el);
+      for (var j = 0; j < lifted.length; j++) {
+        if (boxesMeet(box, lifted[j])) {
+          el.setAttribute('data-live', '');
+          lifted.push(box);
+          break;
+        }
+      }
+    }
+
+    // The live copy keeps only what lifted; the still one keeps the rest.
+    var live = svg.cloneNode(true);
+    live.classList.add('np-live');
+    var drop = live.querySelectorAll(SVG_SHAPES);
+    for (var d = 0; d < drop.length; d++) {
+      var n = drop[d];
+      if (!n.closest('[data-live]') && !n.closest(SVG_RESOURCES)) n.parentNode.removeChild(n);
+    }
+    var gone = svg.querySelectorAll('[data-live]');
+    for (var g = 0; g < gone.length; g++) gone[g].parentNode.removeChild(gone[g]);
+    svg.parentNode.appendChild(live);
+
+    // Every tile of a layer is the same drawing.
+    for (var t = 1; t < tiles.length; t++) tiles[t].innerHTML = tiles[0].innerHTML;
   }
 
   function addOverlay(parent, className, x, y) {
@@ -694,8 +812,6 @@
     pano.layers = [];
     pano.midLayer = null;
     pano.dragging = false;
-    pano.panning = false;
-    pano.movedAt = null;
   }
 
   // Called every frame while the galaxy is up.
@@ -724,10 +840,8 @@
     pano.targetY = Math.max(0, Math.min(pano.extraY,
       pano.extraY / 2 - el * pano.pxPerRadY));
 
-    var gapX = pano.targetX - pano.x, gapY = pano.targetY - pano.y;
-    pano.x += gapX * 0.09;
-    pano.y += gapY * 0.09;
-    setPanning(Math.abs(gapX) + Math.abs(gapY) > PAN_STILL_PX, t);
+    pano.x += (pano.targetX - pano.x) * 0.09;
+    pano.y += (pano.targetY - pano.y) * 0.09;
 
     // Per-layer parallax: each depth pans at its own rate; every
     // layer's content repeats with period dispW, so wrap per layer.
@@ -758,23 +872,6 @@
   function snapPx(v) {
     var dpr = window.devicePixelRatio || 1;
     return Math.round(v * dpr) / dpr;
-  }
-
-  /* While the view is turning, the little animations drawn inside the
-     scene's SVG (bulbs, smoke, bobbing elves) hold still. Each of their
-     frames repaints the whole wide layer, and a layer repainting while
-     it slides is what flickers on a phone. They pick up again a moment
-     after the view settles. */
-  var PAN_STILL_PX = 6;          // gap to target under this counts as still
-  var PAN_SETTLE_MS = 300;
-
-  function setPanning(moving, t) {
-    if (moving) pano.movedAt = t;
-    var on = t - (pano.movedAt || -Infinity) < PAN_SETTLE_MS;
-    if (on !== pano.panning && galaxyEl) {
-      pano.panning = on;
-      galaxyEl.classList.toggle('is-panning', on);
-    }
   }
 
   function tick(t) {
