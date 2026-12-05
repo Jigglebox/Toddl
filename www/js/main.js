@@ -284,6 +284,26 @@
 
   onTap(document.getElementById('btn-parents-done'), goHome);
 
+  // One section at a time; the tabs down the side switch between them.
+  var parentTabs = document.querySelectorAll('.parents-tab');
+  var parentsBody = document.querySelector('.parents-body');
+
+  function showParentsTab(name) {
+    for (var i = 0; i < parentTabs.length; i++) {
+      var tab = parentTabs[i];
+      var on = tab.getAttribute('data-tab') === name;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = !on;
+    }
+    parentsBody.scrollTop = 0;
+  }
+
+  for (var ti = 0; ti < parentTabs.length; ti++) {
+    (function (tab) {
+      onTap(tab, function () { showParentsTab(tab.getAttribute('data-tab')); });
+    })(parentTabs[ti]);
+  }
+
   /* ---------- Themes ----------
      The Christmas theme is one free switch. Below it sits the single
      thing Toddl sells: a thank-you pack that adds green Santa hats to
@@ -385,14 +405,14 @@
     }).catch(function () { /* no store reachable: nothing to do */ });
   }
 
-  /* ---------- Grown-ups panel scrolling ----------
-     The whole app suppresses native touch gestures, so the panel
+  /* ---------- Grown-ups menu scrolling ----------
+     The whole app suppresses native touch gestures, so a long section
      scrolls through its own pointer-drag code — deterministic on
      every device. Taps still click; real drags scroll and swallow
      the accidental click that would fire on release. */
 
   (function () {
-    var panel = document.querySelector('.parents-panel');
+    var panel = parentsBody;
     if (!panel) return;
     var tracking = false;
     var lastY = 0;

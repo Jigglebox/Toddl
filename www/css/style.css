@@ -399,63 +399,136 @@ button {
   background: var(--cream-deep);
 }
 
-#screen-parents {
-  align-items: center;
-  justify-content: center;
-  background: rgba(91, 84, 76, 0.25);
-  padding: 20px;
-}
+/* ---- Grown-ups menu: full screen, tabs on the left ---- */
+
+#screen-parents { background: var(--cream); }
 
 .parents-panel {
-  background: var(--cream);
-  border-radius: var(--radius-big);
-  box-shadow: var(--card-shadow);
-  padding: 28px;
-  max-width: 420px;
+  /* everything inside is sized in em, so tablets get bigger type */
+  font-size: clamp(1rem, 2.3vh, 1.25rem);
+  display: flex;
   width: 100%;
-  max-height: 88vh;
+  height: 100%;
+}
+
+.parents-nav {
+  flex: 0 0 clamp(150px, 21vw, 230px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: max(16px, env(safe-area-inset-top)) 12px
+           max(14px, env(safe-area-inset-bottom))
+           max(14px, env(safe-area-inset-left));
+  background: var(--cream-deep);
+}
+
+.parents-title {
+  font-size: 1.15em;
+  padding: 0 12px 10px;
+}
+
+.parents-tab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  color: var(--ink-soft);
+  font-weight: 600;
+  text-align: left;
+  transition: background 0.25s var(--ease-gentle), color 0.25s var(--ease-gentle);
+}
+
+.parents-tab svg {
+  flex: 0 0 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.parents-tab[aria-selected="true"] {
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: var(--card-shadow);
+}
+
+.parents-done {
+  margin-top: auto;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--sage);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* The one part of the app a grown-up can scroll (main.js drives it). */
+.parents-body {
+  flex: 1 1 auto;
+  min-width: 0;
   overflow-y: auto;
-  /* The body disables touch gestures app-wide; this panel is the one
-     place a grown-up needs to scroll. */
   touch-action: pan-y;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
+  padding: max(16px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right))
+           max(16px, env(safe-area-inset-bottom)) clamp(20px, 3vw, 40px);
 }
 
-.parents-panel h2 {
-  font-size: 1.3rem;
+.parents-tabpanel { max-width: 44em; }
+
+.parents-subhead {
+  font-size: 1.15em;
+  margin-bottom: 6px;
+}
+
+.parents-note {
+  color: var(--ink-soft);
+  font-size: 0.88em;
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+
+/* Grouped rows on a soft card, like a phone's own settings */
+.setting-list {
+  padding: 0 16px;
+  border-radius: 18px;
+  background: var(--cream-deep);
   margin-bottom: 10px;
 }
 
-.parents-note, .parents-tip {
-  color: var(--ink-soft);
-  font-size: 0.92rem;
-  line-height: 1.5;
-  margin-bottom: 16px;
-}
-
-.parents-tip { margin-top: 8px; }
-
-.parents-subhead {
-  font-size: 1.05rem;
-  margin: 18px 0 4px;
-}
-
-.parents-note-small {
-  font-size: 0.82rem;
-  margin-bottom: 6px;
+.setting-list.is-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  column-gap: 28px;
 }
 
 .setting-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 0;
+  gap: 14px;
+  min-height: 56px;
+  padding: 8px 0;
 }
+
+.setting-list > .setting-row + .setting-row { border-top: 1px solid rgba(91, 84, 76, 0.08); }
+.setting-list.is-grid > .setting-row { border-top: 0; }
 
 .setting-name { font-weight: 600; }
 
+.setting-hint {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-soft);
+  font-size: 0.8em;
+  font-weight: 400;
+}
+
 .toggle {
+  flex: 0 0 auto;
   width: 56px;
   height: 32px;
   border-radius: 999px;
@@ -479,16 +552,14 @@ button {
 
 .toggle[aria-checked="true"] .toggle-knob { transform: translateX(24px); }
 
-.parents-done {
-  margin-top: 12px;
-  width: 100%;
-  padding: 14px;
-  border-radius: 16px;
-  background: var(--sage);
-  color: var(--ink);
-  font-weight: 700;
-  font-size: 1rem;
+.parents-tips {
+  list-style: none;
+  color: var(--ink-soft);
+  font-size: 0.85em;
+  line-height: 1.45;
 }
+
+.parents-tips li + li { margin-top: 8px; }
 
 /* ============ Game chrome ============ */
 
@@ -1915,11 +1986,16 @@ html[data-theme="christmas"] .scene-cloud svg ellipse { fill: #ffffff; }
 /* ============ Grown-ups: the theme pack ============ */
 
 .theme-pack {
-  margin: 8px 0 6px;
-  padding: 4px 16px 14px;
-  border-radius: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 16px;
+  align-items: start;
+  padding: 10px 16px;
+  border-radius: 18px;
   background: var(--cream-deep);
 }
+
+.pack-main .setting-row { padding: 0; }
 
 .pack-price {
   display: inline-block;
@@ -1928,7 +2004,7 @@ html[data-theme="christmas"] .scene-cloud svg ellipse { fill: #ffffff; }
   border-radius: 999px;
   background: #ffffff;
   color: var(--ink-soft);
-  font-size: 0.85rem;
+  font-size: 0.85em;
   font-weight: 700;
 }
 
@@ -1938,32 +2014,32 @@ html[data-theme="christmas"] .scene-cloud svg ellipse { fill: #ffffff; }
   display: flex;
   justify-content: center;
   gap: 18px;
-  height: 58px;
-  margin: 2px 0 12px;
+  height: 50px;
+  margin: 2px 0 10px;
 }
 
 .pack-hats .santa-hat { position: relative; height: 100%; }
 
 .pack-letter {
-  margin: 4px 0 12px;
+  margin: 0;
   padding: 12px 14px;
   border-radius: 14px;
   background: #fffdf8;
   color: var(--ink);
-  font-size: 0.9rem;
-  line-height: 1.55;
+  font-size: 0.85em;
+  line-height: 1.45;
   font-style: italic;
 }
 
 .pack-status:empty { display: none; }
-.pack-status { color: var(--ink); font-weight: 600; }
+.pack-status { margin: 10px 0 0; color: var(--ink); font-weight: 600; }
 
 .pack-restore {
   display: block;
-  margin: 2px auto 0;
+  margin: 6px 0 0;
   padding: 8px 14px;
   color: var(--ink-soft);
-  font-size: 0.85rem;
+  font-size: 0.85em;
   text-decoration: underline;
 }
 
