@@ -667,6 +667,7 @@
     'christmas-tree', 'santa', 'snowman', 'present', 'reindeer', 'bell',
     'snowflake', 'cookie', 'sled', 'mittens', 'candle', 'stocking',
     'penguin', 'elf', 'ornament', 'north-pole',
+    'happy-birthday',   // the snowman, once his hat lands
     // the alphabet, by letter name
     'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm',
     'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'

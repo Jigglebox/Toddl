@@ -12,7 +12,7 @@ var WORDS = ['dog', 'cat', 'bird', 'fish', 'turtle', 'apple', 'banana',
   // the Christmas theme
   'christmas-tree', 'santa', 'snowman', 'present', 'reindeer', 'bell',
   'snowflake', 'cookie', 'sled', 'mittens', 'candle', 'stocking',
-  'penguin', 'elf', 'ornament', 'north-pole']
+  'penguin', 'elf', 'ornament', 'north-pole', 'happy-birthday']
   // the alphabet, by letter name
   .concat('abcdefghijklmnopqrstuvwxyz'.split(''));
 var GARDEN = ['watering-can', 'strawberry', 'pea', 'lettuce', 'carrot', 'tomato',

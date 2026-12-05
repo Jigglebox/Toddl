@@ -164,6 +164,22 @@
       dot(50, 51, 3.2, DETAIL_INK) + dot(50, 63, 3.2, DETAIL_INK) + dot(50, 75, 3.2, DETAIL_INK)
   };
 
+  // Extras drawn outside the silhouette (not clipped), each with its
+  // own entrance once the piece is placed (see .piece-topper in style.css).
+  var SHAPE_TOPPERS = {
+    // a top hat that drops from the sky onto the snowman's head
+    snowman:
+      '<g transform="translate(0 3) rotate(-8 50 6)">' +
+      '<rect x="39" y="-17" width="22" height="22" rx="2" fill="#3b3540"/>' +
+      '<rect x="39" y="-2" width="22" height="5" fill="' + BERRY + '"/>' +
+      dot(57, 0.5, 2, '#87a371') +
+      '<rect x="32" y="3" width="36" height="5" rx="2.5" fill="#3b3540"/>' +
+      '</g>'
+  };
+
+  // What a piece says once its topper has landed.
+  var TOPPER_LINES = { snowman: 'happy birthday' };
+
   var clipSeq = 0;
 
   function makeShapeSvg(name, size, className, fill, edge) {
@@ -195,6 +211,12 @@
         var rim = path.cloneNode();
         rim.setAttribute('fill', 'none');
         svg.appendChild(rim);
+      }
+      if (SHAPE_TOPPERS[name]) {
+        var topper = document.createElementNS(NS, 'g');
+        topper.setAttribute('class', 'piece-topper');
+        topper.innerHTML = SHAPE_TOPPERS[name];
+        svg.appendChild(topper);
       }
     }
     return svg;
@@ -288,6 +310,13 @@
     }, 800);
 
     ToddlAudio.place();
+    var topperLine = TOPPER_LINES[entry.shape.name];
+    var topper = topperLine && el.querySelector('.piece-topper');
+    if (topper) {
+      topper.addEventListener('animationend', function () {
+        if (board) ToddlAudio.say(topperLine, { interrupt: true });
+      }, { once: true });
+    }
     checkRound();
   }
 
@@ -405,7 +434,8 @@
     stage.innerHTML = '';
     roundsDone = 0;
     if (shapeSet() === XMAS_SHAPES) {
-      ToddlAudio.warm(XMAS_SHAPES.map(function (s) { return s.say || s.name; }));
+      ToddlAudio.warm(XMAS_SHAPES.map(function (s) { return s.say || s.name; })
+        .concat(Object.keys(TOPPER_LINES).map(function (k) { return TOPPER_LINES[k]; })));
     }
     ToddlScenery.build(stage, {
       sun: { x: '16%', y: '12%', size: '24vmin',
