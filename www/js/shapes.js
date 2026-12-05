@@ -40,6 +40,7 @@
   var PIECES_PER_ROUND = 3;
   var ROUNDS_PER_VISIT = 2;   // after this many puzzles, flow to the next game
   var ROUND_END_MS = 2000;    // stars + chime + last piece's details reveal
+  var TOPPER_LINE_MS = 1000;  // extra wait if the last piece speaks after its topper lands
   var FINAL_LINGER_MS = 800;  // single-game mode: extra beat before reset (~2.8s total)
 
   var stage = null;
@@ -313,11 +314,14 @@
     var topperLine = TOPPER_LINES[entry.shape.name];
     var topper = topperLine && el.querySelector('.piece-topper');
     if (topper) {
-      topper.addEventListener('animationend', function () {
+      // Speak the moment the topper lands (end of its drop animation).
+      topper.addEventListener('animationend', function onLand(e) {
+        if (e.animationName !== 'topper-drop') return;
+        topper.removeEventListener('animationend', onLand);
         if (board) ToddlAudio.say(topperLine, { interrupt: true });
-      }, { once: true });
+      });
     }
-    checkRound();
+    checkRound(topperLine ? TOPPER_LINE_MS : 0);
   }
 
   function attachDrag(entry) {
@@ -394,7 +398,8 @@
 
   /* ---------- Round completion ---------- */
 
-  function checkRound() {
+  // extraMs: more time when the last piece placed still has something to say.
+  function checkRound(extraMs) {
     var allPlaced = round.every(function (r) { return r.placed; });
     if (!allPlaced) return;
 
@@ -411,7 +416,7 @@
       }
       board.innerHTML = '';
       layoutRound();
-    }, ROUND_END_MS);
+    }, ROUND_END_MS + (extraMs || 0));
   }
 
   function scatterStars() {
