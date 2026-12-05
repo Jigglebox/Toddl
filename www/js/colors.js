@@ -81,7 +81,30 @@
       cx: 32, cy: 30, rx: 12, ry: 16, fill: 'rgba(255,255,255,0.18)',
       transform: 'rotate(-24 32 30)'
     }));
+    if (christmas()) {
+      // snow resting along the rim, and a sprig of holly on the belly
+      svg.appendChild(svgEl('path', {
+        d: 'M3 10 Q3 3 12 4 Q30 0 50 3 Q72 0 88 4 Q97 3 97 10 Q93 16 86 12 Q78 8 70 13 ' +
+           'Q62 18 54 12 Q46 7 38 13 Q30 18 22 12 Q14 8 9 13 Q4 15 3 10 Z',
+        fill: '#ffffff'
+      }));
+      var holly = svgEl('g', { transform: 'translate(50 36)' });
+      holly.appendChild(svgEl('path', {
+        d: 'M-2 2 C-8 -6 -18 -6 -22 0 C-17 0 -17 5 -21 8 C-13 12 -5 9 -2 2 Z', fill: '#6f9669'
+      }));
+      holly.appendChild(svgEl('path', {
+        d: 'M2 2 C8 -6 18 -6 22 0 C17 0 17 5 21 8 C13 12 5 9 2 2 Z', fill: '#7fa878'
+      }));
+      holly.appendChild(svgEl('circle', { cx: -3.2, cy: 2, r: 3.6, fill: '#d4635a' }));
+      holly.appendChild(svgEl('circle', { cx: 3.2, cy: 2.4, r: 3.6, fill: '#cf5a52' }));
+      holly.appendChild(svgEl('circle', { cx: 0, cy: -2.6, r: 3.6, fill: '#dc6f66' }));
+      svg.appendChild(holly);
+    }
     return svg;
+  }
+
+  function christmas() {
+    return !!(window.ToddlTheme && ToddlTheme.isChristmas());
   }
 
   function makeBallSvg(color, size) {
@@ -98,6 +121,21 @@
       cx: 50, cy: 50, r: 44, fill: 'url(#' + id + 'g)',
       stroke: color.edge, 'stroke-width': 3
     }));
+    if (christmas()) {
+      // a Christmas bauble: the same ball, with a little gold cap and
+      // loop to hang it by
+      svg.style.overflow = 'visible';
+      svg.appendChild(svgEl('circle', {
+        cx: 50, cy: -5, r: 5.5, fill: 'none', stroke: '#c9a44e', 'stroke-width': 2.6
+      }));
+      svg.appendChild(svgEl('rect', {
+        x: 39, y: -1, width: 22, height: 11, rx: 3.5, fill: '#e6c573', stroke: '#c9a44e', 'stroke-width': 2
+      }));
+      svg.appendChild(svgEl('path', {
+        d: 'M22 60 Q50 76 78 60', fill: 'none', stroke: 'rgba(255,255,255,0.45)',
+        'stroke-width': 4, 'stroke-linecap': 'round'
+      }));
+    }
     return svg;
   }
 

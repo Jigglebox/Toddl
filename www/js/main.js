@@ -12,15 +12,16 @@
     shapes:  { module: function () { return window.ToddlShapes; },  stage: 'stage-shapes' },
     colors:  { module: function () { return window.ToddlColors; },  stage: 'stage-colors' },
     garden:  { module: function () { return window.ToddlGarden; },  stage: 'stage-garden' },
-    piano:   { module: function () { return window.ToddlPiano; },   stage: 'stage-piano' }
+    piano:   { module: function () { return window.ToddlPiano; },   stage: 'stage-piano' },
+    abc:     { module: function () { return window.ToddlAbc; },     stage: 'stage-abc' }
   };
 
   // The order games flow through when the child just keeps playing.
-  var GAME_ORDER = ['bubbles', 'shapes', 'colors', 'garden', 'piano'];
+  var GAME_ORDER = ['bubbles', 'shapes', 'colors', 'garden', 'piano', 'abc'];
 
   // Parents can drop games from the rotation (grown-ups panel).
   var rotation = { bubbles: true, shapes: true, colors: true, garden: true,
-    piano: true };
+    piano: true, abc: true };
   try {
     var savedRotation = JSON.parse(localStorage.getItem('toddl-rotation'));
     if (savedRotation) {
@@ -247,6 +248,8 @@
     GAME_ORDER.forEach(function (g) {
       syncToggle('toggle-game-' + g, rotation[g]);
     });
+    syncThemePanel();
+    refreshStore();
     showScreen('screen-parents');
     checkForUpdate();
   }
@@ -280,6 +283,107 @@
   });
 
   onTap(document.getElementById('btn-parents-done'), goHome);
+
+  /* ---------- Themes ----------
+     The Christmas theme is one free switch. Below it sits the single
+     thing Toddl sells: a thank-you pack that adds green Santa hats to
+     the red ones. Until it's bought the row shows a Buy button; after,
+     a switch to turn the green hats on or off. */
+
+  var toggleXmas = document.getElementById('toggle-theme-christmas');
+  var toggleGreen = document.getElementById('toggle-green-hats');
+  var btnBuy = document.getElementById('btn-buy-green');
+  var btnRestore = document.getElementById('btn-restore-green');
+  var packPrice = document.getElementById('pack-price');
+  var packStatus = document.getElementById('pack-status');
+  var packHats = document.getElementById('pack-hats');
+  var buying = false;
+
+  function syncThemePanel() {
+    var t = ToddlTheme.get();
+    syncToggle('toggle-theme-christmas', t.christmas);
+    syncToggle('toggle-green-hats', t.greenOn);
+    btnBuy.hidden = t.greenOwned;
+    toggleGreen.hidden = !t.greenOwned;
+    btnRestore.hidden = t.greenOwned || !ToddlStore.available();
+    packPrice.hidden = t.greenOwned;
+    if (!packHats.firstChild) {
+      packHats.appendChild(ToddlTheme.hat('red'));
+      packHats.appendChild(ToddlTheme.hat('green'));
+    }
+  }
+
+  function packSay(text) { packStatus.textContent = text || ''; }
+
+  // The store's own price, and anything already bought on this account.
+  function refreshStore() {
+    if (ToddlTheme.get().greenOwned) { packSay('Thank you for your support!'); return; }
+    if (!ToddlStore.available()) {
+      packSay('This pack can be bought in the Toddl app from the App Store or Google Play.');
+      return;
+    }
+    packSay('');
+    ToddlStore.price().then(function (p) { if (p) packPrice.textContent = p; });
+  }
+
+  toggleXmas.addEventListener('click', function () {
+    var next = toggleXmas.getAttribute('aria-checked') !== 'true';
+    ToddlTheme.setChristmas(next);
+    syncThemePanel();
+  });
+
+  toggleGreen.addEventListener('click', function () {
+    var next = toggleGreen.getAttribute('aria-checked') !== 'true';
+    ToddlTheme.setGreenOn(next);
+    syncThemePanel();
+  });
+
+  onTap(btnBuy, function () {
+    if (buying) return;
+    if (!ToddlStore.available()) { refreshStore(); return; }
+    buying = true;
+    packSay('Opening the store…');
+    ToddlStore.buy().then(function (ok) {
+      buying = false;
+      if (ok) {
+        ToddlTheme.setGreenOwned(true);
+        syncThemePanel();
+        packSay('Thank you! Green hats have joined the red ones.');
+      } else {
+        packSay('The purchase is not complete yet. Nothing has been unlocked.');
+      }
+    }).catch(function () {
+      buying = false;
+      packSay('The purchase did not go through, and nothing was charged.');
+    });
+  });
+
+  onTap(btnRestore, function () {
+    if (buying) return;
+    buying = true;
+    packSay('Looking for your purchase…');
+    ToddlStore.restore().then(function (ok) {
+      buying = false;
+      if (ok) {
+        ToddlTheme.setGreenOwned(true);
+        syncThemePanel();
+        packSay('Welcome back! Green hats are restored.');
+      } else {
+        packSay('No earlier purchase was found on this account.');
+      }
+    }).catch(function () {
+      buying = false;
+      packSay('The store could not be reached. Please try again later.');
+    });
+  });
+
+  // A pack bought on this account before (new phone, reinstall) comes
+  // back by itself. Ownership is only ever added here, never removed.
+  if (ToddlStore.available() && !ToddlTheme.get().greenOwned) {
+    ToddlStore.owned().then(function (ok) {
+      if (ok) ToddlTheme.setGreenOwned(true);
+    }).catch(function () { /* no store reachable: nothing to do */ });
+  }
 
   /* ---------- Grown-ups panel scrolling ----------
      The whole app suppresses native touch gestures, so the panel

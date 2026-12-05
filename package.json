@@ -14,7 +14,8 @@
   "dependencies": {
     "@capacitor/android": "^7.4.0",
     "@capacitor/core": "^7.4.0",
-    "@capacitor/ios": "^7.4.0"
+    "@capacitor/ios": "^7.4.0",
+    "@capgo/native-purchases": "7.19.3"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.4.0"

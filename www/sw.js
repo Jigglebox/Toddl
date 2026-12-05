@@ -8,7 +8,13 @@ var WORDS = ['dog', 'cat', 'bird', 'fish', 'turtle', 'apple', 'banana',
   'red', 'blue', 'yellow', 'green', 'one', 'two', 'three', 'four', 'five',
   'spring', 'summer', 'autumn', 'winter',
   'pea', 'lettuce', 'carrot', 'tomato', 'blueberry', 'pumpkin',
-  'broccoli', 'cabbage', 'orange'];
+  'broccoli', 'cabbage', 'orange',
+  // the Christmas theme
+  'christmas-tree', 'santa', 'snowman', 'present', 'reindeer', 'bell',
+  'snowflake', 'cookie', 'sled', 'mittens', 'candle', 'stocking',
+  'penguin', 'elf', 'ornament', 'north-pole']
+  // the alphabet, by letter name
+  .concat('abcdefghijklmnopqrstuvwxyz'.split(''));
 var GARDEN = ['watering-can', 'strawberry', 'pea', 'lettuce', 'carrot', 'tomato',
   'blueberry', 'pumpkin', 'apple', 'broccoli', 'cabbage', 'orange'];
 var ASSETS = [
@@ -16,12 +22,16 @@ var ASSETS = [
   'index.html',
   'css/style.css',
   'js/audio.js',
+  'js/theme.js',
+  'js/store.js',
   'js/scenery.js',
+  'js/northpole.js',
   'js/bubbles.js',
   'js/shapes.js',
   'js/colors.js',
   'js/garden.js',
   'js/piano.js',
+  'js/abc.js',
   'js/main.js',
   'icons/icon.svg',
   'icons/icon-192.webp',

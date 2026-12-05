@@ -33,6 +33,31 @@
     { emoji: '\u{26BD}',  word: 'ball' }
   ];
 
+  /* The Christmas theme's bubbles carry Christmas things. One of them
+     is a Christmas tree: pop it and the day turns into a night at the
+     North Pole, just as the moon opens the galaxy the rest of the year. */
+  var XMAS_THEMES = [
+    { emoji: '\u{1F384}', word: 'Christmas tree', special: 'northpole' },
+    { emoji: '\u{1F385}', word: 'Santa' },
+    { emoji: '\u{26C4}',  word: 'snowman' },
+    { emoji: '\u{1F381}', word: 'present' },
+    { emoji: '\u{1F98C}', word: 'reindeer' },
+    { emoji: '\u{1F514}', word: 'bell' },
+    { emoji: '\u{2744}\u{FE0F}', word: 'snowflake' },
+    { emoji: '\u{2B50}',  word: 'star' },
+    { emoji: '\u{1F36A}', word: 'cookie' },
+    { emoji: '\u{1F6F7}', word: 'sled' },
+    { emoji: '\u{1F9E4}', word: 'mittens' },
+    { emoji: '\u{1F56F}\u{FE0F}', word: 'candle' },
+    { emoji: '\u{1F9E6}', word: 'stocking' },
+    { emoji: '\u{1F427}', word: 'penguin' },
+    { emoji: '\u{1F9F8}', word: 'teddy bear' }
+  ];
+
+  function christmas() {
+    return !!(window.ToddlTheme && ToddlTheme.isChristmas());
+  }
+
   var MAX_BUBBLES = 7;
   var SPAWN_EVERY_MS = 1500;
   var POPS_PER_VISIT = 8;    // after this many pops, flow to the next game
@@ -46,14 +71,15 @@
   var lastTime = 0;
   var themeBag = [];
   var popCount = 0;
-  var galaxyOn = false;
+  var galaxyOn = false;        // a night scene (galaxy or North Pole) is up
+  var nightKind = '';
   var galaxyEl = null;
   var cometTimer = null;
 
   // Deal themes from a shuffled bag so vocabulary rotates evenly.
   function nextTheme() {
     if (themeBag.length === 0) {
-      themeBag = THEMES.slice();
+      themeBag = (christmas() ? XMAS_THEMES : THEMES).slice();
       for (var i = themeBag.length - 1; i > 0; i--) {
         var j = Math.floor(Math.random() * (i + 1));
         var tmp = themeBag[i]; themeBag[i] = themeBag[j]; themeBag[j] = tmp;
@@ -89,7 +115,7 @@
     el.className = 'bubble';
     el.style.width = size + 'px';
     el.style.height = size + 'px';
-    if (galaxyOn) el.classList.add('is-space');
+    if (galaxyOn && nightKind === 'galaxy') el.classList.add('is-space');
 
     var tint = BUBBLE_TINTS[Math.floor(Math.random() * BUBBLE_TINTS.length)];
     var tintEl = document.createElement('div');
@@ -104,7 +130,16 @@
     content.textContent = theme.emoji;
     el.appendChild(content);
 
+    // Christmas: every bubble wears a Santa hat
+    var hatEl = null;
+    if (christmas()) {
+      hatEl = ToddlTheme.hat();
+      hatEl.classList.add('bubble-hat');
+      el.appendChild(hatEl);
+    }
+
     var bubble = {
+      hat: hatEl,
       el: el,
       theme: theme,
       size: size,
@@ -156,6 +191,23 @@
 
     var cx = bubble.x + bubble.size / 2;
     var cy = bubble.y + bubble.size / 2;
+
+    // The hat outlives its bubble: it tumbles down to the snow.
+    if (bubble.hat) {
+      var hr = bubble.hat.getBoundingClientRect();
+      var sr = stage.getBoundingClientRect();
+      var falling = bubble.hat;
+      falling.classList.remove('bubble-hat');
+      falling.classList.add('hat-fall');
+      falling.style.left = (hr.left - sr.left) + 'px';
+      falling.style.top = (hr.top - sr.top) + 'px';
+      falling.style.width = hr.width + 'px';
+      falling.style.setProperty('--fall', (sr.height - (hr.top - sr.top) + 40) + 'px');
+      falling.style.setProperty('--dx', ((Math.random() - 0.5) * 70) + 'px');
+      falling.style.setProperty('--rot', (Math.random() < 0.5 ? -1 : 1) * (120 + Math.random() * 160) + 'deg');
+      layer.appendChild(falling);
+      window.setTimeout(function () { remove(falling); }, 1900);
+    }
 
     // Ripple ring where the film burst
     var ring = document.createElement('div');
@@ -216,8 +268,10 @@
     // A fresh bubble drifts in almost immediately — the sky never empties.
     window.setTimeout(function () { spawnBubble(); }, 500);
 
-    // Popping the moon turns the whole sky into a swirling galaxy night.
+    // Popping the moon turns the whole sky into a swirling galaxy night;
+    // at Christmas, popping the tree opens the North Pole.
     if (bubble.theme.word === 'moon') enterGalaxy();
+    if (bubble.theme.special === 'northpole') enterNorthPole();
 
     // Enough popping for one visit — let the reveal finish, then
     // drift on to the next activity.
@@ -338,6 +392,7 @@
   function enterGalaxy() {
     if (galaxyOn || !stage) return;
     galaxyOn = true;
+    nightKind = 'galaxy';
 
     ToddlAudio.nightChime();
 
@@ -348,6 +403,9 @@
     pano.pxPerRad = pano.dispW / (Math.PI * 2);
     pano.pxPerRadY = (pano.extraY / 2) / 1.05;      // ±60° of tilt
     pano.layers = [];
+    pano.viewW = rect.width;
+    pano.viewH = rect.height;
+    pano.breathe = true;
 
     galaxyEl = document.createElement('div');
     galaxyEl.className = 'galaxy';
@@ -451,6 +509,100 @@
 
     cometTimer = window.setInterval(spawnComet, 6500);
     window.setTimeout(spawnComet, 2200);
+
+    startParallax();
+  }
+
+  /* ---------- The North Pole: Christmas's own night ----------
+     Popping the Christmas tree bubble swaps the snowy day for a polar
+     night: aurora overhead, mountains far off, and Santa's workshop
+     glowing in the snow with the elves hard at work (the drawing lives
+     in northpole.js). It pans exactly as the galaxy does — turn the
+     phone, or drag, and the whole village goes by in parallax. */
+
+  function enterNorthPole() {
+    if (galaxyOn || !stage || !window.ToddlNorthPole) return;
+    galaxyOn = true;
+    nightKind = 'northpole';
+    var NP = window.ToddlNorthPole;
+
+    ToddlAudio.sleighBells();
+
+    var rect = stage.getBoundingClientRect();
+    var unit = rect.height * NP.SCALE / 100;        // screen px per unit of the drawing
+    pano.dispW = Math.round(rect.width * 4);        // 4 screens = 360°
+    pano.dispH = Math.round(rect.height * 1.5);     // a little room to look up and down
+    pano.extraY = pano.dispH - rect.height;
+    pano.pxPerRad = pano.dispW / (Math.PI * 2);
+    pano.pxPerRadY = (pano.extraY / 2) / 0.6;       // ±35° of tilt
+    pano.layers = [];
+    pano.viewW = rect.width;
+    pano.viewH = rect.height;
+    pano.breathe = false;                           // solid ground doesn't dolly
+
+    galaxyEl = document.createElement('div');
+    galaxyEl.className = 'galaxy northpole';
+
+    // Each layer is one drawn tile, laid twice so it wraps cleanly.
+    function addTiled(f, units, draw, homeUnits) {
+      var tileW = Math.round(units * unit);
+      var el = makeLayer(f, tileW);
+      for (var k = 0; k < 2; k++) {
+        var tile = document.createElement('div');
+        tile.className = 'np-tile';
+        tile.style.left = (k * tileW) + 'px';
+        tile.style.width = (tileW + 1) + 'px';      // a hair of overlap hides the seam
+        tile.style.height = pano.dispH + 'px';
+        tile.innerHTML = draw(units);
+        el.appendChild(tile);
+      }
+      var L = pano.layers[pano.layers.length - 1];
+      // start with this layer's "home" spot in the middle of the screen
+      L.phase = (typeof homeUnits === 'number')
+        ? homeUnits * unit - rect.width / 2 - pano.dispW * f
+        : 0;
+      return el;
+    }
+
+    addTiled(0.12, 320, NP.sky);
+    addTiled(0.3, 280, NP.mountains);
+    addTiled(0.5, 250, NP.treeline);
+    addTiled(0.8, NP.VILLAGE.width, NP.village, NP.VILLAGE.home + 22);
+    addTiled(1.15, 290, NP.drifts);
+
+    for (var li = 0; li < pano.layers.length; li++) {
+      galaxyEl.appendChild(pano.layers[li].el);
+    }
+    galaxyEl.appendChild(ToddlTheme.snow(22));
+
+    stage.insertBefore(galaxyEl, layer);
+
+    var motionNow = window.ToddlMotion ? ToddlMotion.get() : { azimuth: 0 };
+    pano.azBase = motionNow.azimuth;
+    pano.manualAz = 0;
+    pano.manualEl = 0;
+    pano.targetX = pano.dispW;
+    pano.targetY = pano.extraY / 2;
+    pano.x = pano.targetX;
+    pano.y = pano.targetY;
+    pano.lastInputAt = 0;
+    pano.sensorLive = false;
+
+    // A quiet word for the grown-ups, and for the child
+    var title = document.createElement('div');
+    title.className = 'song-title';
+    title.textContent = 'The North Pole';
+    stage.appendChild(title);
+    window.setTimeout(function () { remove(title); }, 3200);
+    window.setTimeout(function () {
+      if (galaxyOn && stage) ToddlAudio.say('north pole');
+    }, 1700);
+
+    // Silent Night, slow and soft, for the polar night.
+    ToddlAudio.setNightMode(true);
+
+    popCount = 0;
+    if (window.ToddlFlow && ToddlFlow.extend) ToddlFlow.extend();
 
     startParallax();
   }
@@ -569,17 +721,17 @@
     // Slow travel: each depth breathes in and out on a 46-second
     // cycle, near layers more than far — a gentle dolly through the
     // dust rather than a picture on a wall.
-    var travel = Math.sin(t * 0.000137);
-    var vw = pano.dispW / 4;                 // one screen width
+    var travel = pano.breathe === false ? 0 : Math.sin(t * 0.000137);
+    var vw = pano.viewW;                     // one screen width
     for (var i = 0; i < pano.layers.length; i++) {
       var L = pano.layers[i];
       var period = L.period || pano.dispW;
-      var lx = (pano.x * L.f) % period;
+      var lx = (pano.x * L.f + (L.phase || 0)) % period;
       if (lx < 0) lx += period;
       var ly = pano.y * L.f + (pano.extraY * (1 - L.f)) / 2;
       var s = 1 + travel * 0.05 * Math.max(0, L.f - 0.6);
       L.el.style.transformOrigin =
-        (lx + vw / 2) + 'px ' + (ly + pano.dispH / 5.2) + 'px';
+        (lx + vw / 2) + 'px ' + (ly + pano.viewH / 2) + 'px';
       L.el.style.transform =
         'translate3d(' + (-lx) + 'px,' + (-ly) + 'px,0) scale(' + s + ')';
     }
@@ -621,11 +773,16 @@
     stage.appendChild(layer);
 
     bubbles = [];
+    themeBag = [];           // the theme may have changed since last time
     lastTime = 0;
     popCount = 0;
-    ['scene.webp', 'sceneglow.webp', 'orion.webp'].forEach(function (name) {
-      new Image().src = 'img/galaxy/' + name;
-    });
+    if (christmas()) {
+      ToddlAudio.warm(XMAS_THEMES.map(function (t) { return t.word; }).concat(['north pole']));
+    } else {
+      ['scene.webp', 'sceneglow.webp', 'orion.webp'].forEach(function (name) {
+        new Image().src = 'img/galaxy/' + name;
+      });
+    }
     spawnBubble(0.12);
     spawnBubble(0.32);
     spawnBubble(0.52);

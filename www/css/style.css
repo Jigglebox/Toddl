@@ -251,11 +251,12 @@ button {
   position: relative;
 }
 
-/* Toddl is designed for landscape — one row of four cards */
+/* Toddl is designed for landscape — one row of six cards */
 @media (orientation: landscape) {
   .home-grid {
-    grid-template-columns: repeat(5, minmax(100px, 150px));
-    max-width: 820px;
+    grid-template-columns: repeat(6, minmax(78px, 140px));
+    gap: clamp(10px, 2.2vw, 22px);
+    max-width: 940px;
   }
 }
 
@@ -312,6 +313,8 @@ button {
 .game-card:nth-child(2) { animation-delay: -1.8s; }
 .game-card:nth-child(3) { animation-delay: -3.5s; }
 .game-card:nth-child(4) { animation-delay: -5.2s; }
+.game-card:nth-child(5) { animation-delay: -2.6s; }
+.game-card:nth-child(6) { animation-delay: -4.3s; }
 
 @keyframes card-float {
   0%, 100% { transform: translateY(0); }
@@ -340,6 +343,7 @@ button {
 .card-colors  { background: linear-gradient(165deg, #f7e9dc 0%, #f0dcc8 100%); }
 .card-garden  { background: linear-gradient(165deg, #efe9f5 0%, #e3d9ec 100%); }
 .card-piano   { background: linear-gradient(165deg, #f3ece0 0%, #e9dfcc 100%); }
+.card-abc     { background: linear-gradient(165deg, #e6f0ee 0%, #d5e5e1 100%); }
 
 /* Home card icon fills */
 .icon-bubble-a { fill: rgba(168, 191, 212, 0.55); }
@@ -364,6 +368,10 @@ button {
 .icon-key-d    { fill: #a8bfd4; }
 .icon-note-stem { fill: none; stroke: var(--ink-soft); stroke-width: 4; stroke-linecap: round; }
 .icon-note-head { fill: var(--ink-soft); }
+.icon-abc-a, .icon-abc-b, .icon-abc-c { fill: none; stroke-width: 13; stroke-linecap: round; }
+.icon-abc-a    { stroke: var(--blush-deep); }
+.icon-abc-b    { stroke: var(--dusty-blue-deep); }
+.icon-abc-c    { stroke: var(--butter-deep); }
 
 /* ============ Grown-ups (parent gate + panel) ============ */
 
@@ -1231,21 +1239,23 @@ button {
   -webkit-user-select: none;
 }
 
-.g-plant .g-sprite { transform-origin: 50% 100%; }
+.g-char { position: relative; width: 100%; height: 100%; }
 
-.g-plant.is-boing .g-sprite { animation: plant-boing 0.6s var(--ease-spring); }
+.g-plant .g-char { transform-origin: 50% 100%; }
+
+.g-plant.is-boing .g-char { animation: plant-boing 0.6s var(--ease-spring); }
 
 /* Happy to be watered: a quick glad wiggle while the water lands */
-.g-plant.is-happy .g-sprite { animation: plant-happy 0.32s ease-in-out infinite alternate; }
+.g-plant.is-happy .g-char { animation: plant-happy 0.32s ease-in-out infinite alternate; }
 
 @keyframes plant-happy {
   from { rotate: -7deg; scale: 1.05 0.95; }
   to   { rotate: 7deg;  scale: 0.96 1.05; }
 }
 
-.g-plant.is-ripe .g-sprite { animation: plant-sway 5s ease-in-out infinite alternate; }
+.g-plant.is-ripe .g-char { animation: plant-sway 5s ease-in-out infinite alternate; }
 
-.g-plant.is-ripe.is-boing .g-sprite {
+.g-plant.is-ripe.is-boing .g-char {
   animation: plant-boing 0.6s var(--ease-spring), plant-sway 5s ease-in-out infinite alternate;
 }
 
@@ -1630,4 +1640,458 @@ button {
   background: linear-gradient(165deg, #fff8e8 0%, #f5e4bf 100%);
   box-shadow: 0 0 0 3px rgba(245, 185, 60, 0.35);
   animation: shuffle-breathe 2.4s ease-in-out infinite;
+}
+
+[hidden] { display: none !important; }
+
+/* ============ ABC ============ */
+
+#screen-abc .game-stage {
+  background:
+    linear-gradient(180deg, #e9ecf4 0%, #f1eef2 44%, #f7f1e6 78%, #f0e8d6 100%);
+}
+
+.abc-layer {
+  position: absolute;
+  inset: 0;
+}
+
+/* The big letter: comes in from the "next" corner, leaves toward
+   the "previous" one. */
+.abc-holder {
+  position: absolute;
+  pointer-events: none;
+  transition: transform 0.6s var(--ease-spring), opacity 0.45s var(--ease-gentle);
+}
+
+.abc-holder.is-entering {
+  opacity: 0;
+  transform: translate(34vw, -30vh) scale(0.18);
+  transition: none;
+}
+
+.abc-holder.is-leaving {
+  opacity: 0;
+  transform: translate(-34vw, -30vh) scale(0.18);
+  transition: transform 0.6s var(--ease-gentle), opacity 0.5s var(--ease-gentle) 0.1s;
+}
+
+.abc-letter { display: block; overflow: visible; }
+
+.abc-holder.is-done .abc-letter { animation: abc-cheer 0.9s var(--ease-spring); }
+
+@keyframes abc-cheer {
+  0%   { transform: scale(1) rotate(0); }
+  30%  { transform: scale(1.12) rotate(-3deg); }
+  55%  { transform: scale(0.97) rotate(2.5deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+.abc-glow, .abc-stroke path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* "Touch me": a warm halo breathing around every empty line */
+.abc-glows { filter: blur(2.5px); }
+
+.abc-glow {
+  stroke: #ffc24a;
+  stroke-width: 26;
+  opacity: 0.2;
+  animation: abc-pulse 1.8s ease-in-out infinite;
+  transition: opacity 0.4s var(--ease-gentle);
+}
+
+.abc-glow.is-off { animation: none; opacity: 0; }
+
+@keyframes abc-pulse {
+  0%, 100% { opacity: 0.12; stroke-width: 22; }
+  50%      { opacity: 0.42; stroke-width: 29; }
+}
+
+.abc-edge  { stroke: #cfc5b4; stroke-width: 18; }
+.abc-track { stroke: #fffdf8; stroke-width: 14; }
+.abc-guide { stroke: #d6ccba; stroke-width: 1.6; stroke-dasharray: 0.1 6; }
+
+/* The color runs along the line from the touched end */
+.abc-fill-edge, .abc-fill {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+.abc-fill-edge { stroke-width: 18; }
+.abc-fill      { stroke-width: 14; }
+
+.abc-stroke.is-filled .abc-fill-edge,
+.abc-stroke.is-filled .abc-fill {
+  opacity: 1;
+  transition: stroke-dashoffset 0.5s var(--ease-gentle);
+}
+
+.abc-stroke.is-filled .abc-guide { opacity: 0; }
+
+/* The letter just finished (top left) and the one coming next (top
+   right). The home button owns the very corner, so "previous" sits
+   beside it. */
+.abc-chip {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 20;
+  box-shadow: var(--card-shadow);
+}
+
+.abc-prev {
+  left: calc(max(10px, env(safe-area-inset-left)) + 60px);
+  background: var(--sage);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(91, 84, 76, 0.25);
+}
+
+.abc-next {
+  right: max(12px, env(safe-area-inset-right));
+  background: rgba(255, 253, 248, 0.9);
+  color: var(--ink-soft);
+  border: 2px dashed #cfc5b4;
+}
+
+.abc-chip.is-hidden { visibility: hidden; }
+.abc-chip.is-pop { animation: abc-chip-pop 0.6s var(--ease-spring); }
+
+@keyframes abc-chip-pop {
+  0%   { transform: scale(0.6); }
+  60%  { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+/* The celebration: stars fly out from the finished letter */
+.abc-star {
+  position: absolute;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  pointer-events: none;
+  z-index: 32;
+  animation: abc-star-fly 1.4s var(--ease-gentle) both;
+}
+
+@keyframes abc-star-fly {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.2) rotate(0); }
+  15%  { opacity: 1; }
+  70%  { opacity: 1; }
+  100% { opacity: 0;
+         transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(var(--spin)); }
+}
+
+.abc-ring {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 31;
+  background: radial-gradient(circle,
+    rgba(255, 250, 230, 0.9) 0%, rgba(255, 216, 110, 0.6) 35%,
+    rgba(255, 190, 80, 0.25) 60%, transparent 72%);
+  animation: flash-burst 0.9s var(--ease-gentle) forwards;
+}
+
+/* ============ Themes: shared Christmas pieces ============ */
+
+.santa-hat {
+  position: absolute;
+  pointer-events: none;
+  aspect-ratio: 120 / 100;
+}
+
+.santa-hat svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+.xmas-garland {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(91, 84, 76, 0.15));
+}
+
+.xmas-garland svg { display: block; }
+
+.xmas-bulb { animation: bulb-breathe 3.7s ease-in-out infinite; }
+
+@keyframes bulb-breathe {
+  0%, 100% { opacity: 0.55; }
+  50%      { opacity: 1; }
+}
+
+.xmas-tree {
+  position: absolute;
+  transform: translateX(-50%);
+  pointer-events: none;
+  filter: drop-shadow(0 4px 5px rgba(91, 84, 76, 0.14));
+}
+
+.xmas-tree svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+
+/* ============ Christmas theme: the wintry coat ============ */
+
+html[data-theme="christmas"] #screen-home {
+  background:
+    linear-gradient(180deg, #d3dfee 0%, #e4ecf4 40%, #f4f6f9 74%, #ffffff 100%);
+}
+
+html[data-theme="christmas"] #screen-home::before {
+  background: radial-gradient(50% 50% at 50% 50%,
+    rgba(255, 255, 255, 0.75), transparent 70%);
+}
+
+.home-xmas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.home-title { position: relative; display: inline-block; }
+
+.home-title .santa-hat {
+  width: 0.78em;
+  left: -0.2em;
+  top: -0.3em;
+  transform: rotate(-20deg);
+}
+
+/* a little cap of snow on every card */
+html[data-theme="christmas"] .game-card { position: relative; }
+
+html[data-theme="christmas"] .game-card::before {
+  content: '';
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: -5px;
+  height: 22px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 24' preserveAspectRatio='none'%3E%3Cpath d='M1 13 Q1 2 12 2 H88 Q99 2 99 13 Q96 21 90 15 Q84 9 77 16 Q70 23 62 15 Q54 8 46 15 Q39 22 32 15 Q24 8 16 15 Q8 22 1 13Z' fill='%23ffffff'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 2px 2px rgba(127, 157, 184, 0.3));
+  pointer-events: none;
+}
+
+html[data-theme="christmas"] .shuffle-play {
+  background: linear-gradient(165deg, #ffffff 0%, #f6e3e0 100%);
+}
+
+html[data-theme="christmas"] .shuffle-line { stroke: #c2655d; }
+html[data-theme="christmas"] .shuffle-head { fill: #c2655d; }
+
+/* skies stay a touch blue all the way down, so the white snow reads */
+html[data-theme="christmas"] #screen-bubbles .game-stage,
+html[data-theme="christmas"] #screen-shapes .game-stage,
+html[data-theme="christmas"] #screen-colors .game-stage,
+html[data-theme="christmas"] #screen-garden .game-stage,
+html[data-theme="christmas"] #screen-garden .game-stage[data-season] {
+  background:
+    linear-gradient(180deg, #c9d8ea 0%, #d9e4f0 40%, #e6edf5 74%, #dfe8f2 100%);
+}
+
+html[data-theme="christmas"] #screen-piano .game-stage,
+html[data-theme="christmas"] #screen-abc .game-stage {
+  background:
+    linear-gradient(180deg, #cfd9ee 0%, #dde4f2 42%, #e8ecf6 76%, #e2e8f3 100%);
+}
+
+html[data-theme="christmas"] .scene-cloud svg ellipse { fill: #ffffff; }
+
+/* ============ Grown-ups: the theme pack ============ */
+
+.theme-pack {
+  margin: 8px 0 6px;
+  padding: 4px 16px 14px;
+  border-radius: 20px;
+  background: var(--cream-deep);
+}
+
+.pack-price {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.pack-buy { opacity: 1; background: linear-gradient(165deg, #fff8e8 0%, #f5e4bf 100%); }
+
+.pack-hats {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  height: 58px;
+  margin: 2px 0 12px;
+}
+
+.pack-hats .santa-hat { position: relative; height: 100%; }
+
+.pack-letter {
+  margin: 4px 0 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fffdf8;
+  color: var(--ink);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  font-style: italic;
+}
+
+.pack-status:empty { display: none; }
+.pack-status { color: var(--ink); font-weight: 600; }
+
+.pack-restore {
+  display: block;
+  margin: 2px auto 0;
+  padding: 8px 14px;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  text-decoration: underline;
+}
+
+/* the snowy ground is a real band of hills, not just their crests */
+.scene-xmas .scene-hills svg { height: 100%; }
+
+/* Christmas piano: snow along the lid and a hat on its corner */
+.piano-lid.is-snowy::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: -9px;
+  height: 20px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 24' preserveAspectRatio='none'%3E%3Cpath d='M0 13 Q0 2 6 2 H94 Q100 2 100 13 Q98 20 95 15 Q92 9 88 16 Q84 23 80 15 Q76 8 72 15 Q68 22 64 15 Q60 8 56 15 Q52 22 48 15 Q44 8 40 15 Q36 22 32 15 Q28 8 24 15 Q20 22 16 15 Q12 8 8 15 Q4 22 0 13Z' fill='%23ffffff'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 2px 2px rgba(127, 157, 184, 0.3));
+}
+
+.piano-hat {
+  width: clamp(54px, 13vh, 84px);
+  right: 1.5%;
+  bottom: 62%;
+  transform: rotate(12deg);
+}
+
+/* ============ Christmas bubbles ============ */
+
+/* every bubble wears a hat, tipped to one side */
+.bubble-hat {
+  left: 50%;
+  top: 0;
+  width: 52%;
+  transform: translate(-46%, -62%) rotate(-14deg);
+  z-index: 2;
+}
+
+/* ...and when the bubble pops, the hat tumbles down to the snow */
+.hat-fall {
+  z-index: 9;
+  animation: hat-fall 1.7s cubic-bezier(0.45, 0.05, 0.85, 0.6) forwards;
+}
+
+@keyframes hat-fall {
+  0%   { transform: translate(0, 0) rotate(-14deg); opacity: 1; }
+  14%  { transform: translate(calc(var(--dx) * 0.25), -22px) rotate(4deg); }
+  88%  { opacity: 1; }
+  100% { transform: translate(var(--dx), var(--fall)) rotate(var(--rot)); opacity: 0; }
+}
+
+/* ============ The North Pole (Christmas tree bubble popped) ============ */
+
+.galaxy.northpole {
+  background:
+    linear-gradient(180deg, #131d38 0%, #1f3157 30%, #36507f 55%, #6f88b0 76%, #b9b7d2 92%, #d9c4d0 100%);
+}
+
+.np-tile {
+  position: absolute;
+  top: 0;
+}
+
+.np-tile svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: inherit;
+}
+
+.northpole .xmas-snow .g-flake { opacity: 0.9; }
+
+/* small lives in the scene: all slow, all gentle */
+.np-star { animation: gx-twinkle 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+.np-aurora { animation: np-aurora 14s ease-in-out infinite alternate; }
+
+@keyframes np-aurora {
+  from { opacity: 0.45; }
+  to   { opacity: 1; }
+}
+
+.np-glow { animation: np-glow 4.2s ease-in-out infinite; }
+
+@keyframes np-glow {
+  0%, 100% { fill: #ffe3a0; }
+  50%      { fill: #fff1c9; }
+}
+
+.np-smoke {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: np-smoke 4.8s ease-out infinite;
+}
+
+@keyframes np-smoke {
+  0%   { transform: translate(0, 0) scale(0.5); opacity: 0; }
+  20%  { opacity: 0.55; }
+  100% { transform: translate(7px, -34px) scale(1.7); opacity: 0; }
+}
+
+.np-bob {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: np-bob 2.8s ease-in-out infinite;
+}
+
+@keyframes np-bob {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50%      { transform: translateY(-1.2%) scaleY(1.025); }
+}
+
+.np-wave {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  animation: np-wave 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes np-wave {
+  from { transform: rotate(-12deg); }
+  to   { transform: rotate(16deg); }
+}
+
+.np-hammer {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  animation: np-hammer 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes np-hammer {
+  from { transform: rotate(-24deg); }
+  to   { transform: rotate(14deg); }
 }

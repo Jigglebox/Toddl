@@ -60,6 +60,45 @@
     winter: ['cabbage', 'orange', 'broccoli', 'apple', 'lettuce']
   };
   var CAN_TIP = { x: 0.105, y: 0.19 };     // the sprinkler rose, in sprite fractions
+
+  /* Christmas: every character wears a Santa hat. Where it sits on
+     each sprite — x, y of the hat band's middle and the hat's width,
+     as fractions of the sprite, plus a jaunty tilt. */
+  var HATS = {
+    'watering-can': { x: 0.70, y: 0.53, w: 0.34, rot: 10 },
+    strawberry: { x: 0.50, y: 0.20, w: 0.60, rot: -12 },
+    pea:        { x: 0.50, y: 0.13, w: 0.86, rot: -10 },
+    lettuce:    { x: 0.50, y: 0.17, w: 0.46, rot: -12 },
+    carrot:     { x: 0.50, y: 0.30, w: 0.78, rot: -12 },
+    tomato:     { x: 0.52, y: 0.17, w: 0.56, rot: -12 },
+    blueberry:  { x: 0.42, y: 0.18, w: 0.54, rot: -14 },
+    pumpkin:    { x: 0.50, y: 0.19, w: 0.58, rot: -12 },
+    apple:      { x: 0.42, y: 0.24, w: 0.56, rot: -14 },
+    broccoli:   { x: 0.50, y: 0.11, w: 0.48, rot: -12 },
+    cabbage:    { x: 0.50, y: 0.15, w: 0.42, rot: -12 },
+    orange:     { x: 0.48, y: 0.17, w: 0.54, rot: -12 }
+  };
+
+  function christmas() {
+    return !!(window.ToddlTheme && ToddlTheme.isChristmas());
+  }
+
+  // The sprite and (at Christmas) its hat, moving as one character.
+  function character(name) {
+    var wrap = document.createElement('div');
+    wrap.className = 'g-char';
+    wrap.appendChild(sprite(name));
+    if (christmas() && HATS[name]) {
+      var h = HATS[name];
+      var hat = ToddlTheme.hat();
+      hat.style.left = (h.x * 100) + '%';
+      hat.style.top = (h.y * 100) + '%';
+      hat.style.width = (h.w * 100) + '%';
+      hat.style.transform = 'translate(-42%, -90%) rotate(' + h.rot + 'deg)';
+      wrap.appendChild(hat);
+    }
+    return wrap;
+  }
   var CROP_BASE_H = 0.30;                 // crop height = 0.30 x stage height x scale
 
   var SCENES = {
@@ -200,7 +239,10 @@
     leaving = false;
     endTouches = 0;
 
-    var crops = shuffle(CROPS[season].slice()).map(function (n) { return { name: n }; });
+    // Christmas is always snowy, so the crops come from the whole year
+    var pool = christmas() ? Object.keys(HATS).filter(function (n) { return n !== 'watering-can'; })
+                           : CROPS[season];
+    var crops = shuffle(pool.slice()).slice(0, BEDS).map(function (n) { return { name: n }; });
     for (var i = 0; i < BEDS; i++) beds.push(makeBed(i, crops[i], spacing * (i + 0.5)));
 
     can = makeCan();
@@ -235,7 +277,7 @@
     plant.style.height = fullH + 'px';
     var inner = document.createElement('div');
     inner.className = 'g-plant-inner';
-    inner.appendChild(sprite(crop.name));
+    inner.appendChild(character(crop.name));
     plant.appendChild(inner);
     layer.appendChild(plant);
 
@@ -280,7 +322,7 @@
     body.className = 'g-can-body';
     var tipX = geo.canW * CAN_TIP.x, tipY = canH * CAN_TIP.y;
     body.style.transformOrigin = tipX + 'px ' + tipY + 'px';
-    body.appendChild(sprite('watering-can'));
+    body.appendChild(character('watering-can'));
     float.appendChild(body);
     el.appendChild(float);
     layer.appendChild(el);
@@ -346,7 +388,10 @@
     num.style.left = bed.x + 'px';
     var fs = Math.max(22, geo.H * 0.09);
     num.style.fontSize = fs + 'px';
-    num.style.top = Math.max(fs, plantTop(bed) - fs * 1.15) + 'px';
+    // at Christmas the number floats clear of the hat as well
+    var hat = christmas() && HATS[bed.crop.name];
+    var hatRoom = hat ? bed.fullH * (hat.w * 0.5 - hat.y * 0.6) : 0;
+    num.style.top = Math.max(fs, plantTop(bed) - Math.max(0, hatRoom) - fs * 1.15) + 'px';
     layer.appendChild(num);
 
     if (window.ToddlFlow) ToddlFlow.extend();
@@ -529,8 +574,9 @@
   function dressSeason() {
     stage.dataset.season = season;
     var sc = SCENES[season];
-    ToddlScenery.build(stage, { sun: sc.sun, clouds: sc.clouds, cloudTint: sc.cloudTint, hills: sc.hills });
-    if (sc.flakes) {
+    ToddlScenery.build(stage, { sun: sc.sun, clouds: sc.clouds, cloudTint: sc.cloudTint, hills: sc.hills,
+      xmas: { trees: [[20, 11, 0.8], [60, 9, 0.87], [80, 12, 0.78]] } });
+    if (sc.flakes && !christmas()) {       // the Christmas scenery brings its own snow
       var fl = document.createElement('div');
       fl.className = 'g-flakes';
       for (var i = 0; i < 9; i++) {
@@ -567,8 +613,12 @@
   function start(stageEl) {
     stage = stageEl;
     stage.innerHTML = '';
-    season = SEASONS[seasonIndex % SEASONS.length];
-    seasonIndex++;
+    if (christmas()) {
+      season = 'winter';
+    } else {
+      season = SEASONS[seasonIndex % SEASONS.length];
+      seasonIndex++;
+    }
     dressSeason();
     layer = document.createElement('div');
     layer.className = 'g-layer';

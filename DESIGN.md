@@ -61,7 +61,7 @@ every single thing that happens on screen — not from spectacle.
     it, and in a portrait browser a calm "turn me sideways" screen shows
     instead of a broken layout.
 
-## The four activities
+## The activities
 
 ### 1. Bubbles — vocabulary & cause-and-effect
 Iridescent soap bubbles in a mix of sizes and soft pastel tints (rose, sky
@@ -231,6 +231,72 @@ uncanny, so the piano keeps its human silence and lets the tones sing.)
   list (wrapping around), so playing through gives a tour of the whole
   songbook — and since Twinkle and the ABC song share a melody, they
   sit far apart in the running order.
+
+### 6. ABC — letter shapes through the hand
+
+One big capital letter stands in the middle of the screen, built from
+two to four chunky lines (A is two legs and a crossbar). Every line
+waits pale and empty with a dotted guide down its middle and a warm
+halo breathing around it: *touch me*. Touch a line and color runs
+along it from the end that was touched, with a bell note that climbs
+with each line. Nothing needs lifting: one finger dragged anywhere
+across the screen fills every line it crosses, and fast swipes are
+walked in small steps so none is skipped.
+
+When the last line fills, the letter cheers, stars burst outward, and
+Toddl says the letter's name. Then it shrinks away toward the top-left
+corner and the next letter grows in from the top-right. Two small
+chips make that concrete: the letter just finished sits top-left
+(beside the home button), the letter coming next top-right. They are
+display only, so a stray tap can't skip the alphabet about.
+
+- The alphabet runs A to Z, wraps, and **carries on from where the
+  child left off**, across visits and across app launches.
+- A single game of ABC simply keeps walking the alphabet; Shuffle Play
+  moves on after three letters.
+- No order to the lines, no wrong touch, no timer — a digital cousin of
+  Montessori sandpaper letters.
+
+## Themes: Christmas
+
+One switch in the grown-ups panel (Themes → Christmas theme) gives the
+whole app a winter coat. It is on by itself through December until a
+grown-up makes their own choice, which is then remembered. The theme
+is free and complete; nothing in it is held back.
+
+- **Everywhere:** pale winter skies, snow-covered hills, small lit
+  Christmas trees at the edges, slow falling snow and a string of
+  softly breathing lights across the top. The home screen gets the
+  same lights and snow, snow caps on the cards and a hat on the title.
+- **Santa hats** on the bubbles and the characters: every bubble, every
+  garden crop and the watering can, the piano lid, the ABC letter.
+- **Music:** the wandering lullaby gives way to a music box of carols —
+  Jingle Bells, Deck the Halls, We Wish You a Merry Christmas, O
+  Christmas Tree, Joy to the World, Away in a Manger, Jolly Old Saint
+  Nicholas, The First Noel — one soft bell note at a time with a long
+  breath between songs. All are public-domain melodies.
+- **Bubbles** carry Christmas things (Santa, snowman, present,
+  reindeer…), and a popped bubble's hat tumbles down to the snow. The
+  moon is replaced by a **Christmas tree bubble: pop it and the day
+  turns into a night at the North Pole** — aurora, far mountains, and
+  Santa's workshop glowing in the snow, with Santa waving, elves
+  hammering and carrying presents, the great tree, the candy-striped
+  pole, a loaded sleigh with two reindeer and a row of elf cottages. It
+  is the same turn-the-phone 360° parallax world as the galaxy, drawn
+  in flat soft SVG (`northpole.js`), and the music becomes Silent Night
+  over slow chords.
+- **Shapes** become a tree, star, bell, ornament, present, stocking and
+  snowman. **Colors** sorts baubles into snow-rimmed bowls with holly.
+  **Garden** is always winter, drawing its crops from the whole year.
+  **Piano** leads through carols that fit its eight keys. **ABC** fills
+  in holly red, pine green, gold and frost blue.
+
+**The one thing for sale.** Below the switch is a thank-you pack,
+*Green Santa hats* ($0.99, one-time): the only difference is that green
+hats take turns with the red ones. The panel says exactly that, shows
+both hats, and carries a short personal note. It can only be bought
+inside the App Store / Google Play builds; once owned it becomes a
+switch, and it restores itself on a new device.
 
 ## For grown-ups
 

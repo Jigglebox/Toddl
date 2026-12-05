@@ -21,6 +21,22 @@
     { name: 'heart',    fill: '#c5b6d4', edge: '#a08fb8' }
   ];
 
+  // The Christmas theme swaps in a festive set: the same puzzle,
+  // the same soft colors, shapes from under the tree.
+  var XMAS_SHAPES = [
+    { name: 'tree',     say: 'christmas tree', fill: '#a3bd8e', edge: '#87a371' },
+    { name: 'star',     fill: '#ecd9a0', edge: '#d4b96a' },
+    { name: 'bell',     fill: '#e8c193', edge: '#cda265' },
+    { name: 'ornament', fill: '#d99a90', edge: '#c07d72' },
+    { name: 'present',  fill: '#a8bfd4', edge: '#7f9db8' },
+    { name: 'stocking', fill: '#c5b6d4', edge: '#a08fb8' },
+    { name: 'snowman',  fill: '#f7fafc', edge: '#b4c5d6' }
+  ];
+
+  function shapeSet() {
+    return (window.ToddlTheme && ToddlTheme.isChristmas()) ? XMAS_SHAPES : SHAPES;
+  }
+
   var PIECES_PER_ROUND = 3;
   var ROUNDS_PER_VISIT = 2;   // after this many puzzles, flow to the next game
 
@@ -45,6 +61,20 @@
       case 'heart':
         return 'M50 88 C20 64 8 46 8 32 C8 18 19 10 30 10 C40 10 47 16 50 24 ' +
                'C53 16 60 10 70 10 C81 10 92 18 92 32 C92 46 80 64 50 88 Z';
+      case 'tree':
+        return 'M50 5 L71 34 H62 L81 60 H70 L91 86 H58 V96 H42 V86 H9 L30 60 H19 L38 34 H29 Z';
+      case 'bell':
+        return 'M50 6 C56 6 60 10 60 16 C75 22 82 38 82 56 C82 66 86 72 93 78 V82 H61 ' +
+               'A11 11 0 0 1 39 82 H7 V78 C14 72 18 66 18 56 C18 38 25 22 40 16 C40 10 44 6 50 6 Z';
+      case 'ornament':
+        return 'M41 6 H59 V17 C78 21 92 38 92 56 A42 42 0 0 1 8 56 C8 38 22 21 41 17 Z';
+      case 'present':
+        return 'M10 38 H42 C28 36 18 30 22 19 C26 8 44 14 50 31 C56 14 74 8 78 19 ' +
+               'C82 30 72 36 58 38 H90 V92 H10 Z';
+      case 'stocking':
+        return 'M30 6 H68 V48 C84 54 94 66 92 78 C90 90 78 95 66 93 L44 89 C35 87 30 80 30 71 Z';
+      case 'snowman':
+        return 'M34.3 38.4 A20 20 0 1 1 65.7 38.4 A30 30 0 1 1 34.3 38.4 Z';
     }
     return '';
   }
@@ -69,7 +99,7 @@
   /* ---------- Round setup ---------- */
 
   function pickShapes() {
-    var pool = SHAPES.slice();
+    var pool = shapeSet().slice();
     for (var i = pool.length - 1; i > 0; i--) {
       var j = Math.floor(Math.random() * (i + 1));
       var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
@@ -173,7 +203,7 @@
       offsetX = (e.clientX - rect.left) - parseFloat(el.style.left);
       offsetY = (e.clientY - rect.top) - parseFloat(el.style.top);
       ToddlAudio.tap();
-      ToddlAudio.say(entry.shape.name);
+      ToddlAudio.say(entry.shape.say || entry.shape.name);
     });
 
     el.addEventListener('pointermove', function (e) {
@@ -269,6 +299,9 @@
     stage = stageEl;
     stage.innerHTML = '';
     roundsDone = 0;
+    if (shapeSet() === XMAS_SHAPES) {
+      ToddlAudio.warm(XMAS_SHAPES.map(function (s) { return s.say || s.name; }));
+    }
     ToddlScenery.build(stage, {
       sun: { x: '16%', y: '12%', size: '24vmin',
              color: 'rgba(236, 217, 160, 0.55)', halo: 'rgba(236, 217, 160, 0.22)' },

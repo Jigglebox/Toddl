@@ -37,9 +37,12 @@ App Store specifics for a toddler app:
 - Set the **age rating** questionnaire honestly (lands at 4+).
 - To appear in the **Kids category**, opt in under *App Information →
   Kids Category* (ages 5 and under). Kids-category apps must have **no
-  third-party analytics or advertising** and may not link out of the app
-  without a parental gate — Toddl has no analytics, no ads, no external
-  links, and makes no network requests at all, so it qualifies as-is.
+  third-party analytics or advertising**, and purchases and outbound
+  links must sit behind a parental gate. Toddl has no analytics, no ads
+  and no external links; its one purchase lives inside the grown-ups
+  panel, behind the press-and-hold gate. Apple's reviewers sometimes ask
+  for a stronger gate than a hold (a typed answer, say) — be ready to
+  swap it if they do.
 - You'll need a **privacy policy URL** even for an app that collects
   nothing; state that no data is collected. In the App Privacy section,
   declare "Data Not Collected".
@@ -84,12 +87,47 @@ Google Play specifics for a toddler app:
 
 - In *Policy → App content*, complete the **Target audience** section
   (ages 5 and under). This puts the app under the **Families policy**.
-- Complete the **Data safety** form: Toddl collects nothing, shares
-  nothing, and makes no network requests.
+- Complete the **Data safety** form: Toddl collects nothing and shares
+  nothing. (It does fetch its own web files, and talks to Play Billing
+  for the one purchase.)
 - Families-policy apps must not have ads/analytics SDKs — Toddl has zero
   third-party dependencies at runtime, so it complies as-is.
 - Provide a privacy policy URL stating no data is collected.
 - Complete the content rating (IARC) questionnaire (rates Everyone).
+
+## The in-app purchase (Green Santa hats)
+
+Toddl sells exactly one thing: a one-time pack that adds green Santa
+hats to the free Christmas theme. The code is in `www/js/store.js` and
+uses the `@capgo/native-purchases` plugin (StoreKit 2 on iOS, which is
+why the app's minimum is **iOS 15**; Play Billing on Android). Nothing
+runs on a server.
+
+Create the product with this exact id in both stores:
+
+```
+toddl_christmas_green_hats
+```
+
+- **App Store Connect:** *Monetization → In-App Purchases → +* →
+  **Non-Consumable**, product id as above, price tier $0.99, add a
+  display name, description and the review screenshot, and attach it to
+  the app version you submit. Sign the Paid Applications agreement
+  first or no product will load.
+- **Google Play Console:** *Monetize → Products → In-app products →
+  Create product* (one-time, not a subscription), same id, $0.99,
+  then **Activate**. Products only load for builds installed from Play,
+  so test through an internal-testing track with a licence-tester
+  account.
+
+Until the product exists, the Buy button reports that the purchase did
+not go through and unlocks nothing. The panel shows the store's own
+localized price once the product loads, and offers *Restore purchase*
+(required by Apple for non-consumables).
+
+To preview the green hats without a store, open the web app with
+`?hats=green` on the address (and `?hats=red` to put it back). That
+switch does not exist inside the store apps, which load a fixed address.
 
 ### Versioning
 

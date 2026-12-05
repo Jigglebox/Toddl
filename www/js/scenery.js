@@ -60,9 +60,60 @@
        hills: {front: '#..', back: '#..', height: '18%'},
        shimmer: true
      } */
+  /* With the Christmas theme on, every backdrop turns to winter: a
+     pale sun, snow-covered hills, a few little lit trees at the
+     edges, falling snow, and a string of lights across the top.
+     opts.xmas tunes it per game:
+       { hills: false }        no snowy ground (the piano's keys are there)
+       { trees: [[x%, vmin, lift%], ...] }   where the trees stand
+       { lights: false }       no string of lights */
+  function winterize(opts) {
+    var x = opts.xmas || {};
+    var o = {};
+    for (var k in opts) o[k] = opts[k];
+    if (o.sun) {
+      o.sun = { x: o.sun.x, y: o.sun.y, size: o.sun.size,
+                color: 'rgba(255, 255, 255, 0.95)', halo: 'rgba(222, 232, 246, 0.5)' };
+    }
+    o.cloudTint = 0.9;
+    if (x.hills !== false) {
+      o.hills = { front: 'rgba(255, 255, 255, 0.98)', back: 'rgba(222, 231, 242, 0.95)',
+                  height: Math.max(18, parseFloat((opts.hills && opts.hills.height) || 0)) + '%' };
+    } else {
+      o.hills = null;
+    }
+    o.shimmer = false;
+    return o;
+  }
+
+  function dressChristmas(scene, stage, opts, hillHeight) {
+    var x = opts.xmas || {};
+    var T = window.ToddlTheme;
+    var rect = stage.getBoundingClientRect();
+    var W = rect.width || window.innerWidth;
+    var H = rect.height || window.innerHeight;
+    var vmin = Math.min(W, H) / 100;
+
+    if (x.hills !== false) {
+      var trees = x.trees || [[5, 17, 0.5], [94, 21, 0.42], [84, 12, 0.72]];
+      var hh = parseFloat(hillHeight) || 15;
+      for (var i = 0; i < trees.length; i++) {
+        var t = T.tree(Math.round(trees[i][1] * vmin));
+        t.style.left = trees[i][0] + '%';
+        t.style.bottom = (hh * trees[i][2]) + '%';
+        scene.appendChild(t);
+      }
+    }
+    scene.appendChild(T.snow(x.snow || 12));
+    if (x.lights !== false) scene.appendChild(T.garland(W));
+  }
+
   function build(stage, opts) {
     opts = opts || {};
-    var scene = el('div', 'scene');
+    var christmas = !!(window.ToddlTheme && ToddlTheme.isChristmas());
+    var asked = opts;
+    if (christmas) opts = winterize(opts);
+    var scene = el('div', christmas ? 'scene scene-xmas' : 'scene');
 
     if (opts.sun) {
       var s = opts.sun;
@@ -99,6 +150,8 @@
     }
 
     if (opts.shimmer) scene.appendChild(el('div', 'scene-shimmer'));
+
+    if (christmas) dressChristmas(scene, stage, asked, opts.hills && opts.hills.height);
 
     stage.appendChild(scene);
     return scene;

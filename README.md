@@ -11,7 +11,14 @@ scores, no timers, no ads, no fail states.
 | **Bubbles** | Taps big, slow bubbles to pop them and reveal an object with its spoken name | Vocabulary, cause-and-effect, tracking |
 | **Shapes** | Drags chunky shapes into matching outlines | Shape recognition, drag control |
 | **Colors** | Sorts colored balls into same-colored bowls | Color names, first categorization |
-| **Garden** | Taps soil mounds to grow flowers while Toddl counts 1–5 | Counting, one-to-one correspondence |
+| **Garden** | Waters five seasonal crops with a watering can while Toddl counts 1–5 | Counting, cause-and-effect, patience |
+| **Piano** | Plays eight lettered keys; a shimmer leads through familiar songs | Letters paired with pitch, free play |
+| **ABC** | Touches or drags across the lines of one big letter to color them in | Letter shapes through the hand, alphabet order |
+
+A free **Christmas theme** (grown-ups panel → Themes) turns every game
+wintry: snow, Christmas lights, carols, Santa hats, and a North Pole
+scene hiding in a Christmas tree bubble. One optional paid pack adds
+green hats alongside the red ones — see [BUILDING.md](BUILDING.md).
 
 See [DESIGN.md](DESIGN.md) for the full design rationale.
 
@@ -53,7 +60,8 @@ Google Play Families policy steps).
 ## For grown-ups
 
 Press and **hold** the "grown-ups" button on the home screen for two seconds
-to open settings (toggle gentle sounds and spoken words).
+to open settings: sounds, spoken words and music, the Christmas theme,
+which games Shuffle Play visits, and the Update button.
 
 ## Imagery credit
 

@@ -89,6 +89,15 @@
         </svg>
         <span class="game-card-label">Piano</span>
       </button>
+
+      <button class="game-card card-abc" data-game="abc" aria-label="ABC">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M22 84 L50 16" class="icon-abc-a"/>
+          <path d="M50 16 L78 84" class="icon-abc-b"/>
+          <path d="M33 60 H67" class="icon-abc-c"/>
+        </svg>
+        <span class="game-card-label">ABC</span>
+      </button>
     </nav>
 
     <footer class="home-footer">
@@ -118,6 +127,10 @@
 
   <section id="screen-piano" class="screen screen-game" aria-label="Piano game">
     <div class="game-stage" id="stage-piano"></div>
+  </section>
+
+  <section id="screen-abc" class="screen screen-game" aria-label="ABC game">
+    <div class="game-stage" id="stage-abc"></div>
   </section>
 
   <!-- Shown in portrait: Toddl is a lap game, played sideways -->
@@ -171,6 +184,49 @@
         </button>
       </div>
 
+      <h3 class="parents-subhead">Themes</h3>
+      <div class="setting-row">
+        <span class="setting-name">Christmas theme</span>
+        <button class="toggle" id="toggle-theme-christmas" role="switch" aria-checked="false" aria-label="Christmas theme">
+          <span class="toggle-knob"></span>
+        </button>
+      </div>
+      <p class="parents-note parents-note-small">
+        Snowy scenes, Christmas lights, carols for the music and the
+        piano, the North Pole hiding in a Christmas tree bubble, and red
+        Santa hats all round. The whole theme is free.
+      </p>
+
+      <div class="theme-pack" id="pack-green">
+        <div class="setting-row">
+          <span class="setting-name">
+            Green Santa hats
+            <span class="pack-price" id="pack-price">$0.99</span>
+          </span>
+          <button id="btn-buy-green" class="parents-update pack-buy" aria-label="Buy the green Santa hats pack">Buy</button>
+          <button class="toggle" id="toggle-green-hats" role="switch" aria-checked="true" aria-label="Green Santa hats" hidden>
+            <span class="toggle-knob"></span>
+          </button>
+        </div>
+        <div class="pack-hats" id="pack-hats" aria-hidden="true"></div>
+        <p class="parents-note parents-note-small">
+          <strong>The only difference:</strong> this pack adds green
+          Santa hats alongside the red ones. Everything else in the
+          Christmas theme is exactly the same, and already free.
+        </p>
+        <p class="pack-letter">
+          I enjoy making this game for my son. I will continue to add to
+          it as he grows up, and I don't want any features to be withheld
+          from anyone that wants to enjoy something I love sharing with
+          him. If you would like to support me, this pack simply adds
+          green hats along with the red Santa hats. Otherwise, the full
+          theme is provided for free to anyone that wants it. I hope you
+          enjoy the games with your little ones too. Thank you.
+        </p>
+        <p class="parents-note parents-note-small pack-status" id="pack-status" role="status"></p>
+        <button id="btn-restore-green" class="pack-restore">Restore purchase</button>
+      </div>
+
       <h3 class="parents-subhead">Games in Shuffle Play</h3>
       <p class="parents-note parents-note-small">
         Shuffle Play wanders from game to game by itself. Turn off any
@@ -214,6 +270,13 @@
         </button>
       </div>
 
+      <div class="setting-row">
+        <span class="setting-name">ABC</span>
+        <button class="toggle" id="toggle-game-abc" role="switch" aria-checked="true" aria-label="ABC in Shuffle Play">
+          <span class="toggle-knob"></span>
+        </button>
+      </div>
+
       <h3 class="parents-subhead">Updates</h3>
       <div class="setting-row">
         <span class="setting-name" id="update-status">Checking for updates…</span>
@@ -240,12 +303,16 @@
   </section>
 
   <script src="js/audio.js?v=__TODDL_VERSION__"></script>
+  <script src="js/theme.js?v=__TODDL_VERSION__"></script>
+  <script src="js/store.js?v=__TODDL_VERSION__"></script>
   <script src="js/scenery.js?v=__TODDL_VERSION__"></script>
+  <script src="js/northpole.js?v=__TODDL_VERSION__"></script>
   <script src="js/bubbles.js?v=__TODDL_VERSION__"></script>
   <script src="js/shapes.js?v=__TODDL_VERSION__"></script>
   <script src="js/colors.js?v=__TODDL_VERSION__"></script>
   <script src="js/garden.js?v=__TODDL_VERSION__"></script>
   <script src="js/piano.js?v=__TODDL_VERSION__"></script>
+  <script src="js/abc.js?v=__TODDL_VERSION__"></script>
   <script src="js/main.js?v=__TODDL_VERSION__"></script>
 </body>
 </html>

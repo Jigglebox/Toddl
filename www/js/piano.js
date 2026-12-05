@@ -65,6 +65,40 @@
               4, 0, 0, 0, 4, 5, 5, 4,  2, 2, 1, 1, 0] }
   ];
 
+  /* The Christmas theme's songbook: carols that fit the eight keys,
+     all long in the public domain. */
+  var XMAS_SONGS = [
+    { name: 'Jingle Bells',
+      steps: [2, 2, 2,  2, 2, 2,  2, 4, 0, 1, 2,
+              3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 1, 1, 2, 1, 4,
+              2, 2, 2,  2, 2, 2,  2, 4, 0, 1, 2,
+              3, 3, 3, 3, 3, 2, 2, 2, 2, 4, 4, 3, 1, 0] },
+    { name: 'Joy to the World',
+      steps: [7, 6, 5, 4, 3, 2, 1, 0,  4, 5, 5, 6, 6, 7,
+              7, 7, 6, 5, 4, 4, 3, 2,  7, 7, 6, 5, 4, 4, 3, 2,
+              2, 2, 2, 2, 2, 3, 4,  3, 2, 1, 1, 1, 1, 2, 3,
+              2, 1, 0, 7, 5, 4, 3, 2, 3, 2, 1, 0] },
+    { name: 'Jolly Old Saint Nicholas',
+      steps: [5, 5, 5, 5, 4, 4, 4,  3, 3, 3, 3, 5,
+              1, 1, 1, 1, 0, 0, 3,  4, 3, 4, 5, 4,
+              5, 5, 5, 5, 4, 4, 4,  3, 3, 3, 3, 5,
+              1, 1, 1, 1, 0, 0, 3,  4, 3, 4, 5, 3] },
+    { name: 'The First Noel',
+      steps: [2, 1, 0, 1, 2, 3, 4,  5, 6, 7, 6, 5, 4,
+              5, 6, 7, 6, 5, 4, 5, 6, 7, 4, 3, 2,
+              2, 1, 0, 1, 2, 3, 4,  7, 6, 5, 5, 4,
+              7, 6, 5, 4, 5, 6, 7, 4, 3, 2] },
+    { name: 'Angels We Have Heard on High',
+      steps: [2, 2, 2, 4, 4, 3, 2,  2, 1, 2, 4, 2, 1, 0,
+              2, 2, 2, 4, 4, 3, 2,  2, 1, 2, 4, 2, 1, 0,
+              4, 5, 4, 3, 2,  3, 4, 3, 2, 1,  2, 3, 2, 1, 0,  1, 4,
+              0, 1, 2, 3, 2, 1, 0] }
+  ];
+
+  function songbook() {
+    return (window.ToddlTheme && ToddlTheme.isChristmas()) ? XMAS_SONGS : SONGS;
+  }
+
   var stage = null;
   var keysEl = null;
   var keyEls = [];
@@ -122,12 +156,14 @@
   // NEXT song in the list (wrapping), so a child who plays through
   // gets a tour of the whole songbook, never a repeat.
   function startSong(idx) {
+    var songs = songbook();
     if (typeof idx !== 'number') {
-      do { idx = Math.floor(Math.random() * SONGS.length); }
-      while (SONGS.length > 1 && idx === lastSongIndex);
+      do { idx = Math.floor(Math.random() * songs.length); }
+      while (songs.length > 1 && idx === lastSongIndex);
     }
+    idx = idx % songs.length;
     lastSongIndex = idx;
-    song = SONGS[idx];
+    song = songs[idx];
     songPos = 0;
 
     // A soft title pill so grown-ups know which tune the glow spells.
@@ -160,7 +196,7 @@
            rect.top - stageRect.top - 8), i * 160);
     }
     songTimer = window.setTimeout(function () {
-      startSong((lastSongIndex + 1) % SONGS.length);
+      startSong((lastSongIndex + 1) % songbook().length);
     }, 2800);
   }
 
@@ -260,6 +296,13 @@
     var lid = document.createElement('div');
     lid.className = 'piano-lid';
     stage.appendChild(lid);
+    if (window.ToddlTheme && ToddlTheme.isChristmas()) {
+      // snow along the lid, and a Santa hat hung on its corner
+      lid.classList.add('is-snowy');
+      var hat = ToddlTheme.hat();
+      hat.classList.add('piano-hat');
+      lid.appendChild(hat);
+    }
 
     keysEl = document.createElement('div');
     keysEl.className = 'piano-keys';
@@ -308,7 +351,8 @@
       sun: { x: '14%', y: '14%', size: '24vmin',
              color: 'rgba(236, 217, 160, 0.55)', halo: 'rgba(236, 217, 160, 0.22)' },
       clouds: 2,
-      cloudTint: 0.6
+      cloudTint: 0.6,
+      xmas: { hills: false }       // the keys are the ground here
     });
     buildPiano();
     startSong();

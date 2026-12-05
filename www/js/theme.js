@@ -1,0 +1,265 @@
+/* ============================================================
+   Themes — a seasonal coat of paint over every game.
+
+   Right now there is one: Christmas. It is free and complete —
+   snowy scenes, Christmas lights, carols for the music and the
+   piano, the North Pole hiding in the Bubbles game, and Santa
+   hats on the bubbles and characters.
+
+   The one paid extra (ToddlStore) is a thank-you pack that adds
+   green Santa hats alongside the red ones. Nothing else differs.
+
+   This file owns the theme's state and the little shared pieces
+   of decoration every game borrows: the hat, the string of
+   lights, the snow, the Christmas tree.
+   ============================================================ */
+
+(function () {
+  'use strict';
+
+  var KEY = 'toddl-theme';
+  // christmas: null = follow the calendar (on through December)
+  //            until a grown-up makes a choice of their own
+  var state = { christmas: null, greenOwned: false, greenOn: true };
+  var listeners = [];
+
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY));
+    if (saved) {
+      if (typeof saved.christmas === 'boolean') state.christmas = saved.christmas;
+      if (typeof saved.greenOwned === 'boolean') state.greenOwned = saved.greenOwned;
+      if (typeof saved.greenOn === 'boolean') state.greenOn = saved.greenOn;
+    }
+  } catch (e) { /* defaults are fine */ }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode */ }
+  }
+
+  function seasonal() { return new Date().getMonth() === 11; }   // December
+
+  function isChristmas() {
+    return state.christmas === null ? seasonal() : state.christmas;
+  }
+
+  function greenActive() {
+    return isChristmas() && state.greenOwned && state.greenOn;
+  }
+
+  function apply() {
+    var root = document.documentElement;
+    if (isChristmas()) root.setAttribute('data-theme', 'christmas');
+    else root.removeAttribute('data-theme');
+    if (window.ToddlAudio && ToddlAudio.setCarols) ToddlAudio.setCarols(isChristmas());
+    dressHome();
+    for (var i = 0; i < listeners.length; i++) {
+      try { listeners[i](); } catch (e) { /* a listener must not break the rest */ }
+    }
+  }
+
+  /* ---------- the Santa hat ----------
+     Flat, soft, a little floppy — drawn to sit with the pastel
+     kawaii characters. Red is the classic; green comes with the
+     thank-you pack and simply takes turns with red. */
+
+  var HAT = {
+    red:   { fill: '#d4635a', deep: '#b04a43' },
+    green: { fill: '#7fa878', deep: '#5d8759' }
+  };
+  var hatTurn = 0;
+
+  function hatMarkup(color) {
+    var c = HAT[color] || HAT.red;
+    return '' +
+      '<path d="M14 80 C15 46 36 13 62 10 C85 8 101 26 105 50 C97 41 88 37 80 39 C85 52 87 66 86 80 Z" fill="' + c.fill + '"/>' +
+      '<path d="M80 39 C73 32 64 28 55 29" fill="none" stroke="' + c.deep + '" stroke-width="3.5" stroke-linecap="round" opacity="0.45"/>' +
+      '<path d="M25 68 C28 46 40 28 57 19 C45 32 38 50 36 70 Z" fill="#ffffff" opacity="0.18"/>' +
+      '<path d="M70 80 C72 66 70 52 64 40 C74 50 80 64 80 80 Z" fill="' + c.deep + '" opacity="0.28"/>' +
+      '<rect x="5" y="68" width="90" height="25" rx="12.5" fill="#fdf8ee"/>' +
+      '<path d="M9 84 Q50 97 91 84 Q89 93 79 93 H21 Q11 93 9 84 Z" fill="#e6dac6" opacity="0.75"/>' +
+      '<circle cx="104" cy="56" r="12.5" fill="#fdf8ee"/>' +
+      '<path d="M94 62 Q104 72 114 62 Q111 68.5 104 68.5 Q97 68.5 94 62 Z" fill="#e6dac6" opacity="0.75"/>';
+  }
+
+  // Which hat next? Red, unless the green pack is on — then they alternate.
+  function nextHatColor() {
+    if (!greenActive()) return 'red';
+    return (hatTurn++ % 2 === 0) ? 'red' : 'green';
+  }
+
+  // A hat as an HTML element; the caller places it with CSS.
+  function hat(color) {
+    var el = document.createElement('div');
+    el.className = 'santa-hat';
+    color = color || nextHatColor();
+    el.setAttribute('data-color', color);
+    el.innerHTML = '<svg viewBox="0 0 120 100" aria-hidden="true">' + hatMarkup(color) + '</svg>';
+    return el;
+  }
+
+  /* ---------- a string of Christmas lights ----------
+     A drooping wire of small bulbs, each breathing to its own
+     slow beat. Built to a pixel width so the bulbs stay round. */
+
+  var BULBS = ['#e07a70', '#f0c96a', '#8fbf86', '#8ab4dc'];
+
+  function garland(width, opts) {
+    opts = opts || {};
+    var swag = opts.swag || 150;
+    var n = Math.max(2, Math.round(width / swag));
+    var step = width / n;
+    var drop = opts.drop || 20;
+    var top = 6;
+    var h = top + drop + 26;
+    var wire = 'M0 ' + top;
+    var bulbs = '';
+    var k = 0;
+    for (var i = 0; i < n; i++) {
+      var x0 = i * step, x1 = x0 + step, cx = x0 + step / 2;
+      wire += ' Q' + cx.toFixed(1) + ' ' + (top + drop * 2) + ' ' + x1.toFixed(1) + ' ' + top;
+      var per = 4;
+      for (var j = 0; j < per; j++) {
+        var t = (j + 0.5) / per;
+        var bx = x0 + step * t;
+        // quadratic bezier y at t (control point twice the drop)
+        var by = (1 - t) * (1 - t) * top + 2 * (1 - t) * t * (top + drop * 2) + t * t * top;
+        var col = BULBS[k % BULBS.length];
+        var delay = (-(k * 0.83) % 3.7).toFixed(2);
+        bulbs +=
+          '<g class="xmas-bulb" style="animation-delay:' + delay + 's">' +
+            '<circle cx="' + bx.toFixed(1) + '" cy="' + (by + 10).toFixed(1) + '" r="13" fill="' + col + '" opacity="0.28"/>' +
+            '<rect x="' + (bx - 2.5).toFixed(1) + '" y="' + (by - 1).toFixed(1) + '" width="5" height="5" rx="1.5" fill="#8a8177"/>' +
+            '<ellipse cx="' + bx.toFixed(1) + '" cy="' + (by + 10).toFixed(1) + '" rx="5.5" ry="7.5" fill="' + col + '"/>' +
+            '<ellipse cx="' + (bx - 1.8).toFixed(1) + '" cy="' + (by + 7.5).toFixed(1) + '" rx="1.6" ry="2.6" fill="#ffffff" opacity="0.65"/>' +
+          '</g>';
+        k++;
+      }
+    }
+    var el = document.createElement('div');
+    el.className = 'xmas-garland';
+    el.innerHTML =
+      '<svg width="' + Math.round(width) + '" height="' + h + '" viewBox="0 0 ' + Math.round(width) + ' ' + h + '" aria-hidden="true">' +
+        '<path d="' + wire + '" fill="none" stroke="#8a8177" stroke-width="2" stroke-linecap="round" opacity="0.8"/>' +
+        bulbs +
+      '</svg>';
+    return el;
+  }
+
+  /* ---------- falling snow ---------- */
+
+  function snow(count) {
+    var fl = document.createElement('div');
+    fl.className = 'g-flakes xmas-snow';
+    for (var i = 0; i < (count || 12); i++) {
+      var f = document.createElement('span');
+      f.className = 'g-flake g-flake-snow';
+      f.style.left = (Math.random() * 100) + '%';
+      var dur = 10 + Math.random() * 9;
+      f.style.animationDuration = dur + 's, ' + (2.5 + Math.random() * 2) + 's';
+      f.style.animationDelay = (-Math.random() * dur) + 's, ' + (-Math.random() * 3) + 's';
+      f.style.setProperty('--size', (5 + Math.random() * 7) + 'px');
+      fl.appendChild(f);
+    }
+    return fl;
+  }
+
+  /* ---------- a little Christmas tree ---------- */
+
+  function treeMarkup(lit) {
+    var dots = '';
+    if (lit !== false) {
+      var spots = [[38, 52, 0], [58, 46, 1], [30, 78, 2], [50, 72, 3], [70, 80, 0],
+                   [24, 104, 1], [44, 98, 2], [62, 104, 3], [80, 106, 1]];
+      for (var i = 0; i < spots.length; i++) {
+        dots += '<circle class="xmas-bulb" style="animation-delay:' + (-(i * 0.7) % 3.7).toFixed(2) + 's" cx="' +
+          spots[i][0] + '" cy="' + spots[i][1] + '" r="3.4" fill="' + BULBS[spots[i][2]] + '"/>';
+      }
+    }
+    return '' +
+      '<rect x="44" y="108" width="12" height="18" rx="3" fill="#b89a7c"/>' +
+      '<path d="M50 62 L92 112 Q50 122 8 112 Z" fill="#7d9f79"/>' +
+      '<path d="M50 36 L82 84 Q50 94 18 84 Z" fill="#8bae85"/>' +
+      '<path d="M50 12 L72 54 Q50 62 28 54 Z" fill="#99ba90"/>' +
+      // snow resting on each tier
+      '<path d="M50 12 L60 31 Q55 27 50 31 Q45 27 40 31 Z" fill="#ffffff"/>' +
+      '<path d="M36 48 Q43 44 50 49 Q57 44 64 48 L67 55 Q58 51 50 56 Q42 51 33 55 Z" fill="#ffffff" opacity="0.9"/>' +
+      '<path d="M26 76 Q38 71 50 77 Q62 71 74 76 L77 83 Q62 78 50 84 Q38 78 23 83 Z" fill="#ffffff" opacity="0.9"/>' +
+      dots +
+      '<path d="M50 0 L53.4 8.2 L62 9 L55.4 14.6 L57.6 23 L50 18.4 L42.4 23 L44.6 14.6 L38 9 L46.6 8.2 Z" fill="#f0c96a"/>';
+  }
+
+  function tree(sizePx, lit) {
+    var el = document.createElement('div');
+    el.className = 'xmas-tree';
+    el.style.width = sizePx + 'px';
+    el.innerHTML = '<svg viewBox="0 0 100 128" aria-hidden="true">' + treeMarkup(lit) + '</svg>';
+    return el;
+  }
+
+  /* ---------- the home screen's own dressing ---------- */
+
+  var homeDress = null;
+
+  function dressHome() {
+    var home = document.getElementById('screen-home');
+    if (!home) return;
+    if (homeDress) {
+      if (homeDress.parentNode) homeDress.parentNode.removeChild(homeDress);
+      homeDress = null;
+    }
+    var title = home.querySelector('.home-title');
+    var oldHat = title && title.querySelector('.santa-hat');
+    if (oldHat) oldHat.parentNode.removeChild(oldHat);
+    if (!isChristmas()) return;
+
+    homeDress = document.createElement('div');
+    homeDress.className = 'home-xmas';
+    var w = window.innerWidth || 800;
+    homeDress.appendChild(garland(w, { swag: 140 }));
+    homeDress.appendChild(snow(14));
+    home.insertBefore(homeDress, home.firstChild);
+    if (title) title.appendChild(hat('red'));
+  }
+
+  window.addEventListener('resize', function () {
+    if (isChristmas()) dressHome();
+  });
+
+  /* ---------- testing aid ----------
+     ?hats=green on the web address previews the green-hat pack on
+     this device without a store; ?hats=red puts it back. */
+  try {
+    var m = /[?&]hats=(green|red)/.exec(window.location.search);
+    if (m) {
+      state.greenOwned = m[1] === 'green';
+      state.greenOn = true;
+      save();
+    }
+  } catch (e) { /* ok */ }
+
+  window.ToddlTheme = {
+    isChristmas: isChristmas,
+    greenActive: greenActive,
+    get: function () {
+      return { christmas: isChristmas(), greenOwned: state.greenOwned, greenOn: state.greenOn };
+    },
+    setChristmas: function (on) { state.christmas = !!on; save(); apply(); },
+    setGreenOwned: function (on) { state.greenOwned = !!on; if (on) state.greenOn = true; save(); apply(); },
+    setGreenOn: function (on) { state.greenOn = !!on; save(); apply(); },
+    onChange: function (fn) { listeners.push(fn); },
+    hat: hat,
+    hatMarkup: hatMarkup,
+    nextHatColor: nextHatColor,
+    garland: garland,
+    snow: snow,
+    tree: tree,
+    treeMarkup: treeMarkup,
+    BULBS: BULBS
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', apply);
+  } else {
+    apply();
+  }
+})();

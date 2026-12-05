@@ -76,9 +76,10 @@
   var melodyIndex = 4;
   var notesSinceHarmony = 0;
 
-  function bellNote(freq, vol, delay) {
+  function bellNote(freq, vol, delay, ring) {
     if (!ctx) return;
     var t0 = ctx.currentTime + (delay || 0);
+    ring = ring || 2.6;
     var partials = [
       { ratio: 1,    amp: 1.0 },
       { ratio: 2,    amp: 0.28 },
@@ -92,11 +93,11 @@
       var peak = vol * partials[i].amp;
       gain.gain.setValueAtTime(0.0001, t0);
       gain.gain.exponentialRampToValueAtTime(Math.max(peak, 0.0002), t0 + 0.008);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.6);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + ring);
       osc.connect(gain);
       gain.connect(master);
       osc.start(t0);
-      osc.stop(t0 + 2.7);
+      osc.stop(t0 + ring + 0.1);
     }
   }
 
@@ -128,7 +129,9 @@
   function startMusic() {
     if (!settings.music) return;
     if (!ensureContext()) return;
-    if (nightMode) {
+    if (carolsOn) {
+      if (!carolTimer) carolPump();
+    } else if (nightMode) {
       if (!nightTimer) scheduleNightPad();
     } else {
       if (!musicTimer) scheduleNextNote();
@@ -138,6 +141,175 @@
   function stopMusic() {
     if (musicTimer) { window.clearTimeout(musicTimer); musicTimer = null; }
     if (nightTimer) { window.clearTimeout(nightTimer); nightTimer = null; }
+    if (carolTimer) { window.clearTimeout(carolTimer); carolTimer = null; }
+  }
+
+  /* ---------- Christmas carols ----------
+     With the Christmas theme on, the music box stops wandering and
+     plays carols instead — the old ones everybody knows, all long in
+     the public domain — one soft bell note at a time, with a long
+     quiet breath between songs. Still lullaby volume, still no beat:
+     just a tune you can hum along to.
+
+     Notes are "pitch:beats"; R is a rest. */
+
+  var carolsOn = false;
+  var carolTimer = null;
+  var carol = null;            // the tune in progress
+  var carolBag = [];
+  var carolRestUntil = 0;
+
+  var CAROLS = [
+    { name: 'Jingle Bells', bpm: 112, notes:
+      'E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 ' +
+      'F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 E4:1 D4:1 D4:1 E4:1 D4:2 G4:2 ' +
+      'E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 ' +
+      'F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 G4:1 G4:1 F4:1 D4:1 C4:4' },
+    { name: 'Deck the Halls', bpm: 104, notes:
+      'G4:1.5 F4:.5 E4:1 D4:1 C4:1 D4:1 E4:1 C4:1 D4:.5 E4:.5 F4:.5 D4:.5 E4:1.5 D4:.5 C4:1 B3:1 C4:2 ' +
+      'G4:1.5 F4:.5 E4:1 D4:1 C4:1 D4:1 E4:1 C4:1 D4:.5 E4:.5 F4:.5 D4:.5 E4:1.5 D4:.5 C4:1 B3:1 C4:2 ' +
+      'D4:1.5 E4:.5 F4:1 D4:1 E4:1.5 F4:.5 G4:1 D4:1 E4:.5 F#4:.5 G4:1 A4:.5 B4:.5 C5:1 B4:1 A4:1 G4:2 ' +
+      'G4:1.5 F4:.5 E4:1 D4:1 C4:1 D4:1 E4:1 C4:1 A4:.5 A4:.5 A4:.5 A4:.5 G4:1.5 F4:.5 E4:1 D4:1 C4:2' },
+    { name: 'We Wish You a Merry Christmas', bpm: 116, notes:
+      'D4:1 G4:1 G4:.5 A4:.5 G4:.5 F#4:.5 E4:1 E4:1 E4:1 A4:1 A4:.5 B4:.5 A4:.5 G4:.5 F#4:1 D4:1 D4:1 ' +
+      'B4:1 B4:.5 C5:.5 B4:.5 A4:.5 G4:1 E4:1 D4:.5 D4:.5 E4:1 A4:1 F#4:1 G4:2 ' +
+      'D4:1 G4:1 G4:1 G4:1 F#4:2 F#4:1 G4:1 F#4:1 E4:1 D4:2 A4:1 B4:1 A4:1 G4:1 D5:1 D4:1 D4:.5 D4:.5 ' +
+      'E4:1 A4:1 F#4:1 G4:3' },
+    { name: 'O Christmas Tree', bpm: 92, notes:
+      'C4:1 F4:.75 F4:.25 F4:1.5 G4:.5 A4:.75 A4:.25 A4:1.5 A4:.5 G4:.5 A4:.5 Bb4:1 E4:1 G4:1 F4:1 ' +
+      'C4:1 F4:.75 F4:.25 F4:1.5 G4:.5 A4:.75 A4:.25 A4:1.5 A4:.5 G4:.5 A4:.5 Bb4:1 E4:1 G4:1 F4:1 R:.5 ' +
+      'C5:.5 C5:.5 A4:.5 D5:1.5 C5:.5 C5:.5 Bb4:.5 Bb4:1.5 Bb4:.5 Bb4:.5 G4:.5 C5:1.5 Bb4:.5 Bb4:.5 A4:.5 A4:1 ' +
+      'C4:1 F4:.75 F4:.25 F4:1.5 G4:.5 A4:.75 A4:.25 A4:1.5 A4:.5 G4:.5 A4:.5 Bb4:1 E4:1 G4:1 F4:2' },
+    { name: 'Joy to the World', bpm: 126, notes:
+      'C5:2 B4:1.5 A4:.5 G4:3 F4:1 E4:2 D4:2 C4:3 G4:1 A4:3 A4:1 B4:3 B4:1 C5:3 C5:1 ' +
+      'C5:1 B4:1 A4:1 G4:1 G4:1.5 F4:.5 E4:1 C5:1 C5:1 B4:1 A4:1 G4:1 G4:1.5 F4:.5 E4:1 E4:1 ' +
+      'E4:1 E4:1 E4:1 E4:.5 F4:.5 G4:3 F4:.5 E4:.5 D4:1 D4:1 D4:1 D4:.5 E4:.5 F4:3 E4:.5 D4:.5 ' +
+      'C4:1 C5:2 A4:1 G4:1.5 F4:.5 E4:1 F4:1 E4:2 D4:2 C4:4' },
+    { name: 'Away in a Manger', bpm: 92, notes:
+      'C5:1 C5:1.5 Bb4:.5 A4:1 A4:1.5 G4:.5 F4:1 F4:1 E4:1 D4:1 C4:2 ' +
+      'C4:1 C4:1.5 D4:.5 C4:1 C4:1 G4:1 E4:1 D4:1 C4:1 F4:1 A4:2 ' +
+      'C5:1 C5:1.5 Bb4:.5 A4:1 A4:1.5 G4:.5 F4:1 F4:1 E4:1 D4:1 C4:2 ' +
+      'C4:1 Bb4:1.5 A4:.5 G4:1 A4:1 G4:1 F4:1 G4:1 D4:1 E4:1 F4:3' },
+    { name: 'Jolly Old Saint Nicholas', bpm: 112, notes:
+      'A4:1 A4:1 A4:1 A4:1 G4:1 G4:1 G4:2 F4:1 F4:1 F4:1 F4:1 A4:4 ' +
+      'D4:1 D4:1 D4:1 D4:1 C4:1 C4:1 F4:2 G4:1 F4:1 G4:1 A4:1 G4:4 ' +
+      'A4:1 A4:1 A4:1 A4:1 G4:1 G4:1 G4:2 F4:1 F4:1 F4:1 F4:1 A4:4 ' +
+      'D4:1 D4:1 D4:1 D4:1 C4:1 C4:1 F4:2 G4:1 F4:1 G4:1 A4:1 F4:4' },
+    { name: 'The First Noel', bpm: 100, notes:
+      'E4:.5 D4:.5 C4:1.5 D4:.5 E4:.5 F4:.5 G4:2 A4:.5 B4:.5 C5:1 B4:1 A4:1 G4:2 ' +
+      'A4:.5 B4:.5 C5:1 B4:1 A4:1 G4:1 A4:1 B4:1 C5:1 G4:1 F4:1 E4:2 ' +
+      'E4:.5 D4:.5 C4:1.5 D4:.5 E4:.5 F4:.5 G4:2 C5:.5 B4:.5 A4:2 A4:1 G4:3 ' +
+      'C5:1 B4:1 A4:1 G4:1 A4:1 B4:1 C5:1 G4:1 F4:1 E4:3' }
+  ];
+
+  // The North Pole's own tune: Silent Night, slower and deeper, over
+  // soft swelling chords. Chords are [beat, name, beats].
+  var SILENT_NIGHT = { name: 'Silent Night', bpm: 66, vol: 0.10, ring: 3.4, notes:
+    'G4:1.5 A4:.5 G4:1 E4:3 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 B4:3 C5:2 C5:1 G4:3 ' +
+    'A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 ' +
+    'A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 ' +
+    'D5:2 D5:1 F5:1.5 D5:.5 B4:1 C5:3 E5:3 C5:1 G4:1 E4:1 G4:1.5 F4:.5 D4:1 C4:6',
+    chords: [[0, 'C', 6], [6, 'C', 6], [12, 'G', 6], [18, 'C', 6], [24, 'F', 6], [30, 'C', 6],
+             [36, 'F', 6], [42, 'C', 6], [48, 'G', 6], [54, 'C', 6], [60, 'C', 3], [63, 'G', 3],
+             [66, 'C', 6]] };
+
+  var CHORD_VOICES = {
+    C: [130.81, 196.00, 261.63],
+    F: [87.31, 174.61, 220.00],
+    G: [98.00, 146.83, 196.00]
+  };
+
+  var NOTE_SEMIS = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+
+  function noteFreq(name) {
+    var m = /^([A-G])([#b]?)(\d)$/.exec(name);
+    if (!m) return 0;
+    var midi = NOTE_SEMIS[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) +
+               (parseInt(m[3], 10) + 1) * 12;
+    return 440 * Math.pow(2, (midi - 69) / 12);
+  }
+
+  function carolSeq(c) {
+    if (!c.seq) {
+      c.seq = c.notes.trim().split(/\s+/).map(function (tok) {
+        var p = tok.split(':');
+        return { f: p[0] === 'R' ? 0 : noteFreq(p[0]), b: parseFloat(p[1]) };
+      });
+    }
+    return c.seq;
+  }
+
+  function pickCarol() {
+    if (nightMode) return SILENT_NIGHT;
+    if (!carolBag.length) {
+      carolBag = CAROLS.slice();
+      for (var i = carolBag.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = carolBag[i]; carolBag[i] = carolBag[j]; carolBag[j] = t;
+      }
+    }
+    return carolBag.pop();
+  }
+
+  // Notes are scheduled on the audio clock about a second ahead, so
+  // the rhythm stays true even when the page is busy.
+  function carolPump() {
+    carolTimer = null;
+    if (!settings.music || !carolsOn || !ctx) return;
+    var now = ctx.currentTime;
+
+    if (!carol) {
+      var c = pickCarol();
+      carol = {
+        song: c, seq: carolSeq(c), pos: 0, beat: 60 / c.bpm,
+        vol: c.vol || 0.085, ring: c.ring || 2.0,
+        startAt: Math.max(now + 0.4, carolRestUntil), chordPos: 0
+      };
+      carol.nextAt = carol.startAt;
+    }
+    // back from a pause (toggle, minimized app): pick the tune up from here
+    if (carol.nextAt < now) {
+      carol.startAt += (now + 0.2) - carol.nextAt;
+      carol.nextAt = now + 0.2;
+    }
+
+    while (carol && carol.nextAt < now + 1.1) {
+      var chords = carol.song.chords;
+      while (chords && carol.chordPos < chords.length &&
+             carol.startAt + chords[carol.chordPos][0] * carol.beat <= carol.nextAt + 0.001) {
+        var ch = chords[carol.chordPos++];
+        var voices = CHORD_VOICES[ch[1]];
+        var at = Math.max(0, carol.startAt + ch[0] * carol.beat - now);
+        var len = ch[2] * carol.beat;
+        for (var v = 0; v < voices.length; v++) {
+          padVoice(voices[v], at + v * 0.12, v === 0 ? 0.045 : 0.03, len * 0.3, len * 0.4, len * 0.7);
+        }
+      }
+      var n = carol.seq[carol.pos++];
+      var delay = Math.max(0, carol.nextAt - now);
+      if (n.f) {
+        bellNote(n.f, carol.vol, delay, carol.ring);
+        // long notes get a soft octave underneath, for warmth
+        if (n.b >= 2) bellNote(n.f / 2, carol.vol * 0.4, delay, carol.ring);
+      }
+      carol.nextAt += n.b * carol.beat;
+      if (carol.pos >= carol.seq.length) {
+        carolRestUntil = carol.nextAt + 5 + Math.random() * 4;
+        carol = null;
+      }
+    }
+    carolTimer = window.setTimeout(carolPump, 400);
+  }
+
+  // The Christmas theme switches the whole score over to carols.
+  function setCarols(on) {
+    on = !!on;
+    if (carolsOn === on) return;
+    carolsOn = on;
+    stopMusic();
+    carol = null;
+    carolRestUntil = 0;
+    if (unlocked && settings.music && !document.hidden) startMusic();
   }
 
   /* ---------- Night score ----------
@@ -203,6 +375,8 @@
     nightMode = on;
     stopMusic();
     nightStep = 0;
+    carol = null;            // carols: Silent Night for the night, and back
+    carolRestUntil = 0;
     if (settings.music) startMusic();
   }
 
@@ -306,6 +480,30 @@
     tone(659.25, { dur: 1.2, vol: 0.28, delay: 0.56 });
     tone(523.25, { dur: 1.6, vol: 0.26, delay: 0.84 });
     tone(392.0,  { dur: 2.0, vol: 0.22, delay: 1.15 });
+  }
+
+  // Sleigh bells for arriving at the North Pole: a few bright little
+  // jingles, each a cluster of high shimmering partials.
+  function sleighBells() {
+    if (!settings.sound || !ensureContext()) return;
+    var partials = [2637, 3136, 3951, 4699];
+    for (var shake = 0; shake < 5; shake++) {
+      var t0 = ctx.currentTime + shake * 0.19;
+      for (var i = 0; i < partials.length; i++) {
+        var o = ctx.createOscillator();
+        o.type = 'sine';
+        o.frequency.value = partials[i] * (1 + (Math.random() - 0.5) * 0.02);
+        var g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(0.05 / (i + 1), t0 + 0.006);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.16 + Math.random() * 0.08);
+        o.connect(g); g.connect(master);
+        o.start(t0);
+        o.stop(t0 + 0.3);
+      }
+    }
+    tone(1046.5, { dur: 1.2, vol: 0.2, delay: 0.95 });
+    tone(1318.5, { dur: 1.4, vol: 0.18, delay: 1.15 });
   }
 
   /* ---------- Piano ---------- */
@@ -463,6 +661,16 @@
     'pea', 'lettuce', 'carrot', 'tomato', 'blueberry', 'pumpkin',
     'broccoli', 'cabbage', 'orange'
   ];
+  var EAGER_CLIPS = WORD_CLIPS.length;   // warmed at first touch; the rest on demand
+  WORD_CLIPS = WORD_CLIPS.concat([
+    // the Christmas theme's vocabulary
+    'christmas-tree', 'santa', 'snowman', 'present', 'reindeer', 'bell',
+    'snowflake', 'cookie', 'sled', 'mittens', 'candle', 'stocking',
+    'penguin', 'elf', 'ornament', 'north-pole',
+    // the alphabet, by letter name
+    'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm',
+    'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'
+  ]);
 
   var clipCache = {};
   var currentClip = null;
@@ -485,7 +693,12 @@
 
   // Warm the cache so first taps don't wait on disk/network.
   function preloadClips() {
-    for (var i = 0; i < WORD_CLIPS.length; i++) clipFor(WORD_CLIPS[i]);
+    for (var i = 0; i < EAGER_CLIPS; i++) clipFor(WORD_CLIPS[i]);
+  }
+
+  // A game warms the words it is about to need.
+  function warm(words) {
+    for (var i = 0; i < words.length; i++) clipFor(words[i]);
   }
 
   function say(word, opts) {
@@ -637,7 +850,9 @@
     drift: drift,
     chime: chime,
     nightChime: nightChime,
+    sleighBells: sleighBells,
     setNightMode: setNightMode,
+    setCarols: setCarols,
     pianoNote: pianoNote,
     countNote: countNote,
     flowerNote: flowerNote,
@@ -645,6 +860,7 @@
     pourStart: pourStart,
     pourStop: pourStop,
     say: say,
+    warm: warm,
     getSetting: function (key) { return settings[key]; },
     setSetting: function (key, value) {
       settings[key] = value;
