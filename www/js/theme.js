@@ -51,6 +51,7 @@
     if (isChristmas()) root.setAttribute('data-theme', 'christmas');
     else root.removeAttribute('data-theme');
     if (window.ToddlAudio && ToddlAudio.setCarols) ToddlAudio.setCarols(isChristmas());
+    if (isChristmas()) ensureGlows();
     dressHome();
     for (var i = 0; i < listeners.length; i++) {
       try { listeners[i](); } catch (e) { /* a listener must not break the rest */ }
@@ -97,11 +98,48 @@
     return el;
   }
 
+  /* ---------- a single Christmas light ----------
+     Every bulb in the theme (the garland, the trees, the North Pole
+     eaves) is drawn here so they all glow the same way: a soft
+     halo of its own colour behind the glass, and a warm white-hot
+     core in front that only shows when the lights twinkle.
+       k     which colour in BULBS
+       r     radius of the glass (the halo scales from it)
+       glass optional markup for a shaped bulb (default: a dot) */
+
+  var BULBS = ['#e07a70', '#f0c96a', '#8fbf86', '#8ab4dc'];
+
+  // One radial glow per colour, shared by every SVG on the page.
+  // objectBoundingBox units, so it fits a halo of any size.
+  function ensureGlows() {
+    if (document.getElementById('xmas-glow-0') || !document.body) return;
+    var stops = '';
+    var defs = '';
+    for (var i = 0; i < BULBS.length; i++) {
+      stops =
+        '<stop offset="0" stop-color="' + BULBS[i] + '" stop-opacity="0.95"/>' +
+        '<stop offset="0.35" stop-color="' + BULBS[i] + '" stop-opacity="0.55"/>' +
+        '<stop offset="1" stop-color="' + BULBS[i] + '" stop-opacity="0"/>';
+      defs += '<radialGradient id="xmas-glow-' + i + '">' + stops + '</radialGradient>';
+    }
+    var holder = document.createElement('div');
+    holder.innerHTML = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' + defs + '</defs></svg>';
+    document.body.appendChild(holder.firstChild);
+  }
+
+  function bulb(cx, cy, r, k, delay, glass) {
+    k = k % BULBS.length;
+    var x = cx.toFixed(1), y = cy.toFixed(1);
+    return '<g class="xmas-bulb" style="--d:' + delay + 's">' +
+      '<circle class="xmas-halo" cx="' + x + '" cy="' + y + '" r="' + (r * 3).toFixed(2) + '" fill="url(#xmas-glow-' + k + ')"/>' +
+      (glass || '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + BULBS[k] + '"/>') +
+      '<circle class="xmas-core" cx="' + x + '" cy="' + y + '" r="' + (r * 0.55).toFixed(2) + '" fill="#fffbea"/>' +
+    '</g>';
+  }
+
   /* ---------- a string of Christmas lights ----------
      A drooping wire of small bulbs, each breathing to its own
      slow beat. Built to a pixel width so the bulbs stay round. */
-
-  var BULBS = ['#e07a70', '#f0c96a', '#8fbf86', '#8ab4dc'];
 
   function garland(width, opts) {
     opts = opts || {};
@@ -124,14 +162,10 @@
         // quadratic bezier y at t (control point twice the drop)
         var by = (1 - t) * (1 - t) * top + 2 * (1 - t) * t * (top + drop * 2) + t * t * top;
         var col = BULBS[k % BULBS.length];
-        var delay = (-(k * 0.83) % 3.7).toFixed(2);
-        bulbs +=
-          '<g class="xmas-bulb" style="animation-delay:' + delay + 's">' +
-            '<circle cx="' + bx.toFixed(1) + '" cy="' + (by + 10).toFixed(1) + '" r="13" fill="' + col + '" opacity="0.28"/>' +
-            '<rect x="' + (bx - 2.5).toFixed(1) + '" y="' + (by - 1).toFixed(1) + '" width="5" height="5" rx="1.5" fill="#8a8177"/>' +
-            '<ellipse cx="' + bx.toFixed(1) + '" cy="' + (by + 10).toFixed(1) + '" rx="5.5" ry="7.5" fill="' + col + '"/>' +
-            '<ellipse cx="' + (bx - 1.8).toFixed(1) + '" cy="' + (by + 7.5).toFixed(1) + '" rx="1.6" ry="2.6" fill="#ffffff" opacity="0.65"/>' +
-          '</g>';
+        bulbs += bulb(bx, by + 10, 5.5, k, (-(k * 0.83) % 3.7).toFixed(2),
+          '<rect x="' + (bx - 2.5).toFixed(1) + '" y="' + (by - 1).toFixed(1) + '" width="5" height="5" rx="1.5" fill="#8a8177"/>' +
+          '<ellipse cx="' + bx.toFixed(1) + '" cy="' + (by + 10).toFixed(1) + '" rx="5.5" ry="7.5" fill="' + col + '"/>' +
+          '<ellipse cx="' + (bx - 1.8).toFixed(1) + '" cy="' + (by + 7.5).toFixed(1) + '" rx="1.6" ry="2.6" fill="#ffffff" opacity="0.65"/>');
         k++;
       }
     }
@@ -194,8 +228,7 @@
       var spots = [[38, 52, 0], [58, 46, 1], [30, 78, 2], [50, 72, 3], [70, 80, 0],
                    [24, 104, 1], [44, 98, 2], [62, 104, 3], [80, 106, 1]];
       for (var i = 0; i < spots.length; i++) {
-        dots += '<circle class="xmas-bulb" style="animation-delay:' + (-(i * 0.7) % 3.7).toFixed(2) + 's" cx="' +
-          spots[i][0] + '" cy="' + spots[i][1] + '" r="3.4" fill="' + BULBS[spots[i][2]] + '"/>';
+        dots += bulb(spots[i][0], spots[i][1], 3.4, spots[i][2], (-(i * 0.7) % 3.7).toFixed(2));
       }
     }
     return '' +
@@ -274,6 +307,7 @@
     hatMarkup: hatMarkup,
     nextHatColor: nextHatColor,
     garland: garland,
+    bulb: bulb,
     twinkle: twinkle,
     snow: snow,
     tree: tree,

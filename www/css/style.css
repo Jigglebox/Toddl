@@ -1924,26 +1924,54 @@ button {
   filter: drop-shadow(0 2px 3px rgba(91, 84, 76, 0.15));
 }
 
-.xmas-garland svg { display: block; }
+.xmas-garland svg { display: block; overflow: visible; }
 
-.xmas-bulb { animation: bulb-breathe 3.7s ease-in-out infinite; }
+/* Every bulb breathes slowly. Its halo and hot core reuse its
+   delay (--d) when twinkling so neighbours pulse out of step. */
+.xmas-bulb { animation: bulb-breathe 3.7s ease-in-out infinite; animation-delay: var(--d, 0s); }
+
+.xmas-halo {
+  opacity: 0.45;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.xmas-core { opacity: 0; }
 
 @keyframes bulb-breathe {
-  0%, 100% { opacity: 0.55; }
+  0%, 100% { opacity: 0.6; }
   50%      { opacity: 1; }
 }
 
-/* A game was completed: every bulb sparkles quickly for a moment.
-   Each bulb keeps its own animation-delay, so they flash out of step. */
-.xmas-twinkle .xmas-bulb { animation: bulb-twinkle 0.45s ease-in-out infinite alternate; }
+/* A game was completed: the lights flare up. Each bulb goes fully
+   lit, its glass turns white-hot at the centre and a halo of its
+   own colour blooms out around it, pulsing out of step with its
+   neighbours. Nothing dims below its resting brightness. */
+.xmas-twinkle .xmas-bulb { animation: none; opacity: 1; }
 
-.xmas-twinkle .xmas-garland {
-  filter: drop-shadow(0 2px 3px rgba(91, 84, 76, 0.15)) drop-shadow(0 0 6px rgba(255, 226, 150, 0.7));
+.xmas-twinkle .xmas-halo {
+  animation: bulb-bloom 0.5s ease-in-out infinite alternate;
+  animation-delay: var(--d, 0s);
 }
 
-@keyframes bulb-twinkle {
-  0%   { opacity: 0.25; }
-  100% { opacity: 1; }
+.xmas-twinkle .xmas-core {
+  animation: bulb-hot 0.5s ease-in-out infinite alternate;
+  animation-delay: var(--d, 0s);
+}
+
+.xmas-twinkle .xmas-garland {
+  filter: drop-shadow(0 2px 3px rgba(91, 84, 76, 0.15)) drop-shadow(0 0 8px rgba(255, 236, 170, 0.85));
+}
+
+@keyframes bulb-bloom {
+  0%   { opacity: 0.7; transform: scale(1.1); }
+  100% { opacity: 1;   transform: scale(1.9); }
+}
+
+@keyframes bulb-hot {
+  0%   { opacity: 0.35; }
+  100% { opacity: 0.95; }
+}
 }
 
 .xmas-tree {
