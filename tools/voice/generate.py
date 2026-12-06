@@ -16,7 +16,7 @@ import subprocess
 import tempfile
 
 LETTERS = {
-    'a': 'Ay!', 'b': 'Bee!', 'c': 'See!', 'd': 'Dee!', 'e': 'Eee!', 'f': 'Eff!',
+    'a': 'A!', 'b': 'Bee!', 'c': 'See!', 'd': 'Dee!', 'e': 'Eee!', 'f': 'Eff!',
     'g': 'Gee!', 'h': 'Aitch!', 'i': 'Eye!', 'j': 'Jay!', 'k': 'Kay!', 'l': 'Ell!',
     'm': 'Em!', 'n': 'En!', 'o': 'Oh!', 'p': 'Pee!', 'q': 'Cue!', 'r': 'Are!',
     's': 'Ess!', 't': 'Tee!', 'u': 'You!', 'v': 'Vee!', 'w': 'Double you!',
@@ -24,16 +24,17 @@ LETTERS = {
 }
 # What Whisper may write for a correct take, beyond the word itself.
 ALSO_OK = {
-    'a': ['ay', 'hey', 'eh', 'a'], 'b': ['bee', 'be'], 'c': ['see', 'sea'],
+    'a': ['ay', 'hey', 'eh', 'a', 'ae'], 'b': ['bee', 'be'], 'c': ['see', 'sea'],
     'd': ['dee'], 'e': ['eee', 'ee', 'e'], 'f': ['eff', 'ef'], 'g': ['gee', 'jee'],
     'h': ['aitch', 'h', 'age'], 'i': ['eye', 'i', 'aye'], 'j': ['jay'], 'k': ['kay', 'ok', 'okay'],
     'l': ['ell', 'el', 'l'], 'm': ['em', 'm'], 'n': ['en', 'n', 'and'], 'o': ['oh', 'o'],
-    'p': ['pee', 'pea'], 'q': ['cue', 'queue', 'q'], 'r': ['are', 'r', 'our'],
+    'p': ['pee', 'pea'], 'q': ['cue', 'queue', 'q'], 'r': ['are', 'r'],
     's': ['ess', 'yes', 's'], 't': ['tee', 'tea'], 'u': ['you', 'u'], 'v': ['vee'],
     'w': ['doubleyou', 'w'], 'x': ['ex', 'x'], 'y': ['why', 'y'], 'z': ['zee', 'z'],
     'one': ['1', 'won'], 'two': ['2', 'to', 'too'], 'three': ['3'], 'four': ['4', 'for'],
     'five': ['5'], 'pea': ['p', 'pee'], 'santa': ['santa'], 'present': ['present'],
     'christmas-tree': ['christmastree'], 'north-pole': ['northpole'], 'teddy-bear': ['teddybear'],
+    'stocking': ['stalking'],  # same sound in most US accents
 }
 CARRIER = 'Wow!'  # a lone word makes the model ramble, so say "Wow! Dog!" and keep only "Dog!"
 CARRIER_OK = {'wow', 'whoa', 'woah', 'wo', 'wah', 'ow'}
@@ -99,7 +100,8 @@ def finish(src, dst, target_lufs):
         trim = ('silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.02,'
                 'areverse,silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.04,areverse')
         ff('-i', src, '-af', f'highpass=f=80,{trim}', '-ac', '1', '-ar', '48000', trimmed)
-        meas = ff('-i', trimmed, '-af', 'ebur128', '-f', 'null', '-').stderr
+        # loop the clip so words under 0.4 s still get a real loudness reading
+        meas = ff('-stream_loop', '5', '-i', trimmed, '-af', 'ebur128', '-f', 'null', '-').stderr
         lufs = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', meas)[-1])
         gain = target_lufs - lufs
         dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
