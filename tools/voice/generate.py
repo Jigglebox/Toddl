@@ -54,6 +54,11 @@ def gap(x, sr, end0, start1):
     return lo + k * hop + hop
 
 
+def tone(heard):
+    end = heard.rstrip()[-1:]
+    return {'!': 1, '?': -1}.get(end, 0)
+
+
 SKIP = {'happy-birthday'}  # Nathen's own recording
 
 
@@ -113,7 +118,7 @@ def main():
     ap.add_argument('--shards', type=int, default=1)
     ap.add_argument('--takes', type=int, default=6)
     ap.add_argument('--only', nargs='*')
-    ap.add_argument('--exaggeration', type=float, default=0.7)
+    ap.add_argument('--exaggeration', type=float, default=0.8)
     ap.add_argument('--cfg', type=float, default=0.4)
     ap.add_argument('--lufs', type=float, default=-20.0)
     a = ap.parse_args()
@@ -161,8 +166,10 @@ def main():
                 report[slug] = {'text': text, 'verified': False, 'heard': [t['heard'] for t in takes]}
                 print(slug, 'NO GOOD TAKE', json.dumps(report[slug]), flush=True)
                 continue
+            # Prefer takes Whisper hears as exclaimed ("Dog!"), never as questions ("Dog?"),
+            # then the one closest to the typical length (drops drawn-out or clipped takes).
             med = statistics.median(t['dur'] for t in good)
-            best = min(good, key=lambda t: abs(t['dur'] - med))
+            best = min(good, key=lambda t: (-tone(t['heard']), abs(t['dur'] - med)))
             lufs, gain, dur = finish(best['path'], os.path.join(a.out, f'{slug}.mp3'), a.lufs)
         report[slug] = {'text': text, 'take': best['i'], 'verified': best['ok'], 'final_dur': round(dur, 3),
                         'heard': [t['heard'] for t in takes]}
