@@ -450,6 +450,38 @@
     tone(base, { type: 'sine', dur: 0.22, vol: 0.16, glideTo: base * 1.5, delay: 0.02 });
   }
 
+  // Knock-knock on a wooden door, then a little twinkle as it opens:
+  // each knock is a low thud with a short woody click on top.
+  function knock() {
+    if (!settings.sound || !ensureContext()) return;
+    [0, 0.14].forEach(function (at, k) {
+      var t0 = ctx.currentTime + at;
+      var osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(k ? 200 : 170, t0);
+      osc.frequency.exponentialRampToValueAtTime(70, t0 + 0.09);
+      var og = ctx.createGain();
+      og.gain.setValueAtTime(0.7, t0);
+      og.gain.exponentialRampToValueAtTime(0.001, t0 + 0.12);
+      osc.connect(og); og.connect(master);
+      osc.start(t0);
+      osc.stop(t0 + 0.14);
+
+      var click = ctx.createBufferSource();
+      click.buffer = noise();
+      var band = ctx.createBiquadFilter();
+      band.type = 'bandpass';
+      band.frequency.value = 1100;
+      band.Q.value = 2.5;
+      var cg = ctx.createGain();
+      cg.gain.setValueAtTime(0.5, t0);
+      cg.gain.exponentialRampToValueAtTime(0.001, t0 + 0.04);
+      click.connect(band); band.connect(cg); cg.connect(master);
+      click.start(t0, Math.random() * 0.5, 0.05);
+    });
+    tone(PENTATONIC[6], { dur: 0.3, vol: 0.18, glideTo: PENTATONIC[6] * 1.5, delay: 0.3 });
+  }
+
   // A single calm note, e.g. picking up a piece.
   function tap() {
     tone(PENTATONIC[2], { type: 'triangle', dur: 0.25, vol: 0.3 });
@@ -847,6 +879,7 @@
     unlock: unlock,
     pop: pop,
     tap: tap,
+    knock: knock,
     place: place,
     drift: drift,
     chime: chime,

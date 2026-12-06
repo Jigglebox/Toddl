@@ -834,8 +834,58 @@
       var spot = hits[i].closest('[data-door]');
       var tile = spot.closest('.np-tile');
       var live = tile && tile.querySelector('.np-live [data-door="' + spot.getAttribute('data-door') + '"]');
-      if (live) openDoor(live);
+      if (!live) return;
+      // every tap is felt, heard and seen at once, even on an open door
+      doorBump(live, x, y);
+      openDoor(live);
       return;
+    }
+  }
+
+  /* The "you did that!" part of a door tap: a knock and a buzz, the
+     door squashing down on its step and springing back, and a ring of
+     stars flying out from the fingertip. */
+  var TAP_STARS = 10;
+  var TAP_RING = 110;     // px
+  var TAP_STAR_COLORS = ['#ffd98a', '#ffffff', '#ff8a7a', '#9fe0a8'];
+
+  function doorBump(group, x, y) {
+    ToddlAudio.knock();
+    if (window.ToddlHaptics) ToddlHaptics.impact('MEDIUM');
+
+    var bump = group.querySelector('.np-door-bump');
+    if (bump && bump.animate) {
+      bump.animate([
+        { transform: 'scale(1, 1)' },
+        { transform: 'scale(1.16, 0.82)', offset: 0.2 },
+        { transform: 'scale(0.92, 1.1)', offset: 0.5 },
+        { transform: 'scale(1.03, 0.97)', offset: 0.75 },
+        { transform: 'scale(1, 1)' }
+      ], { duration: 420, easing: 'ease-out' });
+    }
+
+    var rect = stage.getBoundingClientRect();
+    var lx = x - rect.left, ly = y - rect.top;
+    var ring = document.createElement('div');
+    ring.className = 'pop-ring';
+    ring.style.width = ring.style.height = TAP_RING + 'px';
+    ring.style.left = (lx - TAP_RING / 2) + 'px';
+    ring.style.top = (ly - TAP_RING / 2) + 'px';
+    layer.appendChild(ring);
+    window.setTimeout(function () { remove(ring); }, 950);
+
+    for (var i = 0; i < TAP_STARS; i++) {
+      var a = (i + Math.random() * 0.5) / TAP_STARS * Math.PI * 2;
+      var dist = 60 + Math.random() * 40;
+      var st = document.createElement('div');
+      st.className = 'tap-star';
+      st.style.left = lx + 'px';
+      st.style.top = ly + 'px';
+      st.style.background = TAP_STAR_COLORS[i % TAP_STAR_COLORS.length];
+      st.style.setProperty('--dx', (Math.cos(a) * dist).toFixed(1) + 'px');
+      st.style.setProperty('--dy', (Math.sin(a) * dist).toFixed(1) + 'px');
+      layer.appendChild(st);
+      window.setTimeout(remove.bind(null, st), 800);
     }
   }
 
@@ -847,7 +897,6 @@
     var T = DOOR_SHOW_MS;
     function at(ms) { return ms / T; }
 
-    ToddlAudio.tap();
     door.animate([
       { transform: NP.DOOR_OPEN, offset: at(450) },
       { transform: NP.DOOR_OPEN, offset: at(5000) }

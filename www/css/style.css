@@ -2230,6 +2230,30 @@ html[data-theme="christmas"] .scene-cloud svg ellipse { fill: #ffffff; }
   transform-origin: 0% 50%;
 }
 
+/* A tapped door squashes down on its step (bubbles.js, tapDoor). */
+.np-door-bump {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+/* Stars that fly out from a fingertip: set --dx / --dy per star. */
+.tap-star {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: #ffd98a;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  pointer-events: none;
+  z-index: 32;
+  animation: star-fly 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes star-fly {
+  0%   { opacity: 1; transform: translate(-50%, -50%) scale(0.4) rotate(0); }
+  35%  { opacity: 1; transform: translate(calc(-50% + var(--dx) * 0.7), calc(-50% + var(--dy) * 0.7)) scale(1.25) rotate(60deg); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.5) rotate(140deg); }
+}
+
 /* a certain reindeer's nose */
 .np-nose { animation: np-nose 2.4s ease-in-out infinite; }
 
