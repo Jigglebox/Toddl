@@ -60,7 +60,9 @@
 
   var MAX_BUBBLES = 7;
   var SPAWN_EVERY_MS = 1500;
-  var POPS_PER_VISIT = 8;    // after this many pops, flow to the next game
+  var POPS_PER_VISIT = 8;    // after this many pops, celebrate and flow on
+  var NIGHT_POPS = 6;        // a night scene earns this many more pops, not a fresh count
+  var FINALE_MS = 2000;      // chime and twinkle, let the last word be heard, then move on
 
   var stage = null;
   var layer = null;      // bubbles render above the scenery
@@ -284,9 +286,25 @@
     // Enough popping for one visit — let the reveal finish, then
     // drift on to the next activity.
     popCount++;
-    if (popCount >= POPS_PER_VISIT && !flowTimer && window.ToddlFlow) {
-      flowTimer = window.setTimeout(function () { ToddlFlow.next(); }, 1600);
-    }
+    if (popCount >= POPS_PER_VISIT && !flowTimer) finale();
+  }
+
+  /* Enough pops: the lights twinkle, then the next game (shuffle) or,
+     after the usual linger, a fresh sky (single game), like Shapes and
+     Garden. Fixed timing, so popping more bubbles can't hold it open. */
+  function finale() {
+    ToddlAudio.chime();
+    if (window.ToddlTheme) ToddlTheme.twinkle();
+    flowTimer = window.setTimeout(function () {
+      if (stage && window.ToddlFlow) ToddlFlow.next();
+    }, FINALE_MS);
+  }
+
+  // A night scene is a special moment: give it some more popping, but
+  // never a fresh count, so the visit always ends.
+  function extendForNight() {
+    popCount = Math.min(popCount, POPS_PER_VISIT - NIGHT_POPS);
+    if (window.ToddlFlow && ToddlFlow.extend) ToddlFlow.extend();
   }
 
   function remove(node) {
@@ -513,9 +531,8 @@
     // The music-box gives way to something vast and slow.
     ToddlAudio.setNightMode(true);
 
-    // A special moment deserves a full stretch of night play.
-    popCount = 0;
-    if (window.ToddlFlow && ToddlFlow.extend) ToddlFlow.extend();
+    // A special moment deserves a stretch of night play.
+    extendForNight();
 
     cometTimer = window.setInterval(spawnComet, 6500);
     window.setTimeout(spawnComet, 2200);
@@ -614,8 +631,7 @@
     // Silent Night, slow and soft, for the polar night.
     ToddlAudio.setNightMode(true);
 
-    popCount = 0;
-    if (window.ToddlFlow && ToddlFlow.extend) ToddlFlow.extend();
+    extendForNight();
 
     startParallax();
   }

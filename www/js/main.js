@@ -126,6 +126,7 @@
     btnHome.hidden = false;
     game.module().start(document.getElementById(game.stage));
     activeGame = name;
+    lastW = window.innerWidth; lastH = window.innerHeight;   // the size it was laid out for
     armVisitTimer();
   }
 
@@ -575,12 +576,22 @@
     document.removeEventListener('pointerdown', unlockOnce);
   });
 
-  // Keep game layouts sane if the device rotates mid-game.
+  // Keep game layouts sane if the device rotates mid-game. Only a real
+  // change of shape restarts the game: system bars sliding in and out
+  // (a toddler's palm at the screen edge) also fire resize, and
+  // restarting on those wiped the round, so Bubbles never reached its
+  // end and Shuffle Play never moved on.
   var resizeTimer = null;
+  var lastW = 0, lastH = 0;   // set by openGame
   window.addEventListener('resize', function () {
     if (!activeGame) return;
     if (resizeTimer) window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(function () {
+      var w = window.innerWidth, h = window.innerHeight;
+      var turned = (w > h) !== (lastW > lastH);
+      var resized = Math.abs(w - lastW) > lastW * 0.15 || Math.abs(h - lastH) > lastH * 0.15;
+      if (!turned && !resized) return;
+      lastW = w; lastH = h;
       if (!activeGame) return;
       var game = GAMES[activeGame];
       game.module().stop();
