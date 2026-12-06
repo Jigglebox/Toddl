@@ -125,8 +125,9 @@
   var NEED_MIN = 1.6, NEED_MAX = 3.8;    // seconds of watering per bed
   var MARKS = [0.25, 0.5, 0.75];           // soft notes as it grows
   var DROP_EVERY_MS = 32;
-  var END_IDLE_MS = 12000;
-  var END_BUDGET = 10;
+  var FINALE_DELAY_MS = 1200;              // let the last crop's number and name be said
+  var FINALE_MS = 2000;                    // chime, twinkle and boings, then move on
+  var FINAL_LINGER_MS = 800;               // single-game mode: extra beat before reset (~2.8s, as Shapes)
   // a grown crop that keeps getting water dances: a bouncy sway
   // that swells in while the water lands and settles out after
   var DANCE_HZ = 2.2;                      // sways per second
@@ -150,9 +151,6 @@
   var pointerId = null;
   var ripeCount = 0;
   var done = false;
-  var leaving = false;
-  var endTouches = 0;
-  var endTimer = null;
   var lastTouchAt = 0;
   var lastDropAt = 0;
   var lastT = 0;
@@ -243,8 +241,6 @@
     beds = [];
     ripeCount = 0;
     done = false;
-    leaving = false;
-    endTouches = 0;
 
     // Christmas is always snowy, so the crops come from the whole year
     var pool = christmas() ? Object.keys(HATS).filter(function (n) { return n !== 'watering-can'; })
@@ -312,7 +308,7 @@
       boing(bed);
       ToddlAudio.flowerNote(2 + bed.i);
       ToddlAudio.say(bed.crop.name, { interrupt: true });
-      touched();
+      lastTouchAt = Date.now();
     });
     return bed;
   }
@@ -404,7 +400,7 @@
     layer.appendChild(num);
 
     if (window.ToddlFlow) ToddlFlow.extend();
-    if (ripeCount === BEDS) later(finale, 1200);
+    if (ripeCount === BEDS) later(finale, FINALE_DELAY_MS);
   }
 
   // Where the crop's picture currently ends, in stage px.
@@ -452,34 +448,23 @@
     }
   }
 
+  /* All five grown: celebrate briefly, then the next game (shuffle)
+     or a fresh garden (single game). Fixed timing, like Shapes, so a
+     child who keeps watering the dancing crops can't hold it open. */
   function finale() {
-    if (!stage) return;
+    if (!stage || done) return;
     done = true;
     ToddlAudio.chime();
     if (window.ToddlTheme) ToddlTheme.twinkle();
     beds.forEach(function (bed, i) {
       later(function () { if (stage) { boing(bed); ToddlAudio.flowerNote(i + 2, true); } }, 300 + i * 140);
     });
-    armEnd();
-  }
-
-  function touched() {
-    lastTouchAt = Date.now();
-    if (!done || leaving) return;
-    endTouches++;
-    armEnd();
-    if (endTouches >= END_BUDGET) { leaving = true; later(moveOn, 1800); }
-  }
-
-  function armEnd() {
-    if (endTimer) window.clearTimeout(endTimer);
-    endTimer = window.setTimeout(moveOn, END_IDLE_MS);
+    later(moveOn, FINALE_MS);
   }
 
   function moveOn() {
     if (!stage) return;
-    if (endTimer) { window.clearTimeout(endTimer); endTimer = null; }
-    if (window.ToddlFlow) { ToddlFlow.next(); return; }
+    if (window.ToddlFlow) { ToddlFlow.next(FINAL_LINGER_MS); return; }
     restart();
   }
 
@@ -494,7 +479,6 @@
     can.held = true;
     can.el.classList.remove('is-idle', 'is-glow');
     lastTouchAt = Date.now();
-    if (done) touched();
   }
 
   function onMove(e) {
@@ -637,7 +621,6 @@
   function restart() {
     timers.forEach(function (id) { window.clearTimeout(id); });
     timers = [];
-    if (endTimer) { window.clearTimeout(endTimer); endTimer = null; }
     pointerId = null;
     lastTouchAt = Date.now();
     layoutGarden();
@@ -668,7 +651,6 @@
   function stop() {
     timers.forEach(function (id) { window.clearTimeout(id); });
     timers = [];
-    if (endTimer) { window.clearTimeout(endTimer); endTimer = null; }
     if (rafId) { window.cancelAnimationFrame(rafId); rafId = null; }
     ToddlAudio.pourStop();
     if (stage) {
