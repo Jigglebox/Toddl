@@ -35,6 +35,25 @@ ALSO_OK = {
     'five': ['5'], 'pea': ['p', 'pee'], 'santa': ['santa'], 'present': ['present'],
     'christmas-tree': ['christmastree'], 'north-pole': ['northpole'], 'teddy-bear': ['teddybear'],
 }
+CARRIER = 'Wow!'  # a lone word makes the model ramble, so say "Wow! Dog!" and keep only "Dog!"
+CARRIER_OK = {'wow', 'whoa', 'woah', 'wo', 'wah', 'ow'}
+
+
+def gap(x, sr, end0, start1):
+    """Sample index of the quietest 20 ms between the carrier and the word, if it is a real pause."""
+    import numpy as np
+    hop = int(sr * 0.01)
+    lo, hi = int(max(end0 - 0.15, 0) * sr), int(min(start1 + 0.1, len(x) / sr) * sr)
+    if hi - lo < 2 * hop:
+        return None
+    frames = [np.sqrt(np.mean(x[j:j + 2 * hop] ** 2) + 1e-12) for j in range(lo, hi - 2 * hop, hop)]
+    k = int(np.argmin(frames))
+    peak = np.max(np.abs(x)) + 1e-9
+    if 20 * np.log10(frames[k] / peak) > -35:
+        return None  # words run together; cutting would clip the target
+    return lo + k * hop + hop
+
+
 SKIP = {'happy-birthday'}  # Nathen's own recording
 
 
@@ -92,10 +111,10 @@ def main():
     ap.add_argument('--out', required=True)
     ap.add_argument('--shard', type=int, default=0)
     ap.add_argument('--shards', type=int, default=1)
-    ap.add_argument('--takes', type=int, default=4)
+    ap.add_argument('--takes', type=int, default=6)
     ap.add_argument('--only', nargs='*')
-    ap.add_argument('--exaggeration', type=float, default=0.85)
-    ap.add_argument('--cfg', type=float, default=0.3)
+    ap.add_argument('--exaggeration', type=float, default=0.7)
+    ap.add_argument('--cfg', type=float, default=0.4)
     ap.add_argument('--lufs', type=float, default=-20.0)
     a = ap.parse_args()
 
@@ -118,14 +137,30 @@ def main():
         with tempfile.TemporaryDirectory() as tmp:
             for i in range(a.takes):
                 torch.manual_seed(1000 + i)
-                wav = tts.generate(text, exaggeration=a.exaggeration, cfg_weight=a.cfg, temperature=0.8)
+                wav = tts.generate(f'{CARRIER} {text}', exaggeration=a.exaggeration,
+                                   cfg_weight=a.cfg, temperature=0.8)
+                full = os.path.join(tmp, f'{i}-full.wav')
+                ta.save(full, wav, tts.sr)
+                segs, _ = asr.transcribe(full, language='en', beam_size=5, word_timestamps=True)
+                ws = [w for s in segs for w in s.words]
+                heard = ' '.join(w.word.strip() for w in ws)
+                take = {'i': i, 'heard': heard, 'ok': False, 'dur': 0.0}
+                takes.append(take)
+                if len(ws) < 2 or norm(ws[0].word) not in CARRIER_OK:
+                    continue
+                if norm(''.join(w.word for w in ws[1:])) not in accepted(slug):
+                    continue
+                cut = gap(wav[0].numpy(), tts.sr, ws[0].end, ws[1].start)
+                if cut is None:
+                    continue
                 path = os.path.join(tmp, f'{i}.wav')
-                ta.save(path, wav, tts.sr)
-                segs, _ = asr.transcribe(path, language='en', beam_size=5, vad_filter=False)
-                heard = ' '.join(s.text for s in segs).strip()
-                dur = wav.shape[-1] / tts.sr
-                takes.append({'i': i, 'path': path, 'heard': heard, 'ok': norm(heard) in accepted(slug), 'dur': dur})
-            good = [t for t in takes if t['ok']] or takes
+                ta.save(path, wav[:, cut:], tts.sr)
+                take.update(path=path, ok=True, dur=(wav.shape[-1] - cut) / tts.sr)
+            good = [t for t in takes if t['ok']]
+            if not good:
+                report[slug] = {'text': text, 'verified': False, 'heard': [t['heard'] for t in takes]}
+                print(slug, 'NO GOOD TAKE', json.dumps(report[slug]), flush=True)
+                continue
             med = statistics.median(t['dur'] for t in good)
             best = min(good, key=lambda t: abs(t['dur'] - med))
             lufs, gain, dur = finish(best['path'], os.path.join(a.out, f'{slug}.mp3'), a.lufs)
