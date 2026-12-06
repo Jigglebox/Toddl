@@ -1,0 +1,1178 @@
+{
+ "a": {
+  "text": "A!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.31,
+  "heard": [
+   "Wow, A.",
+   "Wow. A.",
+   "Hah, how, eh?",
+   "Wow, Iggy.",
+   "Wow, eh?",
+   "Wow. Ay."
+  ]
+ },
+ "apple": {
+  "text": "Apple!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.437,
+  "heard": [
+   "Wow, Apple!",
+   "Wow! Apple!",
+   "Oh, Apple!",
+   "Wow, Apple!",
+   "Wow Apple",
+   "Wow, Apple!"
+  ]
+ },
+ "autumn": {
+  "text": "Autumn!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.422,
+  "heard": [
+   "Wow! Autumn!",
+   "Wow! Autumn!",
+   "Wow, Autumn.",
+   "Wow Autumn",
+   "Wow, Autumn?",
+   "Wow, Autumn."
+  ]
+ },
+ "b": {
+  "text": "Bee!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.554,
+  "heard": [
+   "Wow, B.",
+   "Wow B?",
+   "Wow, B.",
+   "Wow. B.",
+   "Wow. B.",
+   "Wow be"
+  ]
+ },
+ "ball": {
+  "text": "Ball!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.495,
+  "heard": [
+   "Wow! Ball!",
+   "Wow! Ball!",
+   "Wow, ball.",
+   "Wow! Ball!",
+   "Wow! Ball!",
+   "Wow! Ball!"
+  ]
+ },
+ "banana": {
+  "text": "Banana!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.691,
+  "heard": [
+   "Wow, banana?",
+   "Wow! Banana!",
+   "Wow. Banana!",
+   "Wow. Banana.",
+   "Wow. Banana?",
+   "Wow, banana."
+  ]
+ },
+ "bell": {
+  "text": "Bell!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.623,
+  "heard": [
+   "Wow, Belle?",
+   "Wow. Bell.",
+   "Oh, Belle.",
+   "WOW! BELL!",
+   "Wow! Bell.",
+   "Wow, Belle?"
+  ]
+ },
+ "bird": {
+  "text": "Bird!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.525,
+  "heard": [
+   "Wow, bird!",
+   "Wow. Bird?",
+   "Wow. Bird.",
+   "Wow. Bird?",
+   "Wow! Bird!",
+   "Wow. Bird?"
+  ]
+ },
+ "blue": {
+  "text": "Blue!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.633,
+  "heard": [
+   "Wow! Blue!",
+   "Wow. Blue?",
+   "How blue!",
+   "Wow! Blue!",
+   "Wow. Blue.",
+   "Wow blue"
+  ]
+ },
+ "blueberry": {
+  "text": "Blueberry!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.722,
+  "heard": [
+   "Wow, Blueberry!",
+   "Wow. Blueberry.",
+   "Wow, blueberry!",
+   "Wow. Blueberry.",
+   "Wow, blueberry.",
+   "Wow. Blueberry."
+  ]
+ },
+ "boat": {
+  "text": "Boat!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.623,
+  "heard": [
+   "Wow, boat!",
+   "Wow. Boat!",
+   "How? Boat.",
+   "Wow! Boat!",
+   "Wow! Boat!",
+   "Wow boat"
+  ]
+ },
+ "broccoli": {
+  "text": "Broccoli!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.568,
+  "heard": [
+   "Wow! Broccoli!",
+   "Wow. Broccoli?",
+   "Ho! Broccoli!",
+   "Wow! Broccoli!",
+   "Wow! Broccoli!",
+   "Wow! Broccoli!"
+  ]
+ },
+ "c": {
+  "text": "See!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.403,
+  "heard": [
+   "Wow, see?",
+   "Wow! See?",
+   "Oh, see?",
+   "Wow! See?",
+   "Wow, see?",
+   "Wow! See it?"
+  ]
+ },
+ "cabbage": {
+  "text": "Cabbage!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.648,
+  "heard": [
+   "Wow! Cabbage!",
+   "Wow! Cabbage!",
+   "Harvage.",
+   "Wow! Cabbage!",
+   "Oh, Cabbage.",
+   "Wow, CABBAGE!"
+  ]
+ },
+ "candle": {
+  "text": "Candle!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.623,
+  "heard": [
+   "Wow, candle.",
+   "Wow. Candle?",
+   "HOW CANDLE",
+   "Wow, candle?",
+   "Oh, candle!",
+   "Wow, candle."
+  ]
+ },
+ "car": {
+  "text": "Car!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.515,
+  "heard": [
+   "Wow, car!",
+   "Wow, car!",
+   "Wow, car!",
+   "Wow! Car!",
+   "Wow. Car.",
+   "Wow, car."
+  ]
+ },
+ "carrot": {
+  "text": "Carrot!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.515,
+  "heard": [
+   "Wow, carrot!",
+   "Wow. Carrot.",
+   "How? Carrot.",
+   "Wow! Carrot!",
+   "Oh, carrots!",
+   "Wow. Carrot?"
+  ]
+ },
+ "cat": {
+  "text": "Cat!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.504,
+  "heard": [
+   "Wow! Cat!",
+   "Wow, Cat?",
+   "Wow, Cat!",
+   "Wow, Cat!",
+   "Wow, Cat!",
+   "Wow, Cat!"
+  ]
+ },
+ "christmas-tree": {
+  "text": "Christmas tree!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.697,
+  "heard": [
+   "Wow! Christmas tree!",
+   "Wow. Christmas tree!",
+   "Wow, Christmas tree!",
+   "Wow, Christmas tree!",
+   "Wow. Christmas tree.",
+   "Wow, Christmas tree!"
+  ]
+ },
+ "circle": {
+  "text": "Circle!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.554,
+  "heard": [
+   "Wow, circle.",
+   "Wow! Circle!",
+   "Wow! Circle!",
+   "Wow. Circle.",
+   "Wow, circle.",
+   "Wow, circle."
+  ]
+ },
+ "cookie": {
+  "text": "Cookie!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.494,
+  "heard": [
+   "Wow! Cookie!",
+   "Wow! Cookie!",
+   "Wow, cookie!",
+   "Wow, cookie!",
+   "Oh wow, cookie!",
+   "Wow! Cookie!"
+  ]
+ },
+ "d": {
+  "text": "Dee!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.56,
+  "heard": [
+   "Wow, D.",
+   "Wow. D.",
+   "Oh, D.",
+   "Wow. D.",
+   "Wow. D.",
+   "Wow D"
+  ]
+ },
+ "dog": {
+  "text": "Dog!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.606,
+  "heard": [
+   "Wow, dog.",
+   "Wow, dog!",
+   "Wow dog",
+   "Wow, dog!",
+   "Wow, dog!",
+   "Wow. Dog."
+  ]
+ },
+ "e": {
+  "text": "Eee!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.525,
+  "heard": [
+   "Wow, ee!",
+   "Wow! E!",
+   "Wow. Eeee.",
+   "without e.",
+   "Wow. E",
+   "Wow. E."
+  ]
+ },
+ "elf": {
+  "text": "Elf!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.329,
+  "heard": [
+   "Wow, elf?",
+   "Wow, elf?",
+   "How elf",
+   "Wow, elf?",
+   "Wow, elf!",
+   "Wow, ELF!"
+  ]
+ },
+ "f": {
+  "text": "Eff!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.359,
+  "heard": [
+   "Wow, F!",
+   "Wow! If",
+   "How? F?",
+   "Wow, F.",
+   "Wow, F.",
+   "Oh, F."
+  ]
+ },
+ "fish": {
+  "text": "Fish!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.407,
+  "heard": [
+   "Wow, fish?",
+   "Wow! Fish!",
+   "How? Fish?",
+   "Wow! Fish!",
+   "Wow! Fish?",
+   "Wow! Fish!"
+  ]
+ },
+ "five": {
+  "text": "Five!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.651,
+  "heard": [
+   "Wow! Five?",
+   "Wow, 5.",
+   "How? 5.",
+   "Wow! Five!",
+   "Wow, 5.",
+   "WOW! 5"
+  ]
+ },
+ "flower": {
+  "text": "Flower!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.597,
+  "heard": [
+   "Wow! Flower!",
+   "Wow! Flower!",
+   "Oh, flower!",
+   "Wow! Flower!",
+   "Wow! Flower!",
+   "Wow! Flower!"
+  ]
+ },
+ "four": {
+  "text": "Four!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.419,
+  "heard": [
+   "Wow, four.",
+   "WOW! 4!",
+   "Wow! Four!",
+   "Wow! Four!",
+   "Wow! Four!",
+   "Wow, 4."
+  ]
+ },
+ "g": {
+  "text": "Gee!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.553,
+  "heard": [
+   "Wow! Gee!",
+   "Wow, G.",
+   "Wow, gee.",
+   "Wow, gee.",
+   "Wow, G.",
+   "Oh gee"
+  ]
+ },
+ "green": {
+  "text": "Green!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.536,
+  "heard": [
+   "Wow, green!",
+   "Wow. Green.",
+   "How, green?",
+   "Wow. Green.",
+   "Wow. Green.",
+   "Wow! Green!"
+  ]
+ },
+ "h": {
+  "text": "Aitch!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.544,
+  "heard": [
+   "Wow, each!",
+   "Wow. Age!",
+   "Wow! Aitch!",
+   "Whoa, ouch.",
+   "Wow age",
+   "Wow what age"
+  ]
+ },
+ "heart": {
+  "text": "Heart!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.484,
+  "heard": [
+   "Wow, heart, heart!",
+   "Wow, heart, heart!",
+   "How hard?",
+   "WOW! Heart",
+   "Wow. Heart.",
+   "Wow, heart!"
+  ]
+ },
+ "i": {
+  "text": "Eye!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.35,
+  "heard": [
+   "Wow, I!",
+   "Wow, I?",
+   "Wow. Aye.",
+   "Wow, I.",
+   "Wow. I.",
+   "Wow, I..."
+  ]
+ },
+ "j": {
+  "text": "Jay!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.468,
+  "heard": [
+   "Wow, Jay!",
+   "Wow, Jay?",
+   "Wow, Jay!",
+   "Wow, Jay.",
+   "Wow, Jay!",
+   "Wow Jay"
+  ]
+ },
+ "k": {
+  "text": "Kay!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.497,
+  "heard": [
+   "Wow. K?",
+   "Wow! K!",
+   "How? K.",
+   "Wow. Okay.",
+   "BUDDY!",
+   "Wow. K."
+  ]
+ },
+ "l": {
+  "text": "Ell!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.537,
+  "heard": [
+   "Wow. L.",
+   "Wow L",
+   "How? L.",
+   "Wow. L.",
+   "Wow, L.",
+   "Wow. El."
+  ]
+ },
+ "lettuce": {
+  "text": "Lettuce!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.541,
+  "heard": [
+   "Wow. Lettuce.",
+   "Wow! Lettuce!",
+   "Hao. Lettuce.",
+   "Wow! Lettuce!",
+   "Wow! Lettuce!",
+   "Wow! Lettuce!"
+  ]
+ },
+ "m": {
+  "text": "Em!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.643,
+  "heard": [
+   "Wow, M.",
+   "Wow. M.",
+   "Wow, M!",
+   "A -V -O -M",
+   "Wow. M.",
+   "Wow! M"
+  ]
+ },
+ "mittens": {
+  "text": "Mittens!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.624,
+  "heard": [
+   "Wow, mittens!",
+   "Wow! Mittens!",
+   "How? Mittens.",
+   "Wow! Mittens!",
+   "Wow, mittens!",
+   "Wow, Mittens?"
+  ]
+ },
+ "moon": {
+  "text": "Moon!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.61,
+  "heard": [
+   "Wow! Moon!",
+   "Wow, Moon!",
+   "Ha ha, moon!",
+   "Wow. Moon!",
+   "Wow, Moon?",
+   "Guadao, Moon"
+  ]
+ },
+ "n": {
+  "text": "En!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.54,
+  "heard": [
+   "Wow! N.",
+   "Wow, and",
+   "Wow, N!",
+   "Wow, N.",
+   "while n",
+   "Wow. N."
+  ]
+ },
+ "north-pole": {
+  "text": "North Pole!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.879,
+  "heard": [
+   "Wow! North Pole!",
+   "Wow, North Pole?",
+   "How North Pole",
+   "Wow, North Pole!",
+   "Wow, North Pole!",
+   "Wow! North Pole!"
+  ]
+ },
+ "o": {
+  "text": "Oh!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.454,
+  "heard": [
+   "Wow! Oh!",
+   "Wow. Oh!",
+   "How? Oh! Oh!",
+   "Wow! Oh!",
+   "Wow! Oh!",
+   "Wow! Oh!"
+  ]
+ },
+ "one": {
+  "text": "One!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.462,
+  "heard": [
+   "Wow, 1.",
+   "Wow. One.",
+   "Oh wow, one.",
+   "Wow, 1!",
+   "Wow. One.",
+   "Wow, 1."
+  ]
+ },
+ "orange": {
+  "text": "Orange!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.597,
+  "heard": [
+   "Wow! Orange!",
+   "Wow! Orange!",
+   "Wow! Orange!",
+   "Wow, orange.",
+   "Wow! Orange!",
+   "Wow! Orange!"
+  ]
+ },
+ "ornament": {
+  "text": "Ornament!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.595,
+  "heard": [
+   "Wow! Ornament!",
+   "Wow. Ornament.",
+   "How ornament",
+   "Allure Ornament",
+   "Wow! Ornament!",
+   "Wow! Ornament!"
+  ]
+ },
+ "p": {
+  "text": "Pee!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.641,
+  "heard": [
+   "Wow! Pee!",
+   "Wow! Pee!",
+   "Wow! Pee!",
+   "Wow, pee!",
+   "Wow. P.",
+   "Wow pee"
+  ]
+ },
+ "pea": {
+  "text": "Pea!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.577,
+  "heard": [
+   "Wow, P.",
+   "Wow, pee.",
+   "Wow! Pee!",
+   "WOW! Pee",
+   "Wow! Pee!",
+   "Wow pee"
+  ]
+ },
+ "penguin": {
+  "text": "Penguin!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.511,
+  "heard": [
+   "Wow, Penguin!",
+   "Wow! Penguin!",
+   "How? Penguin.",
+   "Wow! Penguin!",
+   "Wow, penguin!",
+   "Wow, penguin!"
+  ]
+ },
+ "present": {
+  "text": "Present!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.481,
+  "heard": [
+   "Wow, present.",
+   "Wow. Present.",
+   "Ah, present!",
+   "Wow. Present.",
+   "Wow. Present.",
+   "Wow, present!"
+  ]
+ },
+ "pumpkin": {
+  "text": "Pumpkin!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.673,
+  "heard": [
+   "Wow, pumpkin!",
+   "Wow, pumpkin?",
+   "Oh! Pumpkin!",
+   "Wow! Pumpkin!",
+   "Wow. Pumpkin.",
+   "Wow. Pumpkin."
+  ]
+ },
+ "q": {
+  "text": "Cue!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.44,
+  "heard": [
+   "Wow, Q.",
+   "WOW! Q!",
+   "How? Ooh.",
+   "Wow! Cute!",
+   "Wow, Q!",
+   "Wow Q"
+  ]
+ },
+ "r": {
+  "text": "Are!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.467,
+  "heard": [
+   "Wow, our -",
+   "Wow, are?",
+   "Wow, our -",
+   "Wada! Arf!",
+   "Wow! Argh!",
+   "Wow. R."
+  ]
+ },
+ "red": {
+  "text": "Red!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.498,
+  "heard": [
+   "Wow, red!",
+   "Wow, red!",
+   "How? Red.",
+   "Wow, red.",
+   "Wow. Red.",
+   "Wow, red."
+  ]
+ },
+ "reindeer": {
+  "text": "Reindeer!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.644,
+  "heard": [
+   "Wow, reindeer!",
+   "Wow, reindeer?",
+   "How? Reindeer!",
+   "Wow, reindeer!",
+   "Wow! Reindeer!",
+   "Wow! Reindeer!"
+  ]
+ },
+ "s": {
+  "text": "Ess!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.562,
+  "heard": [
+   "WOW! S!",
+   "Wow! S",
+   "Wow, S!",
+   "Wow! S!",
+   "Wow! S!",
+   "Wow, S."
+  ]
+ },
+ "santa": {
+  "text": "Santa!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.632,
+  "heard": [
+   "Wow! Santa!",
+   "Wow, Santa!",
+   "Wow Santa",
+   "Wow, Santa?",
+   "Wow! Santa!",
+   "Wow! Santa?"
+  ]
+ },
+ "sled": {
+  "text": "Sled!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.597,
+  "heard": [
+   "Wow! Sled!",
+   "Wow. Sled.",
+   "Wow. Fled.",
+   "Wow! Sled.",
+   "Wow. Sled?",
+   "Wow. Sled."
+  ]
+ },
+ "snowflake": {
+  "text": "Snowflake!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.588,
+  "heard": [
+   "Wow! Snowflake!",
+   "Wow. Snowflake.",
+   "How? Snowflake.",
+   "Wow! Snowflake.",
+   "Wow! Snowflake.",
+   "Wow! Snowflake!"
+  ]
+ },
+ "snowman": {
+  "text": "Snowman!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.707,
+  "heard": [
+   "Wow! Snowman!",
+   "Wow! Snowman.",
+   "Wow! Snowman!",
+   "Wow! Snowman!",
+   "Wow! Snowman!",
+   "Wow! Snowman!"
+  ]
+ },
+ "spring": {
+  "text": "Spring!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.547,
+  "heard": [
+   "Wow, spring!",
+   "Wow. Spring!",
+   "Ho! Spring!",
+   "Wow, spring!",
+   "Wow! Spring!",
+   "Wow! Spring!"
+  ]
+ },
+ "square": {
+  "text": "Square!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.673,
+  "heard": [
+   "Wow, square.",
+   "Wow. Square!",
+   "Wow! Square!",
+   "WOW! Square.",
+   "Wow! Square!",
+   "Wow! Square!"
+  ]
+ },
+ "star": {
+  "text": "Star!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.524,
+  "heard": [
+   "Wow, star!",
+   "Wow. Star?",
+   "Wow, star!",
+   "Wow, star!",
+   "WOW! Star!",
+   "Wow. Star."
+  ]
+ },
+ "stocking": {
+  "text": "Stocking!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.686,
+  "heard": [
+   "Wow! Stalking!",
+   "Wow. Stucking.",
+   "How? Stalking.",
+   "Wow! Stalking?",
+   "Wow. Stalking.",
+   "Wow, stalking."
+  ]
+ },
+ "strawberry": {
+  "text": "Strawberry!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.794,
+  "heard": [
+   "Wow, strawberry!",
+   "Wow. Strawberry.",
+   "Wow, strawberry!",
+   "Wow, strawberry.",
+   "Wow, strawberry.",
+   "Wow, strawberry."
+  ]
+ },
+ "summer": {
+  "text": "Summer!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.483,
+  "heard": [
+   "Wow! Summer!",
+   "Wow! Summer!",
+   "Wow, summer!",
+   "Wow! Summer!",
+   "Wow. Summer.",
+   "Wow. Summer."
+  ]
+ },
+ "t": {
+  "text": "Tee!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.547,
+  "heard": [
+   "Wow. Tea.",
+   "Wow, tea?",
+   "Ah!",
+   "Wow. Tea.",
+   "Wow tea",
+   "Wow tea"
+  ]
+ },
+ "teddy-bear": {
+  "text": "Teddy bear!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.672,
+  "heard": [
+   "Wow, teddy bear.",
+   "Wow! Teddy bear!",
+   "How Teddy Bear",
+   "Wow, teddy bear.",
+   "Wow, teddy bear!",
+   "Wow, teddy bear!"
+  ]
+ },
+ "three": {
+  "text": "Three!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.444,
+  "heard": [
+   "Wow, three!",
+   "Wow. Three!",
+   "How 3",
+   "Wow! Three!",
+   "Ho. Three.",
+   "Wow! Three!"
+  ]
+ },
+ "tomato": {
+  "text": "Tomato!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.668,
+  "heard": [
+   "Wow, tomato!",
+   "Wow, tomato?",
+   "Ahhh!",
+   "Wow, tomato.",
+   "Wow! Tomato!",
+   "Wow, tomato."
+  ]
+ },
+ "tree": {
+  "text": "Tree!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.433,
+  "heard": [
+   "Wow, tree!",
+   "Wow. Tree?",
+   "Wow tree",
+   "Wow! Tree!",
+   "Wow tree",
+   "Wow tree"
+  ]
+ },
+ "triangle": {
+  "text": "Triangle!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.744,
+  "heard": [
+   "Wow, triangle!",
+   "Wow. Triangle?",
+   "How triangle.",
+   "Wow, triangle!",
+   "Wow. Triangle.",
+   "Wow, triangle!"
+  ]
+ },
+ "turtle": {
+  "text": "Turtle!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.478,
+  "heard": [
+   "Wow, turtle!",
+   "Wow, turtle!",
+   "How? Turtle.",
+   "Wow, turtle!",
+   "Wow! Turtle!",
+   "Wow, turtle?"
+  ]
+ },
+ "two": {
+  "text": "Two!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.398,
+  "heard": [
+   "Wow! Two!",
+   "Wow! Too!",
+   "Wow, two!",
+   "Well, too.",
+   "Wow! Too!",
+   "Wow! Too!"
+  ]
+ },
+ "u": {
+  "text": "You!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.584,
+  "heard": [
+   "Wow, you?",
+   "Wow, you!",
+   "Wow, you!",
+   "Wow, you!",
+   "Wow, you!",
+   "Wow, you!"
+  ]
+ },
+ "v": {
+  "text": "Vee!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.568,
+  "heard": [
+   "Wow, V!",
+   "Wow, V!",
+   "How? V!",
+   "Wow, V?",
+   "Wow, V.",
+   "Wow V"
+  ]
+ },
+ "w": {
+  "text": "Double you!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.673,
+  "heard": [
+   "Wow, W!",
+   "Wow. W.",
+   "Wow! W!",
+   "Wow, W.",
+   "Wow, W!",
+   "Wow, W."
+  ]
+ },
+ "winter": {
+  "text": "Winter!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.54,
+  "heard": [
+   "Wow! Winter!",
+   "Wow. Winter.",
+   "How winter",
+   "Wow, winter!",
+   "Wow! Winter!",
+   "Wow, winter?"
+  ]
+ },
+ "x": {
+  "text": "Ex!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.546,
+  "heard": [
+   "Wow, X!",
+   "Wow, X?",
+   "Wow, X?",
+   "Wow, X.",
+   "Wow, X.",
+   "Wow! X!"
+  ]
+ },
+ "y": {
+  "text": "Why!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.518,
+  "heard": [
+   "Wow, why?",
+   "Wow, why?",
+   "How? Why? Why?",
+   "Wow, why?",
+   "Wow, why?",
+   "Wow, why?"
+  ]
+ },
+ "yellow": {
+  "text": "Yellow!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.597,
+  "heard": [
+   "Wow, yellow!",
+   "Wow! Yellow!",
+   "YELLOW. YELLOW.",
+   "Wow, yellow!",
+   "Wow, yellow!",
+   "Wow, yellow."
+  ]
+ },
+ "z": {
+  "text": "Zee!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.557,
+  "heard": [
+   "Wow, Z!",
+   "Wow. Z.",
+   "Wow Z",
+   "Wow, Z!",
+   "Wow, Z?",
+   "Wow the"
+  ]
+ }
+}
