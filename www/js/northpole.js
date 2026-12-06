@@ -630,12 +630,13 @@
      group named for it, with an unpainted box over the doorway to find
      it by, since the door itself narrows as it swings. A tapped door
      opens and an elf (doorElf) pops out to wave, drawn into that same
-     group just in front of the door. */
+     group just in front of the door. The door sits in a bump group so
+     a tap can squash it without touching its swing. */
   function doorSpot(name, x, doorMarkup) {
     return '<g data-door="' + name + '" transform="translate(' + x + ' ' + VILLAGE.ground + ')">' +
       '<rect class="np-door-hit" x="' + (-DOOR_R - 2) + '" y="' + (-DOOR_R - 20) + '" width="' + (DOOR_R * 2 + 4) +
         '" height="' + (DOOR_R + 20) + '" fill="none"/>' +
-      doorMarkup + '</g>';
+      '<g class="np-door-bump">' + doorMarkup + '</g></g>';
   }
 
   var DOOR_ELVES = [
