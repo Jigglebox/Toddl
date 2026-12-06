@@ -1,14 +1,16 @@
 {
  "a": {
-  "text": "Ay!",
-  "verified": false,
+  "text": "A!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.31,
   "heard": [
-   "Wow, I...",
-   "Wow! Aye!",
-   "Oh, I!",
-   "Wow, hi!",
-   "Wow, I.",
-   "Wow, I..."
+   "Wow, A.",
+   "Wow. A.",
+   "Hah, how, eh?",
+   "Wow, Iggy.",
+   "Wow, eh?",
+   "Wow. Ay."
   ]
  },
  "apple": {
@@ -358,7 +360,7 @@
    "How? F?",
    "Wow, F.",
    "Wow, F.",
-   "Oh, f."
+   "Oh, F."
   ]
  },
  "fish": {
@@ -481,9 +483,9 @@
   "heard": [
    "Wow, I!",
    "Wow, I?",
-   "Wow, I...",
+   "Wow. Aye.",
    "Wow, I.",
-   "Wow, I",
+   "Wow. I.",
    "Wow, I..."
   ]
  },
@@ -755,14 +757,14 @@
  },
  "r": {
   "text": "Are!",
-  "take": 0,
+  "take": 5,
   "verified": true,
-  "final_dur": 0.456,
+  "final_dur": 0.467,
   "heard": [
    "Wow, our -",
    "Wow, are?",
    "Wow, our -",
-   "Wada! Art!",
+   "Wada! Arf!",
    "Wow! Argh!",
    "Wow. R."
   ]
@@ -909,14 +911,16 @@
  },
  "stocking": {
   "text": "Stocking!",
-  "verified": false,
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.686,
   "heard": [
-   "Wow, stalking.",
+   "Wow! Stalking!",
    "Wow. Stucking.",
    "How? Stalking.",
    "Wow! Stalking?",
    "Wow. Stalking.",
-   "Wow, stalking!"
+   "Wow, stalking."
   ]
  },
  "strawberry": {
@@ -1047,13 +1051,13 @@
  },
  "two": {
   "text": "Two!",
-  "take": 4,
+  "take": 0,
   "verified": true,
-  "final_dur": 0.388,
+  "final_dur": 0.398,
   "heard": [
-   "Wow. Two.",
    "Wow! Two!",
-   "Wow. Two!",
+   "Wow! Too!",
+   "Wow, two!",
    "Well, too.",
    "Wow! Too!",
    "Wow! Too!"
