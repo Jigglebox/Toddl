@@ -25,7 +25,6 @@
   var GOLD = '#f0c96a', GOLD_DEEP = '#d4a74a';
   var CREAM = '#fdf8ee', SKIN = '#f6d2b8', INK = '#4a4039';
   var WOOD = '#c9906c', WOOD_DEEP = '#a8734f';
-  var BULBS = ['#e07a70', '#f0c96a', '#8fbf86', '#8ab4dc'];
 
   function rnd(seed) {            // small repeatable generator: the scene is the same every visit
     var s = seed;
@@ -48,8 +47,7 @@
     if (lit) {
       var spots = [[-3, -13, 0], [3, -17, 1], [-5, -6, 2], [1, -8, 3], [6, -5, 0], [-1, -21, 2]];
       for (var i = 0; i < spots.length; i++) {
-        dots += '<circle class="xmas-bulb" style="animation-delay:' + (-(i * 0.9) % 3.7).toFixed(1) + 's" cx="' +
-          spots[i][0] + '" cy="' + spots[i][1] + '" r="0.9" fill="' + BULBS[spots[i][2]] + '"/>';
+        dots += ToddlTheme.bulb(spots[i][0], spots[i][1], 0.9, spots[i][2], (-(i * 0.9) % 3.7).toFixed(1));
       }
     }
     return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' +
@@ -246,8 +244,8 @@
     var out = '';
     for (var i = 0; i < n; i++) {
       var t = (i + 0.5) / n;
-      out += '<circle class="xmas-bulb" style="animation-delay:' + (-((i + phase) * 0.6) % 3.7).toFixed(1) + 's" cx="' +
-        (x0 + (x1 - x0) * t).toFixed(1) + '" cy="' + (y0 + (y1 - y0) * t + 1.6).toFixed(1) + '" r="1.25" fill="' + BULBS[(i + phase) % 4] + '"/>';
+      out += ToddlTheme.bulb(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t + 1.6, 1.25, i + phase,
+        (-((i + phase) * 0.6) % 3.7).toFixed(1));
     }
     return out;
   }
