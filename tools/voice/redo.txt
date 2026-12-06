@@ -1,3 +1,2 @@
-# Clips to redo on the next push (blank = all). Fixes from the first full run:
-# short words got the wrong gain; "A" came out as "eye"; stocking; R.
-a elf f i two stocking r
+# Clip names to re-render on the next push to a branch, space-separated (e.g. "c pea").
+# Leave only comments here to re-render every clip.
