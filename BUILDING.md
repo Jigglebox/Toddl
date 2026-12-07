@@ -13,6 +13,32 @@ npx cap sync
 
 ---
 
+## Releasing from GitHub Actions (no Mac needed)
+
+*Actions → Build mobile apps → Run workflow* with **publish** ticked
+signs both apps and uploads them: iOS to App Store Connect (TestFlight),
+Android to the Play **internal testing** track. The version name comes
+from `package.json`, the build number from the workflow run number.
+Leave *play_status* on `draft` until the app has been published once.
+
+Repository secrets it needs (*Settings → Secrets and variables → Actions*):
+
+| Secret | What it is |
+| --- | --- |
+| `APPLE_TEAM_ID` | 10-character Team ID from developer.apple.com → Membership |
+| `APP_STORE_CONNECT_KEY_ID` | App Store Connect → Users and Access → Integrations → API key, **Admin** role |
+| `APP_STORE_CONNECT_ISSUER_ID` | Issuer ID shown on that same page |
+| `APP_STORE_CONNECT_KEY_P8` | Full text of the downloaded `AuthKey_XXXX.p8` |
+| `ANDROID_KEYSTORE_BASE64` | `base64 -w0 toddl-release.keystore` (upload key, see below) |
+| `ANDROID_KEYSTORE_PASSWORD` / `ANDROID_KEY_ALIAS` / `ANDROID_KEY_PASSWORD` | The keystore's passwords and alias |
+| `PLAY_SERVICE_ACCOUNT_JSON` | Google Cloud service account key (JSON) invited in Play Console → Users and permissions with release rights |
+
+One-time store setup the workflow cannot do: create the app record in
+App Store Connect (bundle id `com.jigglebox.toddl`) and in Play Console,
+and upload the **first** Android bundle by hand (download the
+`toddl-android-release-aab` artifact from a publish run), because the
+Play API only accepts uploads for an app that already has one.
+
 ## iOS (Xcode → App Store)
 
 Requires a Mac with Xcode 15+ and CocoaPods (`sudo gem install cocoapods`).
@@ -78,9 +104,10 @@ keytool -genkey -v -keystore toddl-release.keystore \
   -alias toddl -keyalg RSA -keysize 2048 -validity 10000
 ```
 
-Then add to `android/keystore.properties` (also uncommitted) and wire it in
-`android/app/build.gradle`, or simply sign in Android Studio via
-*Build → Generate Signed App Bundle*. Upload the `.aab` in the
+Then either put `storeFile`, `storePassword`, `keyAlias` and `keyPassword`
+in `android/keystore.properties` (uncommitted; `app/build.gradle` reads it),
+or set the same values as the `TODDL_KEYSTORE_FILE`, `TODDL_KEYSTORE_PASSWORD`,
+`TODDL_KEY_ALIAS` and `TODDL_KEY_PASSWORD` environment variables. Upload the `.aab` in the
 [Play Console](https://play.google.com/console).
 
 Google Play specifics for a toddler app:

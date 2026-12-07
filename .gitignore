@@ -18,3 +18,4 @@ ios/DerivedData/
 *.jks
 *.p12
 *.mobileprovision
+android/keystore.properties
