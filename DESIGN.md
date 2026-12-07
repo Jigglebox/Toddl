@@ -316,10 +316,9 @@ encouraging co-play. Settings persist in `localStorage`.
 stamp with the server's `version.json` and says either "You have the
 latest version" or "Update available", and the Update button throws away
 the offline copy (caches + service worker) and reloads straight from the
-network. The native Android/iOS shells load the live site
-(`server.url` in `capacitor.config.json`), so the same button updates
-them too — the APK only needs re-downloading if the native shell itself
-changes.
+network. The native Android/iOS apps bundle `www/` (no `server.url`), so
+they work offline from first launch and update through the stores; there
+the row shows the version and the button is hidden.
 
 ## Toddler-proofing
 

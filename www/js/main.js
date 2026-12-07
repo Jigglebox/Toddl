@@ -603,8 +603,12 @@
      Every build is stamped with its git sha (resources/stamp-version.sh,
      run by CI). The grown-ups panel compares the running stamp with the
      server's version.json; Update throws away the offline copy and
-     reloads straight from the network — the same for the web app and
-     the native shells, which load the live site. */
+     reloads straight from the network. The store apps bundle their
+     files, so they update through the App Store / Google Play instead:
+     there the row just shows the version and the button is hidden. */
+
+  var IS_NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform &&
+    window.Capacitor.isNativePlatform());
 
   var VERSION = (function () {
     var m = document.querySelector('meta[name="toddl-version"]');
@@ -614,8 +618,15 @@
   var updateStatus = document.getElementById('update-status');
   var btnUpdate = document.getElementById('btn-update');
 
+  if (IS_NATIVE && btnUpdate) {
+    btnUpdate.style.display = 'none';
+    var hint = btnUpdate.parentNode.querySelector('.setting-hint');
+    if (hint) hint.textContent = 'Updates arrive through the app store.';
+  }
+
   function checkForUpdate() {
     if (!updateStatus) return;
+    if (IS_NATIVE) { updateStatus.textContent = 'Version ' + VERSION; return; }
     updateStatus.textContent = 'Checking for updates…';
     btnUpdate.classList.remove('is-ready');
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
@@ -662,7 +673,8 @@
 
   /* ---------- Offline support ---------- */
 
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  // the store apps already have every file on the device
+  if (!IS_NATIVE && 'serviceWorker' in navigator && location.protocol !== 'file:') {
     window.addEventListener('load', function () {
       // updateViaCache 'none': always look for a newer sw.js on the
       // network, so a new build is noticed within one launch

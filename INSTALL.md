@@ -10,10 +10,9 @@ Android will ask once to allow "install unknown apps" for the browser —
 allow it, then tap the downloaded file again. This link always serves the
 newest build (CI republishes it on every push).
 
-Once installed, you shouldn't need this link again: the app loads the
-live site and keeps an offline copy, and **grown-ups panel → Update**
-pulls the newest version whenever one is pushed. (The first launch needs
-internet; after that it works offline.)
+The app carries all its files and works offline. To get a newer build,
+download and install `toddl.apk` from this link again (or install Toddl
+from Google Play once it is listed, which updates on its own).
 
 ## iPhone — install as a web app
 
