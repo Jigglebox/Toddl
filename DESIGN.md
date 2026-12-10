@@ -318,7 +318,8 @@ just building.
   are painted in reds, greens and gold, every other letter becomes a
   little picture (star, tree, snowflake, present), cylinders wear
   candy-cane stripes, and the rug turns red on a snowy floor ringed by
-  small fir trees, under the theme's falling snow and string of lights.
+  small fir trees in Santa hats and twinkling lights, under the
+  theme's falling snow and string of lights.
 - Up to 40 blocks; past that the oldest gently shrinks away.
 - In single-game mode, building keeps the round alive. The rug only
   resets after two quiet minutes, never mid-build.

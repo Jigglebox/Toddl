@@ -378,12 +378,29 @@ function buildShared() {
 
 /* ---------- Themes ---------- */
 
-// A ring of little snowy fir trees around the rug, out of the blocks'
-// reach. Plain cones: no physics, no shadows.
+// A ring of little fir trees around the rug, out of the blocks' reach,
+// each strung with lights and wearing a Santa hat. Plain cones: no
+// physics, no shadows. The bulbs share one unlit material per colour,
+// which twinkleWinter() breathes brighter and dimmer.
+const HAT_PAINT = { red: '#d4635a', green: '#7fa878' };   // the theme's hat colours
+let bulbMats = [];
+function twinkleWinter(now) {
+  bulbMats.forEach((m, i) => {
+    m.color.set(m.userData.base).multiplyScalar(0.72 + 0.28 * Math.sin(now / 520 + i * 1.7));
+  });
+}
+
 function buildWinter() {
   const group = new T.Mesh();
   const mat = (color) => new T.MeshLambertMaterial({ color });
-  const fir = mat('#5d9469'), snowy = mat('#ffffff'), trunk = mat('#9a7b5c'), gold = mat('#e8bd4f');
+  const fir = mat('#5d9469'), snowy = mat('#fdf8ee'), trunk = mat('#9a7b5c');
+  const theme = window.ToddlTheme;
+  const hats = { red: mat(HAT_PAINT.red), green: mat(HAT_PAINT.green) };
+  bulbMats = theme.BULBS.map((base) => {
+    const m = new T.MeshBasicMaterial({ color: base });
+    m.userData.base = base;
+    return m;
+  });
   const cone = new T.CylinderGeometry(0, 1, 1, 14), post = new T.CylinderGeometry(0.16, 0.2, 1, 8);
   const add = (geo, m, x, y, z, sx, sy) => {
     const mesh = new T.Mesh(geo, m);
@@ -396,11 +413,22 @@ function buildWinter() {
     const a = i * 0.698 + 0.3, r = PLAY_RADIUS + 4 + (i % 3) * 2.2, k = 0.8 + (i % 4) * 0.22;
     const x = Math.cos(a) * r, z = Math.sin(a) * r;
     add(post, trunk, x, 0.4 * k, z, k, 0.8 * k);
-    [[1.5, 1.6, 2.0], [2.5, 1.25, 1.8], [3.4, 0.9, 1.5]].forEach(([y, w, h]) => {
+    [[1.5, 1.6, 2.0], [2.5, 1.25, 1.8], [3.4, 0.9, 1.5]].forEach(([y, w, h], tier) => {
       add(cone, fir, x, y * k, z, w * k, h * k);
+      // a ring of bulbs sitting on the cone, three quarters of the way down
+      const n = 7 - tier, ring = w * 0.78, by = y + h * (0.5 - 0.75);
+      for (let j = 0; j < n; j++) {
+        const b = (j / n) * Math.PI * 2 + tier * 0.9 + i;
+        add(geometries.cylinder, bulbMats[(j + tier + i) % bulbMats.length],
+          x + Math.cos(b) * ring * k, by * k, z + Math.sin(b) * ring * k, 0.2 * k, 0.2 * k);
+      }
     });
-    add(cone, snowy, x, 3.86 * k, z, 0.36 * k, 0.6 * k);
-    add(geometries.cube, gold, x, 4.3 * k, z, 0.3 * k, 0.3 * k).rotation.set(0.6, 0.8, 0);
+    // the hat: a white brim, a red cone leaning over, a bobble on its tip
+    const hat = hats[theme.nextHatColor()], lean = 0.45, hh = 1.5 * k;
+    add(geometries.cylinder, snowy, x, 4.0 * k, z, 1.3 * k, 0.3 * k);
+    const top = add(cone, hat, x + Math.sin(lean) * hh / 2, 4.1 * k + Math.cos(lean) * hh / 2, z, 0.56 * k, hh);
+    top.rotation.z = -lean;
+    add(geometries.cylinder, snowy, x + Math.sin(lean) * hh, 4.1 * k + Math.cos(lean) * hh, z, 0.44 * k, 0.4 * k);
   }
   return group;
 }
@@ -1325,6 +1353,7 @@ function frame(t) {
   const dt = Math.min(0.05, (t - (lastT || t)) / 1000);
   lastT = t;
   const now = performance.now();
+  if (winter && winter.visible) twinkleWinter(now);
 
   if (drag.mode === 'block' && drag.group) {
     if (drag.group.carrying) carryGroup(dt); else stretchGroup();
