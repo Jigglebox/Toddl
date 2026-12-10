@@ -434,6 +434,8 @@
 
   // opts: vol (0..1), rate (playback speed, 1 = as recorded),
   // gap (seconds: ignore if this clip family played more recently).
+  // Returns { stop(), playing() } for a clip that started, so a long
+  // one can be faded out early; undefined if nothing played.
   function sfx(name, opts) {
     if (!settings.sound || !ensureContext()) return;
     var buf = sfxBuffers[name];
@@ -450,6 +452,19 @@
     g.gain.value = Math.max(0, Math.min(1, opts.vol == null ? 0.6 : opts.vol));
     src.connect(g); g.connect(master);
     src.start(now);
+    var live = true;
+    src.onended = function () { live = false; };
+    return {
+      playing: function () { return live; },
+      stop: function () {
+        if (!live) return;
+        live = false;
+        var t = ctx.currentTime;
+        g.gain.setValueAtTime(g.gain.value, t);
+        g.gain.linearRampToValueAtTime(0, t + 0.08);
+        src.stop(t + 0.1);
+      }
+    };
   }
 
   // A real, satisfying POP: a burst of filtered noise (the skin

@@ -17,7 +17,7 @@
        shove or topple a tower
      - grab a welded block with a firm, fast drag and the whole
        tower comes along; pull it slowly and it stretches like
-       jelly, with a soft bong, until it POPs free and wobbles back
+       jelly, with a soft stretching sound, until it POPs free and wobbles back
 
    Gravity is gentler than real life so everything moves slowly
    enough for a toddler to follow (DESIGN.md: slow, trackable
@@ -381,7 +381,7 @@ const SFX = ['wood-light-1', 'wood-light-2', 'wood-light-3', 'wood-light-4', 'wo
   'wood-heavy-1', 'wood-heavy-2', 'wood-heavy-3', 'stretch-1', 'pop-1', 'pop-2'];
 
 function play(name, opts) {
-  if (window.ToddlAudio) window.ToddlAudio.sfx(name, opts);
+  return window.ToddlAudio && window.ToddlAudio.sfx(name, opts);
 }
 
 function pick(family, count) {
@@ -505,7 +505,7 @@ let stretched = [];
 function showStretch(level) {
   stretched.forEach((b) => setGlow(b, 0, 0, 0));
   stretched = [];
-  if (level <= 0 || !drag.block) return;
+  if (level <= 0 || !drag.block) { quietStretch(); return; }
   stretched = [drag.block];
   welds.forEach((w) => {
     if (w.a === drag.block) stretched.push(w.b);
@@ -961,13 +961,22 @@ function carryGroup(dt) {
   });
 }
 
-// The slow pull: glow and a soft bong as the stretch grows.
+// The slow pull: glow, and a soft stretching sound that runs while the
+// stretch grows. It starts once the pull is under way, starts over if
+// the clip runs out while the block is still being pulled further, and
+// is faded out the moment the stretch ends (showStretch(0)).
+let stretchSound = null;
+function quietStretch() {
+  if (stretchSound) stretchSound.stop();
+  stretchSound = null;
+}
 function stretchGroup() {
   const level = Math.min(1, drag.pull.length() / POP_STRETCH);
   showStretch(level);
   const step = Math.floor(level * 7);
-  // a soft low bong, quiet, nudged up in pitch as the stretch grows
-  if (step > drag.stretchStep) play('stretch-1', { vol: 0.28, rate: 0.9 + 0.3 * level, gap: 0.2 });
+  if (step > drag.stretchStep && !(stretchSound && stretchSound.playing())) {
+    stretchSound = play('stretch-1', { vol: 0.8 }) || null;
+  }
   drag.stretchStep = step;
 }
 
