@@ -2455,6 +2455,24 @@ html[data-theme="christmas"] .scene-cloud svg ellipse { fill: #ffffff; }
 
 .blocks-shape svg { width: 68%; height: 68%; }
 
+/* Take away the last block: alone in the bottom right corner */
+.blocks-undo {
+  --btn: clamp(52px, 17dvh, 84px);
+  position: absolute;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  border-radius: 50%;
+  z-index: 2;
+  transition: opacity 0.3s ease;
+}
+
+.blocks-undo svg { width: 78%; height: 78%; }
+
+.blocks-undo.is-empty { opacity: 0.35; }
+
+/* Christmas: a winter sky behind the 3D scene while it loads */
+html[data-theme="christmas"] #screen-blocks .game-stage { background: #dde9f4; }
+
 .blocks-shape.is-pressed { animation: blocks-press 0.35s var(--ease-spring); }
 
 @keyframes blocks-press {
