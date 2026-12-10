@@ -608,8 +608,10 @@
      files, so they update through the App Store / Google Play instead:
      there the row just shows the version and the button is hidden. */
 
+  // Store apps serve their bundled files from localhost; the sideloaded
+  // test APK loads the live site and keeps the Update button.
   var IS_NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform &&
-    window.Capacitor.isNativePlatform());
+    window.Capacitor.isNativePlatform()) && /^localhost$/.test(location.hostname);
 
   var VERSION = (function () {
     var m = document.querySelector('meta[name="toddl-version"]');
