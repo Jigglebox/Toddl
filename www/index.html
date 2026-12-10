@@ -98,6 +98,16 @@
         </svg>
         <span class="game-card-label">ABC</span>
       </button>
+
+      <button class="game-card card-blocks" data-game="blocks" aria-label="Blocks">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <rect x="12" y="56" width="36" height="30" rx="5" class="icon-block-a"/>
+          <rect x="52" y="56" width="36" height="30" rx="5" class="icon-block-b"/>
+          <rect x="30" y="24" width="40" height="30" rx="5" class="icon-block-c"/>
+          <path d="M50 4 L72 22 H28 Z" class="icon-block-d" stroke-linejoin="round"/>
+        </svg>
+        <span class="game-card-label">Blocks</span>
+      </button>
     </nav>
 
     <footer class="home-footer">
@@ -131,6 +141,10 @@
 
   <section id="screen-abc" class="screen screen-game" aria-label="ABC game">
     <div class="game-stage" id="stage-abc"></div>
+  </section>
+
+  <section id="screen-blocks" class="screen screen-game" aria-label="Blocks game">
+    <div class="game-stage" id="stage-blocks"></div>
   </section>
 
   <!-- Shown in portrait: Toddl is a lap game, played sideways -->
@@ -207,6 +221,10 @@
             <div class="setting-row">
               <span class="setting-name">ABC</span>
               <button class="toggle" id="toggle-game-abc" role="switch" aria-checked="true" aria-label="ABC in Shuffle Play"><span class="toggle-knob"></span></button>
+            </div>
+            <div class="setting-row">
+              <span class="setting-name">Blocks</span>
+              <button class="toggle" id="toggle-game-blocks" role="switch" aria-checked="true" aria-label="Blocks in Shuffle Play"><span class="toggle-knob"></span></button>
             </div>
           </div>
         </div>
@@ -299,6 +317,7 @@
   <script src="js/garden.js?v=__TODDL_VERSION__"></script>
   <script src="js/piano.js?v=__TODDL_VERSION__"></script>
   <script src="js/abc.js?v=__TODDL_VERSION__"></script>
+  <script src="js/blocks.js?v=__TODDL_VERSION__"></script>
   <script src="js/main.js?v=__TODDL_VERSION__"></script>
 </body>
 </html>

@@ -14,6 +14,7 @@ scores, no timers, no ads, no fail states.
 | **Garden** | Waters five seasonal crops with a watering can while Toddl counts 1–5 | Counting, cause-and-effect, patience |
 | **Piano** | Plays eight lettered keys; a shimmer leads through familiar songs | Letters paired with pitch, free play |
 | **ABC** | Touches or drags across the lines of one big letter to color them in | Letter shapes through the hand, alphabet order |
+| **Blocks** | Drops 3D blocks onto a rug and stacks them; magnetic faces snap together | Spatial reasoning, balance, open-ended building |
 
 A free **Christmas theme** (grown-ups panel → Themes) turns every game
 wintry: snow, Christmas lights, carols, Santa hats, and a North Pole

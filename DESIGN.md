@@ -266,6 +266,39 @@ display only, so a stray tap can't skip the alphabet about.
 - No order to the lines, no wrong touch, no timer — a digital cousin of
   Montessori sandpaper letters.
 
+### 7. Blocks — a 3D building sandbox
+
+A soft rug in a calm room, seen from above at an angle. Four shape
+buttons down the left edge (square, rectangle, circle, triangle) drop
+a cube, a brick, a cylinder or a roof onto clear rug near the middle
+of the view, with Toddl saying the shape's name. There is no goal:
+just building.
+
+- **Drag empty space to walk around the build.** One finger turns the
+  camera and tilts it (never below the floor). No pinch. The camera
+  frames the whole pile on its own and eases further out as the build
+  spreads and grows, within limits.
+- **Drag a block to carry it.** It lifts a little off the ground and
+  follows the finger. Over another block, it rises and rides on top of
+  it, so a flat touch can still stack in 3D. It never sinks into or
+  slides through another block on the way.
+- **Magnets.** While a block is carried, the face it will cling to
+  glows gold, both blocks warm up, and a pale ghost shows where it will
+  land. Let go and it pulls in flush and aligned (centered, or edge to
+  edge) with a soft two-note click, then welds to every block it
+  touches.
+- **Real but forgiving physics.** Gravity is about 70% of real, so
+  things fall slowly enough to watch. Welds hold against bumps and a
+  block dropped on a tower. A block deliberately dragged out from
+  under a tower lets go of its magnets, and the tower can topple as one
+  piece. Nothing is ever flung: speeds are capped.
+- Up to 40 blocks; past that the oldest gently shrinks away.
+- In single-game mode, building keeps the round alive. The rug only
+  resets after two quiet minutes, never mid-build.
+- The 3D engine (three.js + cannon-es, ~180 KB gzipped, built by
+  `resources/vendor-3d/build.sh`) loads only when Blocks first opens,
+  so the other games start no slower.
+
 ## Themes: Christmas
 
 One switch in the grown-ups panel (Themes → Christmas theme) gives the

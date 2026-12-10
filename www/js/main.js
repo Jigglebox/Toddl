@@ -13,15 +13,16 @@
     colors:  { module: function () { return window.ToddlColors; },  stage: 'stage-colors' },
     garden:  { module: function () { return window.ToddlGarden; },  stage: 'stage-garden' },
     piano:   { module: function () { return window.ToddlPiano; },   stage: 'stage-piano' },
-    abc:     { module: function () { return window.ToddlAbc; },     stage: 'stage-abc' }
+    abc:     { module: function () { return window.ToddlAbc; },     stage: 'stage-abc' },
+    blocks:  { module: function () { return window.ToddlBlocks; },  stage: 'stage-blocks' }
   };
 
   // The order games flow through when the child just keeps playing.
-  var GAME_ORDER = ['bubbles', 'shapes', 'colors', 'garden', 'piano', 'abc'];
+  var GAME_ORDER = ['bubbles', 'shapes', 'colors', 'garden', 'piano', 'abc', 'blocks'];
 
   // Parents can drop games from the rotation (grown-ups panel).
   var rotation = { bubbles: true, shapes: true, colors: true, garden: true,
-    piano: true, abc: true };
+    piano: true, abc: true, blocks: true };
   try {
     var savedRotation = JSON.parse(localStorage.getItem('toddl-rotation'));
     if (savedRotation) {
