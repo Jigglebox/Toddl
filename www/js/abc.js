@@ -9,10 +9,10 @@
    left shows the letter just finished; one in the top right shows
    the letter coming next.
 
-   Along the bottom runs the whole alphabet. Tap a letter there —
-   or press and slide along the strip, the letter under the finger
-   popping up large — and the game jumps straight to it. So A is
-   always one touch away, and any letter can be picked at will.
+   Down the right edge turns a wheel of the whole alphabet. Drag it
+   and the letters roll past with a soft note each; let go and the
+   game goes to the letter in its window. A tap does nothing, so a
+   stray touch can't skip about, but A is always one drag away.
 
    Montessori notes:
      - letter shapes are learned through the hand: each stroke is
@@ -105,10 +105,13 @@
   var pointers = {};         // pointerId -> last {x, y}
   var chipPrev = null;
   var chipNext = null;
-  var strip = null;          // the alphabet along the bottom
-  var picks = [];
-  var scrubId = null;        // the finger sliding along the strip, if any
-  var scrubAt = -1;
+  var wheel = null;          // the alphabet drum down the right edge
+  var wheelItems = [];
+  var wheelPos = 0;          // which letter sits in the window (fractional mid-turn)
+  var wheelId = null;        // the finger turning the wheel, if any
+  var wheelStartY = 0;
+  var wheelStartPos = 0;
+  var wheelShown = 0;
   var timers = [];
   var paletteShift = 0;
 
@@ -130,8 +133,8 @@
     var rect = stage.getBoundingClientRect();
     var W = rect.width, H = rect.height;
 
-    // as tall as the stage comfortably allows (the alphabet strip owns
-    // the bottom edge), never wider than it
+    // as tall as the stage comfortably allows, never so wide it
+    // reaches the alphabet wheel on the right
     var unit = Math.min(H * 0.54 / 100, W * 0.5 / def.w);
     var boxW = (def.w + PAD * 2) * unit;
     var boxH = (100 + PAD * 2) * unit;
@@ -406,7 +409,7 @@
     later(function () {
       if (!stage) return;
       updateChips(true);
-      updateStrip();
+      updateWheel();
       buildLetter(ORDER[index], true);
       ToddlAudio.warm([ORDER[index].toLowerCase(), ORDER[(index + 1) % ORDER.length].toLowerCase()]);
     }, 380);
@@ -430,82 +433,101 @@
     }
   }
 
-  /* ---------- the alphabet strip ----------
-     All 26 letters along the bottom. A tap picks one; pressing and
-     sliding scrubs along them, the letter under the finger popping up
-     large (the keys are small, so the pop-up is what the eye follows),
-     and lifting jumps to it. Touches that begin on the strip never
-     reach the big letter. */
+  /* ---------- the alphabet wheel ----------
+     All 26 letters on a drum down the right edge, the current one
+     sitting in the window in the middle. Only a drag turns it: the
+     letters follow the finger, each one rolling into the window rings
+     a soft note (low at A, high at Z), and letting go settles on the
+     letter in the window and goes to it. A tap — or a palm resting on
+     it — changes nothing, so stray touches can't skip the alphabet.
+     Touches that begin on the wheel never reach the big letter. */
 
-  function buildStrip() {
-    strip = document.createElement('div');
-    strip.className = 'abc-strip';
-    picks = ORDER.map(function (letter) {
+  var VISIBLE = 5;           // letters showing on the drum at once
+
+  function buildWheel() {
+    wheel = document.createElement('div');
+    wheel.className = 'abc-wheel';
+    var win = document.createElement('div');
+    win.className = 'abc-wheel-window';
+    wheel.appendChild(win);
+    wheelItems = ORDER.map(function (letter) {
       var p = document.createElement('span');
-      p.className = 'abc-pick';
+      p.className = 'abc-wheel-item';
       p.textContent = letter;
-      strip.appendChild(p);
+      wheel.appendChild(p);
       return p;
     });
-    strip.addEventListener('pointerdown', stripDown);
-    strip.addEventListener('pointermove', stripMove);
-    strip.addEventListener('pointerup', stripUp);
-    strip.addEventListener('pointercancel', stripCancel);
-    stage.appendChild(strip);
-    updateStrip();
+    wheel.addEventListener('pointerdown', wheelDown);
+    wheel.addEventListener('pointermove', wheelMove);
+    wheel.addEventListener('pointerup', wheelUp);
+    wheel.addEventListener('pointercancel', wheelUp);
+    stage.appendChild(wheel);
+    wheelPos = index;
+    drawWheel();
   }
 
-  function updateStrip() {
-    for (var i = 0; i < picks.length; i++) {
-      picks[i].classList.toggle('is-current', i === index);
+  function slot() { return wheel.clientHeight / VISIBLE; }
+
+  // Lay the letters out around the window: the one nearest the middle
+  // is full size, the rest shrink and fade as they roll away.
+  function drawWheel() {
+    var h = slot(), mid = wheel.clientHeight / 2;
+    var shown = Math.round(wheelPos);
+    for (var i = 0; i < wheelItems.length; i++) {
+      var off = i - wheelPos;
+      var far = Math.min(1, Math.abs(off) / (VISIBLE / 2 + 0.5));
+      var item = wheelItems[i];
+      item.style.height = h + 'px';
+      item.style.transform = 'translateY(' + (mid - h / 2 + off * h) + 'px) scale(' + (1 - far * 0.45) + ')';
+      item.style.opacity = Math.abs(off) > VISIBLE / 2 + 0.5 ? 0 : 1 - far * 0.75;
+      item.classList.toggle('is-current', i === shown);
     }
   }
 
-  function pickAt(e) {
-    var first = picks[0].getBoundingClientRect();
-    var last = picks[picks.length - 1].getBoundingClientRect();
-    var t = (e.clientX - first.left) / (last.right - first.left);
-    return Math.max(0, Math.min(ORDER.length - 1, Math.floor(t * ORDER.length)));
-  }
+  function clampPos(v) { return Math.max(0, Math.min(ORDER.length - 1, v)); }
 
-  function hover(i) {
-    if (i === scrubAt) return;
-    if (scrubAt >= 0) picks[scrubAt].classList.remove('is-hover');
-    scrubAt = i;
-    if (i >= 0) {
-      picks[i].classList.add('is-hover');
-      ToddlAudio.flowerNote(Math.round(i / 25 * 9), true);   // a soft run of notes, low to high
-    }
-  }
-
-  function stripDown(e) {
+  function wheelDown(e) {
     e.preventDefault();
-    e.stopPropagation();               // this touch is for the strip, not the letter
-    if (scrubId !== null) return;
-    scrubId = e.pointerId;
-    try { strip.setPointerCapture(e.pointerId); } catch (err) { /* ok */ }
-    hover(pickAt(e));
+    e.stopPropagation();               // this touch is for the wheel, not the letter
+    if (wheelId !== null) return;
+    wheelId = e.pointerId;
+    try { wheel.setPointerCapture(e.pointerId); } catch (err) { /* ok */ }
+    wheelStartY = e.clientY;
+    wheelStartPos = wheelPos;
+    wheelShown = Math.round(wheelPos);
+    wheel.classList.add('is-turning');
   }
 
-  function stripMove(e) {
-    if (e.pointerId !== scrubId) return;
+  function wheelMove(e) {
+    if (e.pointerId !== wheelId) return;
     e.stopPropagation();
-    hover(pickAt(e));
+    // drag down to go back toward A, up to go on toward Z
+    wheelPos = clampPos(wheelStartPos - (e.clientY - wheelStartY) / slot());
+    var shown = Math.round(wheelPos);
+    if (shown !== wheelShown) {
+      wheelShown = shown;
+      ToddlAudio.flowerNote(Math.round(shown / (ORDER.length - 1) * 9), true);
+      if (window.ToddlHaptics) ToddlHaptics.impact('LIGHT');
+    }
+    drawWheel();
   }
 
-  function stripUp(e) {
-    if (e.pointerId !== scrubId) return;
+  function wheelUp(e) {
+    if (e.pointerId !== wheelId) return;
     e.stopPropagation();
-    var chosen = scrubAt;
-    scrubId = null;
-    hover(-1);
-    if (chosen >= 0) jumpTo(chosen);
+    wheelId = null;
+    wheel.classList.remove('is-turning');
+    var chosen = Math.round(wheelPos);
+    wheelPos = chosen;
+    drawWheel();
+    if (chosen !== index) jumpTo(chosen);
   }
 
-  function stripCancel(e) {
-    if (e.pointerId !== scrubId) return;
-    scrubId = null;
-    hover(-1);
+  // The drum follows the game when a letter is finished or picked.
+  function updateWheel() {
+    if (!wheel || wheelId !== null) return;
+    wheelPos = index;
+    drawWheel();
   }
 
   // Straight to any letter, fresh — whatever was half done is put away.
@@ -521,7 +543,7 @@
     saveProgress();
     paletteShift++;
     updateChips(true);
-    updateStrip();
+    updateWheel();
     buildLetter(ORDER[index], true);
     ToddlAudio.warm([ORDER[index].toLowerCase(), ORDER[(index + 1) % ORDER.length].toLowerCase()]);
     if (window.ToddlFlow) ToddlFlow.extend();
@@ -554,7 +576,7 @@
     stage.appendChild(chipPrev);
     stage.appendChild(chipNext);
     updateChips(false);
-    buildStrip();
+    buildWheel();
 
     stage.addEventListener('pointerdown', onDown);
     stage.addEventListener('pointermove', onMove);
@@ -564,7 +586,9 @@
     ToddlAudio.warm([ORDER[index].toLowerCase(), ORDER[(index + 1) % ORDER.length].toLowerCase()]);
     // wait a frame so the stage has real dimensions
     window.requestAnimationFrame(function () {
-      if (stage) buildLetter(ORDER[index], false);
+      if (!stage) return;
+      drawWheel();
+      buildLetter(ORDER[index], false);
     });
   }
 
@@ -585,10 +609,9 @@
     pointers = {};
     chipPrev = null;
     chipNext = null;
-    strip = null;
-    picks = [];
-    scrubId = null;
-    scrubAt = -1;
+    wheel = null;
+    wheelItems = [];
+    wheelId = null;
   }
 
   window.ToddlAbc = { start: start, stop: stop };

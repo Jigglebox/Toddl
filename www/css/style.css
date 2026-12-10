@@ -2295,54 +2295,73 @@ html[data-theme="christmas"] .scene-cloud svg ellipse { fill: #ffffff; }
   .np-walk-back { opacity: 0; }
 }
 
-/* The whole alphabet along the bottom of ABC: tap a letter, or press
-   and slide, to jump straight to it. */
-.abc-strip {
+/* The alphabet wheel down the right edge of ABC: drag to roll the
+   letters past the window in the middle; letting go goes there. */
+.abc-wheel {
   position: absolute;
-  left: max(10px, env(safe-area-inset-left));
-  right: max(10px, env(safe-area-inset-right));
-  bottom: max(8px, env(safe-area-inset-bottom));
-  height: clamp(38px, 11.5vh, 60px);
-  display: flex;
-  gap: 2px;
-  padding: 4px;
-  border-radius: 18px;
+  right: max(12px, env(safe-area-inset-right));
+  top: calc(max(10px, env(safe-area-inset-top)) + 62px);
+  bottom: max(14px, env(safe-area-inset-bottom));
+  width: clamp(56px, 8vmin, 76px);
+  max-height: 460px;
+  margin: auto 0;
+  border-radius: 28px;
   background: rgba(255, 253, 248, 0.8);
   box-shadow: var(--card-shadow);
+  overflow: hidden;
   z-index: 25;
   touch-action: none;
-  cursor: pointer;
+  cursor: ns-resize;
+  /* letters fade out under the rounded ends */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
 }
 
-.abc-pick {
-  flex: 1 1 0;
-  min-width: 0;
+/* the window: whatever letter sits here is the one the wheel picks */
+.abc-wheel-window {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 40%;
+  height: 20%;
+  border-radius: 16px;
+  background: var(--sage);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5);
+  transition: transform 0.2s var(--ease-spring);
+  pointer-events: none;
+}
+
+.abc-wheel.is-turning .abc-wheel-window {
+  background: var(--butter);
+  transform: scale(1.08);
+}
+
+.abc-wheel-item {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
-  font-size: clamp(0.85rem, 2.3vw, 1.5rem);
+  font-size: clamp(1.4rem, 4.5vmin, 2.1rem);
   font-weight: 700;
   line-height: 1;
   color: var(--ink-soft);
   pointer-events: none;
-  transition: transform 0.14s var(--ease-spring), background 0.2s var(--ease-gentle);
+  will-change: transform;
+  transition: transform 0.22s var(--ease-gentle), opacity 0.22s var(--ease-gentle);
 }
 
-/* the letter on screen now */
-.abc-pick.is-current {
-  background: var(--sage);
+/* while the finger drags, the letters follow it exactly */
+.abc-wheel.is-turning .abc-wheel-item { transition: none; }
+
+.abc-wheel-item.is-current {
   color: #ffffff;
   text-shadow: 0 1px 2px rgba(91, 84, 76, 0.25);
 }
 
-/* the letter under a sliding finger pops up clear of it */
-.abc-pick.is-hover {
-  transform: translateY(-190%) scale(2.1);   /* clear of the fingertip */
-  background: var(--butter);
+.abc-wheel.is-turning .abc-wheel-item.is-current {
   color: var(--ink);
   text-shadow: none;
-  box-shadow: 0 4px 12px rgba(91, 84, 76, 0.28);
-  position: relative;
-  z-index: 2;
 }
