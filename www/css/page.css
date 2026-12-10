@@ -1,0 +1,8 @@
+/* Plain reading pages (privacy policy, support) for store listings */
+body { margin: 0; background: #faf6ef; color: #5b544c;
+  font: 17px/1.6 -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { font-size: 28px; margin: 0 0 4px; }
+h2 { font-size: 19px; margin: 28px 0 6px; }
+.updated { color: #8a8177; margin: 0 0 24px; }
+a { color: #7f9db8; }
