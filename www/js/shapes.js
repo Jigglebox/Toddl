@@ -178,8 +178,10 @@
       '</g>'
   };
 
-  // What a piece says once its topper has landed.
+  // What a piece says once its topper has landed (audio clip slug),
+  // and the speech bubble shown while it plays.
   var TOPPER_LINES = { snowman: 'happy birthday' };
+  var TOPPER_BUBBLES = { snowman: 'Happy birthday!' };
 
   var clipSeq = 0;
 
@@ -318,10 +320,24 @@
       topper.addEventListener('animationend', function onLand(e) {
         if (e.animationName !== 'topper-drop') return;
         topper.removeEventListener('animationend', onLand);
-        if (board) ToddlAudio.say(topperLine, { interrupt: true });
+        if (!board) return;
+        ToddlAudio.say(topperLine, { interrupt: true });
+        showBubble(el, TOPPER_BUBBLES[entry.shape.name]);
       });
     }
     checkRound(topperLine ? TOPPER_LINE_MS : 0);
+  }
+
+  // A little speech bubble beside a piece; removes itself once faded.
+  function showBubble(el, text) {
+    if (!text) return;
+    var bubble = document.createElement('div');
+    bubble.className = 'speech-bubble';
+    bubble.textContent = text;
+    bubble.addEventListener('animationend', function () {
+      if (bubble.parentNode) bubble.parentNode.removeChild(bubble);
+    });
+    el.appendChild(bubble);
   }
 
   function attachDrag(entry) {

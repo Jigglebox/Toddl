@@ -1092,6 +1092,48 @@ button {
   100% { opacity: 1; transform: translateY(0); }
 }
 
+/* Speech bubble beside a piece while it talks (the snowman's
+   "Happy birthday!"); lasts a little longer than the clip. */
+.speech-bubble {
+  position: absolute;
+  left: 78%;
+  bottom: 88%;
+  padding: 0.45em 0.85em;
+  border-radius: 1.2em;
+  background: #fff;
+  border: 3px solid var(--blush);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: clamp(14px, 2.4vmin, 22px);
+  white-space: nowrap;
+  box-shadow: var(--card-shadow);
+  transform-origin: 0% 100%;
+  pointer-events: none;
+  animation: bubble-pop 2.4s var(--ease-gentle) both;
+}
+
+/* tail pointing down-left toward the speaker */
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  left: 0.9em;
+  bottom: -9px;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border-right: 3px solid var(--blush);
+  border-bottom: 3px solid var(--blush);
+  transform: rotate(45deg) skew(8deg, 8deg);
+}
+
+@keyframes bubble-pop {
+  0%   { opacity: 0; transform: scale(0.4); }
+  12%  { opacity: 1; transform: scale(1.08); }
+  20%  { transform: scale(1); }
+  85%  { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.9) translateY(-6px); }
+}
+
 @keyframes topper-settle {
   0%, 100% { transform: translateY(0); }
   40%      { transform: translateY(-8px); }
