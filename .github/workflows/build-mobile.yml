@@ -47,14 +47,22 @@ jobs:
       - name: Stamp the build version
         run: bash resources/stamp-version.sh
 
-      - name: Sync web assets into the Android project
-        run: npx cap sync android
-
       - name: Read the app version
         run: echo "VERSION_NAME=$(node -p "require('./package.json').version")" >> "$GITHUB_ENV"
 
-      - name: Build debug APK (installable on any device)
-        run: cd android && ./gradlew assembleDebug
+      # The sideloaded test APK loads the live site, so the grown-ups
+      # Update button keeps pulling new builds without a reinstall.
+      # Store builds (the AAB below, and iOS) bundle www/ instead.
+      - name: Build debug APK against the live site
+        run: |
+          cp capacitor.config.json "$RUNNER_TEMP/capacitor.config.json"
+          node -e "const f='capacitor.config.json',c=require('./'+f);c.server={url:'https://jigglebox.github.io/Toddl/'};require('fs').writeFileSync(f,JSON.stringify(c,null,2))"
+          npx cap sync android
+          (cd android && ./gradlew assembleDebug)
+          cp "$RUNNER_TEMP/capacitor.config.json" capacitor.config.json
+
+      - name: Sync bundled web assets for the store build
+        run: npx cap sync android
 
       - name: Decode the Play upload keystore
         if: env.PUBLISH == 'true'

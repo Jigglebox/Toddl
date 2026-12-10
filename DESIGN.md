@@ -367,9 +367,11 @@ encouraging co-play. Settings persist in `localStorage`.
 stamp with the server's `version.json` and says either "You have the
 latest version" or "Update available", and the Update button throws away
 the offline copy (caches + service worker) and reloads straight from the
-network. The native Android/iOS apps bundle `www/` (no `server.url`), so
+network. The store apps (Play AAB, iOS) bundle `www/` (no `server.url`), so
 they work offline from first launch and update through the stores; there
-the row shows the version and the button is hidden.
+the row shows the version and the button is hidden. The sideloaded test
+APK is built with `server.url` pointing at the live site (CI only), so its
+Update button works like the web app's.
 
 ## Toddler-proofing
 
