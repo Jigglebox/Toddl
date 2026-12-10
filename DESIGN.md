@@ -294,7 +294,7 @@ just building.
 - **Towers move as one, or come apart like jelly.** Grab a welded block
   with a firm, fast drag and the whole tower comes along. Pull it
   slowly and the tower stays put while the block stretches toward the
-  finger, thinning and glowing, with a creak that climbs in pitch,
+  finger, thinning and glowing, with a rubbery twang that climbs in pitch,
   until it POPs free and wobbles back into shape. A second finger on
   the tower holds it still, so two hands can pull a block off too.
 - **Gentle physics.** Gravity is about 70% of real, so things fall
@@ -307,7 +307,7 @@ just building.
   canvases, so no image downloads.
 - **Real recorded sounds, no voice.** Wood knocking on wood when blocks
   land (louder for harder hits, throttled so a falling tower clatters
-  rather than roars), a wooden clunk for a magnet snap, a creak that
+  rather than roars), a wooden clunk for a magnet snap, a rubber-band twang that
   rises in pitch during a stretch, and a pop. All CC0 recordings,
   listed with their sources in `www/audio/sfx/README.md`.
 - Up to 40 blocks; past that the oldest gently shrinks away.

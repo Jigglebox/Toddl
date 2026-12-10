@@ -17,7 +17,7 @@
        shove or topple a tower
      - grab a welded block with a firm, fast drag and the whole
        tower comes along; pull it slowly and it stretches like
-       jelly, creaking, until it POPs free and wobbles back
+       jelly, twanging, until it POPs free and wobbles back
 
    Gravity is gentler than real life so everything moves slowly
    enough for a toddler to follow (DESIGN.md: slow, trackable
@@ -378,7 +378,7 @@ function liveBlocks(except) {
 /* ---------- Sound: real recordings only (audio/sfx) ---------- */
 
 const SFX = ['wood-light-1', 'wood-light-2', 'wood-light-3', 'wood-light-4', 'wood-light-5',
-  'wood-heavy-1', 'wood-heavy-2', 'wood-heavy-3', 'creak-1', 'creak-2', 'creak-3', 'pop-1', 'pop-2'];
+  'wood-heavy-1', 'wood-heavy-2', 'wood-heavy-3', 'stretch-1', 'stretch-2', 'pop-1', 'pop-2'];
 
 function play(name, opts) {
   if (window.ToddlAudio) window.ToddlAudio.sfx(name, opts);
@@ -961,13 +961,13 @@ function carryGroup(dt) {
   });
 }
 
-// The slow pull: glow and creak as the stretch grows.
+// The slow pull: glow and twang as the stretch grows.
 function stretchGroup() {
   const level = Math.min(1, drag.pull.length() / POP_STRETCH);
   showStretch(level);
   const step = Math.floor(level * 7);
-  // a real creak, pitched up as the stretch grows
-  if (step > drag.stretchStep) play(pick('creak', 3), { vol: 0.5, rate: 0.85 + 0.6 * level, gap: 0.22 });
+  // a rubber-band pluck, pitched up as the stretch grows
+  if (step > drag.stretchStep) play(pick('stretch', 2), { vol: 0.5, rate: 0.7 + 0.8 * level, gap: 0.12 });
   drag.stretchStep = step;
 }
 
