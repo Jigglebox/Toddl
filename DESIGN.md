@@ -271,7 +271,7 @@ display only, so a stray tap can't skip the alphabet about.
 A soft rug in a calm room, seen from above at an angle. Four shape
 buttons down the left edge (square, rectangle, circle, triangle) drop
 a cube, a brick, a cylinder or a roof onto clear rug near the middle
-of the view, with Toddl saying the shape's name. There is no goal:
+of the view. No voice here, only the sounds of the blocks. There is no goal:
 just building.
 
 - **Drag empty space to walk around the build.** One finger turns the
