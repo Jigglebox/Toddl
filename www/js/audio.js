@@ -407,54 +407,49 @@
 
   /* ---------- Named cues ---------- */
 
-  // A wooden block landing (Blocks): a short, dry knock. Two quick
-  // damped partials give the hollow "tock" of wood, a tick of noise
-  // gives the contact. strength 0..1 sets how hard it hit; big blocks
-  // sound lower. Throttled so a falling tower is a clatter, not a roar.
-  var lastClack = 0;
-  function clack(strength, big) {
-    if (!settings.sound || !ensureContext()) return;
-    var t0 = ctx.currentTime;
-    if (t0 - lastClack < 0.07) return;
-    lastClack = t0;
-    var s = Math.max(0.15, Math.min(1, strength || 0.5));
-    var base = (big ? 430 : 620) * (0.92 + Math.random() * 0.16);
+  /* ---------- Recorded sound effects (Blocks) ----------
+     Real recordings (see audio/sfx/README.md for sources and
+     licenses), decoded once and played through the same master
+     gain as everything else, so they overlap cleanly and respect
+     the Sound switch. Nothing plays until a clip has loaded. */
 
-    [[1, 0.30, 0.075], [2.4, 0.16, 0.045]].forEach(function (pt) {
-      var osc = ctx.createOscillator();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(base * pt[0], t0);
-      osc.frequency.exponentialRampToValueAtTime(base * pt[0] * 0.86, t0 + pt[2]);
-      var g = ctx.createGain();
-      g.gain.setValueAtTime(pt[1] * s, t0);
-      g.gain.exponentialRampToValueAtTime(0.0008, t0 + pt[2]);
-      osc.connect(g); g.connect(master);
-      osc.start(t0);
-      osc.stop(t0 + pt[2] + 0.02);
+  var sfxBuffers = {};   // name -> AudioBuffer
+  var sfxLoading = {};
+  var sfxLast = {};      // name -> last time it played (throttle)
+
+  function loadSfx(names) {
+    if (!ensureContext() || !window.fetch) return;
+    names.forEach(function (name) {
+      if (sfxBuffers[name] || sfxLoading[name]) return;
+      sfxLoading[name] = true;
+      fetch('audio/sfx/' + name + '.mp3').then(function (r) {
+        return r.arrayBuffer();
+      }).then(function (data) {
+        // callback form: older iOS has no promise from decodeAudioData
+        ctx.decodeAudioData(data, function (buf) { sfxBuffers[name] = buf; },
+          function () { sfxLoading[name] = false; });
+      }).catch(function () { sfxLoading[name] = false; });
     });
-
-    var len = Math.floor(ctx.sampleRate * 0.025);
-    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
-    var data = buf.getChannelData(0);
-    for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
-    var noise = ctx.createBufferSource();
-    noise.buffer = buf;
-    var band = ctx.createBiquadFilter();
-    band.type = 'bandpass';
-    band.frequency.value = 1900;
-    band.Q.value = 0.8;
-    var ng = ctx.createGain();
-    ng.gain.setValueAtTime(0.22 * s, t0);
-    ng.gain.exponentialRampToValueAtTime(0.0008, t0 + 0.03);
-    noise.connect(band); band.connect(ng); ng.connect(master);
-    noise.start(t0);
   }
 
-  // A magnet being stretched (Blocks): a short rubbery creak that
-  // climbs as the pull grows (level 0..1), so the pop feels earned.
-  function stretch(level) {
-    var f = 220 + 380 * Math.max(0, Math.min(1, level));
-    tone(f, { type: 'triangle', dur: 0.16, vol: 0.22, glideTo: f * 1.12 });
+  // opts: vol (0..1), rate (playback speed, 1 = as recorded),
+  // gap (seconds: ignore if this clip family played more recently).
+  function sfx(name, opts) {
+    if (!settings.sound || !ensureContext()) return;
+    var buf = sfxBuffers[name];
+    if (!buf) return;
+    opts = opts || {};
+    var family = name.replace(/-\d+$/, '');
+    var now = ctx.currentTime;
+    if (opts.gap && now - (sfxLast[family] || -9) < opts.gap) return;
+    sfxLast[family] = now;
+    var src = ctx.createBufferSource();
+    src.buffer = buf;
+    src.playbackRate.value = opts.rate || 1;
+    var g = ctx.createGain();
+    g.gain.value = Math.max(0, Math.min(1, opts.vol == null ? 0.6 : opts.vol));
+    src.connect(g); g.connect(master);
+    src.start(now);
   }
 
   // A real, satisfying POP: a burst of filtered noise (the skin
@@ -928,8 +923,8 @@
   window.ToddlAudio = {
     unlock: unlock,
     pop: pop,
-    stretch: stretch,
-    clack: clack,
+    loadSfx: loadSfx,
+    sfx: sfx,
     tap: tap,
     knock: knock,
     place: place,

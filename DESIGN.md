@@ -304,9 +304,12 @@ just building.
 - **Wooden ABC blocks.** Natural grain, a painted frame and an embossed
   letter (A, B, C… in the order they are spawned) on cubes and bricks,
   painted bands on cylinders, painted roofs. All drawn once onto small
-  canvases, so no image downloads. Landing blocks knock like wood,
-  louder for harder hits, throttled so a falling tower clatters rather
-  than roars.
+  canvases, so no image downloads.
+- **Real recorded sounds, no voice.** Wood knocking on wood when blocks
+  land (louder for harder hits, throttled so a falling tower clatters
+  rather than roars), a wooden clunk for a magnet snap, a creak that
+  rises in pitch during a stretch, and a pop. All CC0 recordings,
+  listed with their sources in `www/audio/sfx/README.md`.
 - Up to 40 blocks; past that the oldest gently shrinks away.
 - In single-game mode, building keeps the round alive. The rug only
   resets after two quiet minutes, never mid-build.

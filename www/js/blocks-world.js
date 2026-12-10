@@ -375,6 +375,29 @@ function liveBlocks(except) {
   return blocks.filter((b) => b !== except && !b.removing);
 }
 
+/* ---------- Sound: real recordings only (audio/sfx) ---------- */
+
+const SFX = ['wood-light-1', 'wood-light-2', 'wood-light-3', 'wood-light-4', 'wood-light-5',
+  'wood-heavy-1', 'wood-heavy-2', 'wood-heavy-3', 'creak-1', 'creak-2', 'creak-3', 'pop-1', 'pop-2'];
+
+function play(name, opts) {
+  if (window.ToddlAudio) window.ToddlAudio.sfx(name, opts);
+}
+
+function pick(family, count) {
+  return family + '-' + (1 + Math.floor(Math.random() * count));
+}
+
+// Wood landing on wood or the floor. strength 0..1 is how hard it hit;
+// bricks and hard hits get the heavier knock. Throttled so a falling
+// tower clatters instead of roaring.
+function knock(strength, big) {
+  const s = Math.max(0.15, Math.min(1, strength));
+  const heavy = big || s > 0.8;
+  play(heavy ? pick('wood-heavy', 3) : pick('wood-light', 5),
+    { vol: 0.15 + 0.55 * s, rate: 0.92 + Math.random() * 0.16, gap: 0.07 });
+}
+
 function keepVisit() {
   // A sandbox has no "round": in single-game mode, playing keeps
   // the build from being reset under the child.
@@ -407,7 +430,7 @@ function addBlock(kind, x, y, z) {
   body.addEventListener('collide', (ev) => {
     if (body.type !== C.Body.DYNAMIC || ev.body.type === C.Body.KINEMATIC) return;
     const hit = Math.abs(ev.contact.getImpactVelocityAlongNormal());
-    if (hit > 0.7 && window.ToddlAudio) window.ToddlAudio.clack(hit / 5, kind === 'brick');
+    if (hit > 0.7) knock(hit / 9, kind === 'brick');
   });
 
   const block = { kind, ext: shape.ext, mesh, body, born: performance.now(), removing: 0 };
@@ -454,7 +477,7 @@ function spawn(kind) {
   // Land in view: near where the camera is looking, on clear rug.
   const [x, z] = freeSpotNear(cam.wantTarget.x, cam.wantTarget.z);
   addBlock(kind, x, 5.5, z);
-  if (window.ToddlAudio) window.ToddlAudio.pop();
+  play('pop-2', { vol: 0.35, rate: 0.9 + Math.random() * 0.15 });
   keepVisit();
 }
 
@@ -821,7 +844,7 @@ function onDown(e) {
     takeInHand(block);
     drag.target.y += HOVER;
   }
-  if (window.ToddlAudio) window.ToddlAudio.tap();
+  play(pick('wood-light', 5), { vol: 0.22, rate: 1.35 });
 }
 
 // In the hand a block is a ghost to the others: however fast it is
@@ -943,7 +966,8 @@ function stretchGroup() {
   const level = Math.min(1, drag.pull.length() / POP_STRETCH);
   showStretch(level);
   const step = Math.floor(level * 7);
-  if (step > drag.stretchStep && window.ToddlAudio) window.ToddlAudio.stretch(level);
+  // a real creak, pitched up as the stretch grows
+  if (step > drag.stretchStep) play(pick('creak', 3), { vol: 0.5, rate: 0.85 + 0.6 * level, gap: 0.22 });
   drag.stretchStep = step;
 }
 
@@ -963,7 +987,7 @@ function popFree() {
   drag.target.copy(block.body.position);
   drag.target.y += HOVER;
   drag.top = 0;
-  if (window.ToddlAudio) window.ToddlAudio.pop();
+  play('pop-1', { vol: 0.7 });
 }
 
 /* ---------- Jelly ---------- */
@@ -1021,7 +1045,7 @@ function onUp(e) {
     if (snap) {
       settling.push({ block, target: snap.pos.clone(), yaw: snap.yaw,
         until: performance.now() + 600, snapped: true });
-      if (window.ToddlAudio) window.ToddlAudio.place();
+      play(pick('wood-heavy', 3), { vol: 0.5, rate: 1.1 });
     } else {
       release(block, false);
     }
@@ -1246,6 +1270,7 @@ function buildTray() {
 export function start(stageEl) {
   if (!renderer) buildShared();
   stop();
+  if (window.ToddlAudio) window.ToddlAudio.loadSfx(SFX);
   stage = stageEl;
 
   world = new C.World({ gravity: new C.Vec3(0, -GRAVITY, 0) });
