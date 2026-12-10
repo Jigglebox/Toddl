@@ -50,10 +50,10 @@ const WOOD_GRAIN = '#c9a875';
 
 // ext = half extents (x, y, z) in the block's own frame.
 const SHAPES = {
-  cube:     { say: 'square',    ext: [0.5, 0.5, 0.5], flatTop: true },
-  brick:    { say: 'rectangle', ext: [1.0, 0.5, 0.5], flatTop: true },
-  cylinder: { say: 'circle',    ext: [0.5, 0.5, 0.5], flatTop: true },
-  roof:     { say: 'triangle',  ext: [0.5, 0.5, 0.5], flatTop: false }
+  cube:     { name: 'square',    ext: [0.5, 0.5, 0.5], flatTop: true },
+  brick:    { name: 'rectangle', ext: [1.0, 0.5, 0.5], flatTop: true },
+  cylinder: { name: 'circle',    ext: [0.5, 0.5, 0.5], flatTop: true },
+  roof:     { name: 'triangle',  ext: [0.5, 0.5, 0.5], flatTop: false }
 };
 const SHAPE_ORDER = ['cube', 'brick', 'cylinder', 'roof'];
 
@@ -375,10 +375,6 @@ function liveBlocks(except) {
   return blocks.filter((b) => b !== except && !b.removing);
 }
 
-function sayIt(word) {
-  if (window.ToddlAudio) window.ToddlAudio.say(word);
-}
-
 function keepVisit() {
   // A sandbox has no "round": in single-game mode, playing keeps
   // the build from being reset under the child.
@@ -459,7 +455,6 @@ function spawn(kind) {
   const [x, z] = freeSpotNear(cam.wantTarget.x, cam.wantTarget.z);
   addBlock(kind, x, 5.5, z);
   if (window.ToddlAudio) window.ToddlAudio.pop();
-  sayIt(SHAPES[kind].say);
   keepVisit();
 }
 
@@ -827,7 +822,6 @@ function onDown(e) {
     drag.target.y += HOVER;
   }
   if (window.ToddlAudio) window.ToddlAudio.tap();
-  sayIt(SHAPES[block.kind].say);
 }
 
 // In the hand a block is a ghost to the others: however fast it is
@@ -1228,7 +1222,7 @@ function buildTray() {
   SHAPE_ORDER.forEach((kind) => {
     const btn = document.createElement('button');
     btn.className = 'blocks-shape';
-    btn.setAttribute('aria-label', 'Add a ' + SHAPES[kind].say + ' block');
+    btn.setAttribute('aria-label', 'Add a ' + SHAPES[kind].name + ' block');
     btn.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true">' + ICONS[kind] + '</svg>';
     let last = 0;
     btn.addEventListener('pointerdown', (e) => {
