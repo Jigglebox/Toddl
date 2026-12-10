@@ -251,12 +251,12 @@ button {
   position: relative;
 }
 
-/* Toddl is designed for landscape — one row of six cards */
+/* Toddl is designed for landscape — one row of seven cards */
 @media (orientation: landscape) {
   .home-grid {
-    grid-template-columns: repeat(6, minmax(78px, 140px));
-    gap: clamp(10px, 2.2vw, 22px);
-    max-width: 940px;
+    grid-template-columns: repeat(7, minmax(70px, 134px));
+    gap: clamp(8px, 1.8vw, 20px);
+    max-width: 1060px;
   }
 }
 
@@ -344,6 +344,7 @@ button {
 .card-garden  { background: linear-gradient(165deg, #efe9f5 0%, #e3d9ec 100%); }
 .card-piano   { background: linear-gradient(165deg, #f3ece0 0%, #e9dfcc 100%); }
 .card-abc     { background: linear-gradient(165deg, #e6f0ee 0%, #d5e5e1 100%); }
+.card-blocks  { background: linear-gradient(165deg, #f5e8e4 0%, #ecd8d1 100%); }
 
 /* Home card icon fills */
 .icon-bubble-a { fill: rgba(168, 191, 212, 0.55); }
@@ -372,6 +373,10 @@ button {
 .icon-abc-a    { stroke: var(--blush-deep); }
 .icon-abc-b    { stroke: var(--dusty-blue-deep); }
 .icon-abc-c    { stroke: var(--butter-deep); }
+.icon-block-a  { fill: var(--dusty-blue); }
+.icon-block-b  { fill: var(--sage); }
+.icon-block-c  { fill: var(--blush); }
+.icon-block-d  { fill: var(--butter); stroke: var(--butter); stroke-width: 4; }
 
 /* ============ Grown-ups (parent gate + panel) ============ */
 
@@ -2406,4 +2411,73 @@ html[data-theme="christmas"] .scene-cloud svg ellipse { fill: #ffffff; }
 .abc-wheel.is-turning .abc-wheel-item.is-current {
   color: var(--ink);
   text-shadow: none;
+}
+
+/* ============ Blocks (3D sandbox) ============ */
+
+#screen-blocks .game-stage { background: var(--cream); }
+
+.blocks-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+/* The shape buttons: a column down the left, under the home button */
+.blocks-tray {
+  --btn: clamp(52px, calc((100dvh - 112px) / 4), 96px);
+  position: absolute;
+  left: max(10px, env(safe-area-inset-left));
+  top: calc(max(10px, env(safe-area-inset-top)) + 60px);
+  bottom: max(10px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  z-index: 2;
+}
+
+.blocks-shape {
+  width: var(--btn);
+  height: var(--btn);
+  border: none;
+  border-radius: 22%;
+  background: rgba(250, 246, 239, 0.9);
+  box-shadow: var(--card-shadow);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  touch-action: none;
+}
+
+.blocks-shape svg { width: 68%; height: 68%; }
+
+.blocks-shape.is-pressed { animation: blocks-press 0.35s var(--ease-spring); }
+
+@keyframes blocks-press {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(0.86); }
+  100% { transform: scale(1); }
+}
+
+/* First open loads the 3D engine: a soft pulse while it arrives */
+#stage-blocks.is-loading::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 10px;
+  background: var(--dusty-blue);
+  animation: blocks-loading 1.2s ease-in-out infinite;
+}
+
+@keyframes blocks-loading {
+  0%, 100% { transform: scale(0.8) rotate(0deg); opacity: 0.5; }
+  50%      { transform: scale(1) rotate(90deg); opacity: 0.9; }
 }
