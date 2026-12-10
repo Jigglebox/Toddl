@@ -1,5 +1,14 @@
 apply plugin: 'com.android.application'
 
+// Release signing comes from environment variables (CI) or an uncommitted
+// android/keystore.properties (local): storeFile, storePassword, keyAlias,
+// keyPassword. Without either, bundleRelease still builds, unsigned.
+def keystoreProps = new Properties()
+def keystorePropsFile = rootProject.file('keystore.properties')
+if (keystorePropsFile.exists()) keystorePropsFile.withInputStream { keystoreProps.load(it) }
+def signingValue = { String prop, String env -> System.getenv(env) ?: keystoreProps.getProperty(prop) }
+def releaseStoreFile = signingValue('storeFile', 'TODDL_KEYSTORE_FILE')
+
 android {
     namespace "com.jigglebox.toddl"
     compileSdk rootProject.ext.compileSdkVersion
@@ -7,8 +16,9 @@ android {
         applicationId "com.jigglebox.toddl"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        // CI passes -PtoddlVersionCode / -PtoddlVersionName for store uploads
+        versionCode((project.findProperty('toddlVersionCode') ?: '1') as Integer)
+        versionName((project.findProperty('toddlVersionName') ?: '1.0') as String)
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -16,8 +26,19 @@ android {
             ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        if (releaseStoreFile) {
+            release {
+                storeFile file(releaseStoreFile)
+                storePassword signingValue('storePassword', 'TODDL_KEYSTORE_PASSWORD')
+                keyAlias signingValue('keyAlias', 'TODDL_KEY_ALIAS')
+                keyPassword signingValue('keyPassword', 'TODDL_KEY_PASSWORD')
+            }
+        }
+    }
     buildTypes {
         release {
+            if (releaseStoreFile) signingConfig signingConfigs.release
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
