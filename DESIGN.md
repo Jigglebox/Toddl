@@ -334,7 +334,7 @@ is free and complete; nothing in it is held back.
   in holly red, pine green, gold and frost blue.
 
 **The one thing for sale.** Below the switch is a thank-you pack,
-*Green Santa hats* ($0.99, one-time): the only difference is that green
+*Green Santa hats* ($2.99, one-time): the only difference is that green
 hats take turns with the red ones. The panel says exactly that, shows
 both hats, and carries a short personal note. It can only be bought
 inside the App Store / Google Play builds; once owned it becomes a

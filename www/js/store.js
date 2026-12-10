@@ -15,7 +15,7 @@
   // Create this exact id as a non-consumable in App Store Connect and
   // as a one-time product in Google Play Console.
   var PRODUCT = 'toddl_christmas_green_hats';
-  var FALLBACK_PRICE = '$0.99';
+  var FALLBACK_PRICE = '$2.99';
 
   function native() {
     var C = window.Capacitor;
@@ -56,7 +56,7 @@
     PRODUCT: PRODUCT,
     available: function () { return !!native(); },
 
-    // The store's own localized price, e.g. "$0.99" or "0,99 €".
+    // The store's own localized price, e.g. "$2.99" or "2,99 €".
     price: function () {
       return call('getProduct', { productIdentifier: PRODUCT, productType: 'inapp' })
         .then(function (r) {

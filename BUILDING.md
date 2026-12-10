@@ -137,12 +137,12 @@ toddl_christmas_green_hats
 ```
 
 - **App Store Connect:** *Monetization → In-App Purchases → +* →
-  **Non-Consumable**, product id as above, price tier $0.99, add a
+  **Non-Consumable**, product id as above, price tier $2.99, add a
   display name, description and the review screenshot, and attach it to
   the app version you submit. Sign the Paid Applications agreement
   first or no product will load.
 - **Google Play Console:** *Monetize → Products → In-app products →
-  Create product* (one-time, not a subscription), same id, $0.99,
+  Create product* (one-time, not a subscription), same id, $2.99,
   then **Activate**. Products only load for builds installed from Play,
   so test through an internal-testing track with a licence-tester
   account.
