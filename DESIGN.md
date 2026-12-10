@@ -252,12 +252,15 @@ display only, so a stray tap can't skip the alphabet about.
 
 - The alphabet runs A to Z, wraps, and **carries on from where the
   child left off**, across visits and across app launches.
-- **The whole alphabet runs along the bottom.** Tap a letter there to
-  jump straight to it, or press and slide along the strip: the letter
-  under the finger pops up large (the keys are small on a phone, so the
-  pop-up is what the eye follows) and lifting goes to it. A is always
-  one touch away, so nobody has to play through to Z to start again.
-  Touches that begin on the strip never color the big letter.
+- **The whole alphabet turns on a wheel down the right edge.** The
+  current letter sits in a window in the middle of the drum, its
+  neighbors shrinking away above and below. Only a drag turns it: the
+  letters follow the finger, each one rolling into the window rings a
+  soft piano note (low at A, high at Z) with a light buzz, and letting
+  go goes to the letter in the window. A tap, or a palm resting on it,
+  changes nothing, so stray touches can't skip the alphabet, yet A is
+  always one drag away. Touches that begin on the wheel never color
+  the big letter.
 - A single game of ABC simply keeps walking the alphabet; Shuffle Play
   moves on after three letters.
 - No order to the lines, no wrong touch, no timer — a digital cousin of
