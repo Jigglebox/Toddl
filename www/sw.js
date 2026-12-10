@@ -44,7 +44,11 @@ var ASSETS = [
 ].concat(WORDS.map(function (w) { return 'audio/words/' + w + '.mp3'; }))
  .concat(['scene.webp', 'sceneglow.webp', 'orion.webp']
    .map(function (g) { return 'img/galaxy/' + g; }))
- .concat(GARDEN.map(function (g) { return 'img/garden/' + g + '.webp'; }));
+ .concat(GARDEN.map(function (g) { return 'img/garden/' + g + '.webp'; }))
+ // recorded sound effects for Blocks
+ .concat(['wood-light-1', 'wood-light-2', 'wood-light-3', 'wood-light-4', 'wood-light-5',
+   'wood-heavy-1', 'wood-heavy-2', 'wood-heavy-3', 'creak-1', 'creak-2', 'creak-3',
+   'pop-1', 'pop-2'].map(function (n) { return 'audio/sfx/' + n + '.mp3'; }));
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
