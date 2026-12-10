@@ -294,7 +294,7 @@ just building.
 - **Towers move as one, or come apart like jelly.** Grab a welded block
   with a firm, fast drag and the whole tower comes along. Pull it
   slowly and the tower stays put while the block stretches toward the
-  finger, thinning and glowing, with a soft, quiet bong that rises a little in pitch,
+  finger, thinning and glowing, with a soft stretching sound,
   until it POPs free and wobbles back into shape. A second finger on
   the tower holds it still, so two hands can pull a block off too.
 - **Gentle physics.** Gravity is about 70% of real, so things fall
@@ -307,8 +307,8 @@ just building.
   canvases, so no image downloads.
 - **Real recorded sounds, no voice.** Wood knocking on wood when blocks
   land (louder for harder hits, throttled so a falling tower clatters
-  rather than roars), a wooden clunk for a magnet snap, a soft low bong that
-  rises in pitch during a stretch, and a pop. All CC0 recordings,
+  rather than roars), a wooden clunk for a magnet snap, a soft leathery stretch
+  while a block is pulled, and a pop. All free for commercial use,
   listed with their sources in `www/audio/sfx/README.md`.
 - Up to 40 blocks; past that the oldest gently shrinks away.
 - In single-game mode, building keeps the round alive. The rug only
