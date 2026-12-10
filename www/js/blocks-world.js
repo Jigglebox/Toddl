@@ -6,14 +6,18 @@
    pile; dragging a block lifts it and carries it, riding up
    onto whatever is under the finger so a 2D touch can stack.
 
-   The blocks are magnetic:
-     - while a block is carried, the face it will snap to glows
-       and a ghost shows exactly where it will land
+   The blocks are wooden ABC blocks, and magnetic:
+     - while a block is carried, a pulsing patch the size of its own
+       face shows exactly where it will cling, and a ghost shows
+       where it will land; point at the side of a block and it
+       sticks there, even in mid-air
      - let go and it pulls in flush and aligned, then welds to
        the blocks it touches
-     - welds are strong enough that a stray bump only nudges a
-       tower, but a block deliberately dragged out from under
-       one lets it go, and the tower can fall over
+     - a block in the hand is a ghost to the rest: it can never
+       shove or topple a tower
+     - grab a welded block with a firm, fast drag and the whole
+       tower comes along; pull it slowly and it stretches like
+       jelly, creaking, until it POPs free and wobbles back
 
    Gravity is gentler than real life so everything moves slowly
    enough for a toddler to follow (DESIGN.md: slow, trackable
@@ -29,14 +33,20 @@ const C = T.CANNON;
 const GRAVITY = 7;            // ~70% of real, in block units
 const MAX_BLOCKS = 40;        // keeps phones smooth; oldest fades out
 const HOVER = 0.35;           // carried blocks float this far up
-const SNAP_REACH = 0.6;       // how far a face reaches for a magnet
-const ALIGN_REACH = 0.35;     // centre/edge alignment pull
-const MAGNET_FORCE = 40;      // weld strength (a block weighs ~7)
-const WELD_SLIP = 0.18;       // welds break once they're pulled this far apart
+const SNAP_REACH = 1.0;       // how far a face reaches for a magnet
+const ALIGN_REACH = 0.5;      // centre/edge alignment pull
+const MAGNET_FORCE = 300;     // weld strength (a block weighs ~7)
+const WELD_SLIP = 0.3;        // welds break once they're pulled this far apart
+const FIRM_SPEED = 240;       // finger speed (CSS px/sec) that counts as a firm tug: the tower comes along
+const POP_STRETCH = 1.3;      // a slow pull stretches the block this far, then it pops free
 const PLAY_RADIUS = 11;       // carried blocks stay on the rug
 const HALF_PI = Math.PI / 2;
 
-const PALETTE = ['#a8bfd4', '#b7c9a8', '#e6b8b0', '#ecd9a0', '#c5b6d4', '#e8c193'];
+// Paint colors for the wooden blocks: the app's pastels, a shade deeper
+// so they read as paint on wood.
+const PALETTE = ['#7f9db8', '#8fa97b', '#cf8d84', '#d6b458', '#a08fb8', '#d99a5b'];
+const WOOD = '#ead3a8';
+const WOOD_GRAIN = '#c9a875';
 
 // ext = half extents (x, y, z) in the block's own frame.
 const SHAPES = {
@@ -79,6 +89,135 @@ function physicsShape(kind) {
     case 'roof': return makeRoofShape();
     default: return new C.Box(new C.Vec3(0.5, 0.5, 0.5));
   }
+}
+
+/* ---------- Wooden ABC-block look ----------
+   Everything is painted onto small canvases once and cached, so the
+   look costs no downloads and very little memory. */
+
+const textureCache = {};
+
+function woodCanvas(w, h, seed) {
+  const cv = document.createElement('canvas');
+  cv.width = w; cv.height = h;
+  const g = cv.getContext('2d');
+  g.fillStyle = WOOD;
+  g.fillRect(0, 0, w, h);
+  // grain: long, slightly wavy lines of uneven weight
+  let r = seed * 9301 + 49297;
+  const rnd = () => { r = (r * 233280 + 12345) % 2147483647; return (r % 10000) / 10000; };
+  for (let i = 0; i < h / 3; i++) {
+    const y0 = rnd() * h, amp = 1 + rnd() * 3, ph = rnd() * 6, wl = 0.5 + rnd();
+    g.strokeStyle = WOOD_GRAIN;
+    g.globalAlpha = 0.12 + rnd() * 0.3;
+    g.lineWidth = 0.6 + rnd() * 1.6;
+    g.beginPath();
+    for (let x = 0; x <= w; x += 8) {
+      const y = y0 + Math.sin(ph + (x / w) * Math.PI * 2 * wl) * amp;
+      if (x === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    }
+    g.stroke();
+  }
+  g.globalAlpha = 1;
+  return cv;
+}
+
+function roundRect(g, x, y, w, h, r) {
+  g.beginPath();
+  g.moveTo(x + r, y);
+  g.arcTo(x + w, y, x + w, y + h, r);
+  g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r);
+  g.arcTo(x, y, x + w, y, r);
+  g.closePath();
+}
+
+// Paint that looks pressed into the wood: a dark lip below-right,
+// a light lip above-left, then the color.
+function embossed(g, color, draw) {
+  g.save(); g.translate(1.6, 1.6); g.globalAlpha = 0.28; draw('#5b4630'); g.restore();
+  g.save(); g.translate(-1.4, -1.4); g.globalAlpha = 0.55; draw('#fff6e0'); g.restore();
+  draw(color);
+}
+
+// One face of a block: wood, a painted frame, and (optionally) a letter.
+function faceTexture(w, h, color, letter, frame) {
+  const key = [w, h, color, letter, frame].join('|');
+  if (textureCache[key]) return textureCache[key];
+  const cv = woodCanvas(w, h, key.length + (letter ? letter.charCodeAt(0) : 7));
+  const g = cv.getContext('2d');
+  const m = h * 0.1, lw = h * 0.07;
+  if (frame === 'frame') {
+    embossed(g, color, (c) => {
+      g.strokeStyle = c; g.lineWidth = lw;
+      roundRect(g, m, m, w - 2 * m, h - 2 * m, h * 0.1); g.stroke();
+    });
+  } else if (frame === 'bands') {
+    embossed(g, color, (c) => {
+      g.fillStyle = c;
+      g.fillRect(0, h * 0.12, w, lw * 1.3);
+      g.fillRect(0, h * 0.88 - lw * 1.3, w, lw * 1.3);
+    });
+  } else if (frame === 'ring') {
+    embossed(g, color, (c) => {
+      g.strokeStyle = c; g.lineWidth = lw * 1.2;
+      g.beginPath(); g.arc(w / 2, h / 2, h * 0.3, 0, Math.PI * 2); g.stroke();
+    });
+  }
+  if (letter) {
+    g.font = '800 ' + Math.round(h * 0.56) + 'px "SF Pro Rounded", "Arial Rounded MT Bold", "Nunito", "Segoe UI", sans-serif';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    embossed(g, color, (c) => { g.fillStyle = c; g.fillText(letter, w / 2, h * 0.53); });
+  }
+  const tex = new T.CanvasTexture(cv);
+  tex.colorSpace = T.SRGBColorSpace;
+  tex.anisotropy = 4;
+  textureCache[key] = tex;
+  return tex;
+}
+
+function wood(map, tint) {
+  return new T.MeshLambertMaterial({ map, color: tint || '#ffffff' });
+}
+
+// A hex color mixed `k` of the way to white.
+function lighten(hex, k) {
+  const n = parseInt(hex.slice(1), 16);
+  const mix = (c) => Math.round(c + (255 - c) * k);
+  return 'rgb(' + [mix(n >> 16), mix((n >> 8) & 255), mix(n & 255)].join(',') + ')';
+}
+
+let letterIndex = 0;
+
+// The materials for a new block of `kind`, painted in `color`.
+function blockMaterials(kind, color) {
+  if (kind === 'cylinder') {
+    const cap = wood(faceTexture(128, 128, color, '', 'ring'));
+    return [wood(faceTexture(256, 128, color, '', 'bands')), cap, cap];
+  }
+  if (kind === 'roof') {
+    // a painted roof: the grain shows through the color
+    const map = faceTexture(128, 128, color, '', 'plain');
+    map.wrapS = map.wrapT = T.RepeatWrapping;
+    return wood(map, lighten(color, 0.45));
+  }
+  const letter = String.fromCharCode(65 + (letterIndex++ % 26));
+  if (kind === 'brick') {
+    const end = wood(faceTexture(128, 128, color, '', 'frame'));
+    const long = wood(faceTexture(256, 128, color, letter, 'frame'));
+    return [end, end, long, long, long, long];
+  }
+  return wood(faceTexture(128, 128, color, letter, 'frame'));
+}
+
+function eachMaterial(block, fn) {
+  const m = block.mesh.material;
+  if (Array.isArray(m)) m.forEach(fn); else fn(m);
+}
+
+function setGlow(block, r, g, b) {
+  eachMaterial(block, (m) => m.emissive.setRGB(r, g, b));
 }
 
 function buildShared() {
@@ -136,13 +275,18 @@ function buildShared() {
   ghostEdgeMat = new T.LineBasicMaterial({ color: '#e8a93a', transparent: true,
     opacity: 0.95, depthTest: false });
 
-  // …and the face it will snap to, glowing.
+  // …and exactly where it will touch: a pulsing patch the size of the
+  // carried block's own face, drawn on the block it will cling to.
+  // It shows through anything in front, so it is never hidden.
   const plane = new T.PlaneGeometry(1, 1);
-  glowMesh = new T.Mesh(plane,
-    new T.MeshBasicMaterial({ color: '#ffe08a', transparent: true, opacity: 0.7,
-      depthWrite: false, side: T.DoubleSide }));
-  glowMesh.add(new T.LineSegments(new T.EdgesGeometry(plane), ghostEdgeMat));
-  glowMesh.renderOrder = 3;
+  const patchMat = (color, opacity) => new T.MeshBasicMaterial({ color, transparent: true,
+    opacity, depthTest: false, depthWrite: false, side: T.DoubleSide });
+  glowMesh = new T.Mesh(plane, patchMat('#f2a81d', 0.9));
+  glowMesh.renderOrder = 10;
+  const inner = new T.Mesh(plane, patchMat('#fff1b8', 0.85));
+  inner.scale.set(0.8, 0.8, 1);
+  inner.renderOrder = 11;
+  glowMesh.add(inner);
   glowMesh.visible = false;
   scene.add(glowMesh);
 }
@@ -168,8 +312,17 @@ const drag = {
   offset: new T.Vector2(),
   target: new C.Vec3(),
   yaw: 0,
-  gripDy: 0,
-  riders: [],
+  planeY: 0,
+  top: 0,
+  ignore: [],            // blocks that don't count as obstacles for this carry
+  group: null,           // a welded block in hand: { members, carrying, offs }
+  anchor: new C.Vec3(),  // where a carried tower has got to
+  baseY: 0,
+  pin: null,             // a second finger holding the tower still
+  pull: new C.Vec3(),    // how far the finger has pulled a welded block
+  speed: 0,              // finger speed on screen, CSS px/sec
+  trail: [],             // recent finger positions, for that speed
+  stretchStep: 0,
   snap: null,
   lastX: 0, lastY: 0
 };
@@ -238,7 +391,7 @@ function keepVisit() {
 function addBlock(kind, x, y, z) {
   const shape = SHAPES[kind];
   const color = PALETTE[colorIndex++ % PALETTE.length];
-  const mesh = new T.Mesh(geometries[kind], new T.MeshLambertMaterial({ color }));
+  const mesh = new T.Mesh(geometries[kind], blockMaterials(kind, color));
   mesh.castShadow = true;
   mesh.receiveShadow = true;
   scene.add(mesh);
@@ -254,6 +407,12 @@ function addBlock(kind, x, y, z) {
     sleepTimeLimit: 0.6
   });
   world.addBody(body);
+  // Wood on wood (or on the floor): knock, harder hits louder.
+  body.addEventListener('collide', (ev) => {
+    if (body.type !== C.Body.DYNAMIC || ev.body.type === C.Body.KINEMATIC) return;
+    const hit = Math.abs(ev.contact.getImpactVelocityAlongNormal());
+    if (hit > 0.7 && window.ToddlAudio) window.ToddlAudio.clack(hit / 5, kind === 'brick');
+  });
 
   const block = { kind, ext: shape.ext, mesh, body, born: performance.now(), removing: 0 };
   body.userData = block;
@@ -267,7 +426,7 @@ function removeBlock(block) {
   unweld(block);
   world.removeBody(block.body);
   scene.remove(block.mesh);
-  block.mesh.material.dispose();
+  eachMaterial(block, (m) => m.dispose());
   blocks = blocks.filter((b) => b !== block);
 }
 
@@ -304,7 +463,39 @@ function spawn(kind) {
   keepVisit();
 }
 
+function wakeAll() {
+  blocks.forEach((b) => b.body.wakeUp());
+}
+
 /* ---------- Magnets ---------- */
+
+// Every block joined to `block` through welds, itself included.
+function connected(block) {
+  const seen = [block];
+  for (let i = 0; i < seen.length; i++) {
+    welds.forEach((w) => {
+      const other = w.a === seen[i] ? w.b : (w.b === seen[i] ? w.a : null);
+      if (other && !other.removing && !seen.includes(other)) seen.push(other);
+    });
+  }
+  return seen;
+}
+
+// A stretching magnet: the block in hand and the blocks it is welded
+// to glow hotter the further it is pulled.
+let stretched = [];
+function showStretch(level) {
+  stretched.forEach((b) => setGlow(b, 0, 0, 0));
+  stretched = [];
+  if (level <= 0 || !drag.block) return;
+  stretched = [drag.block];
+  welds.forEach((w) => {
+    if (w.a === drag.block) stretched.push(w.b);
+    else if (w.b === drag.block) stretched.push(w.a);
+  });
+  const g = 0.1 + 0.5 * level;
+  stretched.forEach((b) => setGlow(b, g, g * 0.75, g * 0.25));
+}
 
 function unweld(block) {
   welds = welds.filter((w) => {
@@ -329,6 +520,46 @@ function toWorld(n, l, yawN) {
   return new C.Vec3(p.x + l[0] * c + l[2] * s, p.y + l[1], p.z - l[0] * s + l[2] * c);
 }
 
+// `block` (half extents e, in n's frame) clinging to the `side` face
+// of n on axis `ax`, slid along it to the nearest slot: centred, or
+// flush with either end. `face` is the patch of n it will cover.
+function sideOption(en, e, ax, side, along, reach) {
+  const other = 2 - ax;
+  const d = en[other] - e[other];
+  const slot = nearest(along, [0, d, -d], reach);
+  const nl = [0, 0, 0];
+  nl[ax] = side * (en[ax] + e[ax]);
+  nl[other] = slot === null ? along : slot;
+  const normal = [0, 0, 0];
+  normal[ax] = side;
+  const local = [0, 0, 0];
+  local[ax] = side * en[ax];
+  local[other] = nl[other];
+  return { nl, face: { axis: ax, normal, local, w: 2 * e[other], h: 2 * e[1] } };
+}
+
+// The finger is on a side face of another block: stick to that face,
+// at that block's level, even with nothing underneath. Magnets hold.
+function pointedSnap(block, hit, yaw) {
+  const n = hit.object.userData;
+  if (!hit.face || !isUpright(n.body)) return null;
+  tmpV.copy(hit.face.normal).applyQuaternion(hit.object.quaternion);
+  if (Math.abs(tmpV.y) > 0.5) return null;
+  const yawN = yawOf(n.body);
+  const c = Math.cos(yawN), sn = Math.sin(yawN);
+  const nx = tmpV.x * c - tmpV.z * sn, nz = tmpV.x * sn + tmpV.z * c;
+  const ax = Math.abs(nx) > Math.abs(nz) ? 0 : 2;
+  const side = (ax === 0 ? nx : nz) >= 0 ? 1 : -1;
+  const rel = Math.round((yaw - yawN) / HALF_PI);
+  const e = extIn(block.ext, rel);
+  const l = toLocal(n, hit.point.x, hit.point.y, hit.point.z, yawN);
+  const o = sideOption(n.ext, e, ax, side, l[2 - ax], Infinity);
+  const pos = toWorld(n, [o.nl[0], 0, o.nl[2]], yawN);
+  if (pos.y - block.ext[1] < -0.05 || !fitsAt(block, pos, n)) return null;
+  const out = toWorld(n, [o.nl[0] + o.face.normal[0] * 0.3, 0.1, o.nl[2] + o.face.normal[2] * 0.3], yawN);
+  return { cost: -1, pos, yaw: yawN + rel * HALF_PI, n, yawN, face: o.face, hover: out };
+}
+
 // Find the best magnet for `block` dropped with its centre at (x,y,z).
 // Returns { pos, yaw, n, face: { local, normal, w, h } } or null.
 function findSnap(block, x, y, z, yaw) {
@@ -348,22 +579,10 @@ function findSnap(block, x, y, z, yaw) {
     if (Math.abs(l[1]) < 0.4) {
       [0, 2].forEach((ax) => {
         const other = 2 - ax;
-        const reach = en[ax] + e[ax];
-        const gap = Math.abs(l[ax]) - reach;
+        const gap = Math.abs(l[ax]) - (en[ax] + e[ax]);
         if (gap < -0.7 || gap > SNAP_REACH) return;
         if (Math.abs(l[other]) > en[other] + e[other] - 0.2) return;
-        const side = l[ax] >= 0 ? 1 : -1;
-        const d = en[other] - e[other];
-        const aligned = nearest(l[other], [0, d, -d], ALIGN_REACH);
-        const nl = [0, 0, 0];
-        nl[ax] = side * reach;
-        nl[other] = aligned === null ? l[other] : aligned;
-        const normal = [0, 0, 0];
-        normal[ax] = side;
-        const fl = [0, 0, 0];
-        fl[ax] = side * en[ax];
-        options.push({ nl, face: { local: fl, normal,
-          w: 2 * en[other], h: 2 * en[1], axis: ax } });
+        options.push(sideOption(en, e, ax, l[ax] >= 0 ? 1 : -1, l[other], ALIGN_REACH));
       });
     }
 
@@ -374,10 +593,9 @@ function findSnap(block, x, y, z, yaw) {
       const ax = nearest(l[0], [0, dx, -dx], ALIGN_REACH);
       const az = nearest(l[2], [0, dz, -dz], ALIGN_REACH);
       if (ax !== null || az !== null) {
-        options.push({
-          nl: [ax === null ? l[0] : ax, en[1] + e[1], az === null ? l[2] : az],
-          face: { local: [0, en[1], 0], normal: [0, 1, 0], w: 2 * en[0], h: 2 * en[2], axis: 1 }
-        });
+        const nl = [ax === null ? l[0] : ax, en[1] + e[1], az === null ? l[2] : az];
+        options.push({ nl, face: { axis: 1, normal: [0, 1, 0],
+          local: [nl[0], en[1], nl[2]], w: 2 * e[0], h: 2 * e[2] } });
       }
     }
 
@@ -442,6 +660,8 @@ function weldTouching(block) {
 // A weld that has been pulled apart (a hard knock, a tug) lets go.
 function checkWelds() {
   welds = welds.filter((w) => {
+    // welds inside a tower in the hand are carried, not tested
+    if (w.a.body.type === C.Body.KINEMATIC || w.b.body.type === C.Body.KINEMATIC) return true;
     const d = w.a.body.position.distanceTo(w.b.body.position);
     if (Math.abs(d - w.d0) > WELD_SLIP) {
       world.removeConstraint(w.c);
@@ -469,13 +689,13 @@ function showPreview(block, snap) {
   ghost.mesh.rotation.set(0, snap.yaw, 0);
   ghost.mesh.visible = true;
 
-  // Light up the face of the neighbour it will cling to.
+  // Mark the patch of the neighbour it will cover.
   const f = snap.face;
   const n = snap.n;
   const out = f.local.map((v, i) => v + f.normal[i] * 0.02);
   const c = toWorld(n, out, snap.yawN);
   glowMesh.position.set(c.x, c.y, c.z);
-  glowMesh.scale.set(f.w * 0.96, f.h * 0.96, 1);
+  glowMesh.userData = { w: f.w, h: f.h };
   glowMesh.rotation.set(0, 0, 0);
   if (f.axis === 1) glowMesh.rotation.set(-HALF_PI, snap.yawN, 0, 'YXZ');
   else if (f.axis === 0) glowMesh.rotation.set(0, snap.yawN + HALF_PI, 0);
@@ -497,7 +717,7 @@ function setHeldGlow(block, on, partner) {
     block.mesh.add(block.glow);
   }
   block.glow.visible = on;
-  glowing.forEach((b) => b.mesh.material.emissive.setRGB(0, 0, 0));
+  glowing.forEach((b) => setGlow(b, 0, 0, 0));
   glowing = on ? [block, partner].filter(Boolean) : [];
 }
 
@@ -513,22 +733,25 @@ function meshesExcept(block) {
   return liveBlocks(block).map((b) => b.mesh);
 }
 
-// Where the finger points: on top of another block, or else on a
-// level plane at the height the carried block was gripped.
-function fingerPoint(except, planeY) {
-  const hit = raycaster.intersectObjects(meshesExcept(except), false)[0];
-  if (hit) return new T.Vector2(hit.point.x, hit.point.z);
+// Where the finger points: on another block if it touches one, else
+// on a level plane at the height the block was gripped. Neither
+// depends on where the carried block is now, so the block can't
+// chase its own tail.
+function fingerHit(except) {
+  return raycaster.intersectObjects(meshesExcept(except), false)[0] || null;
+}
+
+function fingerOnPlane(planeY) {
   groundPlane.constant = -planeY;
-  if (raycaster.ray.intersectPlane(groundPlane, tmpV)) return new T.Vector2(tmpV.x, tmpV.z);
-  return null;
+  return raycaster.ray.intersectPlane(groundPlane, tmpV) ? new T.Vector2(tmpV.x, tmpV.z) : null;
 }
 
 // Highest surface under a block's footprint centred at (x, z).
 const downRay = new T.Raycaster();
-// Blocks riding on the carried one (it lifts them with it) don't count.
+// Blocks in `drag.ignore` (the rest of a carried tower) don't count.
 // `margin` grows (+) or shrinks (-) the footprint that is sampled.
 function supportUnder(block, x, z, yaw, margin = -0.12) {
-  const meshes = liveBlocks(block).filter((b) => !drag.riders.includes(b)).map((b) => b.mesh);
+  const meshes = liveBlocks(block).filter((b) => !drag.ignore.includes(b)).map((b) => b.mesh);
   const e = block.ext;
   const c = Math.cos(yaw), s = Math.sin(yaw);
   let top = 0;
@@ -552,6 +775,17 @@ function supportUnder(block, x, z, yaw, margin = -0.12) {
 /* ---------- Touch ---------- */
 
 function onDown(e) {
+  // A second finger on a carried tower holds it still, so the first
+  // finger can pull its block off: two hands pulling apart.
+  if (drag.mode === 'block' && drag.group && !drag.group.carrying && drag.pin === null && e.pointerId !== drag.pointerId) {
+    setRay(e);
+    const held = raycaster.intersectObjects(drag.group.members.map((m) => m.mesh), false)[0];
+    if (held && held.object.userData !== drag.block) {
+      e.preventDefault();
+      drag.pin = e.pointerId;
+    }
+    return;
+  }
   if (!e.isPrimary || drag.mode) return;
   e.preventDefault();
   try { renderer.domElement.setPointerCapture(e.pointerId); } catch (err) { /* ok */ }
@@ -563,27 +797,48 @@ function onDown(e) {
   if (!hit) { drag.mode = 'orbit'; return; }
 
   const block = hit.object.userData;
-  settling = settling.filter((s) => s.block !== block);
+  const members = connected(block);
+  settling = settling.filter((s) => !members.includes(s.block));
   drag.mode = 'block';
   drag.block = block;
   drag.yaw = yawOf(block.body);
-  // Whatever sits on top of it comes along for the ride (or tumbles).
-  const bp = block.body.position;
-  drag.riders = liveBlocks(block).filter((b) => b.body.position.y > bp.y + 0.3 &&
-    Math.abs(b.body.position.x - bp.x) < block.ext[0] + b.ext[0] + 0.5 &&
-    Math.abs(b.body.position.z - bp.z) < block.ext[2] + b.ext[2] + 0.5);
-  // Magnets let go of the block in hand; what rested on it may fall.
-  unweld(block);
-  block.body.type = C.Body.KINEMATIC;
-  block.body.wakeUp();
-  drag.gripDy = hit.point.y - block.body.position.y;
+  drag.pin = null;
+  drag.stretchStep = 0;
+  drag.planeY = hit.point.y;
+  drag.top = Math.max(0, block.body.position.y - block.ext[1]);
   const fp = new T.Vector2(hit.point.x, hit.point.z);
   drag.offset.set(block.body.position.x - fp.x, block.body.position.z - fp.y);
   drag.target.copy(block.body.position);
-  drag.target.y += HOVER;
   drag.snap = null;
+  wakeAll();
+  if (members.length > 1) {
+    // Welded to others. Nothing moves yet: a firm tug will take the
+    // whole tower along, a slow pull will stretch this block off it.
+    drag.group = { members, carrying: false, offs: null };
+    drag.ignore = members;
+    drag.baseY = block.body.position.y;
+    drag.pull.set(0, 0, 0);
+    drag.speed = 0;
+    drag.trail = [{ x: e.clientX, y: e.clientY, t: e.timeStamp }];
+  } else {
+    drag.group = null;
+    drag.ignore = [];
+    takeInHand(block);
+    drag.target.y += HOVER;
+  }
   if (window.ToddlAudio) window.ToddlAudio.tap();
   sayIt(SHAPES[block.kind].say);
+}
+
+// In the hand a block is a ghost to the others: however fast it is
+// dragged in, it can't shove or topple anything.
+function takeInHand(block) {
+  const b = block.body;
+  b.type = C.Body.KINEMATIC;
+  b.collisionResponse = false;
+  b.velocity.set(0, 0, 0);
+  b.angularVelocity.set(0, 0, 0);
+  b.wakeUp();
 }
 
 function onMove(e) {
@@ -596,21 +851,177 @@ function onMove(e) {
   }
   const block = drag.block;
   setRay(e);
-  const fp = fingerPoint(block, Math.max(0, drag.target.y - HOVER + drag.gripDy));
+  if (drag.group) { aimGroup(e); return; }
+  const hit = fingerHit(block);
+
+  // Finger on the side of a block: hover just off that face, ready to cling.
+  const pointed = hit && pointedSnap(block, hit, drag.yaw);
+  if (pointed) {
+    drag.target.copy(pointed.hover);
+    drag.top = 0;
+    drag.snap = pointed;
+    showPreview(block, pointed);
+    return;
+  }
+
+  const fp = hit ? new T.Vector2(hit.point.x, hit.point.z) : fingerOnPlane(drag.planeY);
   if (!fp) return;
-  let x = fp.x + drag.offset.x, z = fp.y + drag.offset.y;
+  let x = fp.x + (hit ? 0 : drag.offset.x), z = fp.y + (hit ? 0 : drag.offset.y);
   const r = Math.hypot(x, z);
   if (r > PLAY_RADIUS) { x *= PLAY_RADIUS / r; z *= PLAY_RADIUS / r; }
-  const top = supportUnder(block, x, z, drag.yaw);
+  // Hold the current height until the footprint is clearly off (or
+  // on) a block, so an edge under the finger can't make it flicker.
+  let top = supportUnder(block, x, z, drag.yaw);
+  if (drag.top > top && supportUnder(block, x, z, drag.yaw, 0.08) >= drag.top) top = drag.top;
+  drag.top = top;
   drag.target.set(x, top + block.ext[1] + HOVER, z);
   drag.snap = findSnap(block, x, top + block.ext[1], z, drag.yaw);
   showPreview(block, drag.snap);
 }
 
+// The finger on a welded block. How fast it moves decides what happens:
+//   firm and fast -> the whole tower comes along
+//   slow          -> the tower stays and the block stretches like jelly,
+//                    the pitch climbing, until it POPs free
+function aimGroup(e) {
+  const fp = fingerOnPlane(drag.planeY);
+  if (!fp) return;
+  let x = fp.x + drag.offset.x, z = fp.y + drag.offset.y;
+  const r = Math.hypot(x, z);
+  if (r > PLAY_RADIUS) { x *= PLAY_RADIUS / r; z *= PLAY_RADIUS / r; }
+  const g = drag.group;
+
+  // Speed is measured on the glass (so it means the same to a hand
+  // however far out the camera is), over the last tenth of a second.
+  const trail = drag.trail;
+  trail.push({ x: e.clientX, y: e.clientY, t: e.timeStamp });
+  while (trail.length > 2 && e.timeStamp - trail[1].t > 110) trail.shift();
+  const from = trail[0];
+  drag.speed = Math.hypot(e.clientX - from.x, e.clientY - from.y) /
+    Math.max(0.016, (e.timeStamp - from.t) / 1000);
+
+  if (!g.carrying) {
+    const p = drag.block.body.position;
+    drag.pull.set(x - p.x, 0, z - p.z);
+    const pulled = drag.pull.length();
+    if (drag.pin === null && drag.speed > FIRM_SPEED && pulled > 0.2) startCarry();
+    else if (pulled >= POP_STRETCH) { popFree(); return; }
+    else return;
+  }
+
+  // Carrying: level with where it stood, lifted just enough for
+  // every block in the tower to clear what is below.
+  let lift = 0.12;
+  g.members.forEach((b, i) => {
+    const off = g.offs[i];
+    const under = supportUnder(b, x + off.x, z + off.z, yawOf(b.body));
+    lift = Math.max(lift, under + 0.05 - (drag.baseY + off.y - b.ext[1]));
+  });
+  drag.target.set(x, drag.baseY + lift, z);
+}
+
+function startCarry() {
+  const g = drag.group;
+  const bp = drag.block.body.position;
+  g.carrying = true;
+  g.offs = g.members.map((m) => m.body.position.vsub(bp));
+  g.members.forEach(takeInHand);
+  drag.anchor.copy(bp);
+  drag.pull.set(0, 0, 0);
+  springBack(drag.block);
+  showStretch(0);
+}
+
+// A carried tower follows the finger closely and rigidly.
+function carryGroup(dt) {
+  const g = drag.group;
+  const A = drag.anchor;
+  A.vadd(drag.target.vsub(A).scale(1 - Math.exp(-dt * 14)), A);
+  g.members.forEach((m, i) => {
+    m.body.position.copy(A.vadd(g.offs[i]));
+    m.body.aabbNeedsUpdate = true;
+    m.body.wakeUp();
+  });
+}
+
+// The slow pull: glow and creak as the stretch grows.
+function stretchGroup() {
+  const level = Math.min(1, drag.pull.length() / POP_STRETCH);
+  showStretch(level);
+  const step = Math.floor(level * 7);
+  if (step > drag.stretchStep && window.ToddlAudio) window.ToddlAudio.stretch(level);
+  drag.stretchStep = step;
+}
+
+// POP: the magnet lets go. The block comes away in the hand and
+// wobbles back into shape; the tower it left stays where it was
+// (or falls, if it was standing on this block).
+function popFree() {
+  const block = drag.block;
+  unweld(block);
+  drag.group = null;
+  drag.pin = null;
+  drag.ignore = [];
+  showStretch(0);
+  springBack(block);
+  takeInHand(block);
+  wakeAll();
+  drag.target.copy(block.body.position);
+  drag.target.y += HOVER;
+  drag.top = 0;
+  if (window.ToddlAudio) window.ToddlAudio.pop();
+}
+
+/* ---------- Jelly ---------- */
+
+// Which of the block's own axes the pull runs along, and which way.
+function pullAxis(block) {
+  tmpV.set(drag.pull.x, drag.pull.y, drag.pull.z)
+    .applyQuaternion(block.mesh.quaternion.clone().invert());
+  const a = [Math.abs(tmpV.x), Math.abs(tmpV.y), Math.abs(tmpV.z)];
+  const axis = a.indexOf(Math.max(a[0], a[1], a[2]));
+  return { axis, sign: tmpV.getComponent(axis) >= 0 ? 1 : -1 };
+}
+
+// Stretch the block in hand toward the finger: one end stays stuck to
+// the tower, the other follows the pull, and it thins as it goes.
+function stretchMesh(block) {
+  const len = Math.min(drag.pull.length(), POP_STRETCH) * 0.85;
+  if (len < 0.02) { block.mesh.scale.set(1, 1, 1); return; }
+  const { axis, sign } = pullAxis(block);
+  const k = 1 + len / (2 * block.ext[axis]);
+  const thin = 1 / Math.sqrt(k);
+  block.mesh.scale.set(thin, thin, thin).setComponent(axis, k);
+  tmpV.set(0, 0, 0).setComponent(axis, sign * len / 2).applyQuaternion(block.mesh.quaternion);
+  block.mesh.position.add(tmpV);
+  block.jellyAxis = axis;
+  block.jellyAmount = k - 1;
+}
+
+// Let go of the stretch: wobble back to shape like gelatin.
+function springBack(block) {
+  if (!block.jellyAmount) return;
+  block.wobble = { axis: block.jellyAxis, amount: Math.min(0.5, block.jellyAmount), t0: performance.now() };
+  block.jellyAmount = 0;
+}
+
+function wobbleMesh(block, now) {
+  const t = (now - block.wobble.t0) / 1000;
+  if (t > 0.9) { block.wobble = null; block.mesh.scale.set(1, 1, 1); return; }
+  const k = 1 + block.wobble.amount * Math.exp(-5 * t) * Math.cos(24 * t);
+  const thin = 1 / Math.sqrt(Math.max(0.3, k));
+  block.mesh.scale.set(thin, thin, thin).setComponent(block.wobble.axis, k);
+}
+
 function onUp(e) {
+  if (e.pointerId === drag.pin) { drag.pin = null; return; }
   if (e.pointerId !== drag.pointerId) return;
   const block = drag.block;
-  if (drag.mode === 'block' && block) {
+  if (drag.mode === 'block' && drag.group) {
+    showStretch(0);
+    springBack(block);
+    if (drag.group.carrying) drag.group.members.forEach((m) => release(m, false));
+  } else if (drag.mode === 'block' && block) {
     const snap = drag.snap;
     setHeldGlow(block, false);
     if (snap) {
@@ -623,16 +1034,19 @@ function onUp(e) {
   }
   hidePreview();
   drag.mode = null; drag.block = null; drag.snap = null; drag.pointerId = null;
-  drag.riders = [];
+  drag.ignore = []; drag.group = null; drag.pin = null;
 }
 
 function release(block, snapped) {
   const b = block.body;
   b.type = C.Body.DYNAMIC;
+  b.collisionResponse = true;
   b.velocity.set(0, 0, 0);
   b.angularVelocity.set(0, 0, 0);
   b.wakeUp();
-  // Once it has landed, cling to whatever it touches.
+  // Cling to whatever it touches: at once for a magnet pull (it may
+  // be hanging in mid-air), and again once everything has settled.
+  if (snapped) weldTouching(block);
   (snapped ? [120, 500, 1000] : [500, 1000, 1600]).forEach((ms) => {
     window.setTimeout(() => { if (world) weldTouching(block); }, ms);
   });
@@ -740,7 +1154,9 @@ function frame(t) {
   lastT = t;
   const now = performance.now();
 
-  if (drag.mode === 'block' && drag.block) steer(drag.block, drag.target, drag.yaw, dt, false);
+  if (drag.mode === 'block' && drag.group) {
+    if (drag.group.carrying) carryGroup(dt); else stretchGroup();
+  } else if (drag.mode === 'block' && drag.block) steer(drag.block, drag.target, drag.yaw, dt, false);
   settling = settling.filter((s) => {
     if (!blocks.includes(s.block)) return false;
     const arrived = s.block.body.position.distanceTo(s.target) < 0.03;
@@ -760,15 +1176,25 @@ function frame(t) {
       const k = 1 - (now - b.removing) / 450;
       if (k <= 0) { removeBlock(b); return; }
       b.mesh.scale.setScalar(k);
-    } else if (b.mesh.scale.x < 1) {
-      b.mesh.scale.setScalar(Math.min(1, b.mesh.scale.x + dt * 4));
+    } else if (!b.grown) {
+      const sc = Math.min(1, b.mesh.scale.x + dt * 4);
+      b.mesh.scale.setScalar(sc);
+      b.grown = sc >= 1;
+    } else if (b === drag.block && drag.group && !drag.group.carrying) {
+      stretchMesh(b);
+    } else if (b.wobble) {
+      wobbleMesh(b, now);
     }
   });
 
   if (glowMesh.visible) {
-    glowMesh.material.opacity = 0.6 + 0.25 * Math.sin(now / 180);
+    const pulse = 0.5 + 0.5 * Math.sin(now / 170);
+    glowMesh.material.opacity = 0.65 + 0.3 * pulse;
+    glowMesh.children[0].material.opacity = 0.45 + 0.5 * pulse;
+    const grow = 0.94 + 0.08 * pulse;
+    glowMesh.scale.set(glowMesh.userData.w * grow, glowMesh.userData.h * grow, 1);
     const g = 0.16 + 0.08 * Math.sin(now / 180);
-    glowing.forEach((b) => b.mesh.material.emissive.setRGB(g * 1.1, g * 0.85, g * 0.35));
+    glowing.forEach((b) => setGlow(b, g * 1.1, g * 0.85, g * 0.35));
     ghostEdgeMat.opacity = 0.75 + 0.25 * Math.sin(now / 180);
   }
 
@@ -838,7 +1264,7 @@ export function start(stageEl) {
   ground.quaternion.setFromEuler(-HALF_PI, 0, 0);
   world.addBody(ground);
 
-  blocks = []; welds = []; settling = []; colorIndex = 0;
+  blocks = []; welds = []; settling = []; colorIndex = 0; letterIndex = 0;
   cam.az = 0.6; cam.el = 0.55; cam.dist = 8;
   cam.target.set(0, 0.4, 0); cam.wantTarget.set(0, 0.4, 0);
 
@@ -873,6 +1299,7 @@ export function stop() {
   blocks.slice().forEach(removeBlock);
   hidePreview();
   drag.mode = null; drag.block = null; drag.pointerId = null;
+  drag.group = null; drag.pin = null; drag.ignore = [];
   if (el.parentNode) el.parentNode.removeChild(el);
   if (tray && tray.parentNode) tray.parentNode.removeChild(tray);
   tray = null;

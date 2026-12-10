@@ -8,6 +8,7 @@ export {
   CylinderGeometry, CircleGeometry, PlaneGeometry, EdgesGeometry,
   ExtrudeGeometry, Shape,
   Vector2, Vector3, Quaternion, Plane, Raycaster,
+  CanvasTexture, RepeatWrapping, SRGBColorSpace,
   PCFShadowMap, DoubleSide
 } from 'three';
 export { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';

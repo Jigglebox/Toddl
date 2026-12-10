@@ -407,6 +407,56 @@
 
   /* ---------- Named cues ---------- */
 
+  // A wooden block landing (Blocks): a short, dry knock. Two quick
+  // damped partials give the hollow "tock" of wood, a tick of noise
+  // gives the contact. strength 0..1 sets how hard it hit; big blocks
+  // sound lower. Throttled so a falling tower is a clatter, not a roar.
+  var lastClack = 0;
+  function clack(strength, big) {
+    if (!settings.sound || !ensureContext()) return;
+    var t0 = ctx.currentTime;
+    if (t0 - lastClack < 0.07) return;
+    lastClack = t0;
+    var s = Math.max(0.15, Math.min(1, strength || 0.5));
+    var base = (big ? 430 : 620) * (0.92 + Math.random() * 0.16);
+
+    [[1, 0.30, 0.075], [2.4, 0.16, 0.045]].forEach(function (pt) {
+      var osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(base * pt[0], t0);
+      osc.frequency.exponentialRampToValueAtTime(base * pt[0] * 0.86, t0 + pt[2]);
+      var g = ctx.createGain();
+      g.gain.setValueAtTime(pt[1] * s, t0);
+      g.gain.exponentialRampToValueAtTime(0.0008, t0 + pt[2]);
+      osc.connect(g); g.connect(master);
+      osc.start(t0);
+      osc.stop(t0 + pt[2] + 0.02);
+    });
+
+    var len = Math.floor(ctx.sampleRate * 0.025);
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var data = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    var noise = ctx.createBufferSource();
+    noise.buffer = buf;
+    var band = ctx.createBiquadFilter();
+    band.type = 'bandpass';
+    band.frequency.value = 1900;
+    band.Q.value = 0.8;
+    var ng = ctx.createGain();
+    ng.gain.setValueAtTime(0.22 * s, t0);
+    ng.gain.exponentialRampToValueAtTime(0.0008, t0 + 0.03);
+    noise.connect(band); band.connect(ng); ng.connect(master);
+    noise.start(t0);
+  }
+
+  // A magnet being stretched (Blocks): a short rubbery creak that
+  // climbs as the pull grows (level 0..1), so the pop feels earned.
+  function stretch(level) {
+    var f = 220 + 380 * Math.max(0, Math.min(1, level));
+    tone(f, { type: 'triangle', dur: 0.16, vol: 0.22, glideTo: f * 1.12 });
+  }
+
   // A real, satisfying POP: a burst of filtered noise (the skin
   // bursting) over a fast downward thump (the air), with a tiny
   // sparkle on top. Tactile but never harsh.
@@ -878,6 +928,8 @@
   window.ToddlAudio = {
     unlock: unlock,
     pop: pop,
+    stretch: stretch,
+    clack: clack,
     tap: tap,
     knock: knock,
     place: place,

@@ -280,18 +280,33 @@ just building.
   spreads and grows, within limits.
 - **Drag a block to carry it.** It lifts a little off the ground and
   follows the finger. Over another block, it rises and rides on top of
-  it, so a flat touch can still stack in 3D. It never sinks into or
-  slides through another block on the way.
-- **Magnets.** While a block is carried, the face it will cling to
-  glows gold, both blocks warm up, and a pale ghost shows where it will
-  land. Let go and it pulls in flush and aligned (centered, or edge to
-  edge) with a soft two-note click, then welds to every block it
-  touches.
-- **Real but forgiving physics.** Gravity is about 70% of real, so
-  things fall slowly enough to watch. Welds hold against bumps and a
-  block dropped on a tower. A block deliberately dragged out from
-  under a tower lets go of its magnets, and the tower can topple as one
-  piece. Nothing is ever flung: speeds are capped.
+  it, so a flat touch can still stack in 3D. In the hand a block is a
+  ghost to the others: however fast it comes in, it can never shove or
+  topple a tower.
+- **Magnets.** While a block is carried, a pulsing gold patch the size
+  of its own face shows exactly where it will cling (a cube's square on
+  the side of a brick, say), both blocks warm up, and a pale ghost shows
+  where it will land. Point at the side of a block and the carried one
+  sticks to that face at that height, even with nothing underneath.
+  Along a longer face it settles into a slot: centered, or flush with
+  either end. Let go and it pulls in with a soft two-note click, then
+  welds to every block it touches.
+- **Towers move as one, or come apart like jelly.** Grab a welded block
+  with a firm, fast drag and the whole tower comes along. Pull it
+  slowly and the tower stays put while the block stretches toward the
+  finger, thinning and glowing, with a creak that climbs in pitch,
+  until it POPs free and wobbles back into shape. A second finger on
+  the tower holds it still, so two hands can pull a block off too.
+- **Gentle physics.** Gravity is about 70% of real, so things fall
+  slowly enough to watch, and speeds are capped so nothing is flung.
+  Welds are strong. A tower falls only when a block it stands on is
+  popped out from under it.
+- **Wooden ABC blocks.** Natural grain, a painted frame and an embossed
+  letter (A, B, C… in the order they are spawned) on cubes and bricks,
+  painted bands on cylinders, painted roofs. All drawn once onto small
+  canvases, so no image downloads. Landing blocks knock like wood,
+  louder for harder hits, throttled so a falling tower clatters rather
+  than roars.
 - Up to 40 blocks; past that the oldest gently shrinks away.
 - In single-game mode, building keeps the round alive. The rug only
   resets after two quiet minutes, never mid-build.
