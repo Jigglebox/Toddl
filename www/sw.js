@@ -47,7 +47,7 @@ var ASSETS = [
  .concat(GARDEN.map(function (g) { return 'img/garden/' + g + '.webp'; }))
  // recorded sound effects for Blocks
  .concat(['wood-light-1', 'wood-light-2', 'wood-light-3', 'wood-light-4', 'wood-light-5',
-   'wood-heavy-1', 'wood-heavy-2', 'wood-heavy-3', 'creak-1', 'creak-2', 'creak-3',
+   'wood-heavy-1', 'wood-heavy-2', 'wood-heavy-3', 'stretch-1', 'stretch-2',
    'pop-1', 'pop-2'].map(function (n) { return 'audio/sfx/' + n + '.mp3'; }));
 
 self.addEventListener('install', function (e) {
