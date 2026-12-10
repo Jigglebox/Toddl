@@ -45,6 +45,20 @@ const HALF_PI = Math.PI / 2;
 // Paint colors for the wooden blocks: the app's pastels, a shade deeper
 // so they read as paint on wood.
 const PALETTE = ['#7f9db8', '#8fa97b', '#cf8d84', '#d6b458', '#a08fb8', '#d99a5b'];
+// The Christmas theme repaints the same wooden blocks in reds, greens
+// and gold, stands them on a red rug in the snow, and swaps every
+// other letter for a little picture.
+const XMAS_PALETTE = ['#c2554d', '#4e8f62', '#d6a93a', '#a9403d', '#3f8072', '#c9872f'];
+const XMAS_MARKS = [':star', ':tree', ':flake', ':gift'];
+const LOOKS = {
+  plain: { palette: PALETTE, sky: '#faf6ef', floor: '#f1e9db', rug: '#e7ecdc',
+    icons: { cube: ['#a8bfd4', '#7f9db8'], brick: ['#e6b8b0', '#cf9188'],
+      cylinder: ['#b7c9a8', '#93aa81'], roof: ['#ecd9a0', '#d4b96a'] } },
+  xmas: { palette: XMAS_PALETTE, sky: '#dde9f4', floor: '#f8fbfe', rug: '#c9655d',
+    icons: { cube: ['#e3a59e', '#c2554d'], brick: ['#a9cdb0', '#4e8f62'],
+      cylinder: ['#f6efe0', '#c2554d'], roof: ['#a9cdb0', '#4e8f62'] } }
+};
+let look = LOOKS.plain;
 const WOOD = '#ead3a8';
 const WOOD_GRAIN = '#c9a875';
 
@@ -61,6 +75,7 @@ const SHAPE_ORDER = ['cube', 'brick', 'cylinder', 'roof'];
 
 let renderer = null;
 let scene, camera, sun, geometries, ghostMat, ghostEdgeMat, glowMesh;
+let floor, rug, winter = null;   // winter: the snowy trees, built on first use
 
 function makeRoofGeometry() {
   const s = new T.Shape();
@@ -140,7 +155,57 @@ function embossed(g, color, draw) {
   draw(color);
 }
 
-// One face of a block: wood, a painted frame, and (optionally) a letter.
+// The Christmas pictures, drawn as simple filled shapes about `s`
+// across, centred on (cx, cy).
+const MARKS = {
+  star(g, cx, cy, s) {
+    g.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const r = (i % 2 ? 0.22 : 0.5) * s, a = -HALF_PI + i * Math.PI / 5;
+      g.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+    }
+    g.closePath(); g.fill();
+  },
+  tree(g, cx, cy, s) {
+    [[-0.5, -0.1, 0.24], [-0.26, 0.16, 0.34], [0, 0.4, 0.44]].forEach(([top, bottom, half]) => {
+      g.beginPath();
+      g.moveTo(cx, cy + top * s);
+      g.lineTo(cx + half * s, cy + bottom * s);
+      g.lineTo(cx - half * s, cy + bottom * s);
+      g.closePath(); g.fill();
+    });
+    g.fillRect(cx - 0.07 * s, cy + 0.4 * s, 0.14 * s, 0.1 * s);
+  },
+  flake(g, cx, cy, s) {
+    g.lineWidth = s * 0.09; g.lineCap = 'round';
+    g.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const a = i * Math.PI / 3, c = Math.cos(a), n = Math.sin(a);
+      g.moveTo(cx, cy); g.lineTo(cx + c * s * 0.48, cy + n * s * 0.48);
+      [-1, 1].forEach((side) => {
+        const b = a + side * 0.7;
+        g.moveTo(cx + c * s * 0.3, cy + n * s * 0.3);
+        g.lineTo(cx + c * s * 0.3 + Math.cos(b) * s * 0.14, cy + n * s * 0.3 + Math.sin(b) * s * 0.14);
+      });
+    }
+    g.stroke();
+  },
+  gift(g, cx, cy, s) {
+    // a box with gaps where the ribbon runs, and a bow on top
+    const h = 0.4 * s, gap = 0.06 * s;
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy]) => {
+      g.fillRect(cx + (sx < 0 ? -h : gap), cy + 0.08 * s + (sy < 0 ? -h + gap : gap), h - gap, h - 2 * gap);
+    });
+    [-1, 1].forEach((sx) => {
+      g.beginPath();
+      g.ellipse(cx + sx * 0.14 * s, cy - 0.4 * s, 0.14 * s, 0.09 * s, sx * 0.5, 0, Math.PI * 2);
+      g.fill();
+    });
+  }
+};
+
+// One face of a block: wood, a painted frame, and (optionally) a mark:
+// a letter, or ':name' for one of the pictures above.
 function faceTexture(w, h, color, letter, frame) {
   const key = [w, h, color, letter, frame].join('|');
   if (textureCache[key]) return textureCache[key];
@@ -158,13 +223,30 @@ function faceTexture(w, h, color, letter, frame) {
       g.fillRect(0, h * 0.12, w, lw * 1.3);
       g.fillRect(0, h * 0.88 - lw * 1.3, w, lw * 1.3);
     });
+  } else if (frame === 'candy') {
+    // candy-cane stripes that meet up around the cylinder
+    const p = w / 8;
+    embossed(g, color, (c) => {
+      g.fillStyle = c;
+      for (let i = -2; i < 8; i++) {
+        g.beginPath();
+        g.moveTo(i * p, 0); g.lineTo(i * p + p / 2, 0);
+        g.lineTo(i * p + p * 1.5, h); g.lineTo(i * p + p, h);
+        g.closePath(); g.fill();
+      }
+    });
   } else if (frame === 'ring') {
     embossed(g, color, (c) => {
       g.strokeStyle = c; g.lineWidth = lw * 1.2;
       g.beginPath(); g.arc(w / 2, h / 2, h * 0.3, 0, Math.PI * 2); g.stroke();
     });
   }
-  if (letter) {
+  if (letter && letter[0] === ':') {
+    embossed(g, color, (c) => {
+      g.fillStyle = g.strokeStyle = c;
+      MARKS[letter.slice(1)](g, w / 2, h / 2, h * 0.52);
+    });
+  } else if (letter) {
     g.font = '800 ' + Math.round(h * 0.56) + 'px "SF Pro Rounded", "Arial Rounded MT Bold", "Nunito", "Segoe UI", sans-serif';
     g.textAlign = 'center';
     g.textBaseline = 'middle';
@@ -194,7 +276,7 @@ let letterIndex = 0;
 function blockMaterials(kind, color) {
   if (kind === 'cylinder') {
     const cap = wood(faceTexture(128, 128, color, '', 'ring'));
-    return [wood(faceTexture(256, 128, color, '', 'bands')), cap, cap];
+    return [wood(faceTexture(256, 128, color, '', look === LOOKS.xmas ? 'candy' : 'bands')), cap, cap];
   }
   if (kind === 'roof') {
     // a painted roof: the grain shows through the color
@@ -202,7 +284,10 @@ function blockMaterials(kind, color) {
     map.wrapS = map.wrapT = T.RepeatWrapping;
     return wood(map, lighten(color, 0.45));
   }
-  const letter = String.fromCharCode(65 + (letterIndex++ % 26));
+  const n = letterIndex++;
+  const letter = look === LOOKS.xmas && n % 2
+    ? XMAS_MARKS[((n - 1) / 2) % XMAS_MARKS.length]
+    : String.fromCharCode(65 + (look === LOOKS.xmas ? n / 2 : n) % 26);
   if (kind === 'brick') {
     const end = wood(faceTexture(128, 128, color, '', 'frame'));
     const long = wood(faceTexture(256, 128, color, letter, 'frame'));
@@ -245,13 +330,13 @@ function buildShared() {
   scene.add(sun);
   scene.add(sun.target);
 
-  const floor = new T.Mesh(new T.CircleGeometry(80, 48),
+  floor = new T.Mesh(new T.CircleGeometry(80, 48),
     new T.MeshLambertMaterial({ color: '#f1e9db' }));
   floor.rotation.x = -HALF_PI;
   floor.receiveShadow = true;
   scene.add(floor);
 
-  const rug = new T.Mesh(new T.CircleGeometry(PLAY_RADIUS + 1, 64),
+  rug = new T.Mesh(new T.CircleGeometry(PLAY_RADIUS + 1, 64),
     new T.MeshLambertMaterial({ color: '#e7ecdc' }));
   rug.rotation.x = -HALF_PI;
   rug.position.y = 0.005;
@@ -291,9 +376,50 @@ function buildShared() {
   scene.add(glowMesh);
 }
 
+/* ---------- Themes ---------- */
+
+// A ring of little snowy fir trees around the rug, out of the blocks'
+// reach. Plain cones: no physics, no shadows.
+function buildWinter() {
+  const group = new T.Mesh();
+  const mat = (color) => new T.MeshLambertMaterial({ color });
+  const fir = mat('#5d9469'), snowy = mat('#ffffff'), trunk = mat('#9a7b5c'), gold = mat('#e8bd4f');
+  const cone = new T.CylinderGeometry(0, 1, 1, 14), post = new T.CylinderGeometry(0.16, 0.2, 1, 8);
+  const add = (geo, m, x, y, z, sx, sy) => {
+    const mesh = new T.Mesh(geo, m);
+    mesh.position.set(x, y, z);
+    mesh.scale.set(sx, sy, sx);
+    group.add(mesh);
+    return mesh;
+  };
+  for (let i = 0; i < 9; i++) {
+    const a = i * 0.698 + 0.3, r = PLAY_RADIUS + 4 + (i % 3) * 2.2, k = 0.8 + (i % 4) * 0.22;
+    const x = Math.cos(a) * r, z = Math.sin(a) * r;
+    add(post, trunk, x, 0.4 * k, z, k, 0.8 * k);
+    [[1.5, 1.6, 2.0], [2.5, 1.25, 1.8], [3.4, 0.9, 1.5]].forEach(([y, w, h]) => {
+      add(cone, fir, x, y * k, z, w * k, h * k);
+    });
+    add(cone, snowy, x, 3.86 * k, z, 0.36 * k, 0.6 * k);
+    add(geometries.cube, gold, x, 4.3 * k, z, 0.3 * k, 0.3 * k).rotation.set(0.6, 0.8, 0);
+  }
+  return group;
+}
+
+// Paint the shared scene for this visit's theme.
+function dressScene() {
+  look = window.ToddlTheme && window.ToddlTheme.isChristmas() ? LOOKS.xmas : LOOKS.plain;
+  scene.background.set(look.sky);
+  scene.fog.color.set(look.sky);
+  floor.material.color.set(look.floor);
+  rug.material.color.set(look.rug);
+  if (look === LOOKS.xmas && !winter) scene.add(winter = buildWinter());
+  if (winter) winter.visible = look === LOOKS.xmas;
+}
+
 /* ---------- Per-visit state ---------- */
 
-let stage = null, tray = null, raf = 0, lastT = 0, resizeObs = null;
+let stage = null, tray = null, undoBtn = null, raf = 0, lastT = 0, resizeObs = null;
+let trimmings = [];      // the Christmas theme's snow and lights over the stage
 let world = null;
 let blocks = [];         // { kind, ext, mesh, body, born, removing }
 let welds = [];          // { c, a, b, d0, q0 }
@@ -409,7 +535,7 @@ function keepVisit() {
 
 function addBlock(kind, x, y, z) {
   const shape = SHAPES[kind];
-  const color = PALETTE[colorIndex++ % PALETTE.length];
+  const color = look.palette[colorIndex++ % look.palette.length];
   const mesh = new T.Mesh(geometries[kind], blockMaterials(kind, color));
   mesh.castShadow = true;
   mesh.receiveShadow = true;
@@ -479,6 +605,25 @@ function spawn(kind) {
   addBlock(kind, x, 5.5, z);
   play('pop-2', { vol: 0.35, rate: 0.9 + Math.random() * 0.15 });
   keepVisit();
+  syncUndo();
+}
+
+// The take-away button: the newest block (not one in the hand) shrinks
+// away. Anything standing on it falls, as with any block pulled out.
+function removeLast() {
+  const live = liveBlocks(drag.block);
+  if (!live.length) return;
+  const newest = live.reduce((a, b) => (a.born > b.born ? a : b));
+  unweld(newest);
+  newest.removing = performance.now();
+  wakeAll();
+  play('pop-1', { vol: 0.4, rate: 0.75 });
+  keepVisit();
+  syncUndo();
+}
+
+function syncUndo() {
+  if (undoBtn) undoBtn.classList.toggle('is-empty', !liveBlocks(drag.block).length);
 }
 
 function wakeAll() {
@@ -1242,36 +1387,56 @@ function resize() {
 
 /* ---------- Tray of shape buttons ---------- */
 
+// [fill, edge] per shape comes from the look, so the tray matches the theme.
 const ICONS = {
-  cube: '<rect x="18" y="18" width="64" height="64" rx="9" fill="#a8bfd4" stroke="#7f9db8" stroke-width="5"/>',
-  brick: '<rect x="8" y="32" width="84" height="40" rx="8" fill="#e6b8b0" stroke="#cf9188" stroke-width="5"/>',
-  cylinder: '<circle cx="50" cy="50" r="33" fill="#b7c9a8" stroke="#93aa81" stroke-width="5"/>',
-  roof: '<path d="M50 16 L86 80 H14 Z" fill="#ecd9a0" stroke="#d4b96a" stroke-width="5" stroke-linejoin="round"/>'
+  cube: (f, e) => `<rect x="18" y="18" width="64" height="64" rx="9" fill="${f}" stroke="${e}" stroke-width="5"/>`,
+  brick: (f, e) => `<rect x="8" y="32" width="84" height="40" rx="8" fill="${f}" stroke="${e}" stroke-width="5"/>`,
+  cylinder: (f, e) => `<circle cx="50" cy="50" r="33" fill="${f}" stroke="${e}" stroke-width="5"/>`,
+  roof: (f, e) => `<path d="M50 16 L86 80 H14 Z" fill="${f}" stroke="${e}" stroke-width="5" stroke-linejoin="round"/>`,
+  minus: () => '<circle cx="50" cy="50" r="40" fill="#e9b3ab" stroke="#cf8d84" stroke-width="5"/>' +
+    '<rect x="26" y="42" width="48" height="16" rx="8" fill="#fffaf3"/>'
 };
+
+// A big press-me button that can't be mashed into a flood.
+function trayButton(className, label, icon, onPress) {
+  const btn = document.createElement('button');
+  btn.className = className;
+  btn.setAttribute('aria-label', label);
+  btn.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true">' + icon + '</svg>';
+  let last = 0;
+  btn.addEventListener('pointerdown', (e) => {
+    e.stopPropagation();
+    e.preventDefault();
+    const now = Date.now();
+    if (now - last < 350) return;
+    last = now;
+    btn.classList.remove('is-pressed');
+    void btn.offsetWidth;
+    btn.classList.add('is-pressed');
+    onPress();
+  });
+  return btn;
+}
 
 function buildTray() {
   tray = document.createElement('div');
   tray.className = 'blocks-tray';
   SHAPE_ORDER.forEach((kind) => {
-    const btn = document.createElement('button');
-    btn.className = 'blocks-shape';
-    btn.setAttribute('aria-label', 'Add a ' + SHAPES[kind].name + ' block');
-    btn.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true">' + ICONS[kind] + '</svg>';
-    let last = 0;
-    btn.addEventListener('pointerdown', (e) => {
-      e.stopPropagation();
-      e.preventDefault();
-      const now = Date.now();
-      if (now - last < 350) return;   // a mashing toddler, not a flood
-      last = now;
-      btn.classList.remove('is-pressed');
-      void btn.offsetWidth;
-      btn.classList.add('is-pressed');
-      spawn(kind);
-    });
-    tray.appendChild(btn);
+    tray.appendChild(trayButton('blocks-shape', 'Add a ' + SHAPES[kind].name + ' block',
+      ICONS[kind](...look.icons[kind]), () => spawn(kind)));
   });
   stage.appendChild(tray);
+  // Taking away lives in the far corner, clear of the adding buttons.
+  undoBtn = trayButton('blocks-shape blocks-undo', 'Take away the last block', ICONS.minus(), removeLast);
+  stage.appendChild(undoBtn);
+}
+
+// Snow and a string of lights over the stage, from the shared theme.
+function trim() {
+  const theme = window.ToddlTheme;
+  if (look !== LOOKS.xmas || !theme) return;
+  trimmings = [theme.snow(14), theme.garland(stage.getBoundingClientRect().width || window.innerWidth)];
+  trimmings.forEach((el) => stage.appendChild(el));
 }
 
 /* ---------- Lifecycle ---------- */
@@ -1281,6 +1446,7 @@ export function start(stageEl) {
   stop();
   if (window.ToddlAudio) window.ToddlAudio.loadSfx(SFX);
   stage = stageEl;
+  dressScene();
 
   world = new C.World({ gravity: new C.Vec3(0, -GRAVITY, 0) });
   world.allowSleep = true;
@@ -1298,6 +1464,7 @@ export function start(stageEl) {
 
   stage.appendChild(renderer.domElement);
   buildTray();
+  trim();
   const el = renderer.domElement;
   el.addEventListener('pointerdown', onDown);
   el.addEventListener('pointermove', onMove);
@@ -1309,6 +1476,7 @@ export function start(stageEl) {
 
   // A friendly first block so the rug isn't empty.
   addBlock('cube', 0, 3, 0);
+  syncUndo();
 
   lastT = 0;
   raf = window.requestAnimationFrame(frame);
@@ -1329,11 +1497,11 @@ export function stop() {
   drag.mode = null; drag.block = null; drag.pointerId = null;
   drag.group = null; drag.pin = null; drag.ignore = [];
   if (el.parentNode) el.parentNode.removeChild(el);
-  if (tray && tray.parentNode) tray.parentNode.removeChild(tray);
-  tray = null;
+  [tray, undoBtn].concat(trimmings).forEach((n) => { if (n && n.parentNode) n.parentNode.removeChild(n); });
+  tray = null; undoBtn = null; trimmings = [];
   world = null;
   stage = null;
 }
 
 // Test hook for automated checks (harmless in the app).
-window.__toddlBlocks = { blocks: () => blocks, welds: () => welds, cam, get camera() { return camera; }, spawn };
+window.__toddlBlocks = { blocks: () => blocks, welds: () => welds, cam, get camera() { return camera; }, spawn, removeLast };

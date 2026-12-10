@@ -310,6 +310,15 @@ just building.
   rather than roars), a wooden clunk for a magnet snap, a soft leathery stretch
   while a block is pulled, and a pop. All free for commercial use,
   listed with their sources in `www/audio/sfx/README.md`.
+- **Take one away.** A round minus button sits alone in the bottom
+  right corner, clear of the adding buttons. Each press shrinks away
+  the newest block (never one in the hand); anything standing on it
+  falls. It dims when the rug is empty.
+- **Christmas.** With the Christmas theme on, the same wooden blocks
+  are painted in reds, greens and gold, every other letter becomes a
+  little picture (star, tree, snowflake, present), cylinders wear
+  candy-cane stripes, and the rug turns red on a snowy floor ringed by
+  small fir trees, under the theme's falling snow and string of lights.
 - Up to 40 blocks; past that the oldest gently shrinks away.
 - In single-game mode, building keeps the round alive. The rug only
   resets after two quiet minutes, never mid-build.
