@@ -249,6 +249,7 @@
     syncToggle('toggle-sound', ToddlAudio.getSetting('sound'));
     syncToggle('toggle-voice', ToddlAudio.getSetting('voice'));
     syncToggle('toggle-music', ToddlAudio.getSetting('music'));
+    syncToggle('toggle-keep-awake', ToddlWakeLock.isEnabled());
     GAME_ORDER.forEach(function (g) {
       syncToggle('toggle-game-' + g, rotation[g]);
     });
@@ -262,25 +263,27 @@
     document.getElementById(id).setAttribute('aria-checked', value ? 'true' : 'false');
   }
 
-  function wireToggle(id, key) {
+  // Flip a switch's state and hand the new value to onChange.
+  function wireSwitch(id, onChange) {
     var el = document.getElementById(id);
     el.addEventListener('click', function () {
       var next = el.getAttribute('aria-checked') !== 'true';
       el.setAttribute('aria-checked', next ? 'true' : 'false');
-      ToddlAudio.setSetting(key, next);
-      if (next && key === 'sound') ToddlAudio.tap();
+      onChange(next);
     });
   }
 
-  wireToggle('toggle-sound', 'sound');
-  wireToggle('toggle-voice', 'voice');
-  wireToggle('toggle-music', 'music');
+  ['sound', 'voice', 'music'].forEach(function (key) {
+    wireSwitch('toggle-' + key, function (next) {
+      ToddlAudio.setSetting(key, next);
+      if (next && key === 'sound') ToddlAudio.tap();
+    });
+  });
+
+  wireSwitch('toggle-keep-awake', ToddlWakeLock.setEnabled);
 
   GAME_ORDER.forEach(function (g) {
-    var el = document.getElementById('toggle-game-' + g);
-    el.addEventListener('click', function () {
-      var next = el.getAttribute('aria-checked') !== 'true';
-      el.setAttribute('aria-checked', next ? 'true' : 'false');
+    wireSwitch('toggle-game-' + g, function (next) {
       rotation[g] = next;
       saveRotation();
     });

@@ -22,6 +22,8 @@ var ASSETS = [
   'index.html',
   'css/style.css',
   'js/audio.js',
+  'js/haptics.js',
+  'js/wakelock.js',
   'js/theme.js',
   'js/store.js',
   'js/scenery.js',

@@ -179,7 +179,7 @@
         </button>
         <button class="parents-tab" role="tab" data-tab="sound" aria-controls="tab-sound" aria-selected="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 H8 L13 5 V19 L8 14.5 H4 Z"/><path d="M16.5 9 a4 4 0 0 1 0 6"/><path d="M19 6.5 a7.5 7.5 0 0 1 0 11"/></svg>
-          Sound
+          Settings
         </button>
         <button class="parents-tab" role="tab" data-tab="themes" aria-controls="tab-themes" aria-selected="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 V21 M4.2 7.5 L19.8 16.5 M4.2 16.5 L19.8 7.5"/><path d="M10 5 L12 7 L14 5 M10 19 L12 17 L14 19"/></svg>
@@ -245,6 +245,13 @@
               <button class="toggle" id="toggle-music" role="switch" aria-checked="true" aria-label="Soft lullaby"><span class="toggle-knob"></span></button>
             </div>
           </div>
+          <h3 class="parents-subhead">Screen</h3>
+          <div class="setting-list">
+            <div class="setting-row">
+              <span class="setting-name">Keep screen awake <span class="setting-hint">Stops the screen dimming and locking while Toddl is open</span></span>
+              <button class="toggle" id="toggle-keep-awake" role="switch" aria-checked="true" aria-label="Keep screen awake"><span class="toggle-knob"></span></button>
+            </div>
+          </div>
         </div>
 
         <div class="parents-tabpanel" id="tab-themes" role="tabpanel" hidden>
@@ -307,6 +314,7 @@
 
   <script src="js/audio.js?v=__TODDL_VERSION__"></script>
   <script src="js/haptics.js?v=__TODDL_VERSION__"></script>
+  <script src="js/wakelock.js?v=__TODDL_VERSION__"></script>
   <script src="js/theme.js?v=__TODDL_VERSION__"></script>
   <script src="js/store.js?v=__TODDL_VERSION__"></script>
   <script src="js/scenery.js?v=__TODDL_VERSION__"></script>

@@ -2499,3 +2499,6 @@ html[data-theme="christmas"] #screen-blocks .game-stage { background: #dde9f4; }
   0%, 100% { transform: scale(0.8) rotate(0deg); opacity: 0.5; }
   50%      { transform: scale(1) rotate(90deg); opacity: 0.9; }
 }
+
+/* A second group in the same section gets breathing room above it */
+.setting-list + .parents-subhead { margin-top: 22px; }
