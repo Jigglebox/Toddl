@@ -27,6 +27,8 @@ jobs:
   android:
     name: Android (APK + AAB)
     runs-on: ubuntu-latest
+    env:
+      HAS_PLAY_KEY: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON != '' }}
     permissions:
       contents: write   # lets the job update the rolling "latest" release
     steps:
@@ -82,8 +84,10 @@ jobs:
           cd android && ./gradlew bundleRelease
           -PtoddlVersionCode="$BUILD_NUMBER" -PtoddlVersionName="$VERSION_NAME"
 
+      # Optional: until PLAY_SERVICE_ACCOUNT_JSON is set, upload the signed
+      # toddl-android-release-aab artifact in Play Console by hand.
       - name: Upload to Google Play (internal testing)
-        if: env.PUBLISH == 'true'
+        if: env.PUBLISH == 'true' && env.HAS_PLAY_KEY == 'true'
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
@@ -129,6 +133,10 @@ jobs:
   ios:
     name: iOS (simulator build, or App Store upload when publishing)
     runs-on: macos-latest
+    env:
+      # Publishing iOS needs the App Store Connect key; without it this job
+      # just does the simulator build, so Android can publish on its own.
+      IOS_PUBLISH: ${{ github.event_name == 'workflow_dispatch' && inputs.publish && secrets.APP_STORE_CONNECT_KEY_P8 != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -151,7 +159,7 @@ jobs:
         run: npx cap sync ios
 
       - name: Build for simulator (no signing required)
-        if: env.PUBLISH != 'true'
+        if: env.IOS_PUBLISH != 'true'
         run: >
           xcodebuild build
           -workspace ios/App/App.xcworkspace
@@ -163,7 +171,7 @@ jobs:
       # Automatic signing through an App Store Connect API key (Admin role,
       # so Xcode can create the distribution certificate and profile).
       - name: Archive and upload to App Store Connect
-        if: env.PUBLISH == 'true'
+        if: env.IOS_PUBLISH == 'true'
         env:
           ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
