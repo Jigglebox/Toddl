@@ -2095,16 +2095,12 @@ html[data-theme="christmas"] .scene-cloud svg ellipse { fill: #ffffff; }
 /* ============ Grown-ups: the theme pack ============ */
 
 .theme-pack {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: 16px;
-  align-items: start;
   padding: 10px 16px;
   border-radius: 18px;
   background: var(--cream-deep);
 }
 
-.pack-main .setting-row { padding: 0; }
+.theme-pack .setting-row { padding: 0; }
 
 .pack-price {
   display: inline-block;
@@ -2129,16 +2125,18 @@ html[data-theme="christmas"] .scene-cloud svg ellipse { fill: #ffffff; }
 
 .pack-hats .santa-hat { position: relative; height: 100%; }
 
-.pack-letter {
-  margin: 0;
-  padding: 12px 14px;
+.support-letter {
+  padding: 14px 18px;
   border-radius: 14px;
   background: #fffdf8;
   color: var(--ink);
-  font-size: 0.85em;
-  line-height: 1.45;
-  font-style: italic;
+  font-size: 0.9em;
+  line-height: 1.5;
 }
+
+.support-letter p { margin: 0 0 10px; }
+.support-letter p:last-child { margin: 0; }
+.support-sign { font-style: italic; color: var(--ink-soft); }
 
 .pack-status:empty { display: none; }
 .pack-status { margin: 10px 0 0; color: var(--ink); font-weight: 600; }

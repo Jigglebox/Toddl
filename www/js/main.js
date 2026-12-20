@@ -311,14 +311,14 @@
     })(parentTabs[ti]);
   }
 
-  /* ---------- Themes ----------
-     The Christmas theme is one free switch. Below it sits the single
-     thing Toddl sells: a thank-you pack that adds green Santa hats to
-     the red ones. Until it's bought the row shows a Buy button; after,
-     a switch to turn the green hats on or off. */
+  /* ---------- Themes and Support Toddl ----------
+     Themes holds only switches: the free Christmas theme, and the green
+     hats once they're owned. Support Toddl holds the add-ons for sale
+     (today one thank-you pack of green Santa hats) with Buy / Restore. */
 
   var toggleXmas = document.getElementById('toggle-theme-christmas');
   var toggleGreen = document.getElementById('toggle-green-hats');
+  var rowGreen = document.getElementById('row-green-hats');
   var btnBuy = document.getElementById('btn-buy-green');
   var btnRestore = document.getElementById('btn-restore-green');
   var packPrice = document.getElementById('pack-price');
@@ -331,7 +331,7 @@
     syncToggle('toggle-theme-christmas', t.christmas);
     syncToggle('toggle-green-hats', t.greenOn);
     btnBuy.hidden = t.greenOwned;
-    toggleGreen.hidden = !t.greenOwned;
+    rowGreen.hidden = !t.greenOwned;
     btnRestore.hidden = t.greenOwned || !ToddlStore.available();
     packPrice.hidden = t.greenOwned;
     if (!packHats.firstChild) {
