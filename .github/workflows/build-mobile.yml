@@ -106,6 +106,23 @@ jobs:
           name: toddl-android-release-aab
           path: android/app/build/outputs/bundle/release/app-release.aab
 
+      # Until PLAY_SERVICE_ACCOUNT_JSON is set, the signed AAB has to reach
+      # Play Console by hand; a release asset is easier to fetch than an
+      # Actions artifact (no sign-in, no zip).
+      - name: Stage signed AAB for manual Play upload
+        if: env.PUBLISH == 'true' && env.HAS_PLAY_KEY != 'true'
+        run: cp android/app/build/outputs/bundle/release/app-release.aab "toddl-$VERSION_NAME-$BUILD_NUMBER.aab"
+
+      - name: Attach signed AAB to the "store-aab" prerelease
+        if: env.PUBLISH == 'true' && env.HAS_PLAY_KEY != 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: store-aab
+          name: Toddl — signed AAB for Play Console
+          prerelease: true
+          body: Signed Android App Bundle from the latest publish run, for uploading in Play Console by hand.
+          files: toddl-${{ env.VERSION_NAME }}-${{ env.BUILD_NUMBER }}.aab
+
       # A phone-friendly, stable download link:
       #   https://github.com/Jigglebox/Toddl/releases/latest/download/toddl.apk
       - name: Stage phone-installable APK
