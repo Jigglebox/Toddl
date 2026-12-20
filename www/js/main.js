@@ -412,6 +412,38 @@
     }).catch(function () { /* no store reachable: nothing to do */ });
   }
 
+  /* ---------- Suggestions ----------
+     Behind the grown-ups gate like everything else here. Sending hands
+     the note to the device's email app via mailto:, so Toddl itself
+     collects and transmits nothing (it stays a Kids-category app with
+     no data collection). Capacitor opens mailto: in the mail app on
+     both iOS and Android. */
+
+  var IDEAS_TO = 'instinctengineer@gmail.com';
+  var ideasText = document.getElementById('ideas-text');
+  var btnIdeas = document.getElementById('btn-ideas-send');
+  var ideasStatus = document.getElementById('ideas-status');
+
+  function syncIdeasButton() {
+    btnIdeas.disabled = !ideasText.value.trim();
+  }
+
+  ideasText.addEventListener('input', function () {
+    syncIdeasButton();
+    ideasStatus.textContent = '';
+  });
+
+  onTap(btnIdeas, function () {
+    var note = ideasText.value.trim();
+    if (!note) return;
+    var body = note + '\n\n--\nToddl version ' + VERSION;
+    window.location.href = 'mailto:' + IDEAS_TO +
+      '?subject=' + encodeURIComponent('Toddl suggestion') +
+      '&body=' + encodeURIComponent(body);
+    ideasStatus.textContent = 'Opening your email app. If nothing opens, email ' +
+      IDEAS_TO + ' directly. Thank you!';
+  });
+
   /* ---------- Grown-ups menu scrolling ----------
      The whole app suppresses native touch gestures, so a long section
      scrolls through its own pointer-drag code — deterministic on
