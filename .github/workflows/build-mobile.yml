@@ -182,7 +182,31 @@ jobs:
             test -n "${!v}" || { echo "::error::$v secret is missing"; exit 1; }
           done
           KEY_PATH="$RUNNER_TEMP/AuthKey_$ASC_KEY_ID.p8"
-          printf '%s' "$ASC_KEY_P8" > "$KEY_PATH"
+          # Rebuild the .p8 as clean PEM, whatever way it was pasted:
+          # whole file, body only, base64 of the file, or with its line
+          # breaks lost or turned into literal \n.
+          KEY_PATH="$KEY_PATH" python3 - <<'EOF'
+          import base64, binascii, os, re, sys
+          k = os.environ["ASC_KEY_P8"].strip().replace("\\n", "\n").replace("\r", "")
+          if "BEGIN" not in k:
+              try:
+                  d = base64.b64decode(re.sub(r"\s+", "", k)).decode("ascii")
+                  if "BEGIN" in d:
+                      k = d
+              except (binascii.Error, UnicodeDecodeError, ValueError):
+                  pass
+          body = re.sub(r"\s+", "", re.sub(r"-----(BEGIN|END)[A-Z ]*-----", "", k))
+          try:
+              der = base64.b64decode(body, validate=True)
+          except binascii.Error:
+              sys.exit("::error::APP_STORE_CONNECT_KEY_P8 is not a .p8 key. Paste the whole AuthKey_<id>.p8 file contents.")
+          if len(der) < 100:
+              sys.exit("::error::APP_STORE_CONNECT_KEY_P8 is too short (%d bytes) to be a .p8 key." % len(der))
+          lines = "\n".join(body[i:i + 64] for i in range(0, len(body), 64))
+          with open(os.environ["KEY_PATH"], "w") as f:
+              f.write("-----BEGIN PRIVATE KEY-----\n" + lines + "\n-----END PRIVATE KEY-----\n")
+          print("App Store Connect key: %d bytes" % len(der))
+          EOF
           AUTH=(-allowProvisioningUpdates
                 -authenticationKeyPath "$KEY_PATH"
                 -authenticationKeyID "$ASC_KEY_ID"
