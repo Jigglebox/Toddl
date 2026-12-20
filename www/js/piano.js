@@ -6,9 +6,8 @@
    Montessori notes:
      - letters + pitch paired: the child sees "C" as the key sounds
      - free play, no sequence to follow, no wrong keys
-     - chords welcome: every finger plays (full multi-touch),
-       and sliding a finger across the keys plays a glissando;
-       several fingers together float one "C Chord" label
+     - every finger plays (full multi-touch), and sliding a finger
+       across the keys plays a glissando
      - Boomwhacker-style color coding, muted to Toddl's palette
    ============================================================ */
 
@@ -27,8 +26,6 @@
   ];
 
   var NOTES_PER_VISIT = 26;   // free play, then flow onward
-
-  var GATHER_MS = 90;         // presses closer than this may be a chord
 
   /* ---------- Follow-the-glow songs ----------
      One key at a time wears a soft pulsing glow: the next note of a
@@ -105,7 +102,6 @@
   var flowTimer = null;
   var notesPlayed = 0;
   var activePointers = {};    // pointerId -> true while a finger is down
-  var pending = null;         // { entries: [{key, el, pointerId}], timer }
   var song = null;
   var songPos = 0;
   var songTimer = null;
@@ -201,24 +197,22 @@
     }, 2800);
   }
 
-  function playKey(key, el, pointerId) {
+  function playKey(key, el) {
     var now = Date.now();
     if (now - (key.lastPlayed || 0) < 130) return;   // per-key debounce
     key.lastPlayed = now;
 
-    // the tone and the key dip are instant — only the float waits
-    // a beat to see whether more fingers make it a chord
     ToddlAudio.pianoNote(key.freq);
     el.classList.remove('is-down');
     void el.offsetWidth;
     el.classList.add('is-down');
     window.setTimeout(function () { el.classList.remove('is-down'); }, 160);
 
-    if (!pending) {
-      pending = { entries: [] };
-      pending.timer = window.setTimeout(flushNotes, GATHER_MS);
-    }
-    pending.entries.push({ key: key, el: el, pointerId: pointerId });
+    var rect = el.getBoundingClientRect();
+    var stageRect = stage.getBoundingClientRect();
+    spawnFloat('♪ ' + key.letter, key.color,
+      rect.left - stageRect.left + rect.width / 2,
+      rect.top - stageRect.top - 8);
 
     if (song && keyEls[song.steps[songPos]] === el) {
       // The glowing key! The song advances, and following it keeps
@@ -243,45 +237,9 @@
     }
   }
 
-  function flushNotes() {
-    if (!pending || !stage) { pending = null; return; }
-    var entries = pending.entries;
-    pending = null;
-
-    // a chord is several *different fingers* inside the window —
-    // one finger sliding across keys (glissando) stays a melody
-    var fingers = {};
-    entries.forEach(function (en) { fingers[en.pointerId] = true; });
-    var isChord = entries.length >= 2 && Object.keys(fingers).length >= 2;
-
-    if (isChord) {
-      // named from the lowest note, as chords are
-      var root = entries[0];
-      var left = Infinity, right = -Infinity, top = Infinity;
-      entries.forEach(function (en) {
-        if (en.key.freq < root.key.freq) root = en;
-        var r = en.el.getBoundingClientRect();
-        if (r.left < left) left = r.left;
-        if (r.right > right) right = r.right;
-        if (r.top < top) top = r.top;
-      });
-      var stageRect = stage.getBoundingClientRect();
-      spawnFloat('♪ ' + root.key.letter + ' Chord', root.key.color,
-        (left + right) / 2 - stageRect.left, top - stageRect.top - 8, true);
-    } else {
-      entries.forEach(function (en) {
-        var rect = en.el.getBoundingClientRect();
-        var stageRect = stage.getBoundingClientRect();
-        spawnFloat('♪ ' + en.key.letter, en.key.color,
-          rect.left - stageRect.left + rect.width / 2,
-          rect.top - stageRect.top - 8, false);
-      });
-    }
-  }
-
-  function spawnFloat(text, color, x, y, isChord) {
+  function spawnFloat(text, color, x, y) {
     var float = document.createElement('div');
-    float.className = isChord ? 'float-note is-chord' : 'float-note';
+    float.className = 'float-note';
     float.style.left = x + 'px';
     float.style.top = y + 'px';
     float.style.background = color;
@@ -327,11 +285,11 @@
         // touch pointers implicitly capture; release so a sliding
         // finger can enter the neighbouring keys (glissando!)
         try { el.releasePointerCapture(e.pointerId); } catch (err) { /* ok */ }
-        playKey(key, el, e.pointerId);
+        playKey(key, el);
       });
 
       el.addEventListener('pointerenter', function (e) {
-        if (activePointers[e.pointerId]) playKey(key, el, e.pointerId);
+        if (activePointers[e.pointerId]) playKey(key, el);
       });
 
       keysEl.appendChild(el);
@@ -348,6 +306,7 @@
     stage.innerHTML = '';
     notesPlayed = 0;
     activePointers = {};
+    ToddlAudio.holdMusic(true);    // the keys are the music here
     ToddlScenery.build(stage, {
       sun: { x: '14%', y: '14%', size: '24vmin',
              color: 'rgba(236, 217, 160, 0.55)', halo: 'rgba(236, 217, 160, 0.22)' },
@@ -361,7 +320,6 @@
 
   function stop() {
     if (flowTimer) { window.clearTimeout(flowTimer); flowTimer = null; }
-    if (pending) { window.clearTimeout(pending.timer); pending = null; }
     if (songTimer) { window.clearTimeout(songTimer); songTimer = null; }
     song = null;
     if (stage) stage.innerHTML = '';
@@ -369,6 +327,7 @@
     keysEl = null;
     keyEls = [];
     activePointers = {};
+    ToddlAudio.holdMusic(false);
   }
 
   window.ToddlPiano = { start: start, stop: stop };
