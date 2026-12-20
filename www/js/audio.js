@@ -126,8 +126,17 @@
     }, wait);
   }
 
+  // A game that makes its own music (the piano) holds the score quiet
+  // while it is open; the score picks up again when it lets go.
+  var musicHeld = false;
+  function holdMusic(on) {
+    musicHeld = !!on;
+    if (musicHeld) stopMusic();
+    else if (unlocked && !document.hidden) startMusic();
+  }
+
   function startMusic() {
-    if (!settings.music) return;
+    if (!settings.music || musicHeld) return;
     if (!ensureContext()) return;
     if (carolsOn) {
       if (!carolTimer) carolPump();
@@ -949,6 +958,7 @@
     sleighBells: sleighBells,
     setNightMode: setNightMode,
     setCarols: setCarols,
+    holdMusic: holdMusic,
     pianoNote: pianoNote,
     countNote: countNote,
     flowerNote: flowerNote,
