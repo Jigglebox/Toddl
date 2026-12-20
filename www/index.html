@@ -189,6 +189,10 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5 C7 16 4 13 4 9.5 A4 4 0 0 1 12 7.5 A4 4 0 0 1 20 9.5 C20 13 17 16 12 19.5 Z"/></svg>
           Support Toddl
         </button>
+        <button class="parents-tab" role="tab" data-tab="ideas" aria-controls="tab-ideas" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5 H15 M10 20.5 H14"/><path d="M9 15 C9 13 6.5 11.8 6.5 9 A5.5 5.5 0 0 1 17.5 9 C17.5 11.8 15 13 15 15 Z"/></svg>
+          Suggestions
+        </button>
         <button class="parents-tab" role="tab" data-tab="about" aria-controls="tab-about" aria-selected="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11 V16.5"/><path d="M12 7.6 V7.8"/></svg>
           About
@@ -297,6 +301,21 @@
             <p class="parents-note pack-status" id="pack-status" role="status"></p>
             <button id="btn-restore-green" class="pack-restore">Restore purchase</button>
           </div>
+        </div>
+
+        <div class="parents-tabpanel" id="tab-ideas" role="tabpanel" hidden>
+          <h3 class="parents-subhead">Suggestions</h3>
+          <p class="parents-note">
+            Have an idea for a game, something that could be gentler, or a bug
+            you spotted? Write it here and it opens in your email app, ready to
+            send to <span class="ideas-address" id="ideas-address">instinctengineer@gmail.com</span>.
+          </p>
+          <textarea id="ideas-text" class="ideas-text" rows="5" maxlength="2000"
+            placeholder="Your suggestion…" aria-label="Your suggestion"></textarea>
+          <div class="ideas-actions">
+            <button id="btn-ideas-send" class="parents-update pack-buy" disabled>Send suggestion</button>
+          </div>
+          <p class="parents-note pack-status" id="ideas-status" role="status"></p>
         </div>
 
         <div class="parents-tabpanel" id="tab-about" role="tabpanel" hidden>

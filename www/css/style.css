@@ -470,6 +470,16 @@ button {
   font-weight: 700;
 }
 
+/* Landscape phones are short: tighten the side tabs so all six and
+   Done fit without scrolling. */
+@media (max-height: 430px) {
+  .parents-nav { gap: 2px; padding-top: max(10px, env(safe-area-inset-top)); padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+  .parents-title { padding-bottom: 4px; }
+  .parents-tab { min-height: 36px; padding: 4px 10px; gap: 8px; font-size: 0.9em; white-space: nowrap; }
+  .parents-tab svg { flex-basis: 20px; height: 20px; }
+  .parents-done { padding: 9px; }
+}
+
 /* The one part of the app a grown-up can scroll (main.js drives it). */
 .parents-body {
   flex: 1 1 auto;
@@ -2139,6 +2149,34 @@ html[data-theme="christmas"] .scene-cloud svg ellipse { fill: #ffffff; }
 .support-sign { font-style: italic; color: var(--ink-soft); }
 
 .pack-status:empty { display: none; }
+
+/* Suggestions: the app's one text field */
+.ideas-address { font-weight: 700; color: var(--ink); user-select: text; -webkit-user-select: text; }
+
+.ideas-text {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 7.5em;
+  padding: 12px 14px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: #fffdf8;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px; /* 16px+ keeps iOS from zooming on focus */
+  line-height: 1.45;
+  resize: none;
+  user-select: text;
+  -webkit-user-select: text;
+  touch-action: auto;
+}
+
+.ideas-text:focus { outline: none; border-color: var(--sage, #b7c9a8); }
+
+.ideas-actions { display: flex; justify-content: flex-end; margin-top: 10px; }
+
+.ideas-actions .parents-update:disabled { opacity: 0.45; cursor: default; }
 .pack-status { margin: 10px 0 0; color: var(--ink); font-weight: 600; }
 
 .pack-restore {
