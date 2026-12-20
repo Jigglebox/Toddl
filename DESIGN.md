@@ -301,6 +301,9 @@ just building.
   slowly enough to watch, and speeds are capped so nothing is flung.
   Welds are strong. A tower falls only when a block it stands on is
   popped out from under it.
+  A fallen tower stays magnetic: a cube or brick lying on its side or
+  end takes new blocks on its top and sides like an upright one (a
+  lying cylinder's round side and a tipped roof's slopes don't).
 - **Wooden ABC blocks.** Natural grain, a painted frame and an embossed
   letter (A, B, C… in the order they are spawned) on cubes and bricks,
   painted bands on cylinders, painted roofs. All drawn once onto small

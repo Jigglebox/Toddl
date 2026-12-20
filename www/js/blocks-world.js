@@ -64,8 +64,9 @@ const WOOD_GRAIN = '#c9a875';
 
 // ext = half extents (x, y, z) in the block's own frame.
 const SHAPES = {
-  cube:     { name: 'square',    ext: [0.5, 0.5, 0.5], flatTop: true },
-  brick:    { name: 'rectangle', ext: [1.0, 0.5, 0.5], flatTop: true },
+  // anyWay: every face is flat, so it has magnets however it lies
+  cube:     { name: 'square',    ext: [0.5, 0.5, 0.5], flatTop: true, anyWay: true },
+  brick:    { name: 'rectangle', ext: [1.0, 0.5, 0.5], flatTop: true, anyWay: true },
   cylinder: { name: 'circle',    ext: [0.5, 0.5, 0.5], flatTop: true },
   roof:     { name: 'triangle',  ext: [0.5, 0.25, 0.5], flatTop: false }
 };
@@ -498,10 +499,39 @@ function yawOf(body) {
   return Math.atan2(-az, ax);
 }
 
+const UPRIGHT = 0.97;   // cos of the tilt that still counts as level
 function isUpright(body) {
   const q = body.quaternion;
   const upY = 1 - 2 * (q.x * q.x + q.z * q.z);
-  return upY > 0.97;
+  return upY > UPRIGHT;
+}
+
+// How a block lies, as if it were an upright block: which way it faces
+// (yaw), its half extents along that frame, and whether its top is flat.
+// A block knocked onto its side or end still has magnets, so a fallen
+// tower keeps taking new blocks. Null when it is tilted at an angle,
+// or lies so that a curved or sloping face would be a side or top.
+const AXES = [new C.Vec3(1, 0, 0), new C.Vec3(0, 1, 0), new C.Vec3(0, 0, 1)];
+const UP = new C.Vec3(0, 1, 0);
+const tmpQ = new C.Quaternion();
+const tmpC = new C.Vec3();
+function frameOf(block) {
+  const q = block.body.quaternion;
+  q.conjugate(tmpQ).vmult(UP, tmpC);       // world up, in the block's frame
+  const u = [tmpC.x, tmpC.y, tmpC.z];
+  const k = [0, 1, 2].reduce((a, b) => (Math.abs(u[b]) > Math.abs(u[a]) ? b : a));
+  if (Math.abs(u[k]) < UPRIGHT) return null;
+  const shape = SHAPES[block.kind];
+  if (k !== 1 && !shape.anyWay) return null;            // a lying cylinder or roof
+  if (k === 1 && u[1] < 0 && block.kind === 'roof') return null;  // roof on its peak
+  const [i, j] = [0, 1, 2].filter((a) => a !== k);
+  q.vmult(AXES[i], tmpC);                  // the frame's x axis, in the world
+  const e = block.ext;
+  return {
+    yaw: Math.atan2(-tmpC.z, tmpC.x),
+    ext: [e[i], e[k], e[j]],
+    flatTop: k === 1 ? shape.flatTop : true
+  };
 }
 
 function yawQuat(yaw) {
@@ -710,20 +740,30 @@ function toWorld(n, l, yawN) {
   return new C.Vec3(p.x + l[0] * c + l[2] * s, p.y + l[1], p.z - l[0] * s + l[2] * c);
 }
 
+// Heights `block` can cling to the side of n at: level with it, or
+// beside a tall block (a brick stood on its end) flush with its top or
+// bottom. Null when `ly` is out of reach of them all.
+function levelSlot(en, e, ly, reach) {
+  const d = en[1] - e[1];
+  return nearest(ly, d > 0.3 ? [0, d, -d] : [0], reach);
+}
+
 // `block` (half extents e, in n's frame) clinging to the `side` face
-// of n on axis `ax`, slid along it to the nearest slot: centred, or
-// flush with either end. `face` is the patch of n it will cover.
-function sideOption(en, e, ax, side, along, reach) {
+// of n on axis `ax` at height `ly`, slid along it to the nearest slot:
+// centred, or flush with either end. `face` is the patch of n it covers.
+function sideOption(en, e, ax, side, along, reach, ly) {
   const other = 2 - ax;
   const d = en[other] - e[other];
   const slot = nearest(along, [0, d, -d], reach);
   const nl = [0, 0, 0];
   nl[ax] = side * (en[ax] + e[ax]);
+  nl[1] = ly;
   nl[other] = slot === null ? along : slot;
   const normal = [0, 0, 0];
   normal[ax] = side;
   const local = [0, 0, 0];
   local[ax] = side * en[ax];
+  local[1] = ly;
   local[other] = nl[other];
   return { nl, face: { axis: ax, normal, local, w: 2 * e[other], h: 2 * e[1] } };
 }
@@ -732,10 +772,11 @@ function sideOption(en, e, ax, side, along, reach) {
 // at that block's level, even with nothing underneath. Magnets hold.
 function pointedSnap(block, hit, yaw) {
   const n = hit.object.userData;
-  if (!hit.face || !isUpright(n.body)) return null;
+  const fn = hit.face && frameOf(n);
+  if (!fn) return null;
   tmpV.copy(hit.face.normal).applyQuaternion(hit.object.quaternion);
   if (Math.abs(tmpV.y) > 0.5) return null;
-  const yawN = yawOf(n.body);
+  const yawN = fn.yaw;
   const c = Math.cos(yawN), sn = Math.sin(yawN);
   const nx = tmpV.x * c - tmpV.z * sn, nz = tmpV.x * sn + tmpV.z * c;
   const ax = Math.abs(nx) > Math.abs(nz) ? 0 : 2;
@@ -743,10 +784,11 @@ function pointedSnap(block, hit, yaw) {
   const rel = Math.round((yaw - yawN) / HALF_PI);
   const e = extIn(block.ext, rel);
   const l = toLocal(n, hit.point.x, hit.point.y, hit.point.z, yawN);
-  const o = sideOption(n.ext, e, ax, side, l[2 - ax], Infinity);
-  const pos = toWorld(n, [o.nl[0], 0, o.nl[2]], yawN);
+  const ly = levelSlot(fn.ext, e, l[1], Infinity);
+  const o = sideOption(fn.ext, e, ax, side, l[2 - ax], Infinity, ly);
+  const pos = toWorld(n, o.nl, yawN);
   if (pos.y - block.ext[1] < -0.05 || !fitsAt(block, pos, n)) return null;
-  const out = toWorld(n, [o.nl[0] + o.face.normal[0] * 0.3, 0.1, o.nl[2] + o.face.normal[2] * 0.3], yawN);
+  const out = toWorld(n, [o.nl[0] + o.face.normal[0] * 0.3, ly + 0.1, o.nl[2] + o.face.normal[2] * 0.3], yawN);
   return { cost: -1, pos, yaw: yawN + rel * HALF_PI, n, yawN, face: o.face, hover: out };
 }
 
@@ -755,29 +797,31 @@ function pointedSnap(block, hit, yaw) {
 function findSnap(block, x, y, z, yaw) {
   let best = null;
   liveBlocks(block).forEach((n) => {
-    if (!isUpright(n.body)) return;
+    const fn = frameOf(n);
+    if (!fn) return;
     const pn = n.body.position;
     if (Math.hypot(pn.x - x, pn.z - z) > 3.2 || Math.abs(pn.y - y) > 1.6) return;
-    const yawN = yawOf(n.body);
+    const yawN = fn.yaw;
     const rel = Math.round((yaw - yawN) / HALF_PI);
     const e = extIn(block.ext, rel);
-    const en = n.ext;
+    const en = fn.ext;
     const l = toLocal(n, x, y, z, yawN);
     const options = [];
 
-    // Side by side (same level), on each axis.
-    if (Math.abs(l[1]) < 0.4) {
+    // Side by side, on each axis.
+    const ly = levelSlot(en, e, l[1], 0.4);
+    if (ly !== null) {
       [0, 2].forEach((ax) => {
         const other = 2 - ax;
         const gap = Math.abs(l[ax]) - (en[ax] + e[ax]);
         if (gap < -0.7 || gap > SNAP_REACH) return;
         if (Math.abs(l[other]) > en[other] + e[other] - 0.2) return;
-        options.push(sideOption(en, e, ax, l[ax] >= 0 ? 1 : -1, l[other], ALIGN_REACH));
+        options.push(sideOption(en, e, ax, l[ax] >= 0 ? 1 : -1, l[other], ALIGN_REACH, ly));
       });
     }
 
     // On top of it.
-    if (SHAPES[n.kind].flatTop && Math.abs(l[1] - (en[1] + e[1])) < 0.35 &&
+    if (fn.flatTop && Math.abs(l[1] - (en[1] + e[1])) < 0.35 &&
         Math.abs(l[0]) < en[0] + e[0] - 0.15 && Math.abs(l[2]) < en[2] + e[2] - 0.15) {
       const dx = en[0] - e[0], dz = en[2] - e[2];
       const ax = nearest(l[0], [0, dx, -dx], ALIGN_REACH);
@@ -793,7 +837,7 @@ function findSnap(block, x, y, z, yaw) {
       const cost = Math.hypot(o.nl[0] - l[0], o.nl[2] - l[2]) +
         (o.face.axis === 1 ? 0 : 0.05);
       if (best && cost >= best.cost) return;
-      const pos = toWorld(n, [o.nl[0], o.face.axis === 1 ? o.nl[1] : 0, o.nl[2]], yawN);
+      const pos = toWorld(n, o.nl, yawN);
       if (!fitsAt(block, pos, n)) return;
       best = { cost, pos, yaw: yawN + rel * HALF_PI, n, yawN, face: o.face };
     });
@@ -813,30 +857,31 @@ function fitsAt(block, pos, n) {
 }
 
 function weldTouching(block) {
-  if (!blocks.includes(block) || block.removing || !isUpright(block.body)) return;
-  const yaw = yawOf(block.body);
+  const fb = blocks.includes(block) && !block.removing && frameOf(block);
+  if (!fb) return;
+  const yaw = fb.yaw;
   const p = block.body.position;
   let welded = 0;
   liveBlocks(block).forEach((n) => {
-    if (!isUpright(n.body)) return;
+    const fn = frameOf(n);
+    if (!fn) return;
     if (welds.some((w) => (w.a === block && w.b === n) || (w.a === n && w.b === block))) return;
-    const yawN = yawOf(n.body);
+    const yawN = fn.yaw;
     const relF = (yaw - yawN) / HALF_PI;
     const rel = Math.round(relF);
     if (Math.abs(relF - rel) > 0.06) return;
-    const e = extIn(block.ext, rel);
-    const en = n.ext;
+    const e = extIn(fb.ext, rel);
+    const en = fn.ext;
     const l = toLocal(n, p.x, p.y, p.z, yawN);
     const tol = 0.09;
     let touching = false;
-    if (Math.abs(l[1]) < 0.15) {
+    if (levelSlot(en, e, l[1], 0.15) !== null) {
       touching =
         (Math.abs(Math.abs(l[0]) - (en[0] + e[0])) < tol && Math.abs(l[2]) < en[2] + e[2] - 0.1) ||
         (Math.abs(Math.abs(l[2]) - (en[2] + e[2])) < tol && Math.abs(l[0]) < en[0] + e[0] - 0.1);
     } else if (Math.abs(Math.abs(l[1]) - (en[1] + e[1])) < tol &&
         Math.abs(l[0]) < en[0] + e[0] - 0.1 && Math.abs(l[2]) < en[2] + e[2] - 0.1) {
-      const lower = l[1] > 0 ? n : block;
-      touching = SHAPES[lower.kind].flatTop;
+      touching = (l[1] > 0 ? fn : fb).flatTop;
     }
     if (!touching) return;
     const c = new C.LockConstraint(block.body, n.body, { maxForce: MAGNET_FORCE });
@@ -1532,4 +1577,4 @@ export function stop() {
 }
 
 // Test hook for automated checks (harmless in the app).
-window.__toddlBlocks = { blocks: () => blocks, welds: () => welds, cam, get camera() { return camera; }, spawn, removeLast };
+window.__toddlBlocks = { blocks: () => blocks, welds: () => welds, cam, get camera() { return camera; }, spawn, removeLast, findSnap, weldTouching };
