@@ -185,6 +185,10 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 V21 M4.2 7.5 L19.8 16.5 M4.2 16.5 L19.8 7.5"/><path d="M10 5 L12 7 L14 5 M10 19 L12 17 L14 19"/></svg>
           Themes
         </button>
+        <button class="parents-tab" role="tab" data-tab="support" aria-controls="tab-support" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5 C7 16 4 13 4 9.5 A4 4 0 0 1 12 7.5 A4 4 0 0 1 20 9.5 C20 13 17 16 12 19.5 Z"/></svg>
+          Support Toddl
+        </button>
         <button class="parents-tab" role="tab" data-tab="about" aria-controls="tab-about" aria-selected="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11 V16.5"/><path d="M12 7.6 V7.8"/></svg>
           About
@@ -261,32 +265,37 @@
               <span class="setting-name">Christmas theme <span class="setting-hint">Snow, lights, carols and red Santa hats. Free.</span></span>
               <button class="toggle" id="toggle-theme-christmas" role="switch" aria-checked="false" aria-label="Christmas theme"><span class="toggle-knob"></span></button>
             </div>
+            <div class="setting-row" id="row-green-hats" hidden>
+              <span class="setting-name">Green Santa hats <span class="setting-hint">Your add-on. Green hats beside the red ones.</span></span>
+              <button class="toggle" id="toggle-green-hats" role="switch" aria-checked="true" aria-label="Green Santa hats"><span class="toggle-knob"></span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="parents-tabpanel" id="tab-support" role="tabpanel" hidden>
+          <h3 class="parents-subhead">Support Toddl</h3>
+          <div class="support-letter">
+            <p>Thank you for playing Toddl.</p>
+            <p>I&rsquo;ve enjoyed making this for my son and will continue to update it as he grows. Watching him play these games and helping him when he gets frustrated are great moments of joy in my life.</p>
+            <p>I hope you share in similar moments with your little ones.</p>
+            <p>If you would like to support me, please feel free to purchase any of the add-ons. Add-ons are simple additions such as recolors, and do not influence the gameplay in any way.</p>
+            <p>Thank you for sharing in our joy.</p>
+            <p class="support-sign">~ Dev, CEO, &amp; Beta Tester &ndash; Nathen, Chalon, &amp; Ezra</p>
           </div>
 
+          <h3 class="parents-subhead">Add-ons</h3>
           <div class="theme-pack" id="pack-green">
-            <div class="pack-main">
-              <div class="pack-hats" id="pack-hats" aria-hidden="true"></div>
-              <div class="setting-row">
-                <span class="setting-name">
-                  Green Santa hats
-                  <span class="pack-price" id="pack-price">$2.99</span>
-                  <span class="setting-hint">Adds green hats beside the red ones. Nothing else changes.</span>
-                </span>
-                <button id="btn-buy-green" class="parents-update pack-buy" aria-label="Buy the green Santa hats pack">Buy</button>
-                <button class="toggle" id="toggle-green-hats" role="switch" aria-checked="true" aria-label="Green Santa hats" hidden><span class="toggle-knob"></span></button>
-              </div>
-              <p class="parents-note pack-status" id="pack-status" role="status"></p>
-              <button id="btn-restore-green" class="pack-restore">Restore purchase</button>
+            <div class="pack-hats" id="pack-hats" aria-hidden="true"></div>
+            <div class="setting-row">
+              <span class="setting-name">
+                Green Santa hats
+                <span class="pack-price" id="pack-price">$2.99</span>
+                <span class="setting-hint">Adds green hats beside the red ones in the Christmas theme. Nothing else changes.</span>
+              </span>
+              <button id="btn-buy-green" class="parents-update pack-buy" aria-label="Buy the green Santa hats pack">Buy</button>
             </div>
-            <p class="pack-letter">
-              I enjoy making this game for my son. I will continue to add to
-              it as he grows up, and I don't want any features to be withheld
-              from anyone that wants to enjoy something I love sharing with
-              him. If you would like to support me, this pack simply adds
-              green hats along with the red Santa hats. Otherwise, the full
-              theme is provided for free to anyone that wants it. I hope you
-              enjoy the games with your little ones too. Thank you.
-            </p>
+            <p class="parents-note pack-status" id="pack-status" role="status"></p>
+            <button id="btn-restore-green" class="pack-restore">Restore purchase</button>
           </div>
         </div>
 
