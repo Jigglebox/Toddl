@@ -67,7 +67,7 @@ const SHAPES = {
   cube:     { name: 'square',    ext: [0.5, 0.5, 0.5], flatTop: true },
   brick:    { name: 'rectangle', ext: [1.0, 0.5, 0.5], flatTop: true },
   cylinder: { name: 'circle',    ext: [0.5, 0.5, 0.5], flatTop: true },
-  roof:     { name: 'triangle',  ext: [0.5, 0.5, 0.5], flatTop: false }
+  roof:     { name: 'triangle',  ext: [0.5, 0.25, 0.5], flatTop: false }
 };
 const SHAPE_ORDER = ['cube', 'brick', 'cylinder', 'roof'];
 
@@ -78,19 +78,18 @@ let scene, camera, sun, geometries, ghostMat, ghostEdgeMat, glowMesh;
 let floor, rug, winter = null;   // winter: the snowy trees, built on first use
 
 function makeRoofGeometry() {
-  const s = new T.Shape();
-  s.moveTo(-0.5, -0.5);
-  s.lineTo(0.5, -0.5);
-  s.lineTo(0, 0.5);
-  s.closePath();
+  const s = new T.Shape(ROOF_PROFILE.map(([x, y]) => new T.Vector2(x, y)));
   const g = new T.ExtrudeGeometry(s, { depth: 1, bevelEnabled: false });
   g.translate(0, 0, -0.5);
   return g;
 }
 
+// The roof's end is a 45-45-90 triangle: a 1-wide base with the right angle
+// at the top, so it stands half a block tall.
+const ROOF_PROFILE = [[-0.5, -0.25], [0.5, -0.25], [0, 0.25]];
+
 function makeRoofShape() {
-  const v = [[-0.5, -0.5, -0.5], [0.5, -0.5, -0.5], [0, 0.5, -0.5],
-    [-0.5, -0.5, 0.5], [0.5, -0.5, 0.5], [0, 0.5, 0.5]];
+  const v = [-0.5, 0.5].flatMap((z) => ROOF_PROFILE.map(([x, y]) => [x, y, z]));
   return new C.ConvexPolyhedron({
     vertices: v.map((p) => new C.Vec3(p[0], p[1], p[2])),
     faces: [[0, 2, 1], [3, 4, 5], [0, 1, 4, 3], [0, 3, 5, 2], [1, 2, 5, 4]]
@@ -1421,7 +1420,7 @@ const ICONS = {
   cube: (f, e) => `<rect x="18" y="18" width="64" height="64" rx="9" fill="${f}" stroke="${e}" stroke-width="5"/>`,
   brick: (f, e) => `<rect x="8" y="32" width="84" height="40" rx="8" fill="${f}" stroke="${e}" stroke-width="5"/>`,
   cylinder: (f, e) => `<circle cx="50" cy="50" r="33" fill="${f}" stroke="${e}" stroke-width="5"/>`,
-  roof: (f, e) => `<path d="M50 16 L86 80 H14 Z" fill="${f}" stroke="${e}" stroke-width="5" stroke-linejoin="round"/>`,
+  roof: (f, e) => `<path d="M50 32 L86 68 H14 Z" fill="${f}" stroke="${e}" stroke-width="5" stroke-linejoin="round"/>`,
   minus: () => '<circle cx="50" cy="50" r="40" fill="#e9b3ab" stroke="#cf8d84" stroke-width="5"/>' +
     '<rect x="26" y="42" width="48" height="16" rx="8" fill="#fffaf3"/>'
 };
