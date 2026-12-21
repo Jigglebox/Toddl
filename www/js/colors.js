@@ -141,6 +141,7 @@
     grad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': color.deep }));
     defs.appendChild(grad);
     svg.appendChild(defs);
+    if (birthday()) return cupcake(svg, color, id);
     svg.appendChild(svgEl('circle', {
       cx: 50, cy: 50, r: 44, fill: 'url(#' + id + 'g)',
       stroke: color.edge, 'stroke-width': 3
@@ -159,10 +160,36 @@
         d: 'M22 60 Q50 76 78 60', fill: 'none', stroke: 'rgba(255,255,255,0.45)',
         'stroke-width': 4, 'stroke-linecap': 'round'
       }));
-    } else if (birthday()) {
-      // a birthday: a sprinkle-dotted gumball
-      sprinkles(svg, [[34, 58], [50, 70], [66, 60], [60, 40], [42, 42], [72, 76], [30, 76]], 1);
     }
+    return svg;
+  }
+
+  // A birthday: the ball is a cupcake, frosted in its color (the color
+  // to match is the big swirl on top), with a matching striped wrapper.
+  function cupcake(svg, color, id) {
+    svg.appendChild(svgEl('path', {
+      d: 'M16 56 H84 L75 95 H25 Z', fill: color.deep, stroke: color.edge, 'stroke-width': 2.5,
+      'stroke-linejoin': 'round'
+    }));
+    svg.appendChild(svgEl('path', {
+      d: 'M30 58 L34 93 M44 58 L45 93 M56 58 L55 93 M70 58 L66 93',
+      stroke: 'rgba(255,255,255,0.4)', 'stroke-width': 4, 'stroke-linecap': 'round'
+    }));
+    svg.appendChild(svgEl('path', {
+      d: 'M10 56 C4 46 12 36 22 38 C20 26 32 20 40 24 C42 12 58 12 60 24 C68 20 80 26 78 38 ' +
+         'C88 36 96 46 90 56 C80 64 20 64 10 56 Z',
+      fill: 'url(#' + id + 'g)', stroke: color.edge, 'stroke-width': 3, 'stroke-linejoin': 'round'
+    }));
+    svg.appendChild(svgEl('path', {
+      d: 'M22 46 Q36 52 50 44 Q64 52 78 46', fill: 'none', stroke: 'rgba(255,255,255,0.45)',
+      'stroke-width': 3.5, 'stroke-linecap': 'round'
+    }));
+    sprinkles(svg, [[30, 34], [52, 30], [70, 38], [40, 46], [62, 48]], 1);
+    svg.appendChild(svgEl('circle', { cx: 50, cy: 15, r: 7, fill: '#d9574e' }));
+    svg.appendChild(svgEl('circle', { cx: 47.5, cy: 12.5, r: 2, fill: '#ffffff', opacity: 0.8 }));
+    svg.appendChild(svgEl('path', {
+      d: 'M51 9 Q53 3 58 2', fill: 'none', stroke: '#7a9a5c', 'stroke-width': 2, 'stroke-linecap': 'round'
+    }));
     return svg;
   }
 
