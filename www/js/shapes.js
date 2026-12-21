@@ -33,8 +33,21 @@
     { name: 'snowman',  fill: '#f7fafc', edge: '#b4c5d6' }
   ];
 
+  // The Birthday theme brings shapes from the party table.
+  var BDAY_SHAPES = [
+    { name: 'cake',      fill: '#f2c4c0', edge: '#d69a94' },
+    { name: 'cupcake',   fill: '#c5b6d4', edge: '#a08fb8' },
+    { name: 'balloon',   fill: '#a8bfd4', edge: '#7f9db8' },
+    { name: 'party-hat', say: 'party hat', fill: '#ecd9a0', edge: '#d4b96a' },
+    { name: 'present',   fill: '#b7c9a8', edge: '#93aa81' },
+    { name: 'ice-cream', say: 'ice cream', fill: '#f0c8a8', edge: '#d6a37c' },
+    { name: 'lollipop',  fill: '#e6b8b0', edge: '#cf9188' }
+  ];
+
   function shapeSet() {
-    return (window.ToddlTheme && ToddlTheme.isChristmas()) ? XMAS_SHAPES : SHAPES;
+    var T = window.ToddlTheme;
+    if (T && T.isChristmas()) return XMAS_SHAPES;
+    return (T && T.birthdayActive()) ? BDAY_SHAPES : SHAPES;
   }
 
   var PIECES_PER_ROUND = 3;
@@ -79,6 +92,23 @@
         return 'M24 6 H74 V24 H68 V48 C84 54 94 66 92 78 C90 90 78 95 66 93 L44 89 C35 87 30 80 30 71 V24 H24 Z';
       case 'snowman':
         return 'M34.3 38.4 A20 20 0 1 1 65.7 38.4 A30 30 0 1 1 34.3 38.4 Z';
+      case 'cake':
+        // a flame, its candle, and two tiers of cake
+        return 'M50 3 C55 9 56 13 50 17 C44 13 45 9 50 3 Z ' +
+               'M46 19 H54 V32 H76 V56 H90 V92 H10 V56 H24 V32 H46 Z';
+      case 'cupcake':
+        return 'M50 8 C58 8 62 14 61 20 C74 20 84 30 84 44 H76 L68 92 H32 L24 44 H16 ' +
+               'C16 30 26 20 39 20 C38 14 42 8 50 8 Z';
+      case 'balloon':
+        return 'M50 6 C72 6 86 22 86 42 C86 62 70 76 56 80 L60 90 H40 L44 80 ' +
+               'C30 76 14 62 14 42 C14 22 28 6 50 6 Z';
+      case 'party-hat':
+        return 'M50 2 A9 9 0 0 1 56 17 L82 82 Q84 90 76 92 Q50 98 24 92 Q16 90 18 82 L44 17 A9 9 0 0 1 50 2 Z';
+      case 'ice-cream':
+        return 'M50 6 C63 6 72 15 72 27 C81 30 85 40 80 50 H72 L50 96 L28 50 H20 ' +
+               'C15 40 19 30 28 27 C28 15 37 6 50 6 Z';
+      case 'lollipop':
+        return 'M50 6 A32 32 0 1 1 49.9 6 Z M46 68 H54 V96 H46 Z';
     }
     return '';
   }
@@ -164,6 +194,41 @@
       // three coal buttons down the body
       dot(50, 51, 3.2, DETAIL_INK) + dot(50, 63, 3.2, DETAIL_INK) + dot(50, 75, 3.2, DETAIL_INK)
   };
+
+  // The party shapes' painted details
+  var SPRINK = [CREAM, GOLD, BERRY, BLUE, LILAC];
+  function sprinkle(spots) {
+    return spots.map(function (p, i) {
+      return '<rect x="' + (p[0] - 4) + '" y="' + (p[1] - 1.5) + '" width="8" height="3" rx="1.5" fill="' +
+        SPRINK[i % SPRINK.length] + '" transform="rotate(' + ((i * 67) % 180 - 90) + ' ' + p[0] + ' ' + p[1] + ')"/>';
+    }).join('');
+  }
+  SHAPE_DETAILS.cake =
+    '<path d="M50 6 C53 10 53.5 12.5 50 15 C46.5 12.5 47 10 50 6 Z" fill="' + GOLD + '"/>' +
+    line('M47 22 L53 26 M47 27 L53 31', '#ffffff', 2) +
+    '<path d="M24 32 H76 V40 Q72 46 68 40 Q63 47 58 40 Q53 46 48 40 Q43 47 38 40 Q33 46 28 40 Q26 44 24 40 Z" fill="' + CREAM + '"/>' +
+    '<path d="M10 56 H90 V64 Q85 71 80 64 Q74 72 68 64 Q62 71 56 64 Q50 72 44 64 Q38 71 32 64 Q26 72 20 64 Q15 70 10 64 Z" fill="' + CREAM + '"/>' +
+    sprinkle([[34, 50], [50, 48], [66, 51], [22, 78], [38, 82], [56, 79], [74, 83]]);
+  SHAPE_DETAILS.cupcake =
+    line('M36 50 L40 90 M46 50 L48 90 M54 50 L52 90 M64 50 L60 90', '#ffffff', 2.2, ' opacity="0.6"') +
+    dot(50, 12, 6, BERRY) + dot(48, 10, 1.6, '#ffffff') +
+    sprinkle([[34, 32], [50, 28], [66, 32], [28, 40], [44, 38], [58, 40], [72, 40]]);
+  SHAPE_DETAILS.balloon =
+    face(50, 42, 1.1) + shine('M28 30 Q30 20 40 15');
+  SHAPE_DETAILS['party-hat'] =
+    dot(50, 9, 8, CREAM) +
+    dot(48, 34, 4.5, BERRY) + dot(42, 56, 4.5, BLUE) + dot(60, 52, 4.5, LILAC) +
+    dot(32, 76, 4.5, BERRY) + dot(52, 76, 4.5, BLUE) + dot(70, 74, 4.5, LILAC) +
+    '<path d="M18 84 Q50 94 82 84 L84 88 Q50 100 16 88 Z" fill="' + CREAM + '"/>';
+  SHAPE_DETAILS['ice-cream'] =
+    line('M36 56 L60 76 M46 52 L66 66 M64 56 L40 76 M54 52 L34 66', '#c9935f', 2) +
+    '<path d="M20 50 Q26 56 31 50 Q37 57 43 50 Q50 57 57 50 Q63 57 69 50 Q74 56 80 50" fill="none" stroke="' + CREAM + '" stroke-width="3" stroke-linecap="round"/>' +
+    sprinkle([[40, 20], [56, 18], [34, 36], [50, 32], [66, 36]]) +
+    shine('M34 22 Q36 14 44 11');
+  SHAPE_DETAILS.lollipop =
+    '<path d="M50 38 C54 38 56 42 54 45 C51 49 45 47 44 42 C43 35 51 31 57 34 C65 38 65 49 59 54 ' +
+    'C51 61 38 58 35 48 C31 37 39 26 51 25 C64 24 73 34 73 46" fill="none" stroke="' + CREAM + '" stroke-width="5" stroke-linecap="round"/>' +
+    shine('M28 30 Q32 22 40 18');
 
   // Extras drawn outside the silhouette (not clipped), each with its
   // own entrance once the piece is placed (see .piece-topper in style.css).
@@ -457,6 +522,8 @@
     if (shapeSet() === XMAS_SHAPES) {
       ToddlAudio.warm(XMAS_SHAPES.map(function (s) { return s.say || s.name; })
         .concat(Object.keys(TOPPER_LINES).map(function (k) { return TOPPER_LINES[k]; })));
+    } else if (shapeSet() === BDAY_SHAPES) {
+      ToddlAudio.warm(BDAY_SHAPES.map(function (s) { return s.say || s.name; }));
     }
     ToddlScenery.build(stage, {
       sun: { x: '16%', y: '12%', size: '24vmin',

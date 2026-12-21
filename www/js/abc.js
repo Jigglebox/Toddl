@@ -124,7 +124,13 @@
   }
 
   function christmas() { return !!(window.ToddlTheme && ToddlTheme.isChristmas()); }
-  function palette() { return christmas() ? XMAS_PALETTE : PALETTE; }
+  function birthday() { return !!(window.ToddlTheme && ToddlTheme.birthdayActive()); }
+  // a birthday fills the letters in the party colors
+  function palette() {
+    if (christmas()) return XMAS_PALETTE;
+    if (birthday()) return ToddlTheme.PARTY.map(function (c) { return { fill: c[0], deep: c[1] }; });
+    return PALETTE;
+  }
 
   /* ---------- building a letter ---------- */
 
@@ -184,8 +190,8 @@
       strokes.push({ g: g, glow: glow, fill: fill, fillEdge: fillEdge, d: d, pts: [], filled: false, color: color });
     });
 
-    // Christmas: the letter wears a Santa hat on its top-left corner
-    if (christmas()) {
+    // Christmas or a birthday: the letter wears a hat on its top corner
+    if (ToddlTheme.wearsHats()) {
       var hatG = svgEl('g', { 'class': 'abc-hat' });
       svg.appendChild(hatG);
       holder._hatG = hatG;

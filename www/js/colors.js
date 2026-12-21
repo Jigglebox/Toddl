@@ -99,12 +99,36 @@
       holly.appendChild(svgEl('circle', { cx: 3.2, cy: 2.4, r: 3.6, fill: '#cf5a52' }));
       holly.appendChild(svgEl('circle', { cx: 0, cy: -2.6, r: 3.6, fill: '#dc6f66' }));
       svg.appendChild(holly);
+    } else if (birthday()) {
+      // a birthday: icing dripping over the rim, and sprinkles
+      svg.appendChild(svgEl('path', {
+        d: 'M3 10 Q3 3 12 4 Q30 0 50 3 Q72 0 88 4 Q97 3 97 10 L95 14 Q92 22 88 14 Q83 11 78 15 ' +
+           'Q74 26 69 16 Q62 12 56 15 Q52 21 48 15 Q40 11 33 16 Q29 27 24 16 Q17 12 12 15 Q8 21 5 14 Z',
+        fill: '#fdf3ee', stroke: 'rgba(0,0,0,0.06)', 'stroke-width': 1
+      }));
+      sprinkles(svg, [[30, 32], [44, 40], [58, 34], [70, 42], [38, 50], [52, 52], [64, 50]], 0);
     }
     return svg;
   }
 
   function christmas() {
     return !!(window.ToddlTheme && ToddlTheme.isChristmas());
+  }
+
+  function birthday() {
+    return !!(window.ToddlTheme && ToddlTheme.birthdayActive());
+  }
+
+  // Little party sprinkles at the given spots, each a tilted capsule.
+  var SPRINKLES = ['#ffffff', '#f6d77c', '#f2a5a0', '#a9cdeb', '#c7b3e6'];
+  function sprinkles(svg, spots, shift) {
+    spots.forEach(function (p, i) {
+      svg.appendChild(svgEl('rect', {
+        x: p[0] - 4, y: p[1] - 1.5, width: 8, height: 3, rx: 1.5,
+        fill: SPRINKLES[(i + shift) % SPRINKLES.length],
+        transform: 'rotate(' + ((i * 67) % 180 - 90) + ' ' + p[0] + ' ' + p[1] + ')'
+      }));
+    });
   }
 
   function makeBallSvg(color, size) {
@@ -135,6 +159,9 @@
         d: 'M22 60 Q50 76 78 60', fill: 'none', stroke: 'rgba(255,255,255,0.45)',
         'stroke-width': 4, 'stroke-linecap': 'round'
       }));
+    } else if (birthday()) {
+      // a birthday: a sprinkle-dotted gumball
+      sprinkles(svg, [[34, 58], [50, 70], [66, 60], [60, 40], [42, 42], [72, 76], [30, 76]], 1);
     }
     return svg;
   }

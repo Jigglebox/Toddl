@@ -1173,7 +1173,7 @@ button {
   box-shadow: var(--card-shadow);
   transform-origin: 0% 100%;
   pointer-events: none;
-  animation: bubble-pop 2.4s var(--ease-gentle) both;
+  animation: speech-pop 2.4s var(--ease-gentle) both;
 }
 
 /* tail pointing down-left toward the speaker */
@@ -1190,7 +1190,7 @@ button {
   transform: rotate(45deg) skew(8deg, 8deg);
 }
 
-@keyframes bubble-pop {
+@keyframes speech-pop {
   0%   { opacity: 0; transform: scale(0.4); }
   12%  { opacity: 1; transform: scale(1.08); }
   20%  { transform: scale(1); }
@@ -2677,8 +2677,52 @@ html[data-theme="christmas"] #screen-blocks .game-stage { background: #dde9f4; }
   50%      { transform: translateY(-8px) rotate(3deg); }
 }
 
+/* Birthday dressing shared by the games (ToddlTheme.bunting/confetti) */
+.party-bunting {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 1;
+  filter: drop-shadow(0 2px 3px rgba(91, 84, 76, 0.15));
+}
+.party-bunting svg { display: block; overflow: visible; }
+.party-flag { animation: flag-flutter 2.9s ease-in-out infinite; animation-delay: var(--d, 0s); }
+
+@keyframes flag-flutter {
+  0%, 100% { transform: rotate(-4deg); }
+  50%      { transform: rotate(4deg); }
+}
+
+.g-flake-confetti {
+  width: calc(var(--size, 8px) * 0.7);
+  height: calc(var(--size, 8px) * 1.2);
+  border-radius: 2px;
+  opacity: 0.9;
+  rotate: 25deg;
+}
+.g-flake-confetti.is-dot { width: var(--size, 8px); height: var(--size, 8px); border-radius: 50%; }
+
+.party-burst { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
+.party-burst span {
+  position: absolute;
+  bottom: -14px;
+  width: 10px;
+  height: 15px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: party-burst 2.2s cubic-bezier(.2,.7,.3,1) forwards;
+}
+.party-burst span.is-dot { width: 11px; height: 11px; border-radius: 50%; }
+
+@keyframes party-burst {
+  0%   { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+  55%  { opacity: 1; transform: translate(calc(var(--dx) * 0.7), calc(var(--rise) * -1)) rotate(calc(var(--r) * 0.6)); }
+  100% { opacity: 0; transform: translate(var(--dx), calc(var(--rise) * -0.7)) rotate(var(--r)); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .bday-letter, .bday-balloon { animation: none; }
+  .bday-letter, .bday-balloon, .party-flag { animation: none; }
 }
 
 .name-input {

@@ -83,12 +83,17 @@
     return !!(window.ToddlTheme && ToddlTheme.isChristmas());
   }
 
-  // The sprite and (at Christmas) its hat, moving as one character.
+  // Santa hats at Christmas, party hats on a birthday
+  function hats() {
+    return !!(window.ToddlTheme && ToddlTheme.wearsHats());
+  }
+
+  // The sprite and (in a theme) its hat, moving as one character.
   function character(name) {
     var wrap = document.createElement('div');
     wrap.className = 'g-char';
     wrap.appendChild(sprite(name));
-    if (christmas() && HATS[name]) {
+    if (hats() && HATS[name]) {
       var h = HATS[name];
       var hat = ToddlTheme.hat();
       hat.style.left = (h.x * 100) + '%';
@@ -394,7 +399,7 @@
     var fs = Math.max(22, geo.H * 0.09);
     num.style.fontSize = fs + 'px';
     // at Christmas the number floats clear of the hat as well
-    var hat = christmas() && HATS[bed.crop.name];
+    var hat = hats() && HATS[bed.crop.name];
     var hatRoom = hat ? bed.fullH * (hat.w * 0.5 - hat.y * 0.6) : 0;
     num.style.top = Math.max(fs, plantTop(bed) - Math.max(0, hatRoom) - fs * 1.15) + 'px';
     layer.appendChild(num);

@@ -138,7 +138,7 @@
   function startMusic() {
     if (!settings.music || musicHeld) return;
     if (!ensureContext()) return;
-    if (carolsOn) {
+    if (carolsOn && !(nightMode && carolsOn === 'birthday')) {
       if (!carolTimer) carolPump();
     } else if (nightMode) {
       if (!nightTimer) scheduleNightPad();
@@ -162,7 +162,7 @@
 
      Notes are "pitch:beats"; R is a rest. */
 
-  var carolsOn = false;
+  var carolsOn = false;        // false, 'christmas' or 'birthday'
   var carolTimer = null;
   var carol = null;            // the tune in progress
   var carolBag = [];
@@ -211,6 +211,19 @@
       'C5:1 B4:1 A4:1 G4:1 A4:1 B4:1 C5:1 G4:1 F4:1 E4:3' }
   ];
 
+  // The Birthday theme's songbook: party songs in the same soft bells.
+  var PARTY_TUNES = [
+    { name: 'Happy Birthday', bpm: 96, notes:
+      'G4:.75 G4:.25 A4:1 G4:1 C5:1 B4:2 G4:.75 G4:.25 A4:1 G4:1 D5:1 C5:2 ' +
+      'G4:.75 G4:.25 G5:1 E5:1 C5:1 B4:1 A4:2 F5:.75 F5:.25 E5:1 C5:1 D5:1 C5:3' },
+    { name: "For He's a Jolly Good Fellow", bpm: 200, notes:
+      'C4:1 E4:2 E4:1 E4:1 D4:1 E4:1 F4:3 E4:2 E4:1 D4:2 D4:1 D4:1 C4:1 D4:1 E4:3 C4:2 ' +
+      'C4:1 E4:2 E4:1 E4:1 D4:1 E4:1 F4:3 A4:2 A4:1 G4:2 G4:1 G4:1 F4:1 D4:1 C4:5' },
+    { name: 'The Wheels on the Bus', bpm: 116, notes:
+      'C4:1 F4:1 F4:.5 F4:.5 F4:1 A4:1 C5:1 A4:1 F4:2 G4:1 E4:1 C4:2 C5:1 A4:1 F4:2 ' +
+      'C4:1 F4:1 F4:.5 F4:.5 F4:1 A4:1 C5:1 A4:1 F4:2 G4:2 C4:2 F4:3' }
+  ];
+
   // The North Pole's own tune: Silent Night, slower and deeper, over
   // soft swelling chords. Chords are [beat, name, beats].
   var SILENT_NIGHT = { name: 'Silent Night', bpm: 66, vol: 0.10, ring: 3.4, notes:
@@ -251,7 +264,7 @@
   function pickCarol() {
     if (nightMode) return SILENT_NIGHT;
     if (!carolBag.length) {
-      carolBag = CAROLS.slice();
+      carolBag = (carolsOn === 'birthday' ? PARTY_TUNES : CAROLS).slice();
       for (var i = carolBag.length - 1; i > 0; i--) {
         var j = Math.floor(Math.random() * (i + 1));
         var t = carolBag[i]; carolBag[i] = carolBag[j]; carolBag[j] = t;
@@ -310,13 +323,16 @@
     carolTimer = window.setTimeout(carolPump, 400);
   }
 
-  // The Christmas theme switches the whole score over to carols.
-  function setCarols(on) {
-    on = !!on;
+  // The Christmas theme switches the whole score over to carols, and
+  // the Birthday theme to party songs (kind: 'christmas', 'birthday'
+  // or false for the usual music box).
+  function setCarols(kind) {
+    var on = kind === true ? 'christmas' : (kind || false);
     if (carolsOn === on) return;
     carolsOn = on;
     stopMusic();
     carol = null;
+    carolBag = [];
     carolRestUntil = 0;
     if (unlocked && settings.music && !document.hidden) startMusic();
   }
@@ -773,6 +789,8 @@
       'snowflake', 'cookie', 'sled', 'mittens', 'candle', 'stocking',
       'penguin', 'elf', 'ornament', 'north-pole',
       'happy-birthday'] },   // the snowman, once his hat lands
+    // the Birthday theme's vocabulary
+    { group: 'Birthday', words: ['cake', 'cupcake', 'balloon', 'party-hat', 'ice-cream', 'lollipop'] },
     // the alphabet, by letter name
     { group: 'Letters', words: 'abcdefghijklmnopqrstuvwxyz'.split('') }
   ];
