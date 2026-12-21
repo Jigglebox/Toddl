@@ -751,28 +751,42 @@
      every device. System speech synthesis is only a fallback
      for words that have no clip. */
 
-  var WORD_CLIPS = [
-    'dog', 'cat', 'bird', 'fish', 'turtle', 'apple', 'banana',
-    'strawberry', 'flower', 'tree', 'star', 'moon', 'car', 'boat',
-    'teddy-bear', 'ball', 'circle', 'square', 'triangle', 'heart',
-    'red', 'blue', 'yellow', 'green', 'one', 'two', 'three', 'four',
-    'five',
+  // Every line Toddl can say, grouped the way the grown-ups'
+  // voice recorder lists them. The first groups are warmed at first
+  // touch; the rest load on demand.
+  var LINES = [
+    { group: 'Things and animals', eager: true, words: [
+      'dog', 'cat', 'bird', 'fish', 'turtle', 'apple', 'banana',
+      'strawberry', 'flower', 'tree', 'star', 'moon', 'car', 'boat',
+      'teddy-bear', 'ball'] },
+    { group: 'Shapes', eager: true, words: ['circle', 'square', 'triangle', 'heart'] },
+    { group: 'Colors', eager: true, words: ['red', 'blue', 'yellow', 'green'] },
+    { group: 'Numbers', eager: true, words: ['one', 'two', 'three', 'four', 'five'] },
     // the seasonal garden's crops and seasons
-    'spring', 'summer', 'autumn', 'winter',
-    'pea', 'lettuce', 'carrot', 'tomato', 'blueberry', 'pumpkin',
-    'broccoli', 'cabbage', 'orange'
-  ];
-  var EAGER_CLIPS = WORD_CLIPS.length;   // warmed at first touch; the rest on demand
-  WORD_CLIPS = WORD_CLIPS.concat([
+    { group: 'Garden', eager: true, words: [
+      'spring', 'summer', 'autumn', 'winter',
+      'pea', 'lettuce', 'carrot', 'tomato', 'blueberry', 'pumpkin',
+      'broccoli', 'cabbage', 'orange'] },
     // the Christmas theme's vocabulary
-    'christmas-tree', 'santa', 'snowman', 'present', 'reindeer', 'bell',
-    'snowflake', 'cookie', 'sled', 'mittens', 'candle', 'stocking',
-    'penguin', 'elf', 'ornament', 'north-pole',
-    'happy-birthday',   // the snowman, once his hat lands
+    { group: 'Christmas', words: [
+      'christmas-tree', 'santa', 'snowman', 'present', 'reindeer', 'bell',
+      'snowflake', 'cookie', 'sled', 'mittens', 'candle', 'stocking',
+      'penguin', 'elf', 'ornament', 'north-pole',
+      'happy-birthday'] },   // the snowman, once his hat lands
     // the alphabet, by letter name
-    'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm',
-    'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'
-  ]);
+    { group: 'Letters', words: 'abcdefghijklmnopqrstuvwxyz'.split('') }
+  ];
+
+  var WORD_CLIPS = [];
+  var EAGER_CLIPS = 0;
+  LINES.forEach(function (g) {
+    WORD_CLIPS = WORD_CLIPS.concat(g.words);
+    if (g.eager) EAGER_CLIPS = WORD_CLIPS.length;
+  });
+
+  // Lines with no built-in clip of their own borrow another's
+  // (the parent's birthday message falls back to "Happy birthday").
+  var BORROWS = { 'birthday-message': 'happy-birthday' };
 
   var clipCache = {};
   var currentClip = null;
@@ -803,40 +817,58 @@
     for (var i = 0; i < words.length; i++) clipFor(words[i]);
   }
 
-  function say(word, opts) {
-    if (!settings.voice) return;
-    opts = opts || {};
-    // Don't queue up a backlog when a toddler taps rapidly.
-    if (speaking && !opts.interrupt) return;
+  // A grown-up's own recording of this line, if they made one
+  // (ToddlVoices picks one of their takes at random).
+  function ownTake(slug) {
+    return window.ToddlVoices ? ToddlVoices.pick(slug) : null;
+  }
 
-    var clip = clipFor(word);
-    if (clip) {
-      try {
-        if (currentClip && !currentClip.paused) {
-          currentClip.pause();
-          currentClip.currentTime = 0;
-        }
-        currentClip = clip;
-        clip.currentTime = 0;
-        clip.volume = 0.9;
-        speaking = true;
-        clip.onended = function () { speaking = false; };
-        clip.onerror = function () { speaking = false; };
-        var p = clip.play();
-        if (p && p.catch) {
-          p.catch(function () {
-            // Autoplay policy or decode hiccup — fall back to TTS.
-            speaking = false;
-            sayWithTts(word, opts);
-          });
-        }
-      } catch (e) {
-        speaking = false;
-        sayWithTts(word, opts);
-      }
-      return;
+  // Says a line: the grown-up's own voice first, then the built-in
+  // clip, then system speech. opts.interrupt cuts off whatever is
+  // being said; opts.always speaks even with Spoken words off.
+  // Resolves true once sound is playing, false if it could not start
+  // (e.g. the browser wants a tap first).
+  function say(word, opts) {
+    opts = opts || {};
+    if (!settings.voice && !opts.always) return Promise.resolve(false);
+    // Don't queue up a backlog when a toddler taps rapidly.
+    if (speaking && !opts.interrupt) return Promise.resolve(false);
+
+    var slug = slugFor(word);
+    var own = ownTake(slug);
+    if (!own && BORROWS[slug]) {
+      slug = BORROWS[slug];
+      word = slug.replace(/-/g, ' ');
+      own = ownTake(slug);
     }
-    sayWithTts(word, opts);
+    var clip = own ? new Audio(own) : clipFor(slug);
+    if (!clip) return sayWithTts(word, opts);
+    try {
+      if (currentClip && !currentClip.paused) {
+        currentClip.pause();
+        currentClip.currentTime = 0;
+      }
+      currentClip = clip;
+      clip.currentTime = 0;
+      clip.volume = 0.9;
+      speaking = true;
+      clip.onended = function () { speaking = false; };
+      clip.onerror = function () { speaking = false; };
+      var p = clip.play();
+      if (p && p.then) {
+        return p.then(function () { return true; }, function (err) {
+          speaking = false;
+          // The browser wants a tap first: speech would be blocked too.
+          if (err && err.name === 'NotAllowedError') return false;
+          // A decode hiccup: fall back to TTS.
+          return sayWithTts(word, opts);
+        });
+      }
+      return Promise.resolve(true);
+    } catch (e) {
+      speaking = false;
+      return sayWithTts(word, opts);
+    }
   }
 
   /* System speech-synthesis fallback: pick the most natural voice
@@ -882,9 +914,9 @@
   }
 
   function sayWithTts(word, opts) {
-    if (!('speechSynthesis' in window)) return;
+    if (!('speechSynthesis' in window)) return Promise.resolve(false);
     opts = opts || {};
-    if (speaking && !opts.interrupt) return;
+    if (speaking && !opts.interrupt) return Promise.resolve(false);
     try {
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(word);
@@ -897,7 +929,11 @@
       u.onend = function () { speaking = false; };
       u.onerror = function () { speaking = false; };
       window.speechSynthesis.speak(u);
-    } catch (e) { speaking = false; }
+      return Promise.resolve(true);
+    } catch (e) {
+      speaking = false;
+      return Promise.resolve(false);
+    }
   }
 
   /* ---------- Background hush ----------
@@ -967,6 +1003,12 @@
     pourStop: pourStop,
     say: say,
     warm: warm,
+    LINES: LINES,
+    // the built-in clip for a line, to compare with a grown-up's take
+    builtIn: function (slug) {
+      var c = clipFor(BORROWS[slug] || slug);
+      return c ? c.src : null;
+    },
     getSetting: function (key) { return settings[key]; },
     setSetting: function (key, value) {
       settings[key] = value;

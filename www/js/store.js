@@ -1,21 +1,25 @@
 /* ============================================================
-   Store — the one thing Toddl sells: a thank-you pack that adds
-   green Santa hats to the (free) Christmas theme.
+   Store — Toddl's add-ons, each a non-consumable bought once and
+   restorable on a new device:
+     green     green Santa hats beside the red ones (Christmas)
+     birthday  the Birthday theme (name in the title, a recorded
+               birthday message)
 
    Purchases only exist inside the App Store / Google Play builds,
    where the native shell carries the @capgo/native-purchases
    plugin. On the web there is no store, and this module simply
-   says so. Nothing here ever locks a feature: the pack is a
-   non-consumable, bought once, restorable on a new device.
+   says so.
    ============================================================ */
 
 (function () {
   'use strict';
 
-  // Create this exact id as a non-consumable in App Store Connect and
-  // as a one-time product in Google Play Console.
-  var PRODUCT = 'toddl_christmas_green_hats';
-  var FALLBACK_PRICE = '$2.99';
+  // Create these exact ids as non-consumables in App Store Connect and
+  // as one-time products in Google Play Console.
+  var PACKS = {
+    green:    { id: 'toddl_christmas_green_hats', price: '$2.99' },
+    birthday: { id: 'toddl_birthday_theme',       price: '$0.99' }
+  };
 
   function native() {
     var C = window.Capacitor;
@@ -36,42 +40,46 @@
     return Promise.reject(new Error('no-store'));
   }
 
-  // A completed, un-refunded purchase of the pack?
-  function isOurs(tx) {
-    if (!tx || tx.productIdentifier !== PRODUCT) return false;
+  // A completed, un-refunded purchase of this pack?
+  function isPack(tx, pack) {
+    if (!tx || !PACKS[pack] || tx.productIdentifier !== PACKS[pack].id) return false;
     if (tx.revocationDate) return false;                                  // iOS refund
     if (tx.purchaseState != null && String(tx.purchaseState) !== '1') return false;   // Android: 1 = purchased
     return true;
   }
 
+  // Every pack this store account owns: { green: bool, birthday: bool }
   function owned() {
     return call('getPurchases', { productType: 'inapp' }).then(function (r) {
       var list = (r && r.purchases) || [];
-      for (var i = 0; i < list.length; i++) if (isOurs(list[i])) return true;
-      return false;
+      var mine = {};
+      Object.keys(PACKS).forEach(function (pack) {
+        mine[pack] = list.some(function (tx) { return isPack(tx, pack); });
+      });
+      return mine;
     });
   }
 
   window.ToddlStore = {
-    PRODUCT: PRODUCT,
+    PACKS: PACKS,
     available: function () { return !!native(); },
 
-    // The store's own localized price, e.g. "$2.99" or "2,99 €".
-    price: function () {
-      return call('getProduct', { productIdentifier: PRODUCT, productType: 'inapp' })
+    // The store's own localized price, e.g. "$0.99" or "0,99 €".
+    price: function (pack) {
+      return call('getProduct', { productIdentifier: PACKS[pack].id, productType: 'inapp' })
         .then(function (r) {
           var p = r && r.product;
-          return (p && p.priceString) || FALLBACK_PRICE;
+          return (p && p.priceString) || PACKS[pack].price;
         })
-        .catch(function () { return FALLBACK_PRICE; });
+        .catch(function () { return PACKS[pack].price; });
     },
 
     // Opens the store's purchase sheet. Resolves true when the pack is
     // bought, false when the grown-up backs out or it is still pending.
-    buy: function () {
+    buy: function (pack) {
       return call('purchaseProduct', {
-        productIdentifier: PRODUCT, productType: 'inapp', quantity: 1
-      }).then(function (tx) { return isOurs(tx); });
+        productIdentifier: PACKS[pack].id, productType: 'inapp', quantity: 1
+      }).then(function (tx) { return isPack(tx, pack); });
     },
 
     // Already bought on this account? (new phone, reinstall)

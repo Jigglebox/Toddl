@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and older: grown-ups' voice recordings stay on the device
+     and are never copied into a Google backup. -->
+<full-backup-content>
+    <exclude domain="file" path="voices/" />
+</full-backup-content>

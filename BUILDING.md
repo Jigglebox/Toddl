@@ -122,10 +122,10 @@ Google Play specifics for a toddler app:
 - Provide a privacy policy URL stating no data is collected.
 - Complete the content rating (IARC) questionnaire (rates Everyone).
 
-## The in-app purchase (Green Santa hats)
+## The in-app purchases (add-ons)
 
-Toddl sells exactly one thing: a one-time pack that adds green Santa
-hats to the free Christmas theme. The code is in `www/js/store.js` and
+Toddl sells one-time add-ons: green Santa hats for the free Christmas
+theme, and the Birthday theme. The code is in `www/js/store.js` and
 uses the `@capgo/native-purchases` plugin (StoreKit 2 on iOS, which is
 why the app's minimum is **iOS 15**; Play Billing on Android). Nothing
 runs on a server.
@@ -133,16 +133,17 @@ runs on a server.
 Create the product with this exact id in both stores:
 
 ```
-toddl_christmas_green_hats
+toddl_christmas_green_hats   $2.99
+toddl_birthday_theme         $0.99
 ```
 
 - **App Store Connect:** *Monetization → In-App Purchases → +* →
-  **Non-Consumable**, product id as above, price tier $2.99, add a
+  **Non-Consumable**, product id and price as above, add a
   display name, description and the review screenshot, and attach it to
   the app version you submit. Sign the Paid Applications agreement
   first or no product will load.
 - **Google Play Console:** *Monetize → Products → In-app products →
-  Create product* (one-time, not a subscription), same id, $2.99,
+  Create product* (one-time, not a subscription), same id and price,
   then **Activate**. Products only load for builds installed from Play,
   so test through an internal-testing track with a licence-tester
   account.
@@ -176,3 +177,16 @@ npx capacitor-assets generate     # regenerate all platform assets
 
 Edit `resources/icon.svg` (and the splash SVG inside
 `resources/make-assets.js`) and re-run both commands to rebrand.
+
+## Grown-ups' voice recordings
+
+The grown-ups menu has a **Your voice** tab (and the Birthday theme a
+birthday message) where a parent records their own voice for Toddl's
+lines. Recordings are WAV files saved only on the device
+(`www/js/voices.js`): the app's Library folder without iCloud backup on
+iOS (`@capacitor/filesystem`, `LIBRARY_NO_CLOUD`), app files on Android
+excluded from Google backups by `res/xml/backup_rules.xml` and
+`data_extraction_rules.xml`, and IndexedDB on the web. Nothing is
+uploaded. The app asks for microphone permission
+(`NSMicrophoneUsageDescription`, `RECORD_AUDIO`) the first time a grown-up
+taps Record. On the web, `?birthday=on` previews the Birthday theme.
