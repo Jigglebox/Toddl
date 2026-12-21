@@ -17,7 +17,7 @@
   // Create these exact ids as non-consumables in App Store Connect and
   // as one-time products in Google Play Console.
   var PACKS = {
-    green:    { id: 'toddl_christmas_green_hats', price: '$2.99' },
+    green:    { id: 'toddl_christmas_green_hats', price: '$0.99' },
     birthday: { id: 'toddl_birthday_theme',       price: '$0.99' }
   };
 
