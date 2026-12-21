@@ -58,6 +58,17 @@
     return !!(window.ToddlTheme && ToddlTheme.isChristmas());
   }
 
+  // Birthday theme: the bubbles are party balloons, and they burst
+  // into confetti instead of tiny bubbles.
+  function birthday() {
+    return !!(window.ToddlTheme && ToddlTheme.birthdayActive());
+  }
+
+  var BALLOONS = [
+    ['#e8a59c', '#c9776d'], ['#ecc96f', '#c9a443'], ['#9cc48f', '#6f9a62'],
+    ['#93b6d6', '#6589ad'], ['#b9a2d6', '#8c74ad'], ['#f0b48a', '#cc8a5c']
+  ];
+
   var MAX_BUBBLES = 7;
   var SPAWN_EVERY_MS = 1500;
   var POPS_PER_VISIT = 8;    // after this many pops, celebrate and flow on
@@ -119,12 +130,21 @@
     el.style.height = size + 'px';
     if (galaxyOn && nightKind === 'galaxy') el.classList.add('is-space');
 
-    var tint = BUBBLE_TINTS[Math.floor(Math.random() * BUBBLE_TINTS.length)];
-    var tintEl = document.createElement('div');
-    tintEl.className = 'bubble-tint';
-    tintEl.style.background =
-      'radial-gradient(circle at 62% 68%, transparent 30%, ' + tint + ' 90%)';
-    el.appendChild(tintEl);
+    var party = birthday() && !galaxyOn;
+    var balloon = null;
+    if (party) {
+      balloon = BALLOONS[Math.floor(Math.random() * BALLOONS.length)];
+      el.classList.add('is-balloon');
+      el.style.setProperty('--bal', balloon[0]);
+      el.style.setProperty('--bal-deep', balloon[1]);
+    } else {
+      var tint = BUBBLE_TINTS[Math.floor(Math.random() * BUBBLE_TINTS.length)];
+      var tintEl = document.createElement('div');
+      tintEl.className = 'bubble-tint';
+      tintEl.style.background =
+        'radial-gradient(circle at 62% 68%, transparent 30%, ' + tint + ' 90%)';
+      el.appendChild(tintEl);
+    }
 
     var content = document.createElement('div');
     content.className = 'bubble-content';
@@ -141,6 +161,7 @@
     }
 
     var bubble = {
+      balloon: balloon,
       hat: hatEl,
       el: el,
       theme: theme,
@@ -236,6 +257,10 @@
     for (var i = 0; i < minis; i++) {
       var m = document.createElement('div');
       m.className = 'mini-bubble';
+      if (bubble.balloon) {
+        m.classList.add('is-confetti');
+        m.style.background = BALLOONS[Math.floor(Math.random() * BALLOONS.length)][i % 2];
+      }
       var ms = 8 + Math.random() * Math.max(10, bubble.size * 0.16);
       m.style.width = ms + 'px';
       m.style.height = ms + 'px';
