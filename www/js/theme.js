@@ -22,7 +22,7 @@
   var KEY = 'toddl-theme';
   // christmas: null = follow the calendar (on through December)
   //            until a grown-up makes a choice of their own
-  var state = { christmas: null, owned: { green: false, birthday: false },
+  var state = { christmas: null, owned: { green: false, birthday: false, voice: false },
     greenOn: true, birthdayOn: true, childName: '' };
   var listeners = [];
 
@@ -296,8 +296,8 @@
 
   /* ---------- testing aids ----------
      On the web address, ?hats=green previews the green-hat pack on this
-     device without a store (?hats=red puts it back), and ?birthday=on
-     the Birthday theme (?birthday=off takes it away). */
+     device without a store (?hats=red puts it back), ?birthday=on the
+     Birthday theme and ?voice=on Your voice (=off takes them away). */
   try {
     var m = /[?&]hats=(green|red)/.exec(window.location.search);
     if (m) {
@@ -305,12 +305,13 @@
       state.greenOn = true;
       save();
     }
-    var b = /[?&]birthday=(on|off)/.exec(window.location.search);
-    if (b) {
-      state.owned.birthday = b[1] === 'on';
-      state.birthdayOn = true;
+    ['birthday', 'voice'].forEach(function (pack) {
+      var b = new RegExp('[?&]' + pack + '=(on|off)').exec(window.location.search);
+      if (!b) return;
+      state.owned[pack] = b[1] === 'on';
+      if (pack === 'birthday') state.birthdayOn = true;
       save();
-    }
+    });
   } catch (e) { /* ok */ }
 
   window.ToddlTheme = {

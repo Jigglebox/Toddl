@@ -133,8 +133,9 @@ runs on a server.
 Create the product with this exact id in both stores:
 
 ```
-toddl_christmas_green_hats   $2.99
+toddl_christmas_green_hats   $0.99
 toddl_birthday_theme         $0.99
+toddl_your_voice             $2.99
 ```
 
 - **App Store Connect:** *Monetization → In-App Purchases → +* →
@@ -180,8 +181,8 @@ Edit `resources/icon.svg` (and the splash SVG inside
 
 ## Grown-ups' voice recordings
 
-The grown-ups menu has a **Your voice** tab (and the Birthday theme a
-birthday message) where a parent records their own voice for Toddl's
+The grown-ups menu has a **Your voice** tab (its own $2.99 add-on; the
+Birthday theme's birthday message works without it) where a parent records their own voice for Toddl's
 lines. Recordings are WAV files saved only on the device
 (`www/js/voices.js`): the app's Library folder without iCloud backup on
 iOS (`@capacitor/filesystem`, `LIBRARY_NO_CLOUD`), app files on Android
@@ -189,4 +190,4 @@ excluded from Google backups by `res/xml/backup_rules.xml` and
 `data_extraction_rules.xml`, and IndexedDB on the web. Nothing is
 uploaded. The app asks for microphone permission
 (`NSMicrophoneUsageDescription`, `RECORD_AUDIO`) the first time a grown-up
-taps Record. On the web, `?birthday=on` previews the Birthday theme.
+taps Record. On the web, `?birthday=on` previews the Birthday theme and `?voice=on` Your voice.
