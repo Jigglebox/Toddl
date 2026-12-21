@@ -36,7 +36,10 @@
     opts = opts || {};
     if (!supported()) return Promise.reject(new Error('unsupported'));
     return navigator.mediaDevices.getUserMedia({
-      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+      // No echo cancellation: nothing plays while recording, and on
+      // Android it puts the phone in "call" mode, which can leave
+      // playback on the quiet earpiece afterwards.
+      audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: true }
     }).then(function (stream) {
       var AC = window.AudioContext || window.webkitAudioContext;
       var ctx = new AC();

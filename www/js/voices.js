@@ -68,9 +68,18 @@
         return fs.writeFile({ path: path, data: b64, directory: DIR, recursive: true });
       });
     },
+    // Read the file back into memory and play it from there: a file://
+    // link (convertFileSrc) doesn't load when the app runs from a web
+    // address, as the test app does. A take is only ~100 KB.
     url: function (fs, path) {
-      return fs.stat({ path: path, directory: DIR }).then(function (st) {
-        return window.Capacitor.convertFileSrc(st.uri);
+      return fs.readFile({ path: path, directory: DIR }).then(function (r) {
+        var data = r && r.data;
+        if (data && typeof data !== 'string') return URL.createObjectURL(data);   // a Blob
+        var bin = atob(String(data || ''));
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        if (!bytes.length) throw new Error('empty');
+        return URL.createObjectURL(new Blob([bytes], { type: 'audio/wav' }));
       });
     },
     remove: function (fs, path) {
