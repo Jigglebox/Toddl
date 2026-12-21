@@ -25,6 +25,8 @@
   }
 
   /* start(opts) -> Promise<session>
+       opts.waiting     open the mic now (so any permission prompt comes
+                        first) but keep nothing until session.begin()
        opts.maxSeconds  stops by itself after this long
        opts.onLevel(0..1) live loudness for the meter
        opts.onAutoStop()  the time limit was reached
@@ -45,12 +47,13 @@
       mute.gain.value = 0;
       var chunks = [];
       var done = false;
+      var capturing = !opts.waiting;
       var limit = null;
 
       proc.onaudioprocess = function (e) {
         if (done) return;
         var data = e.inputBuffer.getChannelData(0);
-        chunks.push(new Float32Array(data));
+        if (capturing) chunks.push(new Float32Array(data));
         if (opts.onLevel) {
           var sum = 0;
           for (var i = 0; i < data.length; i++) sum += data[i] * data[i];
@@ -79,14 +82,21 @@
           var rate = release();
           return Promise.resolve(finish(chunks, rate));
         },
-        cancel: function () { if (!done) release(); }
+        cancel: function () { if (!done) release(); },
+        begin: function () {
+          if (done || capturing) return;
+          capturing = true;
+          armLimit();
+        }
       };
 
-      if (opts.maxSeconds) {
+      function armLimit() {
+        if (!opts.maxSeconds) return;
         limit = window.setTimeout(function () {
           if (opts.onAutoStop) opts.onAutoStop();
         }, opts.maxSeconds * 1000);
       }
+      if (capturing) armLimit();
       return session;
     });
   }
