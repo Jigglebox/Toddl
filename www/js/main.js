@@ -324,12 +324,21 @@
   var birthdayName = document.getElementById('birthday-name');
   var buying = false;
 
+  var NO_STORE = 'Add-ons can be bought in the Toddl app from the App Store or Google Play.';
   var PACK_THANKS = {
     green: 'Thank you! Green hats have joined the red ones.',
-    birthday: 'Thank you! Turn on the Birthday theme in Themes, add a name, and record your message.'
+    birthday: 'Thank you! Turn on the Birthday theme in Themes, add a name, and record your message.',
+    voice: 'Thank you! Open Your voice to start recording.'
   };
 
-  function packSay(text) { packStatus.textContent = text || ''; }
+  // A pack's card can also sit on its own tab (Your voice), so purchase
+  // news shows beside the card that was tapped.
+  function packSay(text, card) {
+    var near = card && card.parentNode.querySelector('.pack-status');
+    packStatus.textContent = '';
+    document.getElementById('voice-pack-status').textContent = '';
+    (near || packStatus).textContent = text || '';
+  }
 
   function eachPack(fn) {
     for (var i = 0; i < packCards.length; i++) fn(packCards[i], packCards[i].getAttribute('data-pack'));
@@ -350,6 +359,8 @@
     syncToggle('toggle-birthday', t.birthdayOn);
     document.getElementById('row-green-hats').hidden = !ToddlTheme.owns('green');
     document.getElementById('birthday-settings').hidden = !ToddlTheme.owns('birthday');
+    document.getElementById('voice-tools').hidden = !ToddlTheme.owns('voice');
+    document.getElementById('voice-locked').hidden = ToddlTheme.owns('voice');
     if (document.activeElement !== birthdayName) birthdayName.value = t.childName;
     document.getElementById('birthday-name-preview').textContent = t.childName || 'name';
     birthdayMessageStatus();
@@ -369,6 +380,10 @@
         } else if (pack === 'birthday') {
           art.innerHTML = ToddlBirthday.balloon('#e6b8b0', '#cf9188') +
             ToddlBirthday.balloon('#ecd9a0', '#d4b96a') + ToddlBirthday.balloon('#a8bfd4', '#7f9db8');
+        } else if (pack === 'voice') {
+          art.innerHTML = '<svg viewBox="0 0 60 60"><rect x="21" y="6" width="18" height="30" rx="9" fill="#e6b8b0"/>' +
+            '<path d="M13 28 a17 17 0 0 0 34 0" fill="none" stroke="#a08fb8" stroke-width="4" stroke-linecap="round"/>' +
+            '<path d="M30 45 V54 M21 54 H39" stroke="#a08fb8" stroke-width="4" stroke-linecap="round"/></svg>';
         }
       }
     });
@@ -378,7 +393,7 @@
   // The store's own prices, and what's already bought on this account.
   function refreshStore() {
     if (!ToddlStore.available()) {
-      packSay('Add-ons can be bought in the Toddl app from the App Store or Google Play.');
+      packSay(NO_STORE);
       return;
     }
     packSay('');
@@ -421,21 +436,21 @@
   eachPack(function (card, pack) {
     onTap(card.querySelector('.pack-buy'), function () {
       if (buying) return;
-      if (!ToddlStore.available()) { refreshStore(); return; }
+      if (!ToddlStore.available()) { packSay(NO_STORE, card); return; }
       buying = true;
-      packSay('Opening the store…');
+      packSay('Opening the store…', card);
       ToddlStore.buy(pack).then(function (ok) {
         buying = false;
         if (ok) {
           ToddlTheme.setOwned(pack, true);
           syncThemePanel();
-          packSay(PACK_THANKS[pack]);
+          packSay(PACK_THANKS[pack], card);
         } else {
-          packSay('The purchase is not complete yet. Nothing has been unlocked.');
+          packSay('The purchase is not complete yet. Nothing has been unlocked.', card);
         }
       }).catch(function () {
         buying = false;
-        packSay('The purchase did not go through, and nothing was charged.');
+        packSay('The purchase did not go through, and nothing was charged.', card);
       });
     });
   });

@@ -2136,6 +2136,8 @@ html[data-theme="christmas"] .scene-cloud svg ellipse { fill: #ffffff; }
 .pack-hats .santa-hat { position: relative; height: 100%; }
 .pack-balloons { gap: 6px; height: 62px; }
 .pack-balloons svg { height: 100%; width: auto; }
+.pack-mic svg { height: 100%; width: auto; }
+#voice-locked { margin-bottom: 18px; }
 .theme-pack + .theme-pack { margin-top: 12px; }
 
 .support-letter {

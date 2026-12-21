@@ -4,6 +4,7 @@
      green     green Santa hats beside the red ones (Christmas)
      birthday  the Birthday theme (name in the title, a recorded
                birthday message)
+     voice     Your voice: record your own voice for every line
 
    Purchases only exist inside the App Store / Google Play builds,
    where the native shell carries the @capgo/native-purchases
@@ -18,7 +19,8 @@
   // as one-time products in Google Play Console.
   var PACKS = {
     green:    { id: 'toddl_christmas_green_hats', price: '$0.99' },
-    birthday: { id: 'toddl_birthday_theme',       price: '$0.99' }
+    birthday: { id: 'toddl_birthday_theme',       price: '$0.99' },
+    voice:    { id: 'toddl_your_voice',           price: '$2.99' }
   };
 
   function native() {
