@@ -254,6 +254,7 @@
       syncToggle('toggle-game-' + g, rotation[g]);
     });
     syncThemePanel();
+    syncTester();
     refreshStore();
     showScreen('screen-parents');
     checkForUpdate();
@@ -718,6 +719,37 @@
   })();
   var updateStatus = document.getElementById('update-status');
   var btnUpdate = document.getElementById('btn-update');
+
+  /* ---------- Tester tools ----------
+     The sideloaded test APK and the web build can switch any add-on
+     on or off without a purchase. Store builds (served from localhost)
+     never show this. */
+
+  var PACK_NAMES = { green: 'Green Santa hats', birthday: 'Birthday theme', voice: 'Your voice' };
+  if (!IS_NATIVE) {
+    var testerList = document.getElementById('tester-packs');
+    Object.keys(ToddlStore.PACKS).forEach(function (pack) {
+      var row = document.createElement('div');
+      row.className = 'setting-row';
+      row.innerHTML = '<span class="setting-name">' + (PACK_NAMES[pack] || pack) +
+        ' <span class="setting-hint">Unlocked without buying</span></span>' +
+        '<button class="toggle" id="toggle-own-' + pack + '" role="switch" aria-checked="false" aria-label="Unlock ' +
+        (PACK_NAMES[pack] || pack) + '"><span class="toggle-knob"></span></button>';
+      testerList.appendChild(row);
+      wireSwitch('toggle-own-' + pack, function (on) {
+        ToddlTheme.setOwned(pack, on);
+        syncThemePanel();
+      });
+    });
+    document.getElementById('tester-tools').hidden = false;
+  }
+
+  function syncTester() {
+    if (IS_NATIVE) return;
+    Object.keys(ToddlStore.PACKS).forEach(function (pack) {
+      syncToggle('toggle-own-' + pack, ToddlTheme.owns(pack));
+    });
+  }
 
   if (IS_NATIVE && btnUpdate) {
     btnUpdate.style.display = 'none';
