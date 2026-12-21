@@ -416,9 +416,10 @@
     return any;
   }
 
-  wireSwitch('toggle-theme-christmas', ToddlTheme.setChristmas);
+  // Turning one theme on turns the other off, so redraw both switches.
+  wireSwitch('toggle-theme-christmas', function (on) { ToddlTheme.setChristmas(on); syncThemePanel(); });
   wireSwitch('toggle-green-hats', ToddlTheme.setGreenOn);
-  wireSwitch('toggle-birthday', ToddlTheme.setBirthdayOn);
+  wireSwitch('toggle-birthday', function (on) { ToddlTheme.setBirthdayOn(on); syncThemePanel(); });
 
   var nameTimer = null;
   birthdayName.addEventListener('input', function () {

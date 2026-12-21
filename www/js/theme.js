@@ -46,7 +46,11 @@
 
   function seasonal() { return new Date().getMonth() === 11; }   // December
 
+  // One theme at a time: the Birthday theme, while on, sets Christmas
+  // aside (even the automatic December one), and switching Christmas on
+  // switches Birthday off.
   function isChristmas() {
+    if (birthdayActive()) return false;
     return state.christmas === null ? seasonal() : state.christmas;
   }
 
@@ -328,12 +332,20 @@
       if (!(pack in state.owned)) return;
       state.owned[pack] = !!on;
       if (on && pack === 'green') state.greenOn = true;
-      if (on && pack === 'birthday') state.birthdayOn = true;
+      if (on && pack === 'birthday') { state.birthdayOn = true; state.christmas = false; }
       save(); apply();
     },
-    setChristmas: function (on) { state.christmas = !!on; save(); apply(); },
+    setChristmas: function (on) {
+      state.christmas = !!on;
+      if (on) state.birthdayOn = false;
+      save(); apply();
+    },
     setGreenOn: function (on) { state.greenOn = !!on; save(); apply(); },
-    setBirthdayOn: function (on) { state.birthdayOn = !!on; save(); apply(); },
+    setBirthdayOn: function (on) {
+      state.birthdayOn = !!on;
+      if (on) state.christmas = false;
+      save(); apply();
+    },
     setChildName: function (name) {
       state.childName = String(name || '').replace(/\s+/g, ' ').trim().slice(0, 24);
       save(); apply();
