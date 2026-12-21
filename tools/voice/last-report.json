@@ -71,12 +71,12 @@
  },
  "balloon": {
   "text": "Balloon!",
-  "take": 2,
+  "take": 1,
   "verified": true,
-  "final_dur": 0.564,
+  "final_dur": 0.606,
   "heard": [
-   "Wow, balloon!",
-   "Wow. Balloon.",
+   "Wow. Balloon!",
+   "Wow! Balloon!",
    "Wow, balloon!",
    "Wow. Balloon.",
    "Wow. Balloon.",
@@ -215,7 +215,7 @@
   "verified": true,
   "final_dur": 0.502,
   "heard": [
-   "Wow! Cake!",
+   "Wow, cake.",
    "Wow! Kate!",
    "How? Cake.",
    "Wow! Cake!",
@@ -328,8 +328,8 @@
   "final_dur": 0.517,
   "heard": [
    "Wow! Cupcake!",
-   "Wow. Cupcake!",
-   "Ow! Cupcake!",
+   "Wow! Cupcake!",
+   "Wow, cupcake!",
    "Wow. Cupcake.",
    "Wow, cupcake!",
    "Wow cupcake"
@@ -603,16 +603,16 @@
  },
  "lollipop": {
   "text": "Lollipop!",
-  "take": 4,
+  "take": 0,
   "verified": true,
-  "final_dur": 0.708,
+  "final_dur": 0.692,
   "heard": [
-   "Wow! Lollipop?",
+   "Wow! Lollipop!",
    "Wow. Lollipop?",
    "How, Lollipop?",
    "Wow, lollipop.",
-   "Wow! Lollipop!",
-   "Wow, lollipop."
+   "Wow, lollipop!",
+   "Wow, lollipop!"
   ]
  },
  "m": {
