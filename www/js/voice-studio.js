@@ -102,14 +102,24 @@
   /* ---------- playback for previews ---------- */
 
   var player = new Audio();
+  player.preload = 'auto';
   function play(url) {
     try {
       player.pause();
       player.src = url;
-      player.currentTime = 0;
       var p = player.play();
-      if (p && p.catch) p.catch(function () { /* nothing to do */ });
-    } catch (e) { /* ok */ }
+      if (p && p.catch) p.catch(function (err) { playFailed(err); });
+    } catch (e) { playFailed(e); }
+  }
+  player.addEventListener('error', function () { playFailed(player.error); });
+
+  // Say so on screen rather than staying silent.
+  function playFailed(err) {
+    if (err && err.name === 'AbortError') return;     // replaced by a newer play
+    var text = 'The recording could not be played on this device' +
+      (err && (err.name || err.code) ? ' (' + (err.name || 'code ' + err.code) + ')' : '') + '.';
+    if (typeof say === 'function') say(text);
+    if (savedNote) savedNote.textContent = text;
   }
   function hushPlayer() { try { player.pause(); } catch (e) { /* ok */ } }
 
