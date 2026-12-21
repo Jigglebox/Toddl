@@ -6,8 +6,10 @@
    piano, the North Pole hiding in the Bubbles game, and Santa
    hats on the bubbles and characters.
 
-   The one paid extra (ToddlStore) is a thank-you pack that adds
-   green Santa hats alongside the red ones. Nothing else differs.
+   Paid extras (ToddlStore): a thank-you pack that adds green Santa
+   hats alongside the red ones, and the Birthday theme, which turns
+   the home title into "Happy Birthday <name>" and plays a grown-up's
+   recorded birthday message (birthday.js).
 
    This file owns the theme's state and the little shared pieces
    of decoration every game borrows: the hat, the string of
@@ -20,15 +22,21 @@
   var KEY = 'toddl-theme';
   // christmas: null = follow the calendar (on through December)
   //            until a grown-up makes a choice of their own
-  var state = { christmas: null, greenOwned: false, greenOn: true };
+  var state = { christmas: null, owned: { green: false, birthday: false },
+    greenOn: true, birthdayOn: true, childName: '' };
   var listeners = [];
 
   try {
     var saved = JSON.parse(localStorage.getItem(KEY));
     if (saved) {
       if (typeof saved.christmas === 'boolean') state.christmas = saved.christmas;
-      if (typeof saved.greenOwned === 'boolean') state.greenOwned = saved.greenOwned;
+      if (saved.owned) {
+        for (var k in state.owned) state.owned[k] = saved.owned[k] === true;
+      }
+      if (saved.greenOwned === true) state.owned.green = true;     // before the birthday pack
       if (typeof saved.greenOn === 'boolean') state.greenOn = saved.greenOn;
+      if (typeof saved.birthdayOn === 'boolean') state.birthdayOn = saved.birthdayOn;
+      if (typeof saved.childName === 'string') state.childName = saved.childName;
     }
   } catch (e) { /* defaults are fine */ }
 
@@ -43,13 +51,18 @@
   }
 
   function greenActive() {
-    return isChristmas() && state.greenOwned && state.greenOn;
+    return isChristmas() && state.owned.green && state.greenOn;
+  }
+
+  function birthdayActive() {
+    return state.owned.birthday && state.birthdayOn;
   }
 
   function apply() {
     var root = document.documentElement;
     if (isChristmas()) root.setAttribute('data-theme', 'christmas');
     else root.removeAttribute('data-theme');
+    root.classList.toggle('is-birthday', birthdayActive());
     if (window.ToddlAudio && ToddlAudio.setCarols) ToddlAudio.setCarols(isChristmas());
     if (isChristmas()) ensureGlows();
     dressHome();
@@ -281,14 +294,21 @@
     if (isChristmas()) dressHome();
   });
 
-  /* ---------- testing aid ----------
-     ?hats=green on the web address previews the green-hat pack on
-     this device without a store; ?hats=red puts it back. */
+  /* ---------- testing aids ----------
+     On the web address, ?hats=green previews the green-hat pack on this
+     device without a store (?hats=red puts it back), and ?birthday=on
+     the Birthday theme (?birthday=off takes it away). */
   try {
     var m = /[?&]hats=(green|red)/.exec(window.location.search);
     if (m) {
-      state.greenOwned = m[1] === 'green';
+      state.owned.green = m[1] === 'green';
       state.greenOn = true;
+      save();
+    }
+    var b = /[?&]birthday=(on|off)/.exec(window.location.search);
+    if (b) {
+      state.owned.birthday = b[1] === 'on';
+      state.birthdayOn = true;
       save();
     }
   } catch (e) { /* ok */ }
@@ -296,12 +316,27 @@
   window.ToddlTheme = {
     isChristmas: isChristmas,
     greenActive: greenActive,
+    birthdayActive: birthdayActive,
     get: function () {
-      return { christmas: isChristmas(), greenOwned: state.greenOwned, greenOn: state.greenOn };
+      return { christmas: isChristmas(), greenOn: state.greenOn,
+        birthdayOn: state.birthdayOn, childName: state.childName };
+    },
+    owns: function (pack) { return !!state.owned[pack]; },
+    // Ownership is only ever added by a purchase or a restore.
+    setOwned: function (pack, on) {
+      if (!(pack in state.owned)) return;
+      state.owned[pack] = !!on;
+      if (on && pack === 'green') state.greenOn = true;
+      if (on && pack === 'birthday') state.birthdayOn = true;
+      save(); apply();
     },
     setChristmas: function (on) { state.christmas = !!on; save(); apply(); },
-    setGreenOwned: function (on) { state.greenOwned = !!on; if (on) state.greenOn = true; save(); apply(); },
     setGreenOn: function (on) { state.greenOn = !!on; save(); apply(); },
+    setBirthdayOn: function (on) { state.birthdayOn = !!on; save(); apply(); },
+    setChildName: function (name) {
+      state.childName = String(name || '').replace(/\s+/g, ' ').trim().slice(0, 24);
+      save(); apply();
+    },
     onChange: function (fn) { listeners.push(fn); },
     hat: hat,
     hatMarkup: hatMarkup,

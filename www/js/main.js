@@ -312,104 +312,152 @@
   }
 
   /* ---------- Themes and Support Toddl ----------
-     Themes holds only switches: the free Christmas theme, and the green
-     hats once they're owned. Support Toddl holds the add-ons for sale
-     (today one thank-you pack of green Santa hats) with Buy / Restore. */
+     Themes holds only switches: the free Christmas theme, and each
+     add-on once it's owned (the Birthday theme also has the child's
+     name and the birthday message). Support Toddl holds the add-ons
+     for sale, each a .theme-pack card with its own Buy, and one
+     Restore purchases for them all. */
 
-  var toggleXmas = document.getElementById('toggle-theme-christmas');
-  var toggleGreen = document.getElementById('toggle-green-hats');
-  var rowGreen = document.getElementById('row-green-hats');
-  var btnBuy = document.getElementById('btn-buy-green');
-  var btnRestore = document.getElementById('btn-restore-green');
-  var packPrice = document.getElementById('pack-price');
   var packStatus = document.getElementById('pack-status');
-  var packHats = document.getElementById('pack-hats');
+  var btnRestore = document.getElementById('btn-restore');
+  var packCards = document.querySelectorAll('.theme-pack[data-pack]');
+  var birthdayName = document.getElementById('birthday-name');
   var buying = false;
+
+  var PACK_THANKS = {
+    green: 'Thank you! Green hats have joined the red ones.',
+    birthday: 'Thank you! Turn on the Birthday theme in Themes, add a name, and record your message.'
+  };
+
+  function packSay(text) { packStatus.textContent = text || ''; }
+
+  function eachPack(fn) {
+    for (var i = 0; i < packCards.length; i++) fn(packCards[i], packCards[i].getAttribute('data-pack'));
+  }
+
+  function birthdayMessageStatus() {
+    var n = ToddlVoices.count('birthday-message');
+    document.getElementById('birthday-message-status').textContent = n
+      ? (n === 1 ? 'Recorded.' : n + ' takes recorded. Toddl picks one at random.')
+      : 'Not recorded yet. Until then Toddl says \u201cHappy birthday\u201d.';
+    document.getElementById('btn-birthday-record').textContent = n ? 'Change' : 'Record';
+  }
 
   function syncThemePanel() {
     var t = ToddlTheme.get();
     syncToggle('toggle-theme-christmas', t.christmas);
     syncToggle('toggle-green-hats', t.greenOn);
-    btnBuy.hidden = t.greenOwned;
-    rowGreen.hidden = !t.greenOwned;
-    btnRestore.hidden = t.greenOwned || !ToddlStore.available();
-    packPrice.hidden = t.greenOwned;
-    if (!packHats.firstChild) {
-      packHats.appendChild(ToddlTheme.hat('red'));
-      packHats.appendChild(ToddlTheme.hat('green'));
-    }
+    syncToggle('toggle-birthday', t.birthdayOn);
+    document.getElementById('row-green-hats').hidden = !ToddlTheme.owns('green');
+    document.getElementById('birthday-settings').hidden = !ToddlTheme.owns('birthday');
+    if (document.activeElement !== birthdayName) birthdayName.value = t.childName;
+    document.getElementById('birthday-name-preview').textContent = t.childName || 'name';
+    birthdayMessageStatus();
+
+    var allOwned = true;
+    eachPack(function (card, pack) {
+      var owned = ToddlTheme.owns(pack);
+      if (!owned) allOwned = false;
+      card.querySelector('.pack-buy').hidden = owned;
+      card.querySelector('.pack-price').hidden = owned;
+      card.classList.toggle('is-owned', owned);
+      var art = card.querySelector('.pack-art');
+      if (!art.firstChild) {
+        if (pack === 'green') {
+          art.appendChild(ToddlTheme.hat('red'));
+          art.appendChild(ToddlTheme.hat('green'));
+        } else if (pack === 'birthday') {
+          art.innerHTML = ToddlBirthday.balloon('#e6b8b0', '#cf9188') +
+            ToddlBirthday.balloon('#ecd9a0', '#d4b96a') + ToddlBirthday.balloon('#a8bfd4', '#7f9db8');
+        }
+      }
+    });
+    btnRestore.hidden = allOwned || !ToddlStore.available();
   }
 
-  function packSay(text) { packStatus.textContent = text || ''; }
-
-  // The store's own price, and anything already bought on this account.
+  // The store's own prices, and what's already bought on this account.
   function refreshStore() {
-    if (ToddlTheme.get().greenOwned) { packSay('Thank you for your support!'); return; }
     if (!ToddlStore.available()) {
-      packSay('This pack can be bought in the Toddl app from the App Store or Google Play.');
+      packSay('Add-ons can be bought in the Toddl app from the App Store or Google Play.');
       return;
     }
     packSay('');
-    ToddlStore.price().then(function (p) { if (p) packPrice.textContent = p; });
+    eachPack(function (card, pack) {
+      if (ToddlTheme.owns(pack)) return;
+      ToddlStore.price(pack).then(function (p) {
+        if (p) card.querySelector('.pack-price').textContent = p;
+      });
+    });
   }
 
-  toggleXmas.addEventListener('click', function () {
-    var next = toggleXmas.getAttribute('aria-checked') !== 'true';
-    ToddlTheme.setChristmas(next);
-    syncThemePanel();
-  });
+  // Ownership only ever gets added here, never taken away.
+  function grant(mine) {
+    var any = false;
+    Object.keys(mine || {}).forEach(function (pack) {
+      if (mine[pack] && !ToddlTheme.owns(pack)) { ToddlTheme.setOwned(pack, true); any = true; }
+    });
+    if (any) syncThemePanel();
+    return any;
+  }
 
-  toggleGreen.addEventListener('click', function () {
-    var next = toggleGreen.getAttribute('aria-checked') !== 'true';
-    ToddlTheme.setGreenOn(next);
-    syncThemePanel();
-  });
+  wireSwitch('toggle-theme-christmas', ToddlTheme.setChristmas);
+  wireSwitch('toggle-green-hats', ToddlTheme.setGreenOn);
+  wireSwitch('toggle-birthday', ToddlTheme.setBirthdayOn);
 
-  onTap(btnBuy, function () {
-    if (buying) return;
-    if (!ToddlStore.available()) { refreshStore(); return; }
-    buying = true;
-    packSay('Opening the store…');
-    ToddlStore.buy().then(function (ok) {
-      buying = false;
-      if (ok) {
-        ToddlTheme.setGreenOwned(true);
-        syncThemePanel();
-        packSay('Thank you! Green hats have joined the red ones.');
-      } else {
-        packSay('The purchase is not complete yet. Nothing has been unlocked.');
-      }
-    }).catch(function () {
-      buying = false;
-      packSay('The purchase did not go through, and nothing was charged.');
+  var nameTimer = null;
+  birthdayName.addEventListener('input', function () {
+    document.getElementById('birthday-name-preview').textContent = birthdayName.value.trim() || 'name';
+    if (nameTimer) window.clearTimeout(nameTimer);
+    nameTimer = window.setTimeout(function () { ToddlTheme.setChildName(birthdayName.value); }, 400);
+  });
+  birthdayName.addEventListener('change', function () { ToddlTheme.setChildName(birthdayName.value); });
+  birthdayName.addEventListener('keydown', function (e) { if (e.key === 'Enter') birthdayName.blur(); });
+
+  onTap(document.getElementById('btn-birthday-record'), function () {
+    ToddlStudio.open('birthday-message');
+  });
+  ToddlVoices.onChange(birthdayMessageStatus);
+
+  eachPack(function (card, pack) {
+    onTap(card.querySelector('.pack-buy'), function () {
+      if (buying) return;
+      if (!ToddlStore.available()) { refreshStore(); return; }
+      buying = true;
+      packSay('Opening the store…');
+      ToddlStore.buy(pack).then(function (ok) {
+        buying = false;
+        if (ok) {
+          ToddlTheme.setOwned(pack, true);
+          syncThemePanel();
+          packSay(PACK_THANKS[pack]);
+        } else {
+          packSay('The purchase is not complete yet. Nothing has been unlocked.');
+        }
+      }).catch(function () {
+        buying = false;
+        packSay('The purchase did not go through, and nothing was charged.');
+      });
     });
   });
 
   onTap(btnRestore, function () {
     if (buying) return;
     buying = true;
-    packSay('Looking for your purchase…');
-    ToddlStore.restore().then(function (ok) {
+    packSay('Looking for your purchases…');
+    ToddlStore.restore().then(function (mine) {
       buying = false;
-      if (ok) {
-        ToddlTheme.setGreenOwned(true);
-        syncThemePanel();
-        packSay('Welcome back! Green hats are restored.');
-      } else {
-        packSay('No earlier purchase was found on this account.');
-      }
+      packSay(grant(mine) ? 'Welcome back! Your add-ons are restored.'
+        : 'No earlier purchase was found on this account.');
     }).catch(function () {
       buying = false;
       packSay('The store could not be reached. Please try again later.');
     });
   });
 
-  // A pack bought on this account before (new phone, reinstall) comes
-  // back by itself. Ownership is only ever added here, never removed.
-  if (ToddlStore.available() && !ToddlTheme.get().greenOwned) {
-    ToddlStore.owned().then(function (ok) {
-      if (ok) ToddlTheme.setGreenOwned(true);
-    }).catch(function () { /* no store reachable: nothing to do */ });
+  // Packs bought on this account before (new phone, reinstall) come
+  // back by themselves.
+  if (ToddlStore.available()) {
+    ToddlStore.owned().then(grant).catch(function () { /* no store reachable */ });
   }
 
   /* ---------- Suggestions ----------

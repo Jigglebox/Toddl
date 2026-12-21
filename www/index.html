@@ -19,7 +19,7 @@
   <!-- ===== Home screen ===== -->
   <section id="screen-home" class="screen is-active" aria-label="Home">
     <header class="home-header">
-      <h1 class="home-title">Toddl</h1>
+      <h1 class="home-title"><span class="home-title-text">Toddl</span></h1>
       <p class="home-subtitle">calm little games</p>
     </header>
 
@@ -185,6 +185,10 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 V21 M4.2 7.5 L19.8 16.5 M4.2 16.5 L19.8 7.5"/><path d="M10 5 L12 7 L14 5 M10 19 L12 17 L14 19"/></svg>
           Themes
         </button>
+        <button class="parents-tab" role="tab" data-tab="voice" aria-controls="tab-voice" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5 a6.5 6.5 0 0 0 13 0"/><path d="M12 18 V20.5"/></svg>
+          Your voice
+        </button>
         <button class="parents-tab" role="tab" data-tab="support" aria-controls="tab-support" aria-selected="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5 C7 16 4 13 4 9.5 A4 4 0 0 1 12 7.5 A4 4 0 0 1 20 9.5 C20 13 17 16 12 19.5 Z"/></svg>
           Support Toddl
@@ -274,6 +278,52 @@
               <button class="toggle" id="toggle-green-hats" role="switch" aria-checked="true" aria-label="Green Santa hats"><span class="toggle-knob"></span></button>
             </div>
           </div>
+          <div id="birthday-settings" hidden>
+            <h3 class="parents-subhead">Birthday</h3>
+            <div class="setting-list">
+              <div class="setting-row">
+                <span class="setting-name">Birthday theme <span class="setting-hint">Your add-on. &ldquo;Happy Birthday&rdquo; on the home screen, and your message plays when Toddl opens and when the title is pressed.</span></span>
+                <button class="toggle" id="toggle-birthday" role="switch" aria-checked="true" aria-label="Birthday theme"><span class="toggle-knob"></span></button>
+              </div>
+              <div class="setting-row">
+                <label class="setting-name" for="birthday-name">Child&rsquo;s name <span class="setting-hint">Shown as &ldquo;Happy Birthday <span id="birthday-name-preview">name</span>!&rdquo; Stays on this device.</span></label>
+                <input id="birthday-name" class="name-input" type="text" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Name">
+              </div>
+              <div class="setting-row">
+                <span class="setting-name">Birthday message <span class="setting-hint" id="birthday-message-status">Not recorded yet.</span></span>
+                <button id="btn-birthday-record" class="parents-update pack-buy">Record</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="parents-tabpanel" id="tab-voice" role="tabpanel" hidden>
+          <h3 class="parents-subhead">Your voice</h3>
+          <p class="parents-note">
+            Record your own voice for the words Toddl says, and your child
+            hears you instead. Any word you skip keeps Toddl&rsquo;s voice.
+          </p>
+          <p class="voice-private">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5 V8 a3.5 3.5 0 0 1 7 0 V10.5"/></svg>
+            <span>Recordings are saved only on this device. They are never uploaded or shared, and are left out of cloud backups.</span>
+          </p>
+          <p class="parents-note" id="voice-unsupported" hidden>Recording isn&rsquo;t available in this browser. It works in the Toddl app.</p>
+
+          <h3 class="parents-subhead">For the best recordings</h3>
+          <ol class="voice-tips">
+            <li><b>Find a quiet room.</b> Turn off the TV, music and fans.</li>
+            <li><b>Hold the phone a hand&rsquo;s length away</b>, about 20&nbsp;cm (8&nbsp;in) from your mouth.</li>
+            <li><b>Tap the red button, then say the word once.</b> Bright and happy, the way you&rsquo;d say it to your child.</li>
+            <li><b>Tap again to stop.</b> Toddl trims the silence and evens out the volume for you.</li>
+            <li><b>Listen back</b>, then keep it or try again. Record two or three takes of a word and Toddl picks one at random, so it never sounds the same twice.</li>
+          </ol>
+
+          <div class="voice-progress-row">
+            <span class="setting-name" id="voice-progress"></span>
+            <button id="btn-voice-start" class="parents-update pack-buy">Start recording</button>
+          </div>
+          <div id="voice-lines"></div>
+          <button id="btn-voice-clear" class="pack-restore" hidden>Delete all my recordings</button>
         </div>
 
         <div class="parents-tabpanel" id="tab-support" role="tabpanel" hidden>
@@ -288,19 +338,30 @@
           </div>
 
           <h3 class="parents-subhead">Add-ons</h3>
-          <div class="theme-pack" id="pack-green">
-            <div class="pack-hats" id="pack-hats" aria-hidden="true"></div>
+          <div class="theme-pack" data-pack="birthday">
+            <div class="pack-art pack-balloons" aria-hidden="true"></div>
+            <div class="setting-row">
+              <span class="setting-name">
+                Birthday theme
+                <span class="pack-price">$0.99</span>
+                <span class="setting-hint">Shows &ldquo;Happy Birthday&rdquo; and your child&rsquo;s name on the home screen, and plays a birthday message you record yourself.</span>
+              </span>
+              <button class="parents-update pack-buy" aria-label="Buy the Birthday theme">Buy</button>
+            </div>
+          </div>
+          <div class="theme-pack" data-pack="green">
+            <div class="pack-art pack-hats" aria-hidden="true"></div>
             <div class="setting-row">
               <span class="setting-name">
                 Green Santa hats
-                <span class="pack-price" id="pack-price">$2.99</span>
+                <span class="pack-price">$2.99</span>
                 <span class="setting-hint">Adds green hats beside the red ones in the Christmas theme. Nothing else changes.</span>
               </span>
-              <button id="btn-buy-green" class="parents-update pack-buy" aria-label="Buy the green Santa hats pack">Buy</button>
+              <button class="parents-update pack-buy" aria-label="Buy the green Santa hats pack">Buy</button>
             </div>
-            <p class="parents-note pack-status" id="pack-status" role="status"></p>
-            <button id="btn-restore-green" class="pack-restore">Restore purchase</button>
           </div>
+          <p class="parents-note pack-status" id="pack-status" role="status"></p>
+          <button id="btn-restore" class="pack-restore">Restore purchases</button>
         </div>
 
         <div class="parents-tabpanel" id="tab-ideas" role="tabpanel" hidden>
@@ -345,6 +406,9 @@
   <script src="js/wakelock.js?v=__TODDL_VERSION__"></script>
   <script src="js/theme.js?v=__TODDL_VERSION__"></script>
   <script src="js/store.js?v=__TODDL_VERSION__"></script>
+  <script src="js/voices.js?v=__TODDL_VERSION__"></script>
+  <script src="js/recorder.js?v=__TODDL_VERSION__"></script>
+  <script src="js/birthday.js?v=__TODDL_VERSION__"></script>
   <script src="js/scenery.js?v=__TODDL_VERSION__"></script>
   <script src="js/northpole.js?v=__TODDL_VERSION__"></script>
   <script src="js/bubbles.js?v=__TODDL_VERSION__"></script>
@@ -354,6 +418,7 @@
   <script src="js/piano.js?v=__TODDL_VERSION__"></script>
   <script src="js/abc.js?v=__TODDL_VERSION__"></script>
   <script src="js/blocks.js?v=__TODDL_VERSION__"></script>
+  <script src="js/voice-studio.js?v=__TODDL_VERSION__"></script>
   <script src="js/main.js?v=__TODDL_VERSION__"></script>
 </body>
 </html>
