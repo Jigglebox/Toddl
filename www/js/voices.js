@@ -119,13 +119,54 @@
     }
   };
 
+  // If the app's file storage ever fails or hangs on this device, switch
+  // to the WebView's own on-device database for good. It stays on the
+  // phone and out of backups too (res/xml/*backup*.xml).
+  var BACKEND_KEY = 'toddl-voices-store';
+  var NATIVE_WAIT_MS = 6000;
+
+  function nativeOk() {
+    try { return localStorage.getItem(BACKEND_KEY) !== 'web'; } catch (e) { return true; }
+  }
+
+  function giveUpNative() {
+    try { localStorage.setItem(BACKEND_KEY, 'web'); } catch (e) { /* ok */ }
+  }
+
+  function inTime(p) {
+    return new Promise(function (resolve, reject) {
+      var t = window.setTimeout(function () { reject(new Error('timeout')); }, NATIVE_WAIT_MS);
+      p.then(function (v) { window.clearTimeout(t); resolve(v); },
+             function (e) { window.clearTimeout(t); reject(e); });
+    });
+  }
+
   function store() {
-    var fs = nativeFs();
-    var impl = fs ? nativeStore : webStore;
+    var fs = nativeOk() ? nativeFs() : null;
+    if (!fs) {
+      return {
+        put: function (path, blob) { return webStore.put(null, path, blob); },
+        url: function (path) { return webStore.url(null, path); },
+        remove: function (path) { return webStore.remove(null, path); }
+      };
+    }
     return {
-      put: function (path, blob) { return impl.put(fs, path, blob); },
-      url: function (path) { return impl.url(fs, path); },
-      remove: function (path) { return impl.remove(fs, path); }
+      put: function (path, blob) {
+        return inTime(nativeStore.put(fs, path, blob)).catch(function () {
+          giveUpNative();
+          return webStore.put(null, path, blob);
+        });
+      },
+      url: function (path) {
+        return inTime(nativeStore.url(fs, path)).catch(function () {
+          return webStore.url(null, path);
+        });
+      },
+      remove: function (path) {
+        return inTime(nativeStore.remove(fs, path)).catch(function () {
+          return webStore.remove(null, path);
+        });
+      }
     };
   }
 

@@ -3,4 +3,5 @@
      and are never copied into a Google backup. -->
 <full-backup-content>
     <exclude domain="file" path="voices/" />
+    <exclude domain="root" path="app_webview/Default/IndexedDB/" />
 </full-backup-content>

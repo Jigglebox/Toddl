@@ -2,22 +2,28 @@
    Voice studio — the grown-ups' recording tool (behind the
    grown-ups gate, like everything in that menu).
 
-   "Your voice" lists every line Toddl says. Tapping one opens the
-   studio card: the line in big letters, Toddl's own take to listen
-   to, one big record button, and the takes kept so far. After each
-   take the grown-up hears it back and chooses Keep or Try again;
-   nothing is saved until they choose Keep. Up to five takes per
-   line; the game picks one at random each time.
+   Built to be obvious for any grown-up, grandparents included:
+   one step per screen, and while recording nothing on screen but
+   what to say and one big Stop button.
 
-   The Birthday theme's message uses the same card (line
-   'birthday-message'), opened from the Themes tab.
+     1. Ready     what to say, in big letters; one big red button
+     2. Get ready a 3-2-1 countdown (the mic is already open)
+     3. Recording "Recording" + the words + a big Stop button
+     4. Saved     the take is ALREADY saved; it plays back, and the
+                  grown-up can go on, play it again, or record it again
+                  (which replaces it). Closing never loses anything.
+
+   Several versions of a line can be kept; the game picks one at
+   random. The Birthday theme's message uses the same screens
+   (line 'birthday-message'), opened from the Themes tab.
    ============================================================ */
 
 (function () {
   'use strict';
 
-  var WORD_SECONDS = 4;
-  var MESSAGE_SECONDS = 12;
+  var WORD_SECONDS = 5;
+  var MESSAGE_SECONDS = 15;
+  var COUNTDOWN = 3;
 
   var NAMES = { 'north-pole': 'North Pole', 'teddy-bear': 'Teddy bear',
     'christmas-tree': 'Christmas tree', 'happy-birthday': 'Happy birthday',
@@ -36,10 +42,21 @@
     return t.charAt(0).toUpperCase() + t.slice(1);
   }
 
+  function childName() {
+    var n = window.ToddlTheme ? ToddlTheme.get().childName : '';
+    return n || 'buddy';
+  }
+
+  // What the grown-up should say, in big letters.
+  function sayText(slug) {
+    if (slug === 'birthday-message') return 'Your whole birthday message';
+    return '\u201c' + label(slug) + '\u201d';
+  }
+
   function hintFor(slug, group) {
     if (slug === 'birthday-message') {
-      return 'Say anything you like, up to ' + MESSAGE_SECONDS + ' seconds. For example: ' +
-        '\u201cHappy birthday, buddy! Daddy loves you!\u201d';
+      return 'Say the entire message in one recording, for example: \u201cHappy birthday, ' +
+        childName() + '! Daddy loves you so much!\u201d Up to ' + MESSAGE_SECONDS + ' seconds.';
     }
     if (group === 'Letters') return 'Say the letter\u2019s name, the way you would sing it in the ABC song.';
     if (slug === 'happy-birthday') return 'The snowman says this when his hat lands.';
@@ -108,30 +125,57 @@
   studio.innerHTML =
     '<div class="studio-card">' +
       '<div class="studio-top">' +
+        '<button class="studio-back">\u2039 Back to the list</button>' +
         '<p class="studio-step"></p>' +
-        '<button class="studio-close" aria-label="Close">Done</button>' +
       '</div>' +
-      '<div class="studio-main">' +
+
+      // 1. ready
+      '<div class="st-pane st-ready">' +
         '<div class="studio-line">' +
           '<p class="studio-say">Say</p>' +
           '<p class="studio-word"></p>' +
           '<p class="studio-hint"></p>' +
-          '<button class="studio-builtin"><span class="studio-play-icon" aria-hidden="true"></span>Hear Toddl\u2019s voice</button>' +
+          '<button class="studio-builtin"><span class="studio-play-icon" aria-hidden="true"></span>Hear how Toddl says it</button>' +
           '<div class="studio-takes"></div>' +
         '</div>' +
         '<div class="studio-deck">' +
-          '<button class="studio-rec" aria-label="Record"><span class="studio-rec-ring"></span><span class="studio-rec-dot"></span></button>' +
+          '<button class="studio-rec" aria-label="Start recording"><span class="studio-rec-dot"></span></button>' +
+          '<p class="st-rec-label">Tap to record</p>' +
           '<p class="studio-status" role="status"></p>' +
-          '<div class="studio-review" hidden>' +
-            '<button class="studio-btn is-again">Play again</button>' +
-            '<button class="studio-btn is-retry">Try again</button>' +
-            '<button class="studio-btn is-keep">Keep this take</button>' +
-          '</div>' +
         '</div>' +
       '</div>' +
+
+      // 2. countdown
+      '<div class="st-pane st-count">' +
+        '<p class="st-small">Get ready to say</p>' +
+        '<p class="st-big st-count-word"></p>' +
+        '<p class="st-count-num" aria-live="assertive"></p>' +
+      '</div>' +
+
+      // 3. recording
+      '<div class="st-pane st-rec">' +
+        '<p class="st-live"><span class="st-live-dot"></span>Recording now</p>' +
+        '<p class="st-big st-rec-word"></p>' +
+        '<p class="st-small st-rec-example"></p>' +
+        '<div class="st-meter"><span></span></div>' +
+        '<button class="st-stop"><span class="st-stop-icon"></span>Stop</button>' +
+        '<p class="st-small st-rec-time"></p>' +
+      '</div>' +
+
+      // 4. saved
+      '<div class="st-pane st-saved">' +
+        '<p class="st-saved-title"><span class="st-check">\u2713</span> Saved</p>' +
+        '<p class="st-saved-note" role="status"></p>' +
+        '<button class="st-primary st-next"></button>' +
+        '<div class="st-row">' +
+          '<button class="studio-btn st-again"><span class="studio-play-icon" aria-hidden="true"></span>Play it again</button>' +
+          '<button class="studio-btn st-redo">Record it again</button>' +
+        '</div>' +
+      '</div>' +
+
       '<div class="studio-nav">' +
         '<button class="studio-btn is-prev">\u2039 Previous</button>' +
-        '<button class="studio-btn is-next">Next \u203a</button>' +
+        '<button class="studio-btn is-next">Skip to next \u203a</button>' +
       '</div>' +
     '</div>';
   screen.appendChild(studio);
@@ -139,56 +183,67 @@
   function q(sel) { return studio.querySelector(sel); }
   var stepEl = q('.studio-step'), wordEl = q('.studio-word'), hintEl = q('.studio-hint');
   var takesEl = q('.studio-takes'), statusEl = q('.studio-status'), recBtn = q('.studio-rec');
-  var ring = q('.studio-rec-ring'), review = q('.studio-review'), builtinBtn = q('.studio-builtin');
+  var builtinBtn = q('.studio-builtin'), backBtn = q('.studio-back');
   var prevBtn = q('.is-prev'), nextBtn = q('.is-next'), navEl = q('.studio-nav');
+  var countNum = q('.st-count-num'), meter = q('.st-meter span'), recTime = q('.st-rec-time');
+  var savedNote = q('.st-saved-note'), nextPrimary = q('.st-next');
 
   var current = null;      // { slug, group, at (index in LINES or -1) }
-  var phase = 'idle';      // idle | starting | recording | review | saving
+  var phase = 'ready';     // ready | count | rec | saving | saved
   var session = null;
-  var pending = null;      // { blob, url, quiet, loud }
+  var savedId = null;      // the take just saved, for "Record it again"
   var startedAt = 0;
-  var clock = null;
+  var timers = [];
+
+  function later(fn, ms) { timers.push(window.setTimeout(fn, ms)); }
+  function clearTimers() {
+    timers.forEach(function (t) { window.clearTimeout(t); window.clearInterval(t); });
+    timers = [];
+  }
 
   function say(text) { statusEl.textContent = text || ''; }
 
   function setPhase(p) {
     phase = p;
     studio.setAttribute('data-phase', p);
-    recBtn.setAttribute('aria-label', p === 'recording' ? 'Stop recording' : 'Record');
-    review.hidden = p !== 'review';
-    recBtn.hidden = p === 'review' || p === 'saving';
-    navEl.classList.toggle('is-busy', p !== 'idle');
+    // only the ready and saved screens offer a way out
+    backBtn.hidden = !(p === 'ready' || p === 'saved');
+    navEl.hidden = p !== 'ready' || current.at < 0;
   }
 
-  function idleText() {
+  function isMessage() { return current.slug === 'birthday-message'; }
+
+  function full() { return ToddlVoices.count(current.slug) >= ToddlVoices.MAX_TAKES; }
+
+  function readyText() {
     var n = ToddlVoices.count(current.slug);
-    if (n >= ToddlVoices.MAX_TAKES) return 'That\u2019s ' + n + ' takes, the most for one line. Delete one to record another.';
-    return n ? 'Tap the red button to add another take.' : 'Tap the red button, then speak.';
+    if (full()) return 'You have ' + n + ' versions, the most for one line. Delete one to record another.';
+    return '';
   }
 
   function renderTakes() {
     var ids = ToddlVoices.takes(current.slug);
     takesEl.innerHTML = '';
     if (!ids.length) {
-      takesEl.appendChild(el('p', 'studio-takes-empty',
-        current.slug === 'birthday-message'
-          ? 'No message yet. Until you record one, Toddl says \u201cHappy birthday\u201d.'
-          : 'No takes yet. Toddl uses its own voice for this line.'));
+      takesEl.appendChild(el('p', 'studio-takes-empty', isMessage()
+        ? 'Nothing recorded yet. Until you record it, Toddl says \u201cHappy birthday\u201d.'
+        : 'Nothing recorded yet. Toddl uses its own voice for this word.'));
       return;
     }
-    takesEl.appendChild(el('p', 'studio-takes-title',
-      'Your takes' + (ids.length > 1 ? ' \u00b7 the game picks one at random' : '')));
+    takesEl.appendChild(el('p', 'studio-takes-title', ids.length === 1
+      ? 'Saved: 1 recording. Record again to add another version.'
+      : 'Saved: ' + ids.length + ' versions. The game picks one at random.'));
     ids.forEach(function (id, i) {
       var row = el('div', 'studio-take');
       var playBtn = el('button', 'studio-take-play',
-        '<span class="studio-play-icon" aria-hidden="true"></span>Take ' + (i + 1));
+        '<span class="studio-play-icon" aria-hidden="true"></span>' + (ids.length > 1 ? 'Version ' + (i + 1) : 'Play'));
       tap(playBtn, function () {
-        ToddlVoices.url(current.slug, id).then(play).catch(function () { say('That take could not be played.'); });
+        ToddlVoices.url(current.slug, id).then(play).catch(function () { say('That recording could not be played.'); });
       });
       var del = el('button', 'studio-take-delete', 'Delete');
-      confirmTap(del, 'Delete', 'Tap to delete', function () {
+      confirmTap(del, 'Delete', 'Tap again to delete', function () {
         hushPlayer();
-        ToddlVoices.remove(current.slug, id).then(function () { renderTakes(); say(idleText()); });
+        ToddlVoices.remove(current.slug, id).then(function () { renderTakes(); say(readyText()); syncRec(); });
       });
       row.appendChild(playBtn);
       row.appendChild(del);
@@ -196,24 +251,33 @@
     });
   }
 
+  function syncRec() {
+    recBtn.disabled = full();
+    q('.st-rec-label').textContent = full() ? 'Full' : 'Tap to record';
+  }
+
   function show(line) {
-    stopRecording(true);
-    discardPending();
+    cancelRecording();
     current = line;
-    var isMessage = line.slug === 'birthday-message';
-    stepEl.textContent = isMessage ? 'Birthday theme'
-      : line.group + ' \u00b7 line ' + (line.at + 1) + ' of ' + LINES.length;
-    wordEl.textContent = isMessage ? 'Your birthday message' : '\u201c' + label(line.slug) + '\u201d';
-    wordEl.classList.toggle('is-long', isMessage);
-    q('.studio-say').hidden = isMessage;
+    savedId = null;
+    stepEl.textContent = isMessage() ? 'Birthday message'
+      : line.group + ' \u00b7 word ' + (line.at + 1) + ' of ' + LINES.length;
+    wordEl.textContent = sayText(line.slug);
+    q('.st-count-word').textContent = sayText(line.slug);
+    q('.st-rec-word').textContent = sayText(line.slug);
+    q('.st-rec-example').textContent = line.slug === 'birthday-message'
+      ? 'For example: \u201cHappy birthday, ' + childName() + '! Daddy loves you so much!\u201d' : '';
+    studio.classList.toggle('is-message', isMessage());
+    backBtn.textContent = line.at < 0 ? 'Close' : '\u2039 Back to the list';
+    q('.studio-say').hidden = isMessage();
     hintEl.textContent = hintFor(line.slug, line.group);
     builtinBtn.hidden = !ToddlAudio.builtIn(line.slug);
-    navEl.hidden = line.at < 0;
     prevBtn.disabled = line.at <= 0;
     nextBtn.disabled = line.at >= LINES.length - 1;
     renderTakes();
-    setPhase('idle');
-    say(idleText());
+    syncRec();
+    setPhase('ready');
+    say(readyText());
   }
 
   function open(slug) {
@@ -225,115 +289,139 @@
   }
 
   function close() {
-    stopRecording(true);
-    discardPending();
+    cancelRecording();
     hushPlayer();
     studio.hidden = true;
     ToddlAudio.holdMusic(false);
   }
 
-  function discardPending() {
-    if (pending && pending.url) URL.revokeObjectURL(pending.url);
-    pending = null;
-  }
-
   /* ---------- recording ---------- */
 
-  function tick() {
-    var s = Math.floor((Date.now() - startedAt) / 1000);
-    say('Recording\u2026 0:' + (s < 10 ? '0' : '') + s + '  \u00b7  tap to stop');
+  function cancelRecording() {
+    clearTimers();
+    if (session) { session.cancel(); session = null; }
+    meter.style.transform = '';
   }
 
+  // Opens the mic first (so a permission prompt never interrupts the
+  // countdown), counts 3-2-1, then records.
   function startRecording() {
-    if (ToddlVoices.count(current.slug) >= ToddlVoices.MAX_TAKES) { say(idleText()); return; }
+    if (full()) { say(readyText()); return; }
     if (!ToddlRecorder.supported()) { say('Recording isn\u2019t available on this device.'); return; }
     hushPlayer();
-    setPhase('starting');
     say('Opening the microphone\u2026');
-    var max = current.slug === 'birthday-message' ? MESSAGE_SECONDS : WORD_SECONDS;
+    recBtn.disabled = true;
     ToddlRecorder.start({
-      maxSeconds: max,
-      onLevel: function (v) { ring.style.transform = 'scale(' + (1 + v * 0.6).toFixed(3) + ')'; },
-      onAutoStop: function () { if (phase === 'recording') stopRecording(false); }
+      waiting: true,
+      maxSeconds: isMessage() ? MESSAGE_SECONDS : WORD_SECONDS,
+      onLevel: function (v) { meter.style.transform = 'scaleX(' + Math.max(0.04, v).toFixed(3) + ')'; },
+      onAutoStop: function () { if (phase === 'rec') stopRecording(); }
     }).then(function (s) {
-      if (phase !== 'starting' || studio.hidden) { s.cancel(); return; }
+      recBtn.disabled = false;
+      if (studio.hidden || phase !== 'ready') { s.cancel(); return; }
       session = s;
-      startedAt = Date.now();
-      setPhase('recording');
-      tick();
-      clock = window.setInterval(tick, 250);
+      say('');
+      setPhase('count');
+      var n = COUNTDOWN;
+      countNum.textContent = n;
+      var tick = window.setInterval(function () {
+        n--;
+        if (n > 0) { countNum.textContent = n; return; }
+        window.clearInterval(tick);
+        if (!session) return;
+        session.begin();
+        startedAt = Date.now();
+        setPhase('rec');
+        showTime();
+        timers.push(window.setInterval(showTime, 250));
+      }, 1000);
+      timers.push(tick);
     }).catch(function (err) {
-      setPhase('idle');
+      recBtn.disabled = false;
       var denied = err && (err.name === 'NotAllowedError' || err.name === 'SecurityError');
       say(denied
-        ? 'Toddl needs the microphone to record. Allow it in your device\u2019s Settings, under Toddl.'
+        ? 'Toddl needs the microphone to record. Allow it in your device\u2019s Settings, under Toddl, then try again.'
         : 'The microphone could not be opened. Please try again.');
     });
   }
 
-  // cancel: true throws the take away (closing, switching lines)
-  function stopRecording(cancel) {
-    if (clock) { window.clearInterval(clock); clock = null; }
-    ring.style.transform = '';
-    if (phase === 'starting') { setPhase('idle'); return; }
-    if (!session) return;
+  function showTime() {
+    var left = (isMessage() ? MESSAGE_SECONDS : WORD_SECONDS) - Math.floor((Date.now() - startedAt) / 1000);
+    recTime.textContent = 'Tap Stop when you\u2019re finished \u00b7 stops by itself in ' + Math.max(0, left) + ' s';
+  }
+
+  // Stopping saves straight away: there is no separate Keep step to miss.
+  function stopRecording() {
+    if (!session || phase !== 'rec') return;
+    clearTimers();
     var s = session;
     session = null;
-    if (cancel) { s.cancel(); setPhase('idle'); return; }
+    meter.style.transform = '';
+    savedNote.textContent = 'Saving\u2026';
+    setPhase('saving');
     s.stop().then(function (take) {
-      discardPending();
-      take.url = URL.createObjectURL(take.blob);
-      pending = take;
-      setPhase('review');
-      if (take.seconds < 0.25 || take.quiet) {
-        say('We could barely hear that. Move a little closer and try again.');
-      } else if (take.loud) {
-        say('That was a bit loud. Hold the phone a little farther away, or keep it if it sounds good.');
-      } else {
-        say('Here\u2019s how it sounds. Keep it, or try again.');
-      }
-      play(take.url);
+      return ToddlVoices.add(current.slug, take.blob).then(function (id) {
+        savedId = id;
+        renderTakes();
+        syncRec();
+        showSaved(take);
+        ToddlVoices.url(current.slug, id).then(play).catch(function () { /* ok */ });
+      });
+    }).catch(function (err) {
+      setPhase('ready');
+      say('That recording could not be saved' + (err && err.message ? ' (' + err.message + ')' : '') +
+        '. Please try again.');
     });
   }
 
-  tap(recBtn, function () {
-    if (phase === 'idle') startRecording();
-    else if (phase === 'recording') stopRecording(false);
-  });
+  function showSaved(take) {
+    var note;
+    if (take.seconds < 0.3 || take.quiet) {
+      note = 'We could barely hear you. Listen, and if it\u2019s too quiet, tap Record it again and hold the phone a little closer.';
+    } else if (take.loud) {
+      note = 'It may be a bit loud. Listen, and if it sounds rough, record it again with the phone a little farther away.';
+    } else {
+      note = 'Listen to how it sounds. If you\u2019re happy, you\u2019re all done with this one.';
+    }
+    savedNote.textContent = note;
+    var hasNext = current.at >= 0 && current.at < LINES.length - 1;
+    nextPrimary.textContent = hasNext ? 'Next word: ' + label(LINES[current.at + 1].slug) + ' \u203a'
+      : (isMessage() ? 'All done' : 'Back to the list');
+    setPhase('saved');
+  }
 
-  tap(q('.is-again'), function () { if (pending) play(pending.url); });
-  tap(q('.is-retry'), function () {
-    hushPlayer();
-    discardPending();
-    setPhase('idle');
-    startRecording();
+  tap(recBtn, function () { if (phase === 'ready' && !recBtn.disabled) startRecording(); });
+  tap(q('.st-stop'), stopRecording);
+  tap(q('.st-again'), function () {
+    if (savedId) ToddlVoices.url(current.slug, savedId).then(play).catch(function () { /* ok */ });
   });
-  tap(q('.is-keep'), function () {
-    if (!pending || phase !== 'review') return;
+  // Replaces the take just saved with a new one.
+  tap(q('.st-redo'), function () {
+    if (phase !== 'saved') return;
     hushPlayer();
-    setPhase('saving');
-    say('Saving on this device\u2026');
-    ToddlVoices.add(current.slug, pending.blob).then(function () {
-      discardPending();
+    var id = savedId;
+    savedId = null;
+    (id ? ToddlVoices.remove(current.slug, id) : Promise.resolve()).then(function () {
       renderTakes();
-      setPhase('idle');
-      var n = ToddlVoices.count(current.slug);
-      say(current.at >= 0 && current.at < LINES.length - 1
-        ? 'Saved! Record another take, or tap Next for the next line.'
-        : (n > 1 ? 'Saved! Toddl will pick one of your ' + n + ' takes at random.' : 'Saved!'));
-    }).catch(function () {
-      setPhase('review');
-      say('That take could not be saved. Please try again.');
+      syncRec();
+      setPhase('ready');
+      startRecording();
     });
+  });
+  tap(nextPrimary, function () {
+    if (phase !== 'saved') return;
+    hushPlayer();
+    if (current.at >= 0 && current.at < LINES.length - 1) step(1);
+    else close();
   });
 
   tap(builtinBtn, function () {
     var u = ToddlAudio.builtIn(current.slug);
     if (u) play(u);
   });
-  tap(prevBtn, function () { if (phase === 'idle' && current.at > 0) step(-1); });
-  tap(nextBtn, function () { if (phase === 'idle' && current.at < LINES.length - 1) step(1); });
-  tap(q('.studio-close'), close);
+  tap(prevBtn, function () { if (phase === 'ready' && current.at > 0) step(-1); });
+  tap(nextBtn, function () { if (phase === 'ready' && current.at < LINES.length - 1) step(1); });
+  tap(backBtn, close);
 
   function step(d) {
     var at = current.at + d;
