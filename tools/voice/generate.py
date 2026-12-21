@@ -76,7 +76,7 @@ def prompt(slug):
     if slug in LETTERS:
         return LETTERS[slug]
     text = slug.replace('-', ' ')
-    text = {'christmas tree': 'Christmas tree', 'north pole': 'North Pole', 'santa': 'Santa'}.get(text, text)
+    text = {'christmas tree': 'Christmas tree', 'north pole': 'North Pole', 'santa': 'Santa', 'party hat': 'Party hat', 'ice cream': 'Ice cream'}.get(text, text)
     return text[0].upper() + text[1:] + '!'
 
 
