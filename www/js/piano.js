@@ -92,8 +92,19 @@
               0, 1, 2, 3, 2, 1, 0] }
   ];
 
+  /* The Birthday theme opens on Happy Birthday, then the usual songs.
+     The tune wants a B flat, which the eight white keys don't have, so
+     its last line borrows the B beside it. */
+  var BDAY_SONGS = [
+    { name: 'Happy Birthday',
+      steps: [0, 0, 1, 0, 3, 2,  0, 0, 1, 0, 4, 3,
+              0, 0, 7, 5, 3, 2, 1,  6, 6, 5, 3, 4, 3] }
+  ].concat(SONGS);
+
   function songbook() {
-    return (window.ToddlTheme && ToddlTheme.isChristmas()) ? XMAS_SONGS : SONGS;
+    var T = window.ToddlTheme;
+    if (T && T.isChristmas()) return XMAS_SONGS;
+    return (T && T.birthdayActive()) ? BDAY_SONGS : SONGS;
   }
 
   var stage = null;
@@ -255,9 +266,9 @@
     var lid = document.createElement('div');
     lid.className = 'piano-lid';
     stage.appendChild(lid);
-    if (window.ToddlTheme && ToddlTheme.isChristmas()) {
-      // snow along the lid, and a Santa hat hung on its corner
-      lid.classList.add('is-snowy');
+    if (window.ToddlTheme && ToddlTheme.wearsHats()) {
+      // snow along the lid (Christmas), and a hat hung on its corner
+      if (ToddlTheme.isChristmas()) lid.classList.add('is-snowy');
       var hat = ToddlTheme.hat();
       hat.classList.add('piano-hat');
       lid.appendChild(hat);
@@ -315,7 +326,8 @@
       xmas: { hills: false }       // the keys are the ground here
     });
     buildPiano();
-    startSong();
+    // a birthday visit always opens on Happy Birthday
+    startSong(songbook() === BDAY_SONGS ? 0 : undefined);
   }
 
   function stop() {

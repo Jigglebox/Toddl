@@ -108,6 +108,15 @@
     if (x.lights !== false) scene.appendChild(T.garland(W));
   }
 
+  // The Birthday theme keeps each game's own sky and adds a string of
+  // party flags across the top and a little confetti drifting down.
+  function dressBirthday(scene, stage) {
+    var T = window.ToddlTheme;
+    var W = stage.getBoundingClientRect().width || window.innerWidth;
+    scene.appendChild(T.confetti(10));
+    scene.appendChild(T.bunting(W));
+  }
+
   function build(stage, opts) {
     opts = opts || {};
     var christmas = !!(window.ToddlTheme && ToddlTheme.isChristmas());
@@ -152,6 +161,7 @@
     if (opts.shimmer) scene.appendChild(el('div', 'scene-shimmer'));
 
     if (christmas) dressChristmas(scene, stage, asked, opts.hills && opts.hills.height);
+    else if (window.ToddlTheme && ToddlTheme.birthdayActive()) dressBirthday(scene, stage);
 
     stage.appendChild(scene);
     return scene;

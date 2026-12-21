@@ -50,13 +50,20 @@ const PALETTE = ['#7f9db8', '#8fa97b', '#cf8d84', '#d6b458', '#a08fb8', '#d99a5b
 // other letter for a little picture.
 const XMAS_PALETTE = ['#c2554d', '#4e8f62', '#d6a93a', '#a9403d', '#3f8072', '#c9872f'];
 const XMAS_MARKS = [':star', ':tree', ':flake', ':gift'];
+// The Birthday theme paints them in party colors, every other letter
+// a little party picture, on a pink rug ringed with balloons.
+const BDAY_PALETTE = ['#d9837a', '#6f9bc6', '#d9b04a', '#9a7fc0', '#6fa463', '#e08a4c'];
+const BDAY_MARKS = [':balloon', ':cake', ':star', ':gift'];
 const LOOKS = {
   plain: { palette: PALETTE, sky: '#faf6ef', floor: '#f1e9db', rug: '#e7ecdc',
     icons: { cube: ['#a8bfd4', '#7f9db8'], brick: ['#e6b8b0', '#cf9188'],
       cylinder: ['#b7c9a8', '#93aa81'], roof: ['#ecd9a0', '#d4b96a'] } },
   xmas: { palette: XMAS_PALETTE, sky: '#dde9f4', floor: '#f8fbfe', rug: '#c9655d',
     icons: { cube: ['#e3a59e', '#c2554d'], brick: ['#a9cdb0', '#4e8f62'],
-      cylinder: ['#f6efe0', '#c2554d'], roof: ['#a9cdb0', '#4e8f62'] } }
+      cylinder: ['#f6efe0', '#c2554d'], roof: ['#a9cdb0', '#4e8f62'] } },
+  party: { palette: BDAY_PALETTE, sky: '#fbf3ee', floor: '#f6eee4', rug: '#ecc3cc',
+    icons: { cube: ['#f2c4c0', '#d9837a'], brick: ['#b9cfe6', '#6f9bc6'],
+      cylinder: ['#f6efe0', '#9a7fc0'], roof: ['#f3dc9c', '#d9b04a'] } }
 };
 let look = LOOKS.plain;
 const WOOD = '#ead3a8';
@@ -190,6 +197,28 @@ const MARKS = {
     }
     g.stroke();
   },
+  balloon(g, cx, cy, s) {
+    g.beginPath();
+    g.ellipse(cx, cy - 0.1 * s, 0.3 * s, 0.36 * s, 0, 0, Math.PI * 2);
+    g.fill();
+    g.beginPath();
+    g.moveTo(cx, cy + 0.22 * s); g.lineTo(cx + 0.08 * s, cy + 0.32 * s); g.lineTo(cx - 0.08 * s, cy + 0.32 * s);
+    g.closePath(); g.fill();
+    g.lineWidth = s * 0.05; g.lineCap = 'round';
+    g.beginPath();
+    g.moveTo(cx, cy + 0.32 * s);
+    g.quadraticCurveTo(cx + 0.12 * s, cy + 0.42 * s, cx, cy + 0.52 * s);
+    g.stroke();
+  },
+  cake(g, cx, cy, s) {
+    // two tiers and a candle with its flame
+    g.fillRect(cx - 0.42 * s, cy + 0.08 * s, 0.84 * s, 0.36 * s);
+    g.fillRect(cx - 0.28 * s, cy - 0.2 * s, 0.56 * s, 0.24 * s);
+    g.fillRect(cx - 0.04 * s, cy - 0.42 * s, 0.08 * s, 0.18 * s);
+    g.beginPath();
+    g.ellipse(cx, cy - 0.5 * s, 0.06 * s, 0.09 * s, 0, 0, Math.PI * 2);
+    g.fill();
+  },
   gift(g, cx, cy, s) {
     // a box with gaps where the ribbon runs, and a bow on top
     const h = 0.4 * s, gap = 0.06 * s;
@@ -276,7 +305,7 @@ let letterIndex = 0;
 function blockMaterials(kind, color) {
   if (kind === 'cylinder') {
     const cap = wood(faceTexture(128, 128, color, '', 'ring'));
-    return [wood(faceTexture(256, 128, color, '', look === LOOKS.xmas ? 'candy' : 'bands')), cap, cap];
+    return [wood(faceTexture(256, 128, color, '', look === LOOKS.plain ? 'bands' : 'candy')), cap, cap];
   }
   if (kind === 'roof') {
     // a painted roof: the grain shows through the color
@@ -285,9 +314,10 @@ function blockMaterials(kind, color) {
     return wood(map, lighten(color, 0.45));
   }
   const n = letterIndex++;
-  const letter = look === LOOKS.xmas && n % 2
-    ? XMAS_MARKS[((n - 1) / 2) % XMAS_MARKS.length]
-    : String.fromCharCode(65 + (look === LOOKS.xmas ? n / 2 : n) % 26);
+  const marks = look === LOOKS.xmas ? XMAS_MARKS : look === LOOKS.party ? BDAY_MARKS : null;
+  const letter = marks && n % 2
+    ? marks[((n - 1) / 2) % marks.length]
+    : String.fromCharCode(65 + (marks ? n / 2 : n) % 26);
   if (kind === 'brick') {
     const end = wood(faceTexture(128, 128, color, '', 'frame'));
     const long = wood(faceTexture(256, 128, color, letter, 'frame'));
@@ -433,15 +463,60 @@ function buildWinter() {
   return group;
 }
 
+// Party balloons around the rug, out of the blocks' reach, each on a
+// string down to a little weight, bobbing gently (bobParty()).
+let party = null;
+function buildParty() {
+  const group = new T.Mesh();
+  // (the 3D bundle carries no sphere: a fully rounded box is one)
+  const ball = new T.RoundedBoxGeometry(2, 2, 2, 6, 1), cord = new T.CylinderGeometry(0.025, 0.025, 1, 5);
+  const stringMat = new T.MeshLambertMaterial({ color: '#a69a8c' });
+  const weight = new T.MeshLambertMaterial({ color: '#d9b04a' });
+  // just past the rug's edge, so they float up into view from any side
+  for (let i = 0; i < 12; i++) {
+    const a = i * 0.5236 + 0.2, r = PLAY_RADIUS + 1.6 + (i % 2) * 1.4, k = 0.8 + (i % 4) * 0.12;
+    const x = Math.cos(a) * r, z = Math.sin(a) * r, h = (1.8 + (i % 3) * 0.7) * k;
+    const one = new T.Mesh();
+    one.position.set(x, 0, z);
+    const paint = BDAY_PALETTE[i % BDAY_PALETTE.length];
+    const shell = new T.MeshLambertMaterial({ color: paint });
+    shell.emissive.set(paint).multiplyScalar(0.35);    // a glossy party glow, not a shadowed lump
+    const skin = new T.Mesh(ball, shell);
+    skin.scale.set(0.9 * k, 1.08 * k, 0.9 * k);
+    skin.position.y = h + 1.08 * k;
+    const line = new T.Mesh(cord, stringMat);
+    line.scale.y = h;
+    line.position.y = h / 2;
+    const foot = new T.Mesh(geometries.cylinder, weight);
+    foot.scale.set(0.4, 0.25, 0.4);
+    foot.position.y = 0.12;
+    one.add(skin, line, foot);
+    one.userData.phase = i * 1.3;
+    group.add(one);
+  }
+  return group;
+}
+function bobParty(now) {
+  party.children.forEach((one) => {
+    const p = one.userData.phase;
+    one.rotation.z = Math.sin(now / 1400 + p) * 0.06;
+    one.rotation.x = Math.cos(now / 1700 + p) * 0.05;
+  });
+}
+
 // Paint the shared scene for this visit's theme.
 function dressScene() {
-  look = window.ToddlTheme && window.ToddlTheme.isChristmas() ? LOOKS.xmas : LOOKS.plain;
+  const theme = window.ToddlTheme;
+  look = theme && theme.isChristmas() ? LOOKS.xmas
+    : theme && theme.birthdayActive() ? LOOKS.party : LOOKS.plain;
   scene.background.set(look.sky);
   scene.fog.color.set(look.sky);
   floor.material.color.set(look.floor);
   rug.material.color.set(look.rug);
   if (look === LOOKS.xmas && !winter) scene.add(winter = buildWinter());
   if (winter) winter.visible = look === LOOKS.xmas;
+  if (look === LOOKS.party && !party) scene.add(party = buildParty());
+  if (party) party.visible = look === LOOKS.party;
 }
 
 /* ---------- Per-visit state ---------- */
@@ -1398,6 +1473,7 @@ function frame(t) {
   lastT = t;
   const now = performance.now();
   if (winter && winter.visible) twinkleWinter(now);
+  if (party && party.visible) bobParty(now);
 
   if (drag.mode === 'block' && drag.group) {
     if (drag.group.carrying) carryGroup(dt); else stretchGroup();
@@ -1504,11 +1580,13 @@ function buildTray() {
   stage.appendChild(undoBtn);
 }
 
-// Snow and a string of lights over the stage, from the shared theme.
+// Snow and a string of lights over the stage (or, on a birthday,
+// confetti and party flags), from the shared theme.
 function trim() {
   const theme = window.ToddlTheme;
-  if (look !== LOOKS.xmas || !theme) return;
-  trimmings = [theme.snow(14), theme.garland(stage.getBoundingClientRect().width || window.innerWidth)];
+  if (look === LOOKS.plain || !theme) return;
+  const w = stage.getBoundingClientRect().width || window.innerWidth;
+  trimmings = look === LOOKS.xmas ? [theme.snow(14), theme.garland(w)] : [theme.confetti(10), theme.bunting(w)];
   trimmings.forEach((el) => stage.appendChild(el));
 }
 

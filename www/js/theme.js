@@ -67,7 +67,7 @@
     if (isChristmas()) root.setAttribute('data-theme', 'christmas');
     else root.removeAttribute('data-theme');
     root.classList.toggle('is-birthday', birthdayActive());
-    if (window.ToddlAudio && ToddlAudio.setCarols) ToddlAudio.setCarols(isChristmas());
+    if (window.ToddlAudio && ToddlAudio.setCarols) ToddlAudio.setCarols(isChristmas() ? 'christmas' : birthdayActive() ? 'birthday' : false);
     if (isChristmas()) ensureGlows();
     dressHome();
     for (var i = 0; i < listeners.length; i++) {
@@ -87,6 +87,7 @@
   var hatTurn = 0;
 
   function hatMarkup(color) {
+    if (color === 'party') return partyHatMarkup();
     var c = HAT[color] || HAT.red;
     return '' +
       '<path d="M14 80 C15 46 36 13 62 10 C85 8 101 26 105 50 C97 41 88 37 80 39 C85 52 87 66 86 80 Z" fill="' + c.fill + '"/>' +
@@ -99,8 +100,38 @@
       '<path d="M94 62 Q104 72 114 62 Q111 68.5 104 68.5 Q97 68.5 94 62 Z" fill="#e6dac6" opacity="0.75"/>';
   }
 
-  // Which hat next? Red, unless the green pack is on — then they alternate.
+  /* ---------- the party hat ----------
+     The Birthday theme's hat: a spotty cone with a frilly brim and a
+     pom-pom, drawn in the Santa hat's box so it sits wherever a Santa
+     hat would. Each new one takes the next party color. */
+
+  var PARTY = [['#e8a59c', '#c9776d'], ['#93b6d6', '#6589ad'], ['#ecc96f', '#c9a443'],
+               ['#b9a2d6', '#8c74ad'], ['#9cc48f', '#6f9a62'], ['#f0b48a', '#cc8a5c']];
+  var partyTurn = 0;
+
+  function partyHatMarkup() {
+    var c = PARTY[partyTurn++ % PARTY.length];
+    var spot = PARTY[partyTurn % PARTY.length][0];
+    return '' +
+      '<path d="M16 86 L57 9 L88 86 Q52 96 16 86 Z" fill="' + c[0] + '"/>' +
+      '<path d="M57 9 L88 86 Q80 89 71 90 Z" fill="' + c[1] + '" opacity="0.35"/>' +
+      '<path d="M50 30 L27 76" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.22"/>' +
+      '<circle cx="55" cy="36" r="5" fill="' + spot + '"/>' +
+      '<circle cx="43" cy="60" r="5.5" fill="#fdf8ee"/>' +
+      '<circle cx="66" cy="58" r="5.5" fill="' + spot + '"/>' +
+      '<circle cx="32" cy="79" r="5" fill="' + spot + '"/>' +
+      '<circle cx="56" cy="80" r="5.5" fill="#fdf8ee"/>' +
+      '<circle cx="77" cy="78" r="5" fill="' + spot + '"/>' +
+      '<path d="M10 86 Q16 80 22 86 Q28 80 34 86 Q40 80 46 86 Q52 80 58 86 Q64 80 70 86 Q76 80 82 86 Q88 80 94 86 ' +
+        'Q92 96 82 96 Q52 102 22 96 Q12 96 10 86 Z" fill="#fdf8ee"/>' +
+      '<circle cx="57" cy="9" r="10" fill="#fdf8ee"/>' +
+      '<circle cx="54" cy="6" r="3" fill="#ffffff"/>';
+  }
+
+  // Which hat next? A party hat on a birthday; else red, unless the
+  // green pack is on — then they alternate.
   function nextHatColor() {
+    if (birthdayActive()) return 'party';
     if (!greenActive()) return 'red';
     return (hatTurn++ % 2 === 0) ? 'red' : 'green';
   }
@@ -108,8 +139,8 @@
   // A hat as an HTML element; the caller places it with CSS.
   function hat(color) {
     var el = document.createElement('div');
-    el.className = 'santa-hat';
     color = color || nextHatColor();
+    el.className = color === 'party' ? 'santa-hat party-hat' : 'santa-hat';
     el.setAttribute('data-color', color);
     el.innerHTML = '<svg viewBox="0 0 120 100" aria-hidden="true">' + hatMarkup(color) + '</svg>';
     return el;
@@ -208,6 +239,7 @@
   var twinkleTimer = null;
 
   function twinkle() {
+    if (birthdayActive()) { confettiBurst(); return; }
     var root = document.documentElement;
     if (twinkleTimer) window.clearTimeout(twinkleTimer);
     root.classList.remove('xmas-twinkle');
@@ -217,6 +249,83 @@
       twinkleTimer = null;
       root.classList.remove('xmas-twinkle');
     }, TWINKLE_MS);
+  }
+
+  /* ---------- Birthday: bunting and confetti ----------
+     The Birthday theme's dressing, shared by every game the way the
+     garland and snow are at Christmas: a string of little flags
+     across the top, confetti drifting down, and a confetti shower
+     (instead of twinkling lights) when a game is finished. */
+
+  function bunting(width, opts) {
+    opts = opts || {};
+    var swag = opts.swag || 220;
+    var n = Math.max(2, Math.round(width / swag));
+    var step = width / n, top = 4, drop = opts.drop || 16;
+    var per = Math.max(4, Math.round(step / 34));
+    var flags = '', k = 0;
+    var cord = 'M0 ' + top;
+    for (var i = 0; i < n; i++) {
+      var x0 = i * step, x1 = x0 + step;
+      cord += ' Q' + (x0 + step / 2).toFixed(1) + ' ' + (top + drop * 2) + ' ' + x1.toFixed(1) + ' ' + top;
+      for (var j = 0; j < per; j++) {
+        var t = (j + 0.5) / per;
+        var x = x0 + step * t;
+        var y = (1 - t) * (1 - t) * top + 2 * (1 - t) * t * (top + drop * 2) + t * t * top;
+        var c = PARTY[k++ % PARTY.length][0];
+        flags += '<path class="party-flag" style="--d:' + (-(k * 0.37) % 2.9).toFixed(2) + 's;transform-origin:' +
+          x.toFixed(1) + 'px ' + y.toFixed(1) + 'px" d="M' + (x - 11).toFixed(1) + ' ' + y.toFixed(1) +
+          ' L' + (x + 11).toFixed(1) + ' ' + y.toFixed(1) + ' L' + x.toFixed(1) + ' ' + (y + 24).toFixed(1) + ' Z" fill="' + c + '"/>';
+      }
+    }
+    var h = top + drop + 34;
+    var el = document.createElement('div');
+    el.className = 'party-bunting';
+    el.innerHTML =
+      '<svg width="' + Math.round(width) + '" height="' + h + '" viewBox="0 0 ' + Math.round(width) + ' ' + h + '" aria-hidden="true">' +
+        '<path d="' + cord + '" fill="none" stroke="#a69a8c" stroke-width="2" stroke-linecap="round"/>' +
+        flags +
+      '</svg>';
+    return el;
+  }
+
+  // Slowly falling confetti: the birthday's answer to snow.
+  function confetti(count) {
+    var fl = document.createElement('div');
+    fl.className = 'g-flakes party-confetti';
+    for (var i = 0; i < (count || 12); i++) {
+      var f = document.createElement('span');
+      f.className = 'g-flake g-flake-confetti' + (i % 3 === 0 ? ' is-dot' : '');
+      f.style.left = (Math.random() * 100) + '%';
+      f.style.background = PARTY[i % PARTY.length][0];
+      var dur = 11 + Math.random() * 9;
+      f.style.animationDuration = dur + 's, ' + (2.5 + Math.random() * 2) + 's';
+      f.style.animationDelay = (-Math.random() * dur) + 's, ' + (-Math.random() * 3) + 's';
+      f.style.setProperty('--size', (6 + Math.random() * 5) + 'px');
+      fl.appendChild(f);
+    }
+    return fl;
+  }
+
+  // A game is done: confetti bursts up from the bottom of the screen.
+  function confettiBurst() {
+    if (!document.body) return;
+    var box = document.createElement('div');
+    box.className = 'party-burst';
+    box.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < 36; i++) {
+      var p = document.createElement('span');
+      p.className = i % 3 === 0 ? 'is-dot' : '';
+      p.style.left = (5 + Math.random() * 90) + '%';
+      p.style.background = PARTY[i % PARTY.length][0];
+      p.style.setProperty('--rise', (35 + Math.random() * 45).toFixed(0) + 'vh');
+      p.style.setProperty('--dx', (Math.random() * 120 - 60).toFixed(0) + 'px');
+      p.style.setProperty('--r', (Math.random() * 720 - 360).toFixed(0) + 'deg');
+      p.style.animationDelay = (Math.random() * 0.25).toFixed(2) + 's';
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    window.setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, TWINKLE_MS + 400);
   }
 
   /* ---------- falling snow ---------- */
@@ -322,6 +431,11 @@
     isChristmas: isChristmas,
     greenActive: greenActive,
     birthdayActive: birthdayActive,
+    // games put a hat on things in either theme (a Santa or party hat)
+    wearsHats: function () { return isChristmas() || birthdayActive(); },
+    bunting: bunting,
+    confetti: confetti,
+    PARTY: PARTY,
     get: function () {
       return { christmas: isChristmas(), greenOn: state.greenOn,
         birthdayOn: state.birthdayOn, childName: state.childName };

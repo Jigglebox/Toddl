@@ -54,6 +54,21 @@
     { emoji: '\u{1F9F8}', word: 'teddy bear' }
   ];
 
+  /* The Birthday theme's balloons carry party things. The moon still
+     floats among them, so the galaxy night is still there to find. */
+  var BDAY_THEMES = [
+    { emoji: '\u{1F382}', word: 'cake' },
+    { emoji: '\u{1F9C1}', word: 'cupcake' },
+    { emoji: '\u{1F388}', word: 'balloon' },
+    { emoji: '\u{1F381}', word: 'present' },
+    { emoji: '\u{1F366}', word: 'ice cream' },
+    { emoji: '\u{1F36D}', word: 'lollipop' },
+    { emoji: '\u{1F56F}\u{FE0F}', word: 'candle' },
+    { emoji: '\u{1F9F8}', word: 'teddy bear' },
+    { emoji: '\u{2B50}',  word: 'star' },
+    { emoji: '\u{1F319}', word: 'moon' }
+  ];
+
   function christmas() {
     return !!(window.ToddlTheme && ToddlTheme.isChristmas());
   }
@@ -92,7 +107,7 @@
   // Deal themes from a shuffled bag so vocabulary rotates evenly.
   function nextTheme() {
     if (themeBag.length === 0) {
-      themeBag = (christmas() ? XMAS_THEMES : THEMES).slice();
+      themeBag = (christmas() ? XMAS_THEMES : birthday() ? BDAY_THEMES : THEMES).slice();
       for (var i = themeBag.length - 1; i > 0; i--) {
         var j = Math.floor(Math.random() * (i + 1));
         var tmp = themeBag[i]; themeBag[i] = themeBag[j]; themeBag[j] = tmp;
@@ -1089,6 +1104,7 @@
     if (christmas()) {
       ToddlAudio.warm(XMAS_THEMES.map(function (t) { return t.word; }).concat(['north pole']));
     } else {
+      if (birthday()) ToddlAudio.warm(BDAY_THEMES.map(function (t) { return t.word; }));
       ['scene.webp', 'sceneglow.webp', 'orion.webp'].forEach(function (name) {
         new Image().src = 'img/galaxy/' + name;
       });
