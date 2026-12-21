@@ -69,6 +69,20 @@
    "Wow! Ball!"
   ]
  },
+ "balloon": {
+  "text": "Balloon!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.564,
+  "heard": [
+   "Wow, balloon!",
+   "Wow. Balloon.",
+   "Wow, balloon!",
+   "Wow. Balloon.",
+   "Wow. Balloon.",
+   "Wow, balloon?"
+  ]
+ },
  "banana": {
   "text": "Banana!",
   "take": 1,
@@ -195,6 +209,20 @@
    "Wow, CABBAGE!"
   ]
  },
+ "cake": {
+  "text": "Cake!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.502,
+  "heard": [
+   "Wow! Cake!",
+   "Wow! Kate!",
+   "How? Cake.",
+   "Wow! Cake!",
+   "Keneg",
+   "Wow! Cake!"
+  ]
+ },
  "candle": {
   "text": "Candle!",
   "take": 5,
@@ -291,6 +319,20 @@
    "Wow, cookie!",
    "Oh wow, cookie!",
    "Wow! Cookie!"
+  ]
+ },
+ "cupcake": {
+  "text": "Cupcake!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.517,
+  "heard": [
+   "Wow! Cupcake!",
+   "Wow. Cupcake!",
+   "Ow! Cupcake!",
+   "Wow. Cupcake.",
+   "Wow, cupcake!",
+   "Wow cupcake"
   ]
  },
  "d": {
@@ -489,6 +531,20 @@
    "Wow, I..."
   ]
  },
+ "ice-cream": {
+  "text": "Ice cream!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.704,
+  "heard": [
+   "Wow, ice cream!",
+   "Wow! Ice cream!",
+   "Ho, ice cream!",
+   "Wow, ice cream!",
+   "Wow, ice cream!",
+   "Wow, ice cream!"
+  ]
+ },
  "j": {
   "text": "Jay!",
   "take": 2,
@@ -543,6 +599,20 @@
    "Wow! Lettuce!",
    "Wow! Lettuce!",
    "Wow! Lettuce!"
+  ]
+ },
+ "lollipop": {
+  "text": "Lollipop!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.708,
+  "heard": [
+   "Wow! Lollipop?",
+   "Wow. Lollipop?",
+   "How, Lollipop?",
+   "Wow, lollipop.",
+   "Wow! Lollipop!",
+   "Wow, lollipop."
   ]
  },
  "m": {
@@ -683,6 +753,20 @@
    "Wow, pee!",
    "Wow. P.",
    "Wow pee"
+  ]
+ },
+ "party-hat": {
+  "text": "Party hat!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.633,
+  "heard": [
+   "Wow! Hearty hat?",
+   "Wow, party hat?",
+   "How? Party hat.",
+   "Wow! Party hat!",
+   "Wow, party hat!",
+   "Oh, party hat!"
   ]
  },
  "pea": {
