@@ -1,0 +1,1256 @@
+{
+ "a": {
+  "text": "A !",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.243,
+  "heard": [
+   "Regarde, ah !",
+   "Regarde, ah...",
+   "Regarde...",
+   "Regarde. Ah.",
+   "Regarde. Ah, trop c.",
+   "Regarde."
+  ]
+ },
+ "apple": {
+  "text": "Pomme !",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.348,
+  "heard": [
+   "Regarde, BUM !",
+   "Regarde, pomme ! Meurons un fond...",
+   "Regarde, boom!",
+   "Regarde. Pomme.",
+   "Regarde, pomme !",
+   "Regarde, pomme !"
+  ]
+ },
+ "autumn": {
+  "text": "Automne !",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.603,
+  "heard": [
+   "Regarde ! Autonne !",
+   "Regarde, au ton !",
+   "Regarde, au tonnerre, au tonnerre.",
+   "Regarde, utonna !",
+   "Regarde automne.",
+   "REGARDE AUTONNE"
+  ]
+ },
+ "b": {
+  "text": "Bé !",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.65,
+  "heard": [
+   "Regarde, B, B...",
+   "Regarde, bi, bi",
+   "Regarde, B, B",
+   "Regarde B.",
+   "Regarde B.",
+   "Regarde B"
+  ]
+ },
+ "ball": {
+  "text": "Balle !",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.545,
+  "heard": [
+   "Regarde, belle, belle.",
+   "Regarde, balle, balle.",
+   "Regarde, balle, balle",
+   "Regarde, balle.",
+   "Regarde, balle.",
+   "Regarde, balle, balle."
+  ]
+ },
+ "balloon": {
+  "text": "Ballon !",
+  "take": 0,
+  "verified": true,
+  "final_dur": 2.208,
+  "heard": [
+   "Regarde Ballon !",
+   "Regarde. Ballon. Ballon.",
+   "Regarde, baron !",
+   "Regarde Ballon.",
+   "Regarde Bannon.",
+   "Regarde Ballon."
+  ]
+ },
+ "banana": {
+  "text": "Banane !",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.635,
+  "heard": [
+   "Regarde. Banane. Non.",
+   "Regarde, banan. Banan.",
+   "Regarde. Banane.",
+   "Regarde Banane",
+   "Regarde Banane.",
+   "Regarde, banane."
+  ]
+ },
+ "bell": {
+  "text": "Cloche !",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.414,
+  "heard": [
+   "Regarde, cloche !",
+   "Regarde, cloche !",
+   "Regarde, cloche.",
+   "Regarde, cloche !",
+   "Regarde, cloche.",
+   "Regarde, cloche !"
+  ]
+ },
+ "bird": {
+  "text": "Oiseau !",
+  "verified": false,
+  "heard": [
+   "Regardes, oiseaux !",
+   "Regarde, oiseaux !",
+   "Regarde, oiseaux !",
+   "Regarde, oiseaux !",
+   "Regarde. Où est -ce où ?",
+   "Regarde, oiseaux."
+  ]
+ },
+ "blue": {
+  "text": "Bleu !",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.345,
+  "heard": [
+   "Regarde, bleu.",
+   "Regarde, bleu.",
+   "Regardes, bleu, bleu.",
+   "Regarde, bleu, bleu.",
+   "Regarde, bleu, bleu.",
+   "Regarde, bleu, bleu !"
+  ]
+ },
+ "blueberry": {
+  "text": "Myrtille !",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.711,
+  "heard": [
+   "Regarde Myrtille.",
+   "Regarde, m 'y a -t -il ? Tant vos profs -fonds adorent à vain",
+   "Regarde, merci !",
+   "Regarde Myrtille.",
+   "Regarde Myrtille.",
+   "Regarde Myrtille."
+  ]
+ },
+ "boat": {
+  "text": "Bateau !",
+  "take": 5,
+  "verified": true,
+  "final_dur": 3.428,
+  "heard": [
+   "Regarde, bateau.",
+   "Regarde, bâtous !",
+   "Regarde, bateau, bateau.",
+   "Regarde, bateau, bateau.",
+   "Regarde bateau.",
+   "Regarde, bateau !"
+  ]
+ },
+ "broccoli": {
+  "text": "Brocoli !",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.613,
+  "heard": [
+   "Regarde, brocoli !",
+   "Regarde, Brocoli. Mais, Brocoli.",
+   "Regarde un brocoli.",
+   "Regarde, Broncoli.",
+   "Regarde un brocoli.",
+   "Regarde, Brocoli."
+  ]
+ },
+ "c": {
+  "text": "Cé !",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.463,
+  "heard": [
+   "Regarde si",
+   "Regarde, « C ».",
+   "Regarde, si, si...",
+   "Regarde, si.",
+   "Regarde, c 'est...",
+   "Regarde, C."
+  ]
+ },
+ "cabbage": {
+  "text": "Chou !",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.36,
+  "heard": [
+   "Regarde, chou, chou.",
+   "Regarde, chou !",
+   "Regarde, chou !",
+   "Regarde, chou !",
+   "Regarde, chou, chou.",
+   "Regardez, chou, chou."
+  ]
+ },
+ "cake": {
+  "text": "Gâteau !",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.551,
+  "heard": [
+   "Regarde, gâteau, gâteau.",
+   "Regarde, gâteau, gâteau.",
+   "Regarde Ghetto",
+   "Regarde, gâteau, gâteau.",
+   "Regarde gâteau, gâteau des acides.",
+   "Regarde, gâteau !"
+  ]
+ },
+ "candle": {
+  "text": "Bougie !",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.497,
+  "heard": [
+   "Regarde, bougie.",
+   "Regarde, bougie, bougie.",
+   "Regarde Bougie.",
+   "Regarde, bougie, bougie.",
+   "Regarde, bougie, bougie.",
+   "Regarde, bougie !"
+  ]
+ },
+ "car": {
+  "text": "Voiture !",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.813,
+  "heard": [
+   "Regarde, voiture.",
+   "Regarde, voiture !",
+   "Regarde voiture.",
+   "Regarde, voiture.",
+   "Regarde, voiture, voiture",
+   "Regarde, voiture."
+  ]
+ },
+ "carrot": {
+  "text": "Carotte !",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.501,
+  "heard": [
+   "Regarde, carotte !",
+   "Regarde, carotte.",
+   "Regarde, carotte. Malaise. C 'est Yon Kimbus Obser.",
+   "Regarde, ma carotte !",
+   "Regarde, carotte, arrote.",
+   "Regarde, carotte, carotte."
+  ]
+ },
+ "cat": {
+  "text": "Chat !",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.344,
+  "heard": [
+   "Regarde, chat, chat.",
+   "Regarde, chat, chat.",
+   "Regarde, chat !",
+   "Regarde, chat, chat.",
+   "Regarde Shah, Shah",
+   "Regarde ça."
+  ]
+ },
+ "christmas-tree": {
+  "text": "Sapin de Noël !",
+  "take": 1,
+  "verified": true,
+  "final_dur": 1.002,
+  "heard": [
+   "Regarde sa panne -noëlle.",
+   "Regarde, sapin de Noël.",
+   "Regarde sa peintre de Noël.",
+   "Regarde sa panne -noëlle.",
+   "Regarde sa pente de Noël.",
+   "Regarde sa peinte noëlle."
+  ]
+ },
+ "circle": {
+  "text": "Cercle !",
+  "take": 0,
+  "verified": true,
+  "final_dur": 2.19,
+  "heard": [
+   "Regarde, cercle !",
+   "Regarde, cercle.",
+   "Regarde, cercle.",
+   "Regarde Cercle.",
+   "Regarde cercle.",
+   "Regarde, cercle. Cercle."
+  ]
+ },
+ "cookie": {
+  "text": "Biscuit !",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.537,
+  "heard": [
+   "Regarde, biscuit !",
+   "Regarde, biscuits !",
+   "Regarde, biscuit.",
+   "Regarde Biscuit.",
+   "Regarde Biscuit !",
+   "Regarde, biscuits !"
+  ]
+ },
+ "cupcake": {
+  "text": "Cupcake !",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.58,
+  "heard": [
+   "Regarde, cupcake.",
+   "Regarde Cupcake",
+   "Regarde, cupcake !",
+   "Regarde Cupcake.",
+   "Regarde Cupcake !",
+   "Regarde Cupcake !"
+  ]
+ },
+ "d": {
+  "text": "Dé !",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.466,
+  "heard": [
+   "Regarde D.",
+   "Regarde -t -en.",
+   "Regarde, D.",
+   "Regarde D.",
+   "Regardez -vous !",
+   "Regarde, dé..."
+  ]
+ },
+ "dog": {
+  "text": "Chien !",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.396,
+  "heard": [
+   "Regarde, chien !",
+   "Regarde, chien.",
+   "Regarde, chien, chien.",
+   "Regarde, chien.",
+   "Regarde, chien, je, chien.",
+   "Regarde, c 'est un."
+  ]
+ },
+ "e": {
+  "text": "E !",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.234,
+  "heard": [
+   "Regarde et tchou !",
+   "Regardez. Eux.",
+   "Regarde, U.",
+   "Regarde -e !",
+   "Regarde -e !",
+   "Regarde, eux..."
+  ]
+ },
+ "elf": {
+  "text": "Lutin !",
+  "take": 2,
+  "verified": true,
+  "final_dur": 3.311,
+  "heard": [
+   "Regarde l 'utin.",
+   "Regarde Lutain !",
+   "Regarde, lutin !",
+   "Regarde l 'utin.",
+   "Regarde l 'utin, l 'utin.",
+   "Regarde, l 'utin, l 'utin, l 'utin..."
+  ]
+ },
+ "f": {
+  "text": "Effe !",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.486,
+  "heard": [
+   "Regarde F",
+   "Regarde, F.",
+   "Regarde. F.",
+   "Regarde F.",
+   "Regarde S",
+   "Regarde F !"
+  ]
+ },
+ "fish": {
+  "text": "Poisson !",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.472,
+  "heard": [
+   "Regarde, poisson !",
+   "Regarde poisson.",
+   "Regarde, poisson !",
+   "Regarde poisson.",
+   "Regarde poisson !",
+   "Regarde ! Poisson !"
+  ]
+ },
+ "five": {
+  "text": "Cinq !",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.394,
+  "heard": [
+   "Regarde, sonne -tu !",
+   "Regarde Sainte.",
+   "Regarde 5.",
+   "Regarde 5",
+   "Regarde 5",
+   "Regarde 5"
+  ]
+ },
+ "flower": {
+  "text": "Fleur !",
+  "verified": false,
+  "heard": [
+   "Regarde, fleurs, fleurs.",
+   "Regarde, fleur, fleur.",
+   "Regarde, fleur, fleur.",
+   "Regarde, fleurs !",
+   "Regarde, fleurs, fleurs.",
+   "Regarde, fureur."
+  ]
+ },
+ "four": {
+  "text": "Quatre !",
+  "verified": false,
+  "heard": [
+   "Regarde. 4. 4.",
+   "Regarde, quatre. Quatre.",
+   "Regarde 4. 4.",
+   "Regarde 4.",
+   "Regarde, quatre, quatre.",
+   "Regarde, quatre, quatre."
+  ]
+ },
+ "g": {
+  "text": "Gé !",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.388,
+  "heard": [
+   "Regarde, j 'ai...",
+   "Regarde, j 'ai...",
+   "Regarde, j 'ai, j 'ai...",
+   "Regarde, G, G...",
+   "Regarde, j 'ai, j 'ai...",
+   "Regarde, j 'ai..."
+  ]
+ },
+ "green": {
+  "text": "Vert !",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.458,
+  "heard": [
+   "Regarde, verre, verre.",
+   "Regarde vers, vers.",
+   "Regarde, ver, ver.",
+   "Regarde, verre, verre.",
+   "Regarde, verre, verre.",
+   "Regarde, vert."
+  ]
+ },
+ "h": {
+  "text": "Hache !",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.417,
+  "heard": [
+   "Regarde, ash.",
+   "Regarde, H.",
+   "Regarde -à -je. Ma.",
+   "Regarde Acha !",
+   "Regarde H.",
+   "Regarde, ash!"
+  ]
+ },
+ "happy-birthday": {
+  "text": "Joyeux anniversaire !",
+  "take": 0,
+  "verified": true,
+  "final_dur": 2.725,
+  "heard": [
+   "Regarde ! Joyeux anniversaire !",
+   "Regarde joyeuses anniversaires. Si l 'au -reco demeure à l 'eau en voulument sur la f...",
+   "Regarde, joyeuses anniversaires.",
+   "Regarde, joyeuse anniversaire.",
+   "Regarde, joyeux anniversaire !",
+   "Regarde, joyeuse anniversaire !"
+  ]
+ },
+ "heart": {
+  "text": "Cœur !",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.379,
+  "heard": [
+   "Regarde. Coeur.",
+   "Regarde -te -queur !",
+   "Regardez.",
+   "Regarde. Coeur.",
+   "Regarde, coeur !",
+   "Regarde. Coeur."
+  ]
+ },
+ "i": {
+  "text": "I !",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.351,
+  "heard": [
+   "Regarde -y.",
+   "Regarde. I.",
+   "Regarde i.",
+   "Regardez -vous.",
+   "Regarde, iiii",
+   "Regarde I1"
+  ]
+ },
+ "ice-cream": {
+  "text": "Glace !",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.623,
+  "heard": [
+   "Regarde, glace.",
+   "Regarde, glace.",
+   "Regarde, glace, glace.",
+   "Regarde, glace !",
+   "Regarde, glace. Gousse.",
+   "Regarde, glace."
+  ]
+ },
+ "j": {
+  "text": "Ji !",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.392,
+  "heard": [
+   "Regarde. J.",
+   "Regarde, j 'y...",
+   "Regarde, j 'y...",
+   "Regarde, J.",
+   "Regarde, j 'ai...",
+   "Regarde, J !"
+  ]
+ },
+ "k": {
+  "text": "Ka !",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.262,
+  "heard": [
+   "Regarde -ca !",
+   "Regarde, gah !",
+   "Regarde, ca, ca.",
+   "Regarde, gah !",
+   "Regarde que...",
+   "Regarde, ka ! Ka !"
+  ]
+ },
+ "l": {
+  "text": "Elle !",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.277,
+  "heard": [
+   "Regarde, elle !",
+   "Regarde, elle.",
+   "Regarde, elle.",
+   "Regarde, elle.",
+   "Regarde -elle.",
+   "Regarde. Elle."
+  ]
+ },
+ "lettuce": {
+  "text": "Salade !",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.651,
+  "heard": [
+   "Regarde, ça l 'aide.",
+   "Regarde. Salade.",
+   "Regarde, salade. Salade.",
+   "Regarde, salade !",
+   "Regarde, salade !",
+   "Regarde, salade !"
+  ]
+ },
+ "lollipop": {
+  "text": "Sucette !",
+  "take": 2,
+  "verified": true,
+  "final_dur": 1.637,
+  "heard": [
+   "Regarde, suis -ce que...",
+   "Regarde. Suicite.",
+   "Regardes, sucette !",
+   "Regarde Su7",
+   "Regarde, sucette.",
+   "Regarde, sucette !"
+  ]
+ },
+ "m": {
+  "text": "Emme !",
+  "verified": false,
+  "heard": [
+   "Regarde. Alme.",
+   "Regarde -en -moi.",
+   "Regarde en me.",
+   "Regarde, âme !",
+   "Regarde -en -me.",
+   "Regarde, Am."
+  ]
+ },
+ "mittens": {
+  "text": "Moufles !",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.564,
+  "heard": [
+   "Regarde, moufle.",
+   "Regarde, moufle.",
+   "Regardez, mouffre !",
+   "Regarde mon fleur !",
+   "Regarde, moufle.",
+   "Regarde, moufle !"
+  ]
+ },
+ "moon": {
+  "text": "Lune !",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.47,
+  "heard": [
+   "Regarde l 'une !",
+   "Regarde l 'une.",
+   "Regarde l 'une.",
+   "Regarde l 'une.",
+   "Regarde l 'une.",
+   "Regarde l 'une !"
+  ]
+ },
+ "n": {
+  "text": "Enne !",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.392,
+  "heard": [
+   "Regardez N.",
+   "Regarde, N.",
+   "Regarde, Aina.",
+   "Regarde, est -ce qu 'elle est là ?",
+   "Regarde n.",
+   "Regarde N !"
+  ]
+ },
+ "north-pole": {
+  "text": "Pôle Nord !",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.528,
+  "heard": [
+   "Regarde, Paul Nord emmênait des picasés chintants, de picasés chintantantes.",
+   "Regarde Paul Nord, sauf au dix, on est trèfle et brûle.",
+   "Regarde pour le Nord.",
+   "Regarde, pour le Nord !",
+   "Regarde pour le Nord.",
+   "Regarde, Pôle Nord !"
+  ]
+ },
+ "o": {
+  "text": "O !",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.297,
+  "heard": [
+   "Regarde, oh, ah !",
+   "Regarde. Oh.",
+   "Regarde, ouh !",
+   "Regarde, OU.",
+   "Regardez, oh...",
+   "Regarde. Oh."
+  ]
+ },
+ "one": {
+  "text": "Un !",
+  "verified": false,
+  "heard": [
+   "Regarde ! Hein ?",
+   "Regarde, hein.",
+   "Regarde, hein.",
+   "Regarde, hein !",
+   "Regarde, hein ?",
+   "Regarde. Hein?"
+  ]
+ },
+ "orange": {
+  "text": "Orange !",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.532,
+  "heard": [
+   "Regarde, Orange.",
+   "Regarde. Orange.",
+   "Regarde Orange.",
+   "Regarde, orange, orange.",
+   "Regarde Orange.",
+   "Regarde, orange."
+  ]
+ },
+ "ornament": {
+  "text": "Boule de Noël !",
+  "take": 1,
+  "verified": true,
+  "final_dur": 1.877,
+  "heard": [
+   "Regarde ! Boules de Noël !",
+   "Regarde, boule de Noël !",
+   "Regarde Bulle de Noël",
+   "Regarde, boule de Noël !",
+   "Regarde, boule de Noël.",
+   "Regarde, boule de Noël !"
+  ]
+ },
+ "p": {
+  "text": "Pé !",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.169,
+  "heard": [
+   "Regarde, pi, pi !",
+   "Regarde B.",
+   "Regarde. P.",
+   "Regarde -tu.",
+   "Regarde, P.",
+   "Regarde, P."
+  ]
+ },
+ "party-hat": {
+  "text": "Chapeau de fête !",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.829,
+  "heard": [
+   "Regarde, chapeau de fête !",
+   "Regarde chapeau de fête.",
+   "Regardez, chapeau de fête !",
+   "Regarde, chapeau de fête !",
+   "Regarde chapeau de fête",
+   "Regarde, chapeau de fête !"
+  ]
+ },
+ "pea": {
+  "text": "Petit pois !",
+  "verified": false,
+  "heard": [
+   "Regarde, petit poids.",
+   "Regarde, petit poids.",
+   "Regarde ! Petit poids !",
+   "Regarde, petit poids.",
+   "Regarde, petit poids.",
+   "Regarde ! Petit poids !"
+  ]
+ },
+ "penguin": {
+  "text": "Pingouin !",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.555,
+  "heard": [
+   "Regarde, Pangouin, on voit...",
+   "Regarde Pangouin.",
+   "Regarde, pangouin !",
+   "Regarde, Pangouin !",
+   "Regarde, pingouin !",
+   "Regarde, pingouin !"
+  ]
+ },
+ "present": {
+  "text": "Cadeau !",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.376,
+  "heard": [
+   "Regarde, qu 'y a -t -il ?",
+   "Regarde, cadeau.",
+   "Regarde, cadeau. Cadeau.",
+   "Regarde, cadeau, cadeau.",
+   "Regarde cadeau.",
+   "Regarde. Cadeau."
+  ]
+ },
+ "pumpkin": {
+  "text": "Citrouille !",
+  "verified": false,
+  "heard": [
+   "Regarde, c 'est trouille.",
+   "Regarde, c 'est trouille !",
+   "Regarde, c 'est trouillé.",
+   "Regarde, s 'y trouille.",
+   "Regarde, citrouille, citrouille, prends -ci.",
+   "Regarde, s 'y trouille."
+  ]
+ },
+ "q": {
+  "text": "Ku !",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.231,
+  "heard": [
+   "Regarde qu 'eux.",
+   "Regarde Q.",
+   "Regarde qu 'il bouge.",
+   "Regarde Q.",
+   "Regarde, Q, Q !",
+   "Regardez, cool !"
+  ]
+ },
+ "r": {
+  "text": "Erre !",
+  "take": 5,
+  "verified": true,
+  "final_dur": 1.5,
+  "heard": [
+   "Regarde, R, R.",
+   "Regarde ! Erre ! Erre !",
+   "Regarde, R. R.",
+   "Regarde, erre, erre!",
+   "Regarde, air.",
+   "Regarde -erre !"
+  ]
+ },
+ "red": {
+  "text": "Rouge !",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.513,
+  "heard": [
+   "Regarde rouge.",
+   "Regarde, rouge, même mancompagné.",
+   "Regarde rouge.",
+   "Regarde Rouge",
+   "Regarde, rouge, rouge",
+   "Regarde rouge."
+  ]
+ },
+ "reindeer": {
+  "text": "Renne !",
+  "verified": false,
+  "heard": [
+   "Regarde, reine, reine.",
+   "Regarde, Rhen !",
+   "Regarde, reine !",
+   "Regarde. Rennes.",
+   "Regarde, hey now !",
+   "Regarde, reine !"
+  ]
+ },
+ "s": {
+  "text": "Esse !",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.48,
+  "heard": [
+   "Regarde S.",
+   "Regarde, est -ce.",
+   "Regarde S.",
+   "Regardez -vous !",
+   "Regarde S.",
+   "Regarde S !"
+  ]
+ },
+ "santa": {
+  "text": "Père Noël !",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.626,
+  "heard": [
+   "Regarde, Père Noël.",
+   "Regarde, Père Noël.",
+   "Regarde, Père Noël.",
+   "Regarde, Père Noël.",
+   "Regarde, Père Noël, ma passe en fils, J 'habité un mot de son amant, s 'y croit",
+   "Regarde Père Noël."
+  ]
+ },
+ "sled": {
+  "text": "Luge !",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.614,
+  "heard": [
+   "Regarde, luge !",
+   "Regarde luge.",
+   "Regardez l 'UZE !",
+   "Regarde luge.",
+   "Regarde luge.",
+   "Regarde, luge !"
+  ]
+ },
+ "snowflake": {
+  "text": "Flocon de neige !",
+  "take": 1,
+  "verified": true,
+  "final_dur": 1.925,
+  "heard": [
+   "Regarde, floquant de neige !",
+   "Regarde, flocon de neige !",
+   "Regarde, flou con de neige.",
+   "Regarde, fût qu 'on donnait.",
+   "Regarde, flocons de neige. Mains, c 'est stesse et j 'y cou -",
+   "Regarde, flocons de neige !"
+  ]
+ },
+ "snowman": {
+  "text": "Bonhomme de neige !",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.908,
+  "heard": [
+   "Regarde, bonhomme de neige.",
+   "Regarde, bonhomme de neige.",
+   "Regarde, bonhomme de neige !",
+   "Regarde, bonhomme de neige !",
+   "Regarde bonhomme de neige.",
+   "Regarde ! Bonhomme de neige !"
+  ]
+ },
+ "spring": {
+  "text": "Printemps !",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.575,
+  "heard": [
+   "Regarde, printon !",
+   "Regarde, printemps !",
+   "Regarde, printemps.",
+   "Regarde, printemps ! Même...",
+   "Regarde, printemps !",
+   "Regarde ! Prends -t -en ! Prends -t -en !"
+  ]
+ },
+ "square": {
+  "text": "Carré !",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.365,
+  "heard": [
+   "Regarde, carré, carré.",
+   "Regarde, cahé !",
+   "Regarde, carré !",
+   "Regarde, carré, à sans vous.",
+   "Regarde, carré.",
+   "Regarde, carré."
+  ]
+ },
+ "star": {
+  "text": "Étoile !",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.525,
+  "heard": [
+   "Regarde, étoile.",
+   "Regarde, étoile.",
+   "Regarde, étoile, la tombée est sous celui et sa tombée, une, un.",
+   "Regarde, étoile.",
+   "Regarde étoiles.",
+   "Regarde étoiles."
+  ]
+ },
+ "stocking": {
+  "text": "Chaussette de Noël !",
+  "take": 3,
+  "verified": true,
+  "final_dur": 1.046,
+  "heard": [
+   "Regarde Chaussette de Noël.",
+   "Regarde, chaussettes de Noël.",
+   "Regarde Chaussette de Noël.",
+   "Regarde Chaussette de Noël.",
+   "Regarde Chaussette de Noël",
+   "Regarde, chaussettes de Noël !"
+  ]
+ },
+ "strawberry": {
+  "text": "Fraise !",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.456,
+  "heard": [
+   "Regarde, fraise !",
+   "Regarde, fraise.",
+   "Regarde, fraise !",
+   "Regarde, fraise.",
+   "Regarde Frèses",
+   "Regarde, fraise !"
+  ]
+ },
+ "summer": {
+  "text": "Été !",
+  "verified": false,
+  "heard": [
+   "Regarde, et t 'es...",
+   "Regarde et tu...",
+   "Regarde, et tu !",
+   "Regarde et t 'es.",
+   "Regarde, et t 'es...",
+   "Regarde et t 'es !"
+  ]
+ },
+ "t": {
+  "text": "Té !",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.21,
+  "heard": [
+   "Regarde -t -y.",
+   "Regardez.",
+   "Regarde, t 'es...",
+   "Regarde -tu !",
+   "Regarde -t -t -il.",
+   "Regarde -t' !"
+  ]
+ },
+ "teddy-bear": {
+  "text": "Nounours !",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.807,
+  "heard": [
+   "Regarde Nounours",
+   "Regarde Nounoura.",
+   "Regarde Nounour.",
+   "Regarde Nounours.",
+   "Regardes -nous -nous.",
+   "Regarde, Nounour. Nounour."
+  ]
+ },
+ "three": {
+  "text": "Trois !",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.688,
+  "heard": [
+   "Regarde, trois, trois.",
+   "Regarde 3.",
+   "Regarde trois.",
+   "Regarde trois.",
+   "Regarde, trois, trois.",
+   "Regarde -toi !"
+  ]
+ },
+ "tomato": {
+  "text": "Tomate !",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.548,
+  "heard": [
+   "Regarde, tomate, tomate.",
+   "Regarde, tomate.",
+   "Regarde, domainte.",
+   "Regarde, tomates !",
+   "Regarde, tomate. Tomate.",
+   "Regardez, tomates."
+  ]
+ },
+ "tree": {
+  "text": "Arbre !",
+  "verified": false,
+  "heard": [
+   "Regarde, arbre, arbre.",
+   "Regarde, arbre, arbre.",
+   "Regarde, arbre, moumpre.",
+   "Regarde, arbre, arbre",
+   "Regarde, arbre -le !",
+   "Regarde, arbre, arbre !"
+  ]
+ },
+ "triangle": {
+  "text": "Triangle !",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.723,
+  "heard": [
+   "Regarde Triangue.",
+   "Regarde. Triangle.",
+   "Regarde Triongue.",
+   "Regarde Triangle.",
+   "Regarde, triangle.",
+   "Regarde, triangle, don, son genre se mémonse."
+  ]
+ },
+ "turtle": {
+  "text": "Tortue !",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.482,
+  "heard": [
+   "Regarde tortue.",
+   "Regarde, tortue.",
+   "Regarde tortue. Malais, non.",
+   "Regarde tortue.",
+   "Regarde tortue.",
+   "Regarde. Tortue."
+  ]
+ },
+ "two": {
+  "text": "Deux !",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.324,
+  "heard": [
+   "Regarde ! Deux.",
+   "Regarde. Deux.",
+   "Regardes, deux, deux.",
+   "Regarde 2 2",
+   "Regarde 2.",
+   "Regarde. Deux. Deux."
+  ]
+ },
+ "u": {
+  "text": "U !",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.246,
+  "heard": [
+   "Regarde U",
+   "Regarde. U.",
+   "Regarde. U.",
+   "et regardes U.",
+   "Regarde U.",
+   "Regarde U !"
+  ]
+ },
+ "v": {
+  "text": "Vé !",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.449,
+  "heard": [
+   "Regarde, V, V",
+   "Regarde, V",
+   "Regarde « V ».",
+   "Regarde « V ».",
+   "Regarde... V... V...",
+   "Regarde « V »."
+  ]
+ },
+ "w": {
+  "text": "Double vé !",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.596,
+  "heard": [
+   "Regarde, double V.",
+   "Regarde, double V. Double V.",
+   "Regarde doublouser.",
+   "Regarde double V.",
+   "Regarde, double V.",
+   "Regarde, double V."
+  ]
+ },
+ "winter": {
+  "text": "Hiver !",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.389,
+  "heard": [
+   "Regarde, hiver.",
+   "Regarde, hiver.",
+   "Regarde. Hiver. Hiver.",
+   "Regarde Hiver. Dicor.",
+   "Regardez l 'hiver.",
+   "Regardez l 'hiver."
+  ]
+ },
+ "x": {
+  "text": "Ixe !",
+  "take": 1,
+  "verified": true,
+  "final_dur": 1.988,
+  "heard": [
+   "Regarde. X.",
+   "Regarde ! X !",
+   "Regarde, X.",
+   "Regarde X",
+   "Regardez X.",
+   "Regarde, X."
+  ]
+ },
+ "y": {
+  "text": "I grec !",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.56,
+  "heard": [
+   "Regarde. Y.",
+   "Regarde y.",
+   "Regarde y, moon.",
+   "Regarde, il est correct.",
+   "Regarde Y.",
+   "Regarde Y."
+  ]
+ },
+ "yellow": {
+  "text": "Jaune !",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.676,
+  "heard": [
+   "Regarde, jaune !",
+   "Regarde, jeune, jeune, pourquoi...",
+   "Regarde, jaune !",
+   "Regarde, journa.",
+   "Regarde, jaune !",
+   "Regarde, Jonah."
+  ]
+ },
+ "z": {
+  "text": "Zède !",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.497,
+  "heard": [
+   "Regarde Z",
+   "Regarde Z",
+   "Regarde Z. Malais chez Malais chez Jédage. S 'apprise.",
+   "Regarde Z",
+   "Regarde Z.",
+   "Regarde. Z. Z."
+  ]
+ }
+}
