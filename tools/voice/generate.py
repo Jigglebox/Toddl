@@ -72,10 +72,12 @@ def tail(x, sr, last_start):
     import numpy as np
     hop = int(sr * 0.01)
     peak = np.max(np.abs(x)) + 1e-9
-    quiet = 0
-    for j in range(int((last_start + 0.12) * sr), len(x) - 2 * hop, hop):
+    quiet, spoke = 0, 0
+    for j in range(int(max(last_start - 0.05, 0) * sr), len(x) - 2 * hop, hop):
         level = 20 * np.log10(np.sqrt(np.mean(x[j:j + 2 * hop] ** 2) + 1e-12) / peak)
-        quiet = quiet + 1 if level < -35 else 0
+        spoke += level > -25
+        # only a pause that follows real speech counts (the word's timing can be a little off)
+        quiet = quiet + 1 if level < -35 and spoke >= 8 else 0
         if quiet >= 15:
             return j - 11 * hop  # keep 40 ms of the pause for the fade-out
     return len(x)
@@ -129,6 +131,22 @@ def norm(s):
     # accents folded, so "arbol" and "\u00e1rbol" are the same word
     s = unicodedata.normalize('NFKD', s.lower())
     return re.sub(r'[^a-z0-9]', '', ''.join(c for c in s if not unicodedata.combining(c)))
+
+
+def marks(s):
+    """The word with its accents kept: where the stress falls."""
+    return re.sub(r'[^\w]', '', unicodedata.normalize('NFC', s.lower()))
+
+
+def stress_ok(heard, slug, lang):
+    """False when the checker wrote an accent the word does not have ("chichar\u00f3"
+    for "ch\u00edcharo"): the voice stressed the wrong syllable. A take written with
+    no accents at all says nothing either way and passes."""
+    h = marks(heard)
+    if h == norm(heard):
+        return True
+    said = [lang.get('speak', {}).get(slug), lang['words'].get(slug)] + lang.get('ok', {}).get(slug, [])
+    return h in {marks(x) for x in said if x}
 
 
 def accepted(slug, lang=None):
@@ -240,11 +258,15 @@ def main():
                     continue
                 if norm(''.join(w.word for w in ws[1:])) not in accepted(slug, lang):
                     continue
+                if lang is not None and not stress_ok(''.join(w.word for w in ws[1:]), slug, lang):
+                    continue
                 cut = gap(wav[0].numpy(), tts.sr, ws[0].end, ws[1].start)
                 if cut is None:
                     continue
                 path = os.path.join(tmp, f'{i}.wav')
                 end = tail(wav[0].numpy(), tts.sr, ws[-1].start) if lang is not None else wav.shape[-1]
+                if end - cut < 0.2 * tts.sr:
+                    continue
                 ta.save(path, wav[:, cut:end], tts.sr)
                 take.update(path=path, ok=True, dur=(end - cut) / tts.sr)
             good = [t for t in takes if t['ok']]

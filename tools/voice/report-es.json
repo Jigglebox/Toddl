@@ -1,4 +1,18 @@
 {
+ "a": {
+  "text": "¡A!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.321,
+  "heard": [
+   "¡Mira! ¡Ah!",
+   "Mira. ¡Ah!",
+   "¡Mira! ¡Ah!",
+   "Mira. ¡Ah!",
+   "¡Mira! ¡Ah!",
+   "¡Mira! ¡Ah!"
+  ]
+ },
  "apple": {
   "text": "¡Manzana!",
   "take": 6,
@@ -17,6 +31,146 @@
    "¡Mira! ¡Manzana!",
    "Mira Manzana",
    "Mira manzana, manzana"
+  ]
+ },
+ "autumn": {
+  "text": "¡Otoño!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.843,
+  "heard": [
+   "Mira otoño, se lueble, ni por tanto, nado de sáltabes, el parabo con macia que le supresón, y tono de acusa y se.",
+   "Mira o toño. Ya toño.",
+   "¡Mira o toño!",
+   "¡Mira, otoño!",
+   "¡Mira o toño!",
+   "¡Mira o toño!"
+  ]
+ },
+ "b": {
+  "text": "¡Be!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.425,
+  "heard": [
+   "¡Mira! ¡B!",
+   "¡Mira!",
+   "¡Mira, ve!",
+   "mira, ve",
+   "¡Mira! ¡B!",
+   "¡Hira! ¡Ve!"
+  ]
+ },
+ "ball": {
+  "text": "¡Pelota!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.596,
+  "heard": [
+   "¡Mira, pelota!",
+   "¡Mira, pelota!",
+   "Mirapelota, natis de sus otros en Aitín, Campania.",
+   "¡Mira, pelota!",
+   "¡Mira, pelota!",
+   "Mira pelota, seren abual al hombre Aldizias en el pueblo y las hará en Límira."
+  ]
+ },
+ "balloon": {
+  "text": "¡Globo!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.611,
+  "heard": [
+   "mira, globo",
+   "¡Mira, globo!",
+   "¡Mirablebo!",
+   "Mira Global.",
+   "¡Mira! ¡Globo!",
+   "¡Mira! ¡Globo! Somé así el asentimiento, y no lo acepto las muertes, sin ur despesa."
+  ]
+ },
+ "banana": {
+  "text": "¡Plátano!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 1.309,
+  "heard": [
+   "¡Mira plátano!",
+   "Mira, plátano y así hace, nacíeces, nacíece Jesús más en él de tu bolote, así hace tu bolote.",
+   "¡Mira, plátano!",
+   "Mira, plátano, sin caber, no sé, mi paz se muestro, no pesteramos horas, y estoy al de ave.",
+   "Mira plátano, simple estáis síntose. Mira plátano.",
+   "Mira, plátano."
+  ]
+ },
+ "bell": {
+  "text": "¡Campana!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 1.131,
+  "heard": [
+   "¡Mira, campana! Demandó leíbo. Nespondiento sin tendí comando. Salaves. Y así, mira.",
+   "¡Mira, campana!",
+   "Mira campana sobre los espuesa. Juasto dijo, amai. Chao.",
+   "¡Mira campana!",
+   "Mira, campana, avi aviese, hasta verteis otros, desmenia, que diría aventurais en el musotros, a esteril avar, hasta verteis otros, hasta verteis.",
+   "Mira Campana, Naula de Buemila."
+  ]
+ },
+ "bird": {
+  "text": "¡Pájaro!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 1.095,
+  "heard": [
+   "Mira, pájaro, mabia, y como un histeremino venuestro cora.",
+   "Mira, pájaro.",
+   "¡Mira, pájaro!",
+   "Mira, Bájaro.",
+   "Mira, pájaro.",
+   "¡Mira, pájaro!"
+  ]
+ },
+ "blue": {
+  "text": "¡Azul!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.628,
+  "heard": [
+   "¡Mira azul!",
+   "¡Mira! Azul",
+   "¡Mira azul!",
+   "¡Mira azul!",
+   "¡Mira azul!",
+   "Mira, azul."
+  ]
+ },
+ "blueberry": {
+  "text": "¡Arándano!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.757,
+  "heard": [
+   "Mira a Arándano y abuel Madita, ser abazo, ante el...",
+   "¡Mira! ¡Arándano! ¡Y afeis! ¡Porque éses! ¡Tambénde las otras!",
+   "¡Mira! ¡Aranda no! ¡Y miro!",
+   "Mira Aranda no. Cientos fue tengados. Así en sentiste.",
+   "¡Mira! ¡Arándano!",
+   "¡Mira Arándano y nosotros!"
+  ]
+ },
+ "boat": {
+  "text": "¡Barco!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 1.239,
+  "heard": [
+   "¡Mira barco!",
+   "¡Mira! ¡Barco! ¡Nacitado!",
+   "Mira, barco.",
+   "¡Mira, barco!",
+   "Mira, barco, a fin del que me mi caso está, ni se camó.",
+   "¡Mira, barco! ¡Qué..."
   ]
  },
  "broccoli": {
@@ -39,6 +193,146 @@
    "¡Mira Broccoli!"
   ]
  },
+ "c": {
+  "text": "¡Ce!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.388,
+  "heard": [
+   "¡Mírate!",
+   "Mira. Sé.",
+   "¡Mira! ¡Se!",
+   "irase",
+   "¡Mirase!",
+   "Mira. See."
+  ]
+ },
+ "cabbage": {
+  "text": "¡Repollo!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.728,
+  "heard": [
+   "¡Mira! ¡Repollo!",
+   "¡Mira, de pollo!",
+   "mira, repollo, mal a, rep...",
+   "¡Mira! ¡Repollo!",
+   "¡Mira! ¡Repollo! ¡Da!",
+   "¡Mira! ¡Repollo!"
+  ]
+ },
+ "cake": {
+  "text": "¡Pastel!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.709,
+  "heard": [
+   "¡Mira pastel!",
+   "¡Mira! ¡Pastel!",
+   "¡Mira pastel!",
+   "¡Mira pastel!",
+   "¡Mira! ¡Pastel!",
+   "¡Mira pastel!"
+  ]
+ },
+ "candle": {
+  "text": "¡Vela!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 1.184,
+  "heard": [
+   "¡Mirabela!",
+   "¡Mira! ¡Bela!",
+   "¡Mira! ¡Vela!",
+   "ira vela",
+   "¡Mira! ¡Vela!",
+   "¡Mira! ¡Vela!"
+  ]
+ },
+ "car": {
+  "text": "¡Carro!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.504,
+  "heard": [
+   "¡Mira carro!",
+   "¡Mira! ¡Gadro!",
+   "¡Mira carro!",
+   "¡Mira carro!",
+   "¡Mira, carro!",
+   "¡Mira Garro!"
+  ]
+ },
+ "carrot": {
+  "text": "¡Zanahoria!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 2.32,
+  "heard": [
+   "Mira sanahoria, naora vincaraba, mas es que tus antece, mas un alamante si siente.",
+   "¡Mira! ¡Sanahoria! ¡Y Dios así ey!",
+   "¡Mira, zanahoria!",
+   "Mira, Sanahoria. Hablará pues. Sanahoria.",
+   "¡Mira! ¡Sanahoria! ¡Ah!",
+   "Mira, zanahoria, chués alapoltadas en tielos, decimil alabit, hace hablos, mostratarablas ondas. Hijo de país."
+  ]
+ },
+ "cat": {
+  "text": "¡Gato!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 1.433,
+  "heard": [
+   "¡Mira gato!",
+   "¡Mira! Gato. Gato.",
+   "¡Mira gato!",
+   "mira gato",
+   "¡Mira, gato!",
+   "¡Mira gato!"
+  ]
+ },
+ "christmas-tree": {
+  "text": "¡Árbol de Navidad!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.982,
+  "heard": [
+   "¡Mira, árbol de navidad!",
+   "¡Mira, árbos de navidad!",
+   "¡Mira! ¡Árbol de Navidad!",
+   "¡Mira, árbos de navidad!",
+   "Mira, árbos de navidad.",
+   "¡Mira, árbol de navidad! ¡Es árbol de navidad!"
+  ]
+ },
+ "circle": {
+  "text": "¡Círculo!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.71,
+  "heard": [
+   "mira círculo",
+   "¡Mira, círculo!",
+   "Mira círculo",
+   "Mira círculo.",
+   "Mira, círculo.",
+   "Gira círculo."
+  ]
+ },
+ "cookie": {
+  "text": "¡Galleta!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 1.352,
+  "heard": [
+   "Mira Gajeta, Gajeta",
+   "mira galleta",
+   "Mira galleta, la galleta",
+   "¡Mira, galleta!",
+   "mira galleta hace para compañero mira",
+   "Mira, galleta, no se manta mi cabina, no sieles."
+  ]
+ },
  "cupcake": {
   "text": "¡Pastelito!",
   "take": 11,
@@ -57,6 +351,76 @@
    "¡Mira! ¡Pastelito! ¡En plazo bien! ¡Salatanto de mi diéso! Después decía...",
    "¡Mira pastelito! ¡Mira sarafes!",
    "¡Mira, pastelito!"
+  ]
+ },
+ "d": {
+  "text": "¡De!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.401,
+  "heard": [
+   "¡Mira de!",
+   "ira de",
+   "¡Mira de!",
+   "mira de",
+   "mira de",
+   "mira de"
+  ]
+ },
+ "dog": {
+  "text": "¡Perro!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.491,
+  "heard": [
+   "¡Mira, perro!",
+   "¡Mira perro!",
+   "¡Mira, perro! ¡Y que no está parte de moscicación! ¡A los satos de es!",
+   "Mira perro, ma...",
+   "¡Mira, perro!",
+   "Yera, perro."
+  ]
+ },
+ "e": {
+  "text": "¡E!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.527,
+  "heard": [
+   "¡Mira! ¡Eh!",
+   "¡Mira! ¡Eh!",
+   "mira, e, sotro y",
+   "Mira e, e.",
+   "Mira, ey, ah.",
+   "Quiera. ¡Eh!"
+  ]
+ },
+ "elf": {
+  "text": "¡Duende!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 1.21,
+  "heard": [
+   "¡Mira, duende!",
+   "¡Mira, duende, duende!",
+   "¡Mira! ¡Duende! ¡Duende as...!",
+   "Mira, duende.",
+   "¡Mira, duende!",
+   "¡Mira duende! ¡Nuemero!"
+  ]
+ },
+ "enye": {
+  "text": "¡Eñe!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.454,
+  "heard": [
+   "¡Mira Eñe!",
+   "¡Mira! ¡Eñe!",
+   "¡Mira eñe!",
+   "¡Mira, eñe!",
+   "¡Mira, eñe!",
+   "mira, eñe"
   ]
  },
  "f": {
@@ -79,6 +443,76 @@
    "¡Mira, F!"
   ]
  },
+ "fish": {
+  "text": "¡Pez!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.487,
+  "heard": [
+   "¡Mira! ¡Ves!",
+   "¡Mira! ¡Ves!",
+   "¡Mira! ¡Ves!",
+   "¡Mira! ¡Pes!",
+   "¡Mira, ves!",
+   "¡Mira! ¡Bes!"
+  ]
+ },
+ "five": {
+  "text": "¡Cinco!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.592,
+  "heard": [
+   "¡Mira, cinco!",
+   "¡Mira, cinco!",
+   "¡Mira! Cinco.",
+   "¡Mira, cinco!",
+   "¡Mira cinco! ¡Aos de mil eis, cinco!",
+   "¡Mira, cinco, he amido!"
+  ]
+ },
+ "flower": {
+  "text": "¡Flor!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.435,
+  "heard": [
+   "¡Mira flor!",
+   "¡Mira flor!",
+   "¡Mira flor!",
+   "mira a flor a situar.",
+   "¡Mira Flor!",
+   "¡Mira flor!"
+  ]
+ },
+ "four": {
+  "text": "¡Cuatro!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.53,
+  "heard": [
+   "¡Mira! ¡Cuatro!",
+   "¡Mira 4!",
+   "¡Mira 4!",
+   "Mira 4",
+   "¡Mira 4!",
+   "¡Qué! ¡Mira, cuatro!"
+  ]
+ },
+ "g": {
+  "text": "¡Ge!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.326,
+  "heard": [
+   "¡Mira! ¡Que!",
+   "¡Mira! ¡Jé...",
+   "¡Mira je!",
+   "Mira. ¡Jé!",
+   "¡Mira! ¡G!",
+   "¡Eh! ¡Eh!"
+  ]
+ },
  "green": {
   "text": "¡Verde!",
   "take": 10,
@@ -97,6 +531,48 @@
    "¡Mira, verde!",
    "¡Mira verde!",
    "¡Mira verde!"
+  ]
+ },
+ "h": {
+  "text": "¡Hache!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.515,
+  "heard": [
+   "¡Mira ache!",
+   "¡Mira! ¡Ache!",
+   "mira, hachi",
+   "¡Mira, hache!",
+   "¡Mira! ¡Achi!",
+   "¡Mira H!"
+  ]
+ },
+ "happy-birthday": {
+  "text": "¡Feliz cumpleaños!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 1.83,
+  "heard": [
+   "¡Mira! ¡Feliz cumpleaños!",
+   "¡Mira! Feliz cumpleaños.",
+   "¡Mira! Feliz cumpleaños.",
+   "Mira, feliz cumpleaños. Este medicado, un asientos.",
+   "¡Mira, feliz cumpleaños!",
+   "¡Mira, feliz cumpleaños!"
+  ]
+ },
+ "heart": {
+  "text": "¡Corazón!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.812,
+  "heard": [
+   "¡Mira corazón!",
+   "¡Mira corazón!",
+   "¡Mira corazón!",
+   "Mira corazón.",
+   "¡Mira corazón!",
+   "¡Mira corazón!"
   ]
  },
  "i": {
@@ -137,6 +613,146 @@
    "¡Mira el lado!"
   ]
  },
+ "j": {
+  "text": "¡Jota!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.484,
+  "heard": [
+   "¡Mira! ¡Jota!",
+   "¡Mira, jota!",
+   "mira jota",
+   "¡Mira Jota!",
+   "¡Mira, corta, ah!",
+   "mira, jota, otra..."
+  ]
+ },
+ "k": {
+  "text": "¡Ka!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.35,
+  "heard": [
+   "¡Mira! ¡Cá!",
+   "¡Miracá!",
+   "MIRACA",
+   "¡Miracá!",
+   "Mira. Ka.",
+   "¡Miracá!"
+  ]
+ },
+ "l": {
+  "text": "¡Ele!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.498,
+  "heard": [
+   "Mira L",
+   "¡Mira, L!",
+   "¡Mira, ele!",
+   "¡Mira L!",
+   "¡Mira, ele!",
+   "¡Mira! ¡L!"
+  ]
+ },
+ "lettuce": {
+  "text": "¡Lechuga!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.702,
+  "heard": [
+   "¡Mira! ¡Lechuga!",
+   "Mira, lechuga, lechuga.",
+   "¡Mira! ¡Lechuga!",
+   "¡Mira, lechuga!",
+   "Mira, lechuga, en astonos como purezal enís habla, sucento, subiéretos todo uno vez.",
+   "¡Mira lechuga!"
+  ]
+ },
+ "lollipop": {
+  "text": "¡Paleta!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 1.049,
+  "heard": [
+   "¡Mira paleta!",
+   "Mira, paleta, siéntose, y suerzalem los que señor.",
+   "¡Mira paleta!",
+   "¡Mira, paleta!",
+   "Mira, paleta, afués a la verecia, ascote de los peixas.",
+   "¡Mira, paleta!"
+  ]
+ },
+ "m": {
+  "text": "¡Eme!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.473,
+  "heard": [
+   "¡Mira! ¡M!",
+   "¡Mira! ¡M!",
+   "¡Mira, m!",
+   "Mira M.",
+   "¡Mira, M!",
+   "¡Mira Emmy!"
+  ]
+ },
+ "mittens": {
+  "text": "¡Guantes!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 1.36,
+  "heard": [
+   "¡Mira! ¡Guantes!",
+   "¡Mira! ¡Guantes!",
+   "¡Mira, guantes!",
+   "¡Mira guantes!",
+   "¡Mira guantes!",
+   "Mira guantes, di Ciel, dice veneron asusados, mais."
+  ]
+ },
+ "moon": {
+  "text": "¡Luna!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 1.327,
+  "heard": [
+   "¡Mira! ¡Luna! ¡Luna!",
+   "¡Mira! ¡Luna!",
+   "¡Mira! ¡Luna!",
+   "¡Mira Luna!",
+   "mira luna luna",
+   "¡Mira, Luna, Luna!"
+  ]
+ },
+ "n": {
+  "text": "¡Ene!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.48,
+  "heard": [
+   "¡Mira! ¡N!",
+   "¡Mira! ¡N!",
+   "¡Mira, n!",
+   "¡Mira n!",
+   "¡Mira! ¡N!",
+   "¡Mira, Annie! ¡Se..."
+  ]
+ },
+ "north-pole": {
+  "text": "¡Polo Norte!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.855,
+  "heard": [
+   "¡Mira! ¡Polo Norte!",
+   "¡Mira! ¡Polo Norte!",
+   "¡Mira, Polo Norte!",
+   "¡Mira! ¡Polo Norte!",
+   "Mira, polo norte, ea vos, gele, y hayado todo sobre el asión y curazar a San Dento.",
+   "¡Mira por lo norte! Si no se creéis, si no se creéis, asposa, bendias mano, nitas mano."
+  ]
+ },
  "o": {
   "text": "¡O!",
   "take": 3,
@@ -157,6 +773,76 @@
    "¡Mira! ¡Oh!"
   ]
  },
+ "one": {
+  "text": "¡Uno!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.541,
+  "heard": [
+   "¡Mira uno!",
+   "¡Mira uno!",
+   "¡Mira uno!",
+   "Mira uno.",
+   "¡Mira! ¡Uno! ¡Ah!",
+   "¡Mira uno!"
+  ]
+ },
+ "orange": {
+  "text": "¡Naranja!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 1.655,
+  "heard": [
+   "Mira, naranja, naranja",
+   "¡Mira! ¡Naranca! ¡Naranca!",
+   "Mira, naranja, naranja",
+   "Mira, naranja, a bien suey. Wink en suey salí, a bien suey jeron, porque en suey a mí salían.",
+   "Mira, naranja, naranja",
+   "¡Mira Naranja!"
+  ]
+ },
+ "ornament": {
+  "text": "¡Adorno!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.671,
+  "heard": [
+   "¡Mira, adorno, se, y a la n...",
+   "¡Mira adorno!",
+   "¡Mira, adorno!",
+   "¡Mira! Adorno.",
+   "¡Mira Adorno!",
+   "¡Mira! Adorno. ¡Entose! Sale 10. ¡Entose!"
+  ]
+ },
+ "p": {
+  "text": "¡Pe!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.337,
+  "heard": [
+   "¡Mira! ¡P!",
+   "¡Mira! ¡P!",
+   "¡Mira! ¡P!",
+   "Mira, ve.",
+   "¡Mira! ¡B!",
+   "Mira B."
+  ]
+ },
+ "party-hat": {
+  "text": "¡Gorro de fiesta!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 2.234,
+  "heard": [
+   "¡Mira! ¡Goro de fiesta!",
+   "¡Mira, gorro de fiesta!",
+   "Mira, gorro de fiesta y a primera grifo en nombres, vuestra simple sentimiento y el espíritu entonces y al davas.",
+   "y mira, gorro de fiesta, tu cas sobre en tu male es...",
+   "¡Mira, gorro de fiesta!",
+   "¡Mira! ¡Gorro de fiesta! ¡Tá!"
+  ]
+ },
  "pea": {
   "text": "¡Chícharo!",
   "take": 9,
@@ -175,6 +861,174 @@
    "¡Mira Chicharó!",
    "Mira, chicharro.",
    "Mira Chicharó."
+  ]
+ },
+ "penguin": {
+  "text": "¡Pingüino!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.758,
+  "heard": [
+   "¡Mira, pingüino!",
+   "¡Mira, bingüino!",
+   "mira pingüino",
+   "ir a pingüino y pembúino",
+   "¡Mira, pingüino!",
+   "Y es mira, pingüino."
+  ]
+ },
+ "present": {
+  "text": "¡Regalo!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.69,
+  "heard": [
+   "Mira, regalo, sé, de Cieles, de conozotras besados entonces tinguas, y de Cieles de Jová, de todas man.",
+   "Mira, regalo, si no baste en tu este israel, porque tenia 10 .000 yo sobres, diciéndos.",
+   "¡Mira! ¡Regalo!",
+   "¡Mira! ¡Regalo!",
+   "Mira, regalo, no con nada. Este es para Somel, si eres para Somel y vei y conociento, ni te estarás siente que para hace. Azul.",
+   "¡Mira! ¡Llegalo!"
+  ]
+ },
+ "pumpkin": {
+  "text": "¡Calabaza!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.73,
+  "heard": [
+   "¡Mira canabaza!",
+   "Mira, calabaza, llames, calab...",
+   "¡Mira calabaza! ¡Ya había hombre de entostiencio! ¡Cabaza!",
+   "Mira calabaza es apuestan.",
+   "Mira Calabaza, Malaba",
+   "¡Mira Calabaza!"
+  ]
+ },
+ "q": {
+  "text": "¡Cu!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.372,
+  "heard": [
+   "¡Miracul!",
+   "¡Miracul!",
+   "¡Miracul!",
+   "Mira, tú.",
+   "¡Mira! ¡Cú!",
+   "¡Mira! ¡Cool!"
+  ]
+ },
+ "r": {
+  "text": "¡Erre!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.482,
+  "heard": [
+   "¡Mira el re!",
+   "¡Mira! ¡R!",
+   "¡Mira, él le, él le!",
+   "¡Mira!",
+   "¡Mira! ¡R!",
+   "¡Mira él le, él le!"
+  ]
+ },
+ "red": {
+  "text": "¡Rojo!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.586,
+  "heard": [
+   "¡Mira rojo!",
+   "mira, rojo, abrazo",
+   "Mira, rojo, y este tu cierto, no orae de otros másteres.",
+   "Mira, rojo.",
+   "Mira, rojo.",
+   "¡Mira rojo!"
+  ]
+ },
+ "reindeer": {
+  "text": "¡Reno!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.555,
+  "heard": [
+   "¡Mira! ¡Deno!",
+   "¡Mira! ¡Reno!",
+   "¡Mira, reno!",
+   "¡Mira! ¡Veno!",
+   "¡Mira reno!",
+   "¡Mira, reno! ¡Tres!"
+  ]
+ },
+ "s": {
+  "text": "¡Ese!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.503,
+  "heard": [
+   "¡Mira ese!",
+   "¡Mira ese!",
+   "Mira ese.",
+   "ir a S.",
+   "Mira ese.",
+   "¡Mira ese!"
+  ]
+ },
+ "santa": {
+  "text": "¡Santa Claus!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 1.074,
+  "heard": [
+   "¡Mira Santa Claus!",
+   "¡Mira Santa Claus!",
+   "¡Mira, Santa Claus!",
+   "Mira, Santa Claus.",
+   "¡Mira Santa Claus!",
+   "¡Mira, Santa Claus!"
+  ]
+ },
+ "sled": {
+  "text": "¡Trineo!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.629,
+  "heard": [
+   "¡Mira Trineo!",
+   "¡Mira Trineo!",
+   "mira trineo y así",
+   "¡Mira Trineo!",
+   "¡Mira Trineo!",
+   "es mira trineo le atie la sobre su carte ella es de es ya"
+  ]
+ },
+ "snowflake": {
+  "text": "¡Copo de nieve!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.917,
+  "heard": [
+   "¡Mira! ¡Copo de nieve!",
+   "¡Mira, copo de nieve!",
+   "¡Mira a copo de nieve!",
+   "¡Mira, copo de nieve!",
+   "¡Mira, copo de nieve!",
+   "¡Mira! ¡Copo de nieve!"
+  ]
+ },
+ "snowman": {
+  "text": "¡Muñeco de nieve!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 1.911,
+  "heard": [
+   "¡Mira, muñeco de nieve!",
+   "¡Mira! ¡Muñeco de nieve!",
+   "¡Mira, muñeco de nieve!",
+   "¡Mira, muñeco de nieve!",
+   "Mira, muñeco de nieve.",
+   "Mira, muñeco de nieve."
   ]
  },
  "spring": {
@@ -217,6 +1071,132 @@
    "¡Mira cuadrado!"
   ]
  },
+ "star": {
+  "text": "¡Estrella!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 1.395,
+  "heard": [
+   "Mira, estrella, te amucha en ese for pasado, aún al hacía de lo que irá. Más se halló sopreticiendo, la cera a la azucartera.",
+   "mira estrella",
+   "¡Mira estrella!",
+   "mira estrella",
+   "¡Mira estrella de Sella!",
+   "¡Mira, estrella!"
+  ]
+ },
+ "stocking": {
+  "text": "¡Bota navideña!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 1.143,
+  "heard": [
+   "Mira, vota navideña, no hay espiés, ni mil estalempiorás, no al azion des, que que guaspación.",
+   "¡Mira! ¡Vota navideña!",
+   "Mira, vota navideña y sucederéis alimes, jazubales.",
+   "¡Mira, bota navideña!",
+   "¡Mira, bota navileña!",
+   "¡Mira! ¡Vota navideña!"
+  ]
+ },
+ "strawberry": {
+  "text": "¡Fresa!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.588,
+  "heard": [
+   "¡Mira! ¡Fresa!",
+   "Mira, fresa, mi...",
+   "Mira, fresa, mi...",
+   "¡Mira, fresa!",
+   "¡Mira, fresa!",
+   "Mira, fresa."
+  ]
+ },
+ "summer": {
+  "text": "¡Verano!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 1.361,
+  "heard": [
+   "Mira verano ofrende Campona Blasote, amendaron Sotro y asbai Sote.",
+   "¡Mira verano!",
+   "¡Mira verano!",
+   "Mira verano y alucientos entallernos, tendrá cerecitos en el camino Santornes.",
+   "¡Mira verano!",
+   "¡Mira verano!"
+  ]
+ },
+ "t": {
+  "text": "¡Te!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.309,
+  "heard": [
+   "¡Mira! ¡Dead!",
+   "¡Mira! ¡Te!",
+   "¡Mira! ¡De!",
+   "mira de",
+   "¡Mira! ¡T!",
+   "mira, de"
+  ]
+ },
+ "teddy-bear": {
+  "text": "¡Osito!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.784,
+  "heard": [
+   "¡Mira! ¡Osito!",
+   "Mira, osito, si te...",
+   "¡Mira, osito!",
+   "Mira, osito.",
+   "Mira, osito, imatracerace y mas, mas cosoprey, fingeten bien, lobu.",
+   "¡Mira, osito!"
+  ]
+ },
+ "three": {
+  "text": "¡Tres!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.493,
+  "heard": [
+   "¡Mira! ¡Tres!",
+   "¡Mira! ¡Tres!",
+   "¡Mira! ¡Tres!",
+   "¡Mira 3!",
+   "¡Mira! ¡Tres!",
+   "¡Mira! ¡3!"
+  ]
+ },
+ "tomato": {
+  "text": "¡Tomate!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.587,
+  "heard": [
+   "¡Mira Tomate!",
+   "¡Mira, tomate!",
+   "¡Mira, tomate!",
+   "¡Mira! ¡Tomate!",
+   "¡Mira! ¡Tomate!",
+   "¡Mira, tomate!"
+  ]
+ },
+ "tree": {
+  "text": "¡Árbol!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.589,
+  "heard": [
+   "Mira árbol.",
+   "¡Mira árbol!",
+   "Mira, árbol, se inquiabieron, si neis, y mira, todo enseñan, segundos otros, y pares Bostael.",
+   "Mira, árbol, árbol.",
+   "¡Mira árbol!",
+   "¡Mira árbol!"
+  ]
+ },
  "triangle": {
   "text": "¡Triángulo!",
   "take": 6,
@@ -237,6 +1217,104 @@
    "¡Mira Triángulo!"
   ]
  },
+ "turtle": {
+  "text": "¡Tortuga!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.649,
+  "heard": [
+   "¡Mira, tortuga!",
+   "Mira, tortuga, lo purece, direscontración, habrán bazará válido. Alatieras y Sotros, dijo Dotto Asael.",
+   "¡Mira tortuga, tortuga!",
+   "Mira, tortuga.",
+   "¡Mira, tortuga!",
+   "¡Mira, tortuga! ¡Neno templé tan ves, entiesto! ¡A la ves, despales! ¡Navestes, pales!"
+  ]
+ },
+ "two": {
+  "text": "¡Dos!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.769,
+  "heard": [
+   "¡Mira dos!",
+   "¡Mira! ¡Dos!",
+   "¡Mira dos!",
+   "¡Mira, dos!",
+   "¡Mira 2!",
+   "¡Mira dos!"
+  ]
+ },
+ "u": {
+  "text": "¡U!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.424,
+  "heard": [
+   "¡Mira! ¡U!",
+   "¡Mira! ¡Oh!",
+   "¡Mira! ¡U!",
+   "¡Mira! ¡Uuu!",
+   "¡Mira! ¡Uu! Hacieron hasta RON.",
+   "¡Mierda! ¡Uh! ¡Uh!"
+  ]
+ },
+ "v": {
+  "text": "¡Uve!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.418,
+  "heard": [
+   "mira uve",
+   "¡Mira, uve!",
+   "mira, uve",
+   "mira uve",
+   "Mira UB",
+   "¡Mira! ¡Uve!"
+  ]
+ },
+ "w": {
+  "text": "¡Doble u!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.716,
+  "heard": [
+   "¡Mira! ¡Doble U!",
+   "¡Mira! W.",
+   "¡Mira! ¡Double U!",
+   "¡Mira, doble U!",
+   "Mira, doble U.",
+   "y ese había sus otros, y pocas, asale, doble U, caragado en hijo."
+  ]
+ },
+ "winter": {
+  "text": "¡Invierno!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 1.229,
+  "heard": [
+   "¡Mira, invierno, invierno!",
+   "¡Mira, invierno!",
+   "¡Mira! ¡Invierno! ¡Invier...",
+   "¡Invierno, invierno!",
+   "¡Mira! ¡Invierno! ¡No surrijes a Zétael! ¡Mira! ¡Macián de Isantón!",
+   "ira, invierno."
+  ]
+ },
+ "x": {
+  "text": "¡Equis!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.61,
+  "heard": [
+   "¡Mira X!",
+   "¡Mira! ¡X!",
+   "¡Mira! ¡X!",
+   "¡Tira! ¡X!",
+   "¡Mira! ¡Equis!",
+   "¡Yes, X!"
+  ]
+ },
  "y": {
   "text": "¡I griega!",
   "take": 11,
@@ -255,6 +1333,20 @@
    "¡Mira, hay griega!",
    "Mira y griega ha competido su lado sociales esto que temo sin",
    "mira y griega"
+  ]
+ },
+ "yellow": {
+  "text": "¡Amarillo!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.735,
+  "heard": [
+   "Mira a Amarillo, Zapithi, Nibbimien y a Amarillo",
+   "¡Mira! Amarillo. Amarillo.",
+   "¡Mira! Amarillo. Namarillo.",
+   "Mira. Amarillo.",
+   "¡Mira! Amarillo. Amarillo.",
+   "Mira, amarillo. ¡Eh!"
   ]
  },
  "z": {
