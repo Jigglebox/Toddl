@@ -29,16 +29,18 @@ ToddlLang.add({
   "wrap": "{}!",
   "say": {
    "q": [
-    "Ku",
-    "Kuh",
-    "Q",
-    "Kuu"
+    "Kuh.",
+    "Kuuh",
+    "Ku.",
+    "Q."
    ],
    "u": [
-    "Uuh",
-    "U",
-    "Uh",
-    "Uhh"
+    "Uuuh",
+    "Uh, U",
+    "Huh",
+    "Uh.",
+    "Uuu",
+    "Ouh"
    ],
    "pumpkin": [
     "Kürbis",
@@ -246,7 +248,11 @@ ToddlLang.add({
    "ku",
    "kuh",
    "qu",
-   "coup"
+   "coup",
+   "kuuh",
+   "coo",
+   "ku.",
+   "kou"
   ],
   "r": [
    "r",
@@ -269,7 +275,12 @@ ToddlLang.add({
    "u",
    "uh",
    "uhu",
-   "uuh"
+   "uuh",
+   "uuuh",
+   "uhu.",
+   "uu",
+   "ouh",
+   "uuu"
   ],
   "v": [
    "v",
@@ -307,6 +318,14 @@ ToddlLang.add({
   ],
   "heart": [
    "hertz"
+  ],
+  "cabbage": [
+   "coolkopf",
+   "kohlkopf"
+  ],
+  "reindeer": [
+   "rantier",
+   "renntier"
   ],
   "stocking": [
    "weihnachtstrumpf"
