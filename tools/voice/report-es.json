@@ -846,21 +846,23 @@
   ]
  },
  "pea": {
-  "text": "¡Chícharo!",
-  "verified": false,
+  "text": "¡Arveja!",
+  "take": 6,
+  "verified": true,
+  "final_dur": 0.728,
   "heard": [
-   "Mira a ti, charo. No se la céis el dimente, en del pueblo. Mira a césar a césar que...",
-   "Mira, chicharó, chicharó.",
-   "¡Mira, chincharo!",
-   "Mira chicharro.",
-   "Mira Chicharro.",
-   "Mira Chicharro",
-   "¡Mira, chincharo!",
-   "Mira, chicharó, haz que no es sei y eres tosquevare, y dijo haz de ispale.",
-   "mira chicharro",
-   "Mira, chicharó.",
-   "mira chicharó chicharó",
-   "Mira Chicharó."
+   "¡Mira, Arveja! ¡Na cuesta ellos para ca...",
+   "¡Mira, Arveja! ¡Y a pues!",
+   "Mira. Arbeja. Arbe...",
+   "¡Mira, Arveja!",
+   "¡Mira! ¡Arbeja! ¡Arbe...",
+   "Mira, arveja, arveja.",
+   "¡Mira, Arveja!",
+   "¡Mira, Arveja!",
+   "¡Mira, Arbeja, y aquí seas!",
+   "¡Mira, Arbeja!",
+   "¡Mira! ¡Arbeja! ¡Arbe...",
+   "¡Mira! ¡Arveja! ¡Arveja!"
   ]
  },
  "penguin": {
