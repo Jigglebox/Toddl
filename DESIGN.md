@@ -418,7 +418,9 @@ Rules:
 
 Adding a language: write `www/lang/<code>.js` (copy `es.js`), list it in
 `index.html` and `sw.js`, put `<code>: all` in `tools/voice/redo.txt` on
-a branch to render its voices, and check `tools/voice/report-<code>.json`.
+a branch to render its voices (one line per language; they render side by
+side), and check `tools/voice/report-<code>.json`. Toddl has Spanish,
+French, German, Portuguese (Brazil) and Italian.
 
 ## Toddler-proofing
 

@@ -258,14 +258,17 @@ def main():
                     continue
                 if norm(''.join(w.word for w in ws[1:])) not in accepted(slug, lang):
                     continue
-                if lang is not None and not stress_ok(''.join(w.word for w in ws[1:]), slug, lang):
+                if lang is not None and lang['tts'].get('stress') and not stress_ok(''.join(w.word for w in ws[1:]), slug, lang):
                     continue
                 cut = gap(wav[0].numpy(), tts.sr, ws[0].end, ws[1].start)
                 if cut is None:
                     continue
                 path = os.path.join(tmp, f'{i}.wav')
                 end = tail(wav[0].numpy(), tts.sr, ws[-1].start) if lang is not None else wav.shape[-1]
-                if end - cut < 0.2 * tts.sr:
+                # too short for its letters (cut off) or far too long (extra sounds
+                # after the word that the checker did not write down)
+                n = len(norm(text))
+                if end - cut < max(0.2, 0.045 * n) * tts.sr or (lang is not None and end - cut > (0.5 + 0.15 * n) * tts.sr):
                     continue
                 ta.save(path, wav[:, cut:end], tts.sr)
                 take.update(path=path, ok=True, dur=(end - cut) / tts.sr)

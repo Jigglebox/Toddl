@@ -31,6 +31,7 @@ ToddlLang.add({
    "mirad"
   ],
   "wrap": "¡{}!",
+  "stress": true,
   "say": {
    "i": ["Í", "Hi", "Y", "Ih"]
   },

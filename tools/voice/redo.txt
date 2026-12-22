@@ -1,5 +1,5 @@
 # What the "Regenerate voice clips" workflow renders on the next push that
-# changes this file (never on main). One line: <language>: <clips>
+# changes this file (never on main). One line per language: <language>: <clips>
 #   en: cake cupcake      re-render these English clips (www/audio/words)
 #   es: all               every clip of the Spanish voice pack (packs/es)
 #   es: missing           only the Spanish clips that have no file yet

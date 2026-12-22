@@ -1,0 +1,1294 @@
+{
+ "a": {
+  "text": "A!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.245,
+  "heard": [
+   "guarda",
+   "Guarda! Ah!",
+   "Guarda! Ah!",
+   "Guarda!",
+   "Guarda! Ah!",
+   "Guarda! Ah!"
+  ]
+ },
+ "apple": {
+  "text": "Mela!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.642,
+  "heard": [
+   "Guarda! Mela!",
+   "Guardamela!",
+   "Guarda! Mela!",
+   "Guarda, mela!",
+   "Guarda Mila!",
+   "Guarda, mela!"
+  ]
+ },
+ "autumn": {
+  "text": "Autunno!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.708,
+  "heard": [
+   "Guarda, autunno!",
+   "Guarda autunno!",
+   "Guarda, autunno!",
+   "Guarda, autunno!",
+   "Guarda, autunno!",
+   "Guarda, autunno!"
+  ]
+ },
+ "b": {
+  "text": "Bi!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.28,
+  "heard": [
+   "Guarda B!",
+   "Guarda B.",
+   "Guarda B!",
+   "Guarda B!",
+   "Guarda B.",
+   "Guarda B."
+  ]
+ },
+ "ball": {
+  "text": "Palla!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.495,
+  "heard": [
+   "Guarda, palla!",
+   "Guarda, palla!",
+   "Guarda! Palla!",
+   "Guarda! Palla!",
+   "Guarda! Palla!",
+   "Guarda! Palla!"
+  ]
+ },
+ "balloon": {
+  "text": "Palloncino!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.804,
+  "heard": [
+   "Guarda, palloncino!",
+   "guarda palloncino",
+   "Guarda Palloncino!",
+   "Guarda, palloncino!",
+   "Guarda, palloncino!",
+   "Guarda, palloncino!"
+  ]
+ },
+ "banana": {
+  "text": "Banana!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.707,
+  "heard": [
+   "Guarda, banana!",
+   "Guarda banana!",
+   "Guarda, banana!",
+   "Guarda, banana!",
+   "Guarda banana!",
+   "Guarda, banana!"
+  ]
+ },
+ "bell": {
+  "text": "Campana!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.737,
+  "heard": [
+   "Guarda, campana!",
+   "guarda campana",
+   "Guarda campana!",
+   "Guarda! Campana!",
+   "Guarda! Campana!",
+   "Guarda campana!"
+  ]
+ },
+ "bird": {
+  "text": "Uccello!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.666,
+  "heard": [
+   "Guarda, uccello!",
+   "Guarda, uccello!",
+   "Guarda, uccello!",
+   "Guarda, uccello!",
+   "Guarda, uccello!",
+   "Guarda, uccello!"
+  ]
+ },
+ "blue": {
+  "text": "Blu!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.462,
+  "heard": [
+   "Guarda! Blu!",
+   "Guarda blu!",
+   "Guarda, bru!",
+   "Guarda! Blu!",
+   "Guarda blu.",
+   "Guarda! Blu!"
+  ]
+ },
+ "blueberry": {
+  "text": "Mirtillo!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.977,
+  "heard": [
+   "Guarda! Mirtillo!",
+   "Guardamirtillo!",
+   "Guarda, miotillo!",
+   "Guarda, mirtillo!",
+   "Guarda, miurtillo!",
+   "Guarda, mirtillo!"
+  ]
+ },
+ "boat": {
+  "text": "Barca!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.698,
+  "heard": [
+   "Guarda, barca!",
+   "Guarda, barca!",
+   "Guarda, barca!",
+   "guarda, barca!",
+   "Guarda! Barca!",
+   "Guarda, barca!"
+  ]
+ },
+ "broccoli": {
+  "text": "Broccoli!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.615,
+  "heard": [
+   "Guarda, broccoli!",
+   "Guarda, broccoli!",
+   "Guarda, broccoli!",
+   "Guarda, broccoli!",
+   "Guarda! Broccoli!",
+   "guarda broccoli pro"
+  ]
+ },
+ "c": {
+  "text": "Ci!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.328,
+  "heard": [
+   "Guarda, ci!",
+   "Guarda! C -",
+   "Guarda, ci!",
+   "Guarda C.",
+   "Guarda, ci!",
+   "Guarda, C."
+  ]
+ },
+ "cabbage": {
+  "text": "Cavolo!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.479,
+  "heard": [
+   "Guarda, cavolo!",
+   "Guarda, cabolo!",
+   "Guarda cavolo!",
+   "guarda, cavolo cavolo",
+   "guarda cavolo",
+   "guarda cavolo"
+  ]
+ },
+ "cake": {
+  "text": "Torta!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.535,
+  "heard": [
+   "Guarda, torta!",
+   "guarda torta",
+   "Guarda, torta!",
+   "Guarda, torta!",
+   "Guarda, torta!",
+   "Guarda, torta!"
+  ]
+ },
+ "candle": {
+  "text": "Candela!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.586,
+  "heard": [
+   "Guarda Candela!",
+   "Guarda Candela!",
+   "Guarda Candela!",
+   "Guarda, candela!",
+   "Guarda! Candela!",
+   "Guarda Candela!"
+  ]
+ },
+ "car": {
+  "text": "Macchina!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.321,
+  "heard": [
+   "Guarda, macchina!",
+   "Guarda, macchina!",
+   "Guarda, macchina!",
+   "guarda macchina",
+   "guarda, macchina!",
+   "Guarda, macchina!"
+  ]
+ },
+ "carrot": {
+  "text": "Carota!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.609,
+  "heard": [
+   "Guarda, carota!",
+   "Guarda carota!",
+   "Guarda, carota!",
+   "Guarda, carota!",
+   "Guarda, carota!",
+   "Guarda carota!"
+  ]
+ },
+ "cat": {
+  "text": "Gatto!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.331,
+  "heard": [
+   "Guarda! Gatto!",
+   "Guarda, gatto!",
+   "Guarda, gatto!",
+   "Guarda, gatto!",
+   "Guarda, gatto!",
+   "Guarda, gatto!"
+  ]
+ },
+ "christmas-tree": {
+  "text": "Albero di Natale!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 1.065,
+  "heard": [
+   "Guarda albero di Natale!",
+   "Guarda albero di Natale!",
+   "Guarda, albero di Natale!",
+   "Guarda albero di Natale!",
+   "Guarda albero di Natale!",
+   "Guarda, albero di Natale!"
+  ]
+ },
+ "circle": {
+  "text": "Cerchio!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.561,
+  "heard": [
+   "Guarda, cerchio!",
+   "guarda, cerchio",
+   "Guarda, cerchio!",
+   "Guarda, Circhio!",
+   "Guarda, cerchio!",
+   "Guarda, cerchio!"
+  ]
+ },
+ "cookie": {
+  "text": "Biscotto!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.572,
+  "heard": [
+   "Guarda, biscotto!",
+   "Guarda, miscotto!",
+   "guarda, biscotto",
+   "Guarda, biscotto!",
+   "Guarda, biscotto!",
+   "Guarda, miscotto!"
+  ]
+ },
+ "cupcake": {
+  "text": "Tortina!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.722,
+  "heard": [
+   "Guarda, tortina!",
+   "Guarda, tortina!",
+   "Guarda, tortina!",
+   "Guarda, tortina!",
+   "Guarda, tortina!",
+   "Guarda, tortina!"
+  ]
+ },
+ "d": {
+  "text": "Di!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.32,
+  "heard": [
+   "guarda di",
+   "Guarda D.",
+   "Guarda di",
+   "Guarda, Di!",
+   "Guarda di...",
+   "Guardati!"
+  ]
+ },
+ "dog": {
+  "text": "Cane!",
+  "take": 9,
+  "verified": true,
+  "final_dur": 0.439,
+  "heard": [
+   "Guarda, cani!",
+   "Guarda, cani!",
+   "Guarda, cani!",
+   "Guarda, cani!",
+   "Guarda, cane!",
+   "Guarda, canni!",
+   "Guarda da cani!",
+   "Guarda, canè!",
+   "Guarda, cani!",
+   "Guarda, cane!",
+   "Guarda, cani!",
+   "Guarda, canni!"
+  ]
+ },
+ "e": {
+  "text": "E!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.338,
+  "heard": [
+   "guarda e",
+   "Guarda e...",
+   "Guarda e...",
+   "guarda e",
+   "Guarda e...",
+   "Guarda e..."
+  ]
+ },
+ "elf": {
+  "text": "Elfo!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.551,
+  "heard": [
+   "Guarda il fuo",
+   "Guarda, Elfo!",
+   "guarda il fo",
+   "Guarda, elfo!",
+   "Guarda! Elfo!",
+   "Guarda, elfo!"
+  ]
+ },
+ "f": {
+  "text": "Effe!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.438,
+  "heard": [
+   "guarda f",
+   "guarda F",
+   "Guarda, è fe!",
+   "Guarda F!",
+   "Guarda! F",
+   "Guarda, effe!"
+  ]
+ },
+ "fish": {
+  "text": "Pesce!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.573,
+  "heard": [
+   "Guarda, pesce!",
+   "Guarda, pesce!",
+   "Guarda, pesce!",
+   "guarda pesce",
+   "guarda, pisce",
+   "Guarda, pisci!"
+  ]
+ },
+ "five": {
+  "text": "Cinque!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.575,
+  "heard": [
+   "Guarda 5",
+   "Guarda 5.",
+   "Guarda 5",
+   "Guarda 5",
+   "Guarda 5",
+   "Guarda, 5"
+  ]
+ },
+ "flower": {
+  "text": "Fiore!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.495,
+  "heard": [
+   "Guarda! Fiore!",
+   "Guarda, fiore!",
+   "Guarda, fiore!",
+   "Guarda, fiore!",
+   "Guarda, fiore!",
+   "Guarda, fiore!"
+  ]
+ },
+ "four": {
+  "text": "Quattro!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.537,
+  "heard": [
+   "Guarda quattro",
+   "Guarda! Quattro!",
+   "Guarda! Quattro!",
+   "guarda quattro",
+   "guarda, quattro",
+   "Guarda! Quattro!"
+  ]
+ },
+ "g": {
+  "text": "Gi!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.405,
+  "heard": [
+   "Guarda G!",
+   "Guarda G.",
+   "Guarda G",
+   "Guarda G.",
+   "Guarda G!",
+   "Guarda, G."
+  ]
+ },
+ "green": {
+  "text": "Verde!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.618,
+  "heard": [
+   "Guarda verde!",
+   "Guarda! Verde!",
+   "Guarda, verde!",
+   "Guarda, verde!",
+   "Guarda, verde!",
+   "Guarda, verde!"
+  ]
+ },
+ "h": {
+  "text": "Acca!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.398,
+  "heard": [
+   "guardacca",
+   "Guarda! Acca!",
+   "Guarda, Accca!",
+   "Guarda, a ca!",
+   "Guarda! Acca!",
+   "Guarda! Acca!"
+  ]
+ },
+ "happy-birthday": {
+  "text": "Buon compleanno!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 1.063,
+  "heard": [
+   "Guarda, buon compleanno!",
+   "Guarda, buon compleanno!",
+   "Guarda! Buon compleanno!",
+   "Guarda, buon compleanno!",
+   "Guarda, buon compleanno!",
+   "Guarda, buon compleanno!"
+  ]
+ },
+ "heart": {
+  "text": "Cuore!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.504,
+  "heard": [
+   "Guarda, cuore!",
+   "Guarda, cuore!",
+   "Guarda a cuore!",
+   "Guarda, cuore!",
+   "Guarda, cuore!",
+   "Guarda, cuore!"
+  ]
+ },
+ "i": {
+  "text": "I!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.226,
+  "heard": [
+   "guarda e",
+   "Guarda e...",
+   "Guarda i",
+   "Guarda! E",
+   "guarda i",
+   "Guarda I"
+  ]
+ },
+ "ice-cream": {
+  "text": "Gelato!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.658,
+  "heard": [
+   "guarda, gelato!",
+   "Guarda, gelato!",
+   "Guarda, gelato!",
+   "guarda, gelato!",
+   "guarda gilato, cilato",
+   "Guarda! Gelato! Gelato!"
+  ]
+ },
+ "j": {
+  "text": "I lunga!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.738,
+  "heard": [
+   "Guarda! Ilunga!",
+   "Guarda, ilunga!",
+   "Guarda! Ilunga!",
+   "Guarda, ilunga!",
+   "Guarda, ilunga!",
+   "Guarda, ilunga!"
+  ]
+ },
+ "k": {
+  "text": "Cappa!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.224,
+  "heard": [
+   "Guarda, cappa!",
+   "Guarda, capa!",
+   "Guarda, cappa!",
+   "guarda cappa",
+   "Guarda, cappa!",
+   "Guarda, capa!",
+   "Guarda cappa!",
+   "Guarda, cappa!",
+   "Guarda, cappa!",
+   "guarda cappa",
+   "Guarda, cappa!",
+   "Guarda, cappa!"
+  ]
+ },
+ "l": {
+  "text": "Elle!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.377,
+  "heard": [
+   "guarda L",
+   "Guarda L.",
+   "Guarda, elli!",
+   "Guarda L",
+   "guarda L",
+   "Guarda L"
+  ]
+ },
+ "lettuce": {
+  "text": "Lattuga!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.689,
+  "heard": [
+   "Guarda l 'attuga!",
+   "Guarda, l 'attuga!",
+   "Guarda la tuga!",
+   "Guarda la tuga!",
+   "Guarda l 'attuga!",
+   "Guarda! Lattuga!"
+  ]
+ },
+ "lollipop": {
+  "text": "Lecca-lecca!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.607,
+  "heard": [
+   "Guarda, l 'icca l 'icca!",
+   "guarda l 'icca l 'icca",
+   "Guarda, lecca lecca!",
+   "guarda l 'ecca l 'ecca",
+   "guarda l 'icca l 'icca",
+   "guarda l 'ecca l 'ecca"
+  ]
+ },
+ "m": {
+  "text": "Emme!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.458,
+  "heard": [
+   "Guarda, è me!",
+   "Guarda, è me!",
+   "Guarda, è me!",
+   "Guarda, emme!",
+   "Guarda! In me!",
+   "Guarda, è me!"
+  ]
+ },
+ "mittens": {
+  "text": "Guanti!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.681,
+  "heard": [
+   "Guarda, guanti!",
+   "Guarda, guanti!",
+   "Guarda, guanti!",
+   "Guarda, guanti!",
+   "guarda, guanti",
+   "guarda guanti"
+  ]
+ },
+ "moon": {
+  "text": "Luna!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.576,
+  "heard": [
+   "guarda l 'una",
+   "Guarda, Luna!",
+   "Guarda! Luna!",
+   "Guarda, Luna!",
+   "Guarda Luna!",
+   "Guarda Luna!"
+  ]
+ },
+ "n": {
+  "text": "Enne!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.506,
+  "heard": [
+   "Guarda n.",
+   "Guarda! N!",
+   "Guarda Enny!",
+   "Guarda, enne!",
+   "Guarda! E ne!",
+   "Guarda N"
+  ]
+ },
+ "north-pole": {
+  "text": "Polo Nord!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.709,
+  "heard": [
+   "Guarda, Polunord!",
+   "Guarda Polo Nord!",
+   "Guarda, Polunord!",
+   "Guarda! Polo Nord!",
+   "Guarda, Polo Nord!",
+   "Guarda, Polo Nord!"
+  ]
+ },
+ "o": {
+  "text": "O!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.381,
+  "heard": [
+   "Guarda! Oh!",
+   "Guarda! Oh!",
+   "Guarda! Oh!",
+   "Guarda, u!",
+   "Guarda oh oh",
+   "Guarda! Oh!"
+  ]
+ },
+ "one": {
+  "text": "Uno!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.499,
+  "heard": [
+   "Guarda! Uno!",
+   "Guarda uno!",
+   "Guarda! Uno!",
+   "Guarda uno!",
+   "Guarda, uno!",
+   "Guarda! Uno!"
+  ]
+ },
+ "orange": {
+  "text": "Arancia!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.751,
+  "heard": [
+   "Guarda, arancia!",
+   "Guarda, arancia!",
+   "Guarda, arancia!",
+   "Guarda, arancia!",
+   "Guarda! Arancia!",
+   "Guarda, arancia!"
+  ]
+ },
+ "ornament": {
+  "text": "Pallina di Natale!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 1.05,
+  "heard": [
+   "Guarda, pallina di Natale!",
+   "Guarda, pallina di Natale!",
+   "Guarda, pallina di Natale!",
+   "Guarda, pallina di Natale!",
+   "Guarda, pallina di Natale!",
+   "Guarda, pallina di Natale!"
+  ]
+ },
+ "p": {
+  "text": "Pi!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.239,
+  "heard": [
+   "guarda P",
+   "Guarda Pi.",
+   "Guarda P",
+   "guarda P",
+   "guarda P",
+   "guarda P"
+  ]
+ },
+ "party-hat": {
+  "text": "Cappellino da festa!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 1.186,
+  "heard": [
+   "Guarda, cappellino da festa!",
+   "Guarda, cappellino da festa!",
+   "Guarda, cappellino da festa!",
+   "Guarda, cappellino da festa!",
+   "guarda cappellino da festa",
+   "Guarda, cappellino da festa!"
+  ]
+ },
+ "pea": {
+  "text": "Piselli!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.635,
+  "heard": [
+   "Guarda! Piselli!",
+   "Guarda, piselli!",
+   "Guarda, Piselli!",
+   "Guarda, piselli!",
+   "Guarda! Piselli!",
+   "guarda, piselli"
+  ]
+ },
+ "penguin": {
+  "text": "Pinguino!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.65,
+  "heard": [
+   "Guarda, pinguino!",
+   "Guarda Pinguino!",
+   "Guarda, pinguino!",
+   "Guarda, pinguino!",
+   "Guarda, pinguino!",
+   "Guarda, pinguino!"
+  ]
+ },
+ "present": {
+  "text": "Regalo!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.696,
+  "heard": [
+   "Guarda, regalo!",
+   "guarda, regalo!",
+   "guarda, regalo",
+   "guarda regalo",
+   "Guarda! Regalo!",
+   "Guarda, regalo!"
+  ]
+ },
+ "pumpkin": {
+  "text": "Zucca!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.611,
+  "heard": [
+   "Guarda, zucca!",
+   "Guarda, zucca!",
+   "Guarda! Zucca!",
+   "Guarda, Zucca!",
+   "Guarda, zucca!",
+   "Guarda, Zucca!"
+  ]
+ },
+ "q": {
+  "text": "Cu!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.244,
+  "heard": [
+   "Guarda, cu!",
+   "Guarda, cu!",
+   "Guarda, cool!",
+   "Guarda, cu!",
+   "Guarda, cool!",
+   "Guarda qui!"
+  ]
+ },
+ "r": {
+  "text": "Erre!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.561,
+  "heard": [
+   "Guarda, R",
+   "Guarda, Henry!",
+   "guarda eri",
+   "Guarda, eri!",
+   "guarda erri",
+   "Guarda, Erdre!"
+  ]
+ },
+ "red": {
+  "text": "Rosso!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.652,
+  "heard": [
+   "Guarda rosso!",
+   "Guarda, Rosso!",
+   "Guarda, rosso!",
+   "Guarda Rosso!",
+   "Guarda, rosso!",
+   "Guarda, rosso!"
+  ]
+ },
+ "reindeer": {
+  "text": "Renna!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.821,
+  "heard": [
+   "Guarda! Renna!",
+   "Guarda, rena!",
+   "Guarda, Rinna!",
+   "Guarda, Rinna!",
+   "Guarda! Renna!",
+   "Guarda, Rinna!"
+  ]
+ },
+ "s": {
+  "text": "Esse!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.581,
+  "heard": [
+   "Guarda, esse...",
+   "Guarda essi!",
+   "Guarda essi!",
+   "Guarda esse!",
+   "Guarda essi!",
+   "Guarda, esse!"
+  ]
+ },
+ "santa": {
+  "text": "Babbo Natale!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.949,
+  "heard": [
+   "Guarda! Babbo Natale!",
+   "Guarda! Babbo Natale!",
+   "Guarda, Babbo Natale!",
+   "Guarda, Babbo Natale!",
+   "Guarda, Babbo Natale!",
+   "Guarda, Babbo Natale!"
+  ]
+ },
+ "sled": {
+  "text": "Slitta!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.706,
+  "heard": [
+   "Guarda, zlita!",
+   "Guarda slitta!",
+   "Guarda, slitta!",
+   "Guarda, slitta!",
+   "Guarda, slitta!",
+   "Guarda, slitta!"
+  ]
+ },
+ "snowflake": {
+  "text": "Fiocco di neve!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.868,
+  "heard": [
+   "Guarda, fiocco di neve!",
+   "Guarda, fiocco di neve!",
+   "Guarda, fiocco di neve!",
+   "Guarda, fiocco di neve!",
+   "Guarda, fiocco di neve!",
+   "Guarda, fiocco di neve!"
+  ]
+ },
+ "snowman": {
+  "text": "Pupazzo di neve!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.983,
+  "heard": [
+   "Guarda pupazzo di neve!",
+   "Guarda, pupazzo di neve!",
+   "Guarda, pupazzo di neve!",
+   "Guarda, pupazzo di neve!",
+   "Guarda, pupazzo di neve!",
+   "Guarda, pupazzo di neve!"
+  ]
+ },
+ "spring": {
+  "text": "Primavera!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.676,
+  "heard": [
+   "guarda primavera",
+   "Guarda primavera!",
+   "Guarda primavera!",
+   "Guarda primavera!",
+   "Guarda primavera!",
+   "Guarda primavera!"
+  ]
+ },
+ "square": {
+  "text": "Quadrato!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.756,
+  "heard": [
+   "guarda quadrato",
+   "guarda quadrato",
+   "guarda quadrato",
+   "Guarda quadrato!",
+   "guarda quadrato",
+   "Guarda quadrato"
+  ]
+ },
+ "star": {
+  "text": "Stella!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.746,
+  "heard": [
+   "Guarda, stella!",
+   "Guarda, stilla!",
+   "Guarda, stella!",
+   "Guarda, stella!",
+   "guarda, stella",
+   "Guarda, stilla!"
+  ]
+ },
+ "stocking": {
+  "text": "Calza di Natale!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.948,
+  "heard": [
+   "Guarda! Calza di Natale!",
+   "Guarda, calza di Natale!",
+   "Guarda, calza di Natale!",
+   "guarda calza di natale di natale",
+   "Guarda, calza di Natale!",
+   "Guarda, calza di Natale!"
+  ]
+ },
+ "strawberry": {
+  "text": "Fragola!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.637,
+  "heard": [
+   "Guarda fragola!",
+   "guarda fragola",
+   "guarda fragola",
+   "guarda fragola",
+   "guarda fragola",
+   "guarda fragola"
+  ]
+ },
+ "summer": {
+  "text": "Estate!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.741,
+  "heard": [
+   "guarda, è state!",
+   "Guarda, è stati!",
+   "guarda, estate",
+   "Guarda i stati!",
+   "guarda! estate",
+   "Guarda! Estate!",
+   "guarda, è stato",
+   "Guarda i stati!",
+   "Guarda! Estate!",
+   "Guarda, è Stati!",
+   "Guarda, è stato...",
+   "guarda, estate"
+  ]
+ },
+ "t": {
+  "text": "Ti!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.289,
+  "heard": [
+   "Guardati!",
+   "Guarda, ti...",
+   "guarda t",
+   "Guarda, ti!",
+   "Guarda, ti!",
+   "Guarda, ti!"
+  ]
+ },
+ "teddy-bear": {
+  "text": "Orsetto!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.451,
+  "heard": [
+   "Guarda, orsetto!",
+   "Guarda, orsitto!",
+   "Guarda, orsetto!",
+   "Guarda, orsetto!",
+   "guarda orsetto",
+   "Guarda, ursitto!"
+  ]
+ },
+ "three": {
+  "text": "Tre!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.296,
+  "heard": [
+   "Guarda 3",
+   "Guarda 3.",
+   "guarda 3",
+   "Guarda 3",
+   "Guarda 3",
+   "Guarda 3"
+  ]
+ },
+ "tomato": {
+  "text": "Pomodoro!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.684,
+  "heard": [
+   "guarda pomodoro",
+   "Guarda, pomodoro!",
+   "guarda pomodoro",
+   "Guarda, pomodoro!",
+   "guarda pomodoro",
+   "Guarda pomodoro!"
+  ]
+ },
+ "tree": {
+  "text": "Albero!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.579,
+  "heard": [
+   "Guarda! Albero!",
+   "Guarda, Albero!",
+   "Guarda, albero!",
+   "Guarda, Albero!",
+   "Guarda Albero!",
+   "Guarda, albero!"
+  ]
+ },
+ "triangle": {
+  "text": "Triangolo!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.688,
+  "heard": [
+   "Guarda, triangolo!",
+   "Guarda, triangolo!",
+   "Guarda! Triangolo!",
+   "Guarda, triangolo!",
+   "Guarda, triangolo!",
+   "Guarda, triangolo!"
+  ]
+ },
+ "turtle": {
+  "text": "Tartaruga!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.717,
+  "heard": [
+   "Guarda, tartaruga!",
+   "Guarda, tartaruga!",
+   "guarda, tartaruga",
+   "Guarda, tartaruga!",
+   "Guarda, tartaruga!",
+   "Guarda, tartaruga!"
+  ]
+ },
+ "two": {
+  "text": "Due!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.499,
+  "heard": [
+   "Guarda 2",
+   "Guarda, due.",
+   "Guarda 2",
+   "Guarda 2",
+   "Guarda 2",
+   "Guarda 2"
+  ]
+ },
+ "u": {
+  "text": "U!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.38,
+  "heard": [
+   "Guarda U",
+   "Guarda U",
+   "Guarda U",
+   "Guarda U",
+   "Guarda! Uh!",
+   "Guarda U"
+  ]
+ },
+ "v": {
+  "text": "Vu!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.421,
+  "heard": [
+   "Guarda V",
+   "Guarda, vu!",
+   "Guarda! VU!",
+   "Guarda, vu!",
+   "Guarda! VU!",
+   "Guarda! VU!"
+  ]
+ },
+ "w": {
+  "text": "Doppia vu!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.65,
+  "heard": [
+   "Guarda, doppia V!",
+   "Guarda doppia vu",
+   "Guarda doppia V.",
+   "Guarda, doppia V!",
+   "Guarda, doppia vu!",
+   "Guarda doppia V!"
+  ]
+ },
+ "winter": {
+  "text": "Inverno!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.681,
+  "heard": [
+   "Guarda, inverno!",
+   "Guarda, inverno!",
+   "Guarda inverno!",
+   "Guarda, inverno!",
+   "Guarda! Inverno!",
+   "Guarda, inverno!"
+  ]
+ },
+ "x": {
+  "text": "Ics!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.509,
+  "heard": [
+   "Guarda X.",
+   "Guarda x.",
+   "Guarda X!",
+   "Guarda X.",
+   "Guarda X.",
+   "Guarda, X!"
+  ]
+ },
+ "y": {
+  "text": "Ipsilon!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.676,
+  "heard": [
+   "Guarda y.",
+   "Guarda! Y!",
+   "Guarda Ipsilon",
+   "Guarda y!",
+   "Guarda Y",
+   "Guarda ipsilon."
+  ]
+ },
+ "yellow": {
+  "text": "Giallo!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.553,
+  "heard": [
+   "guarda giallo",
+   "guarda, giallo",
+   "guarda giallo",
+   "guarda, giallo",
+   "guarda giallo",
+   "Guarda, giallo!"
+  ]
+ },
+ "z": {
+  "text": "Zeta!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.633,
+  "heard": [
+   "Guarda, zitta!",
+   "Guarda zeta!",
+   "VARVDA ZETA",
+   "guarda zeta",
+   "Guarda, zeta!",
+   "Guarda! Zeta!"
+  ]
+ }
+}

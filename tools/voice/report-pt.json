@@ -1,0 +1,1306 @@
+{
+ "a": {
+  "text": "A!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.305,
+  "heard": [
+   "Poder.",
+   "Olha!",
+   "Olha. A.",
+   "Olha...",
+   "Olha, a...",
+   "Olha!"
+  ]
+ },
+ "apple": {
+  "text": "Maçã!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.538,
+  "heard": [
+   "Olha, maçã!",
+   "Olha, maçã, maçã!",
+   "Olha, maçã!",
+   "Olha, maçã!",
+   "Olha, maçã!",
+   "Olha, maçã!"
+  ]
+ },
+ "autumn": {
+  "text": "Outono!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.602,
+  "heard": [
+   "Valia ou tono?",
+   "Olha, o tono!",
+   "Olha o tono!",
+   "Olha o dono!",
+   "Olha, o tono!",
+   "Olha o tono!",
+   "Olha, o tono!",
+   "Olha, ou tono, motro.",
+   "Olha. Ou tono.",
+   "Olha o tono!",
+   "Olha, o tono...",
+   "Olha, ou tono, exceira."
+  ]
+ },
+ "b": {
+  "text": "Bê!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.517,
+  "heard": [
+   "Olha, B.",
+   "Olha! B.",
+   "Olha, B.",
+   "Olha. B.",
+   "Olha! B!",
+   "Olha B."
+  ]
+ },
+ "ball": {
+  "text": "Bola!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.601,
+  "heard": [
+   "Olha! Bola!",
+   "Olha! Bola!",
+   "Olha! Bola!",
+   "Olha! Bola! Ah!",
+   "Olha! Bola!",
+   "Olha! Bola!"
+  ]
+ },
+ "balloon": {
+  "text": "Balão!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.673,
+  "heard": [
+   "Olha! Balão!",
+   "Olha, balão!",
+   "Olha, balão, não tem cística!",
+   "Olha, balão!",
+   "Olha! Balão!",
+   "Olha, balão, uá!"
+  ]
+ },
+ "banana": {
+  "text": "Banana!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.591,
+  "heard": [
+   "Olha a banana!",
+   "Olha! Bamama!",
+   "Olha, banana!",
+   "Olha a banana!",
+   "Olha! Baname?",
+   "Olha! Banana!"
+  ]
+ },
+ "bell": {
+  "text": "Sino!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.7,
+  "heard": [
+   "Olha! Sino!",
+   "Olha, Sino!",
+   "Olha! Sino!",
+   "Olha! Sino!",
+   "Olha! Sino!",
+   "Olha, sino!"
+  ]
+ },
+ "bird": {
+  "text": "Pássaro!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.588,
+  "heard": [
+   "Olha, pássaro! Polia!",
+   "Olha, pássaro!",
+   "Olha, pássaro!",
+   "Olha, pássaro!",
+   "Olha! Pássaro!",
+   "Olha, pássaro!"
+  ]
+ },
+ "blue": {
+  "text": "Azul!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.499,
+  "heard": [
+   "Olha! Azul!",
+   "Olha! Azul!",
+   "Olha, azul!",
+   "Olha, azul!",
+   "Olha, azul!",
+   "Olha, azul..."
+  ]
+ },
+ "blueberry": {
+  "text": "Mirtilo!",
+  "take": 10,
+  "verified": true,
+  "final_dur": 0.696,
+  "heard": [
+   "Olha, mistilo!",
+   "Olha, mistilo!",
+   "Olha, metilo!",
+   "Olha, Mirtilo!",
+   "Olha! Mirtivo!",
+   "Olha, meditivo!",
+   "Olha! Mirchilo!",
+   "Olha, meditiu!",
+   "Olha! Mirtil!",
+   "Olha, Mirchilo!",
+   "Olha! Mirtilo!",
+   "Olha! Mirtilo!"
+  ]
+ },
+ "boat": {
+  "text": "Barco!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.59,
+  "heard": [
+   "Pode, abarco.",
+   "Olha, barco!",
+   "Olha! Barco!",
+   "Olha o barco!",
+   "Olha, barco, o pulvá.",
+   "Olha, barco!"
+  ]
+ },
+ "broccoli": {
+  "text": "Brócolis!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.748,
+  "heard": [
+   "Olha, brócolis! Se te essem!",
+   "Olha, brócolis!",
+   "Olha, brócolis!",
+   "Olha, brócolis!",
+   "Olha, brócolis!",
+   "Olha, brócolis!"
+  ]
+ },
+ "c": {
+  "text": "Cê!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.367,
+  "heard": [
+   "Pode ser.",
+   "Olha -se.",
+   "Olha, C.",
+   "Olha -se.",
+   "Olha -se!",
+   "Olha -se."
+  ]
+ },
+ "cabbage": {
+  "text": "Repolho!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.584,
+  "heard": [
+   "Olha, repôr -lhe!",
+   "Olha, repolho!",
+   "Olha, repôr -lhe!",
+   "Olha, repolho!",
+   "Olha, repolho.",
+   "Olha! Repolho! Repolho!"
+  ]
+ },
+ "cake": {
+  "text": "Bolo!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.632,
+  "heard": [
+   "Olha! Bolo!",
+   "Olha! Bolo!",
+   "Olha! Bolo!",
+   "Olha, bolo!",
+   "Olha! Bolo!",
+   "Olha! Bolo!"
+  ]
+ },
+ "candle": {
+  "text": "Vela!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.628,
+  "heard": [
+   "Olha a vela!",
+   "Olha! Vela!",
+   "Olha! Vela! Vela!",
+   "Olha, vela, vela.",
+   "Olha, vela!",
+   "Olha, vê -la!"
+  ]
+ },
+ "car": {
+  "text": "Carro!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.469,
+  "heard": [
+   "Olha! Carro!",
+   "Olha, carro...",
+   "Olha, carro!",
+   "Olha, carro!",
+   "Olha a carro, o...",
+   "Olha! Carro!"
+  ]
+ },
+ "carrot": {
+  "text": "Cenoura!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.736,
+  "heard": [
+   "Olha, cenoura!",
+   "Olha, senhora! O índice sola, da alma!",
+   "Olha, cenoura!",
+   "Olha, cenoura!",
+   "Olha, cenoura!",
+   "Olha, cenoura!"
+  ]
+ },
+ "cat": {
+  "text": "Gato!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.398,
+  "heard": [
+   "Olha, gato!",
+   "Olha, gato!",
+   "Olha, gato!",
+   "Olha, gato!",
+   "Olha, gato!",
+   "Olha, gato!"
+  ]
+ },
+ "christmas-tree": {
+  "text": "Árvore de Natal!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.992,
+  "heard": [
+   "Olha, árvore de Natal!",
+   "Olha! Arvore de Natal!",
+   "Olha, árvore de Natal.",
+   "Olha a árvore de Natal!",
+   "Olha, árvore de natal...",
+   "Olha, árvore de natal."
+  ]
+ },
+ "circle": {
+  "text": "Círculo!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.706,
+  "heard": [
+   "Olha, círculo e contar o toro de zécha.",
+   "Olha, círculo!",
+   "Olha, círculo!",
+   "Olha, círculo...",
+   "Olha, círculo.",
+   "Olha, círculo!"
+  ]
+ },
+ "cookie": {
+  "text": "Biscoito!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.714,
+  "heard": [
+   "Olha, biscoito!",
+   "Olha, biscoito!",
+   "Olha, biscoito!",
+   "Olha, biscoito!",
+   "Olha, biscoito!",
+   "Olha, biscoito!"
+  ]
+ },
+ "cupcake": {
+  "text": "Bolinho!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.663,
+  "heard": [
+   "Olha, bolinho!",
+   "Olha! Bolinho!",
+   "Olha, bolinho!",
+   "Olha! Bolinho!",
+   "Olha! Bolinho!",
+   "Olha! Bolinho!"
+  ]
+ },
+ "d": {
+  "text": "Dê!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.336,
+  "heard": [
+   "Podia. De...",
+   "Olha, D.",
+   "Olha, D.",
+   "Olha D.",
+   "Olha D.",
+   "Olha de..."
+  ]
+ },
+ "dog": {
+  "text": "Cachorro!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.668,
+  "heard": [
+   "Olha, cachorro!",
+   "Olha, cachorro!",
+   "Olha, cachorro!",
+   "Olha, cachorro!",
+   "Olha, cachorro!",
+   "Olha, cachorro!"
+  ]
+ },
+ "e": {
+  "text": "É!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.266,
+  "heard": [
+   "Poder. Eh.",
+   "Olha, é...",
+   "Olha, é...",
+   "Olha. É.",
+   "Olha, é...",
+   "Olha! É?"
+  ]
+ },
+ "elf": {
+  "text": "Duende!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.574,
+  "heard": [
+   "Olha! Duende!",
+   "Olha, do Andy.",
+   "Olha, do Andy!",
+   "Olha, doende.",
+   "Olha! Duende!",
+   "Olha! Duende!"
+  ]
+ },
+ "f": {
+  "text": "Efe!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.416,
+  "heard": [
+   "Olha! Este!",
+   "Olha, é f...",
+   "Olha, esse...",
+   "Olha! F!",
+   "Olha, é f***!",
+   "Olha, este..."
+  ]
+ },
+ "fish": {
+  "text": "Peixe!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.444,
+  "heard": [
+   "Olha, beixe!",
+   "Olha, peixe!",
+   "Olha, peixe!",
+   "Olha, peixe!",
+   "Olha, peixe!",
+   "Olha, beixe!"
+  ]
+ },
+ "five": {
+  "text": "Cinco!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.681,
+  "heard": [
+   "Olha, cinco...",
+   "Olha, cinco.",
+   "Olha, 5!",
+   "Olha, 5.",
+   "Olha, 5.",
+   "Olha, cinco."
+  ]
+ },
+ "flower": {
+  "text": "Flor!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.379,
+  "heard": [
+   "Olha, flor!",
+   "Olhe a flor.",
+   "Olha, flor!",
+   "Olha, a flor!",
+   "Olha, flor, estando, pôdus em estrados.",
+   "...on a flore. Flore..."
+  ]
+ },
+ "four": {
+  "text": "Quatro!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.434,
+  "heard": [
+   "Olha! Quatro!",
+   "Olha! Quarto!",
+   "Olha. Quatro.",
+   "Olha, quatro, quatro...",
+   "Olha, quatro.",
+   "Olha! Quatro! Enteio!"
+  ]
+ },
+ "g": {
+  "text": "Gê!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.429,
+  "heard": [
+   "Pode. G.",
+   "Olha. G.",
+   "Olha, G.",
+   "Olha, G.",
+   "Olha, G!",
+   "Olha, G."
+  ]
+ },
+ "green": {
+  "text": "Verde!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.589,
+  "heard": [
+   "Olha, verde, um mucança e a este.",
+   "Olha! Verde!",
+   "Olha! Verde!",
+   "Olha, verde, U.",
+   "Olha, verde.",
+   "Olha! Verde!"
+  ]
+ },
+ "h": {
+  "text": "Agá!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.439,
+  "heard": [
+   "Olha, H.",
+   "Olha! H.",
+   "Olha, H.",
+   "Olha, agá.",
+   "Olha, H, o que é...",
+   "Olha, H."
+  ]
+ },
+ "happy-birthday": {
+  "text": "Feliz aniversário!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 1.234,
+  "heard": [
+   "Olha, feliz aniversário!",
+   "Olha, feliz aniversário!",
+   "Olha! Feliz aniversário!",
+   "Olha, feliz aniversário ou...",
+   "Olha, filho ex -aniversário!",
+   "Olha! Feliz aniversário!"
+  ]
+ },
+ "heart": {
+  "text": "Coração!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.711,
+  "heard": [
+   "Olha, a coração...",
+   "Olha! Coração!",
+   "Olha, coração!",
+   "Olha, coração!",
+   "Olha! Coração!",
+   "Olha, coração!"
+  ]
+ },
+ "i": {
+  "text": "I!",
+  "take": 10,
+  "verified": true,
+  "final_dur": 0.248,
+  "heard": [
+   "Onde? Aí.",
+   "E.",
+   "Olha! Bem...",
+   "Olha! Oh!",
+   "Olha e...",
+   "Olha em guida.",
+   "Olha, e...",
+   "Olha e...",
+   "Olha. Ué.",
+   "Olha! E...",
+   "Olha! E...",
+   "Olha! Um..."
+  ]
+ },
+ "ice-cream": {
+  "text": "Sorvete!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.788,
+  "heard": [
+   "Olha! Sorvete!",
+   "Olha, survete!",
+   "Olha, sorvete!",
+   "Olha, sorvete.",
+   "Olha! Sorvete!",
+   "Olha, sorvete."
+  ]
+ },
+ "j": {
+  "text": "Jota!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.529,
+  "heard": [
+   "Olha, J.",
+   "Olha! J!",
+   "Olha! Jota!",
+   "Olha, J!",
+   "Olha, J!",
+   "Olha, J."
+  ]
+ },
+ "k": {
+  "text": "Cá!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.214,
+  "heard": [
+   "Podia. Cá!",
+   "Olha, cá.",
+   "Olha! K!",
+   "Olha, cá, o...",
+   "Olha cá!",
+   "Olha. K."
+  ]
+ },
+ "l": {
+  "text": "Ele!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.364,
+  "heard": [
+   "Podia. Ele.",
+   "Olha! Ele...",
+   "Olha, ele...",
+   "Olha! Ele...",
+   "Olha, ele...",
+   "Olha, ele..."
+  ]
+ },
+ "lettuce": {
+  "text": "Alface!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.591,
+  "heard": [
+   "Olha! Ao fácil!",
+   "Olha, alfá.",
+   "Olha, alfácio!",
+   "Olha, alfa!",
+   "Olha, alface!",
+   "Olha, alface!",
+   "Olha, alfa...",
+   "Olha, alfa!",
+   "Olha, alfaz.",
+   "Olha, alfa!",
+   "Olha, alfa!",
+   "Olha, alfá!"
+  ]
+ },
+ "lollipop": {
+  "text": "Pirulito!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.713,
+  "heard": [
+   "Olha! Pirulito!",
+   "Olha, pirulito!",
+   "Olha, Pirulito, o falo som oorma.",
+   "Olha, piruleto!",
+   "Olha, pirulito!",
+   "Olha, pirulito!"
+  ]
+ },
+ "m": {
+  "text": "Eme!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.444,
+  "heard": [
+   "Olha, M.",
+   "Olha, M.",
+   "Olha! M!",
+   "Olha, é me!",
+   "Olha, M.",
+   "Olha!"
+  ]
+ },
+ "mittens": {
+  "text": "Luvas!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.742,
+  "heard": [
+   "Olha, gulvas!",
+   "Olhe! Lúvas!",
+   "Olha! Lúvas!",
+   "Olha! Lúvas!",
+   "Olha! Lúvas!",
+   "Olha! Lúvas!"
+  ]
+ },
+ "moon": {
+  "text": "Lua!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.493,
+  "heard": [
+   "Olha a lua!",
+   "Olha a lua!",
+   "Olha! Lua!",
+   "Olha! Lua!",
+   "Olha! Lua!",
+   "Olha! Lua! Lás!"
+  ]
+ },
+ "n": {
+  "text": "Ene!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.523,
+  "heard": [
+   "Olha, N.",
+   "Olha! Ene!",
+   "Olha, N.",
+   "Olha, Annie!",
+   "Olha! N!",
+   "Olha..."
+  ]
+ },
+ "north-pole": {
+  "text": "Polo Norte!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.804,
+  "heard": [
+   "Olha! Polo Norte!",
+   "Olha! Polo Norte!",
+   "Olha! Polo Norte!",
+   "Olha, Polo Norte!",
+   "Olha! Polo Norte!",
+   "Olha! Polo Norte!"
+  ]
+ },
+ "o": {
+  "text": "Ó!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.331,
+  "heard": [
+   "Olha! Oh!",
+   "Olha!",
+   "Olha! Oh!",
+   "Olha, ó!",
+   "Olha! Oh!",
+   "Olha! Ó!"
+  ]
+ },
+ "one": {
+  "text": "Um!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.253,
+  "heard": [
+   "Olha! Um...",
+   "Olha, um...",
+   "Olha, um...",
+   "Olha, um...",
+   "Olha! Hum!",
+   "Olha! Um..."
+  ]
+ },
+ "orange": {
+  "text": "Laranja!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.697,
+  "heard": [
+   "Olha, laranja. Laranja...",
+   "Olha, laranja!",
+   "Olha, laranja!",
+   "Olha, laranja!",
+   "Olha, laranja!",
+   "Olha, laranja!"
+  ]
+ },
+ "ornament": {
+  "text": "Enfeite!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.763,
+  "heard": [
+   "Poder! Enfeite!",
+   "Olha, em feiti.",
+   "Olha. Enfeite.",
+   "olhe em feiti.",
+   "Olha, enfeite!",
+   "Olha, enfeite!"
+  ]
+ },
+ "p": {
+  "text": "Pê!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.263,
+  "heard": [
+   "Oida. P.",
+   "Olhe. P.",
+   "Olha! P...",
+   "Olha. P.",
+   "Olha, P.",
+   "Olha! P."
+  ]
+ },
+ "party-hat": {
+  "text": "Chapéu de festa!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 1.1,
+  "heard": [
+   "Olha, chapéu de festa!",
+   "Olha, chapéu de festa!",
+   "Olha, chapéu de festa!",
+   "Olha, chapéu de festa!",
+   "Olha, chapéu de festa!",
+   "Olha, chapéu de festa!"
+  ]
+ },
+ "pea": {
+  "text": "Ervilha!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.717,
+  "heard": [
+   "Olha, ergilha!",
+   "Olha, ergilha, ergilha.",
+   "Olha, ervilha!",
+   "Olha, ervilha!",
+   "Olha, ervilha!",
+   "Olha, ervilha!"
+  ]
+ },
+ "penguin": {
+  "text": "Pinguim!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.613,
+  "heard": [
+   "Olha, pinguim!",
+   "Olha, pinguim...",
+   "Olha, pinguim!",
+   "Olha, pinguim!",
+   "Olha, pinguim!",
+   "Olha, pinguim!"
+  ]
+ },
+ "present": {
+  "text": "Presente!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.664,
+  "heard": [
+   "Olha, presente!",
+   "Olha. Presente.",
+   "Olha. Presente.",
+   "Olha, presente.",
+   "Olha. Presente.",
+   "Olha! Presente!"
+  ]
+ },
+ "pumpkin": {
+  "text": "Abóbora!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.8,
+  "heard": [
+   "Olha, a bóbora!",
+   "Olha a bóbora!",
+   "Olha, a bóbora!",
+   "Olha, a bóbora! Ha! Bóbora!",
+   "Olha, a bóbora, gois!",
+   "Olha, a bóbora!"
+  ]
+ },
+ "q": {
+  "text": "Quê!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.259,
+  "heard": [
+   "Poder. Que?",
+   "Olha aqui.",
+   "Olha aqui.",
+   "Olha aqui.",
+   "Olha que...",
+   "Olha! Que?"
+  ]
+ },
+ "r": {
+  "text": "Erre!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.43,
+  "heard": [
+   "Olha, R.",
+   "Olha, errei.",
+   "Olha, R.",
+   "Olha, erre.",
+   "Olha, erre.",
+   "Olha. Erre."
+  ]
+ },
+ "red": {
+  "text": "Vermelho!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.694,
+  "heard": [
+   "Olha, vermelho.",
+   "Olha, vermelho.",
+   "Olha, vermelho, eu humem, o ano se por afirar, o vai dará...",
+   "Olha vermelho!",
+   "Olha, vermelho!",
+   "Olha, vermelho, Space and War por minissarandos, de um do e..."
+  ]
+ },
+ "reindeer": {
+  "text": "Rena!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.411,
+  "heard": [
+   "Olha, rena!",
+   "Olha! Hena!",
+   "Olha! Hema!",
+   "Olha, rena!",
+   "Olhe, hene!",
+   "Olha, Hena!"
+  ]
+ },
+ "s": {
+  "text": "Esse!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.459,
+  "heard": [
+   "Pode. Esse.",
+   "Olha, esse...",
+   "Olha esse!",
+   "Olha, esse!",
+   "Olha esse.",
+   "Olha esse!"
+  ]
+ },
+ "santa": {
+  "text": "Papai Noel!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.723,
+  "heard": [
+   "Olha, papai Noel!",
+   "Olha! Papai Noel!",
+   "Olha! Papai Noel!",
+   "Olha! Papai Noel?",
+   "Olha! Papai Noel!",
+   "Olha, papai Noel..."
+  ]
+ },
+ "sled": {
+  "text": "Trenó!",
+  "take": 11,
+  "verified": true,
+  "final_dur": 0.47,
+  "heard": [
+   "Olha! Trenou!",
+   "Poli. Trinó.",
+   "Olha! Trinou!",
+   "Olha! Trinó!",
+   "Olha! Trinó!",
+   "Olha, trinó.",
+   "Olha! Trinou!",
+   "do alho. Trenô.",
+   "Olhe. Trinó.",
+   "Olha, treinou.",
+   "Olha! Trinó!",
+   "Olha! Trinó!"
+  ]
+ },
+ "snowflake": {
+  "text": "Floco de neve!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.994,
+  "heard": [
+   "Olha, floco de neve!",
+   "Olha, floco de neve!",
+   "Olha, floco de nege!",
+   "Olha, floco de nege...",
+   "Olha, floco de nege!",
+   "Olha, floco de neve!"
+  ]
+ },
+ "snowman": {
+  "text": "Boneco de neve!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.99,
+  "heard": [
+   "Olha, boneco de neve.",
+   "Olha, boneco tiner...",
+   "Olha, boneco de neve!",
+   "Olha, boneco de nege!",
+   "Olha, boneco de nege!",
+   "Olha, boneco de nege."
+  ]
+ },
+ "spring": {
+  "text": "Primavera!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.683,
+  "heard": [
+   "Olha, primavera!",
+   "Olha! Primavera!",
+   "Olha! Primavera!",
+   "Olha, primavera!",
+   "Olha, pimavera!",
+   "Olha, primavera!"
+  ]
+ },
+ "square": {
+  "text": "Quadrado!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.635,
+  "heard": [
+   "Olha, quadrado.",
+   "Olha, quadrado.",
+   "Olha, quadrado.",
+   "Olha, quadrado.",
+   "Olha, quadrado.",
+   "Olha, quadrado."
+  ]
+ },
+ "star": {
+  "text": "Estrela!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.767,
+  "heard": [
+   "Olha! Estrela!",
+   "Olha! Estrela!",
+   "Olha! Estrela!",
+   "Olha, estrela, estrela.",
+   "Olha, estrela, o brante muito gira e era o contendade.",
+   "Olha! Estrela!"
+  ]
+ },
+ "stocking": {
+  "text": "Meia de Natal!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.948,
+  "heard": [
+   "Olha, meia de natal.",
+   "Olha! Meia de Natal!",
+   "Olha, meia de Natal.",
+   "Olha, meia de Natal!",
+   "Olha! Meia de Natal!",
+   "Olha! Meia de Natal!"
+  ]
+ },
+ "strawberry": {
+  "text": "Morango!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.676,
+  "heard": [
+   "Pode! Morango!",
+   "Olha, morango!",
+   "Olha! Morango!",
+   "Olha, morango!",
+   "Olha! Morango!",
+   "Olha! Morango!"
+  ]
+ },
+ "summer": {
+  "text": "Verão!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.612,
+  "heard": [
+   "Olha, verão!",
+   "Olha, verão.",
+   "Olha, verão!",
+   "Olha, verão?",
+   "Olha, verão, o Zorbol.",
+   "Olha! Verão!"
+  ]
+ },
+ "t": {
+  "text": "Tê!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.271,
+  "heard": [
+   "Olha!",
+   "Ponder. Te.",
+   "Olha. T.",
+   "Olha! T!",
+   "Olha! T!",
+   "Olha, T de..."
+  ]
+ },
+ "teddy-bear": {
+  "text": "Ursinho!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.756,
+  "heard": [
+   "Olha, ursinho!",
+   "Olha, ursinho!",
+   "Olha, ursinho. Ursinho...",
+   "Olha, ursinho!",
+   "Olha, ursinho!",
+   "Olha, ursinho!"
+  ]
+ },
+ "three": {
+  "text": "Três!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.516,
+  "heard": [
+   "Olha, três.",
+   "Olha, três.",
+   "Olha, três.",
+   "Colha 3.",
+   "Olha, 3.",
+   "Olha, três."
+  ]
+ },
+ "tomato": {
+  "text": "Tomate!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.585,
+  "heard": [
+   "Olha, tomate...",
+   "Olha, tomate!",
+   "Olha! Tomate!",
+   "colha, tomate.",
+   "Olha, tomate...",
+   "Olha, tomate."
+  ]
+ },
+ "tree": {
+  "text": "Árvore!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.612,
+  "heard": [
+   "Olha, árvore!",
+   "Olha! Árvore!",
+   "Olha! Árvore!",
+   "Olha, árvore! Arf...",
+   "Olha, árvore!",
+   "Olha! Árvore!"
+  ]
+ },
+ "triangle": {
+  "text": "Triângulo!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.601,
+  "heard": [
+   "Olha, criângulo!",
+   "Olha, triângulo, a finge pontarese e asse orar a sem.",
+   "Olha, triângulo!",
+   "Olha! Triângulo!",
+   "Olha! Triângulo!",
+   "Olha! Triângulo! O triângulo!"
+  ]
+ },
+ "turtle": {
+  "text": "Tartaruga!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.781,
+  "heard": [
+   "Olha, Tataruga!",
+   "Olha! Tartaruga!",
+   "Olha, tartaruga!",
+   "Olha, Tataruga!",
+   "Olha, Tataruga!",
+   "Olha! Tartaruga!"
+  ]
+ },
+ "two": {
+  "text": "Dois!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.586,
+  "heard": [
+   "Olha. Dois.",
+   "Olha, dois.",
+   "Olha! Dois!",
+   "Olha, dois...",
+   "Olha! Dois!",
+   "Olha! Dois!"
+  ]
+ },
+ "u": {
+  "text": "U!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.294,
+  "heard": [
+   "Podem. Um.",
+   "Olha! Uh!",
+   "Olha!",
+   "Olha! U!",
+   "Olha o...",
+   "Olha! Uu!"
+  ]
+ },
+ "v": {
+  "text": "Vê!",
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.377,
+  "heard": [
+   "Podem. V.",
+   "Olha. V.",
+   "Olha, vê.",
+   "Olha! V!",
+   "Olha! V!",
+   "Olha, ve..."
+  ]
+ },
+ "w": {
+  "text": "Dáblio!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.557,
+  "heard": [
+   "Olha, W.",
+   "Olha, W, numa direção...",
+   "Olha, W!",
+   "Olha, W, o inindiofácio comum, a isamejamente, está...",
+   "Olha, W.",
+   "Olha! Báblio!"
+  ]
+ },
+ "winter": {
+  "text": "Inverno!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.625,
+  "heard": [
+   "Olha! Inverno! Ha! Inverno!",
+   "Olha, Inverno!",
+   "Olha, inverno!",
+   "Olha! Inverno!",
+   "Olha, inverno!",
+   "Olha, inverno!"
+  ]
+ },
+ "x": {
+  "text": "Xis!",
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.515,
+  "heard": [
+   "Podia. She's...",
+   "Olha, x...",
+   "Olha, x...",
+   "She's...",
+   "Olha, she's...",
+   "Olha, she's..."
+  ]
+ },
+ "y": {
+  "text": "Ípsilon!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.664,
+  "heard": [
+   "Olha, y.",
+   "Olha, Y, Erming...",
+   "Olha, Ipsilom.",
+   "Olha! Y!",
+   "Olha Y.",
+   "Olha, Y."
+  ]
+ },
+ "yellow": {
+  "text": "Amarelo!",
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.648,
+  "heard": [
+   "Olha, amarelo, amarelo...",
+   "Olha, amarelo!",
+   "Olha, amarelo...",
+   "Olha, amarelo!",
+   "Olha, amarelo.",
+   "Olha, amarelo!"
+  ]
+ },
+ "z": {
+  "text": "Zê!",
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.336,
+  "heard": [
+   "Olha, z, z.",
+   "Olha, Z.",
+   "Olha, Z.",
+   "Olhe a Z.",
+   "Olhe a z.",
+   "Olha -se!"
+  ]
+ }
+}
