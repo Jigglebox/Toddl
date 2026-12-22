@@ -113,14 +113,22 @@
  },
  "bird": {
   "text": "Oiseau !",
-  "verified": false,
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.474,
   "heard": [
-   "Regardes, oiseaux !",
    "Regarde, oiseaux !",
+   "Regarde, oiseaux.",
    "Regarde, oiseaux !",
    "Regarde, oiseaux !",
    "Regarde. Où est -ce où ?",
-   "Regarde, oiseaux."
+   "Regarde, oiseaux.",
+   "Regarde. Oiseaux.",
+   "Regarde, oiseaux !",
+   "Regarde, oiseaux !",
+   "Regarde. Oiseaux.",
+   "Regarde Wezu.",
+   "Regarde, oiseaux !"
   ]
  },
  "blue": {
@@ -433,25 +441,41 @@
  },
  "flower": {
   "text": "Fleur !",
-  "verified": false,
+  "take": 3,
+  "verified": true,
+  "final_dur": 1.48,
   "heard": [
    "Regarde, fleurs, fleurs.",
    "Regarde, fleur, fleur.",
    "Regarde, fleur, fleur.",
    "Regarde, fleurs !",
    "Regarde, fleurs, fleurs.",
-   "Regarde, fureur."
+   "Regarde, fureur.",
+   "Regarde, fleur.",
+   "Regardez, fleurs, fleurs.",
+   "Regarde, fleurs, fleurs.",
+   "Regarde, fleurs, fleurs, pourquoi ?",
+   "Regarde, fleurs !",
+   "Regarde, fleurs, fleurs !"
   ]
  },
  "four": {
   "text": "Quatre !",
-  "verified": false,
+  "take": 6,
+  "verified": true,
+  "final_dur": 0.301,
   "heard": [
    "Regarde. 4. 4.",
    "Regarde, quatre. Quatre.",
    "Regarde 4. 4.",
    "Regarde 4.",
    "Regarde, quatre, quatre.",
+   "Regarde, quatre, quatre.",
+   "Regarde 4",
+   "Regarde, quatre, quatre.",
+   "Regarde, gâtre !",
+   "Regarde 4.",
+   "Regarde 4",
    "Regarde, quatre, quatre."
   ]
  },
@@ -625,14 +649,22 @@
  },
  "m": {
   "text": "Emme !",
-  "verified": false,
+  "take": 2,
+  "verified": true,
+  "final_dur": 0.397,
   "heard": [
-   "Regarde. Alme.",
+   "Regarde, M.",
    "Regarde -en -moi.",
-   "Regarde en me.",
-   "Regarde, âme !",
-   "Regarde -en -me.",
-   "Regarde, Am."
+   "Regarde, M.",
+   "Regarde, M.",
+   "Regarde M",
+   "Regarde, Am.",
+   "Regarde, M.",
+   "Regarde M.",
+   "Regarde M.",
+   "Regarde. Am.",
+   "Regarde M.",
+   "Regarde Emma."
   ]
  },
  "mittens": {
@@ -707,14 +739,22 @@
  },
  "one": {
   "text": "Un !",
-  "verified": false,
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.238,
   "heard": [
    "Regarde ! Hein ?",
    "Regarde, hein.",
    "Regarde, hein.",
    "Regarde, hein !",
    "Regarde, hein ?",
-   "Regarde. Hein?"
+   "Regarde. Hein?",
+   "Regarde. Un.",
+   "Regarde, un, un...",
+   "Regarde. Hein ?",
+   "Regarde ! Hein ?",
+   "Regarde, hein ?",
+   "Regarde. Un, un..."
   ]
  },
  "orange": {
@@ -775,14 +815,22 @@
  },
  "pea": {
   "text": "Petit pois !",
-  "verified": false,
+  "take": 4,
+  "verified": true,
+  "final_dur": 0.564,
   "heard": [
    "Regarde, petit poids.",
    "Regarde, petit poids.",
+   "Regarde, petit poids !",
+   "Regarde, petit poids.",
+   "Regarde, petit poids !",
    "Regarde ! Petit poids !",
    "Regarde, petit poids.",
+   "Regarde, petit poids !",
    "Regarde, petit poids.",
-   "Regarde ! Petit poids !"
+   "Regarde, petit poids.",
+   "Regarde, petit poids !",
+   "Regarde, petit poids !"
   ]
  },
  "penguin": {
@@ -815,14 +863,22 @@
  },
  "pumpkin": {
   "text": "Citrouille !",
-  "verified": false,
+  "take": 6,
+  "verified": true,
+  "final_dur": 2.952,
   "heard": [
    "Regarde, c 'est trouille.",
-   "Regarde, c 'est trouille !",
+   "Regarde, c 'est Trouille !",
    "Regarde, c 'est trouillé.",
    "Regarde, s 'y trouille.",
    "Regarde, citrouille, citrouille, prends -ci.",
-   "Regarde, s 'y trouille."
+   "Regarde, s 'y trouille.",
+   "Regarde, s 'y trouille !",
+   "Regardes, c 'est qu 'au Dieu.",
+   "Regarde, citrouille.",
+   "Regarde, s 'y trouille.",
+   "Regarde, c 'est fouillé.",
+   "Regarde, si trouille."
   ]
  },
  "q": {
@@ -869,14 +925,22 @@
  },
  "reindeer": {
   "text": "Renne !",
-  "verified": false,
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.526,
   "heard": [
-   "Regarde, reine, reine.",
+   "Regarde, reine, reine !",
    "Regarde, Rhen !",
    "Regarde, reine !",
    "Regarde. Rennes.",
    "Regarde, hey now !",
-   "Regarde, reine !"
+   "Regarde, reine !",
+   "Regarde Ren.",
+   "Regarde Reine Sainte -Anne.",
+   "Regarde ! Réna !",
+   "Regarde, reine !",
+   "Regarde, reine, reine.",
+   "Regarde, renne, renne."
   ]
  },
  "s": {
@@ -1021,14 +1085,22 @@
  },
  "summer": {
   "text": "Été !",
-  "verified": false,
+  "take": 8,
+  "verified": true,
+  "final_dur": 0.425,
   "heard": [
    "Regarde, et t 'es...",
-   "Regarde et tu...",
-   "Regarde, et tu !",
+   "Regarde et tue.",
+   "Regarde et t 'es.",
    "Regarde et t 'es.",
    "Regarde, et t 'es...",
-   "Regarde et t 'es !"
+   "Regarde et t 'es.",
+   "Regarde été.",
+   "Regarde et t 'es zelle.",
+   "Regarde, et t 'es !",
+   "Regarde et t 'es.",
+   "Regarde, et deux.",
+   "Regardez, etez."
   ]
  },
  "t": {
@@ -1089,14 +1161,22 @@
  },
  "tree": {
   "text": "Arbre !",
-  "verified": false,
+  "take": 6,
+  "verified": true,
+  "final_dur": 0.502,
   "heard": [
    "Regarde, arbre, arbre.",
    "Regarde, arbre, arbre.",
-   "Regarde, arbre, moumpre.",
-   "Regarde, arbre, arbre",
-   "Regarde, arbre -le !",
-   "Regarde, arbre, arbre !"
+   "Regardez, arbre, mon pr.",
+   "Regarde, arbre ! Arbre !",
+   "Regarde, à rebore !",
+   "Regarde, arbre, arbre.",
+   "Regarde, arbre !",
+   "Regarde, arbre !",
+   "Regarde, arbre.",
+   "Regarde. Arbre. Arbre.",
+   "Regarde, arbre !",
+   "Regarde, arbre, arbre et yesseur."
   ]
  },
  "triangle": {

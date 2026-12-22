@@ -29,14 +29,22 @@
  },
  "autumn": {
   "text": "Outono!",
-  "verified": false,
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.602,
   "heard": [
    "Valia ou tono?",
    "Olha, o tono!",
    "Olha o tono!",
    "Olha o dono!",
    "Olha, o tono!",
-   "Olha o tono!"
+   "Olha o tono!",
+   "Olha, o tono!",
+   "Olha, ou tono, motro.",
+   "Olha. Ou tono.",
+   "Olha o tono!",
+   "Olha, o tono...",
+   "Olha, ou tono, exceira."
   ]
  },
  "b": {
@@ -139,14 +147,22 @@
  },
  "blueberry": {
   "text": "Mirtilo!",
-  "verified": false,
+  "take": 10,
+  "verified": true,
+  "final_dur": 0.696,
   "heard": [
    "Olha, mistilo!",
    "Olha, mistilo!",
    "Olha, metilo!",
    "Olha, Mirtilo!",
    "Olha! Mirtivo!",
-   "Olha, meditivo!"
+   "Olha, meditivo!",
+   "Olha! Mirchilo!",
+   "Olha, meditiu!",
+   "Olha! Mirtil!",
+   "Olha, Mirchilo!",
+   "Olha! Mirtilo!",
+   "Olha! Mirtilo!"
   ]
  },
  "boat": {
@@ -529,14 +545,22 @@
  },
  "i": {
   "text": "I!",
-  "verified": false,
+  "take": 10,
+  "verified": true,
+  "final_dur": 0.248,
   "heard": [
    "Onde? Aí.",
    "E.",
-   "Olha, e...",
+   "Olha! Bem...",
+   "Olha! Oh!",
+   "Olha e...",
+   "Olha em guida.",
    "Olha, e...",
    "Olha e...",
-   "Olha e..."
+   "Olha. Ué.",
+   "Olha! E...",
+   "Olha! E...",
+   "Olha! Um..."
   ]
  },
  "ice-cream": {
@@ -919,14 +943,22 @@
  },
  "sled": {
   "text": "Trenó!",
-  "verified": false,
+  "take": 11,
+  "verified": true,
+  "final_dur": 0.47,
   "heard": [
    "Olha! Trenou!",
-   "O alho trinou.",
+   "Poli. Trinó.",
    "Olha! Trinou!",
    "Olha! Trinó!",
    "Olha! Trinó!",
-   "Olha, trinó."
+   "Olha, trinó.",
+   "Olha! Trinou!",
+   "do alho. Trenô.",
+   "Olhe. Trinó.",
+   "Olha, treinou.",
+   "Olha! Trinó!",
+   "Olha! Trinó!"
   ]
  },
  "snowflake": {

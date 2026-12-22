@@ -71,14 +71,22 @@
  },
  "balloon": {
   "text": "Luftballon!",
-  "verified": false,
+  "take": 6,
+  "verified": true,
+  "final_dur": 0.661,
   "heard": [
    "Ciao! Love Pallant!",
    "Ciao, Luftballon!",
-   "Ciao, Luftballon!",
-   "Ciao! Love Pallant!",
    "Ciao! Luftballon!",
-   "Ciao! Love Ballon!"
+   "Ciao, love balloon!",
+   "Ciao! Luftballon!",
+   "Ciao! Love Ballon!",
+   "Ciao! Luftballon!",
+   "Ciao, Luftballon!",
+   "Ciao! Luftballon!",
+   "Ciao, Luftballon!",
+   "Ciao, Luftballon!",
+   "Ciao Luftballon!"
   ]
  },
  "banana": {
@@ -111,14 +119,22 @@
  },
  "bird": {
   "text": "Vogel!",
-  "verified": false,
+  "take": 6,
+  "verified": true,
+  "final_dur": 0.454,
   "heard": [
    "Schau Vogel!",
    "Schau, Vogel, ein, ein, eines Dotte. Das Wurs sammelt fast zu machen,",
    "Schau, four bits!",
-   "Schau, Fulbe!",
+   "Schau, Fulbert.",
    "Schau Fogger!",
-   "Tchau, Vogel, phi en tardet."
+   "Tchau, Vogel, phi en tardet.",
+   "Schau, Vogel!",
+   "Schau, four bit.",
+   "Ciao! Fogel!",
+   "Ciao, folge!",
+   "Ciao, folge!",
+   "Schau Vogel!"
   ]
  },
  "blue": {
@@ -165,38 +181,60 @@
  },
  "broccoli": {
   "text": "Brokkoli!",
-  "verified": false,
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.627,
   "heard": [
    "Ciao Poccoli!",
    "Ciao, Poccoli!",
-   "Ciao, Broccoli!",
+   "Ciao Broccoli!",
    "Ciao, broccoli!",
    "Ciao Broccoli!",
-   "Ciao Broccoli"
+   "Ciao Broccoli",
+   "Ciao! Poccoli!",
+   "Ciao Broccoli!",
+   "Tschau, Prokoli!",
+   "Ciao Broccoli!",
+   "Ciao Poccoli!",
+   "Ciao Poccoli!"
   ]
  },
  "c": {
   "text": "Zeh!",
-  "verified": false,
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.483,
   "heard": [
    "Ciao, Zee!",
    "Schau, zieh!",
-   "show c",
+   "Schau. C.",
    "Ciao. C.",
    "Schau C.",
-   "Schau, zieh!"
+   "Schau, zieh!",
+   "Schau. C.",
+   "Schau. C.",
+   "Ciao! Zé!",
+   "Schau. Zee.",
+   "Ciao. C.",
+   "Schau! Zee!"
   ]
  },
  "cabbage": {
-  "text": "Kohl!",
+  "text": "Kohlkopf!",
   "verified": false,
   "heard": [
-   "Ciao, cool!",
-   "Ciao, cool!",
-   "Ciao, cool!",
-   "Ciao, cool!",
-   "Ciao, cool!",
-   "Ciao, cool!"
+   "Ciao, cool cuts!",
+   "Schau, cool Kopf!",
+   "Ciao, cool Cups!",
+   "Schau, Koelkatz!",
+   "Schau, cool, kopf!",
+   "Schau, cool Kopf!",
+   "Schau, ich hole dir die Kupfe.",
+   "Ciao! Cool Kopf!",
+   "Schau, Kojkov!",
+   "Ciao, cool Cups!",
+   "Schau, cool Kopf!",
+   "Ciao, cool cup!"
   ]
  },
  "cake": {
@@ -299,13 +337,21 @@
  },
  "cookie": {
   "text": "Keks!",
-  "verified": false,
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.535,
   "heard": [
    "Ciao, Kicks!",
    "Ciao! Keks!",
    "Trau Kicks.",
    "Ciao, Kicks!",
    "Schau, Kicks!",
+   "Ciao, Kicks!",
+   "Ciao, Kicks!",
+   "Ciao! Kicks!",
+   "Ciao, Kicks!",
+   "Ciao, Kicks!",
+   "Ciao, Kicks!",
    "Ciao, Kicks!"
   ]
  },
@@ -367,14 +413,22 @@
  },
  "elf": {
   "text": "Wichtel!",
-  "verified": false,
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.504,
   "heard": [
    "Ciao! Wichtel!",
-   "Schau, Wichtle!",
-   "Tschau, Wichte!",
+   "Ciao, Wichtle!",
+   "Ciao! Wichte!",
    "Schau, Wichte!",
    "Schau, Wichte!",
-   "Schau, wich drü!"
+   "Schau, wich drü!",
+   "Schau! Wichtel!",
+   "Schau, Wichke!",
+   "Schau, Wichte!",
+   "Ciao! Wichte!",
+   "Schau, Wichte!",
+   "Schau, Wichte!"
   ]
  },
  "f": {
@@ -505,14 +559,22 @@
  },
  "heart": {
   "text": "Herz!",
-  "verified": false,
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.479,
   "heard": [
    "Ciao! Healths!",
    "Schaue Hertz!",
    "Schau, Hefts!",
    "Schau Herz!",
    "Schau, Herrwitz!",
-   "So, helz!"
+   "So, helz!",
+   "Schau, Hewitz!",
+   "Schau, helz!",
+   "Ciao! Herz!",
+   "Ciao! Herz!",
+   "Schau! Herz!",
+   "Schau, helz."
   ]
  },
  "i": {
@@ -811,26 +873,40 @@
  },
  "pumpkin": {
   "text": "Kürbis!",
-  "verified": false,
+  "take": 7,
+  "verified": true,
+  "final_dur": 0.576,
   "heard": [
    "Ciao, Kielbiss!",
-   "Schau, Quillubis!",
-   "Ciao, Kielbis!",
-   "Schau, Curbis!",
+   "Schau, kürbis!",
+   "Ciao! Kühle bis!",
+   "Schau, Kurbis!",
    "Schau, kölbis!",
-   "Ciao, Gürbis!"
+   "Schau, kühl bis!",
+   "Ciao, Curbis!",
+   "Ciao, Kürbis!",
+   "Schau, Quilbis!",
+   "Ciao! Kielbiss!",
+   "Schau, Kulbis!",
+   "Ciao, Curbis!"
   ]
  },
  "q": {
   "text": "Kuh!",
   "verified": false,
   "heard": [
+   "Ciao, cool!",
+   "Ciao, cool!",
+   "Ciao, a bai bai.",
    "Schau cool!",
-   "Ciao, cool!",
-   "So cool.",
+   "Schau cool!",
    "Schau, cool!",
+   "Schau.",
    "Ciao, cool!",
-   "Schau, cool!"
+   "Ciao, cool!",
+   "Ciao, cool!",
+   "Ciao!",
+   "Ciao, cool!"
   ]
  },
  "r": {
@@ -870,7 +946,13 @@
    "Trau, vent hier.",
    "Schau, ventier.",
    "Show Rentier",
-   "Schau! Rantier!"
+   "Schau! Rantier!",
+   "Schau! Rantier!",
+   "Ciao, dann tier!",
+   "Ciao, Landier!",
+   "Ciao, rennt hier.",
+   "Schau. Ventier.",
+   "Ciao! Wendt ihr!"
   ]
  },
  "s": {
@@ -987,14 +1069,22 @@
  },
  "stocking": {
   "text": "Weihnachtsstrumpf!",
-  "verified": false,
+  "take": 0,
+  "verified": true,
+  "final_dur": 0.9,
   "heard": [
    "Schau, Weihnachtstrumpf!",
    "Schau Weihnachtsstrumpf!",
    "Tschau Weihnachtstrumpf!",
    "Schau Weihnachtslumpf!",
-   "Schau Weihnachtsstrumpf",
-   "Schau, Weihnachtstumpf!"
+   "Schau, Weihnachtsstrumpf!",
+   "Schau, Weihnachtstumpf!",
+   "Schau, Weihnachtstrumpf!",
+   "Schau, Weihnachtstumpf!",
+   "Ciao Weihnachtstrumpf",
+   "Ciao, Weihnachtstumpf!",
+   "Schau, Weihnachtsstrumpf!",
+   "Ciao, Weihnachtstrumpf!"
   ]
  },
  "strawberry": {
@@ -1055,14 +1145,22 @@
  },
  "three": {
   "text": "Drei!",
-  "verified": false,
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.477,
   "heard": [
    "Schau, Dreie!",
    "Ciao! Drei!",
-   "Ciao! Dai!",
-   "Ciao. Die",
+   "Ciao. Bye.",
+   "Ciao. Dai.",
    "Show 3",
-   "So. Drei."
+   "So. Drei.",
+   "Schau! Drei!",
+   "Ciao! Drei!",
+   "Ciao! Gleich!",
+   "Ciao! Drei!",
+   "Ciao. Bye.",
+   "Schau! Drei!"
   ]
  },
  "tomato": {
@@ -1140,9 +1238,15 @@
   "verified": false,
   "heard": [
    "Ciao!",
-   "Ciao!",
-   "Trau!",
    "Schau!",
+   "Trau!",
+   "Ciao!",
+   "Ciao!",
+   "Schau!",
+   "Ciao!",
+   "Ciao!",
+   "Ciao!",
+   "Ciao!",
    "Ciao!",
    "Ciao!"
   ]
@@ -1163,14 +1267,22 @@
  },
  "w": {
   "text": "Weh!",
-  "verified": false,
+  "take": 10,
+  "verified": true,
+  "final_dur": 0.329,
   "heard": [
    "Ciao, vi!",
    "Schau, weh!",
-   "Trau, weh.",
+   "trau, weh.",
    "Schau, weh, weh",
    "Ciao, vi!",
-   "Ciao, Vee!"
+   "Ciao, vi!",
+   "Schau weg!",
+   "Ciao, we ...",
+   "Ciao Wee!",
+   "Ciao, B!",
+   "Schau, weh.",
+   "Schau, weh!"
   ]
  },
  "winter": {

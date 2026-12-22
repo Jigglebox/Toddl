@@ -351,14 +351,22 @@
  },
  "dog": {
   "text": "Cane!",
-  "verified": false,
+  "take": 9,
+  "verified": true,
+  "final_dur": 0.439,
   "heard": [
    "Guarda, cani!",
    "Guarda, cani!",
    "Guarda, cani!",
    "Guarda, cani!",
-   "guarda cani",
-   "Guarda! Cani!"
+   "Guarda, cane!",
+   "Guarda, canni!",
+   "Guarda da cani!",
+   "Guarda, canè!",
+   "Guarda, cani!",
+   "Guarda, cane!",
+   "Guarda, cani!",
+   "Guarda, canni!"
   ]
  },
  "e": {
@@ -1035,14 +1043,22 @@
  },
  "summer": {
   "text": "Estate!",
-  "verified": false,
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.741,
   "heard": [
-   "guarda, è stato...",
+   "guarda, è state!",
+   "Guarda, è stati!",
+   "guarda, estate",
+   "Guarda i stati!",
+   "guarda! estate",
+   "Guarda! Estate!",
    "guarda, è stato",
-   "guarda, state",
-   "Guarda, è stato!",
-   "Guarda, è stato!",
-   "Guarda, è stata..."
+   "Guarda i stati!",
+   "Guarda! Estate!",
+   "Guarda, è Stati!",
+   "Guarda, è stato...",
+   "guarda, estate"
   ]
  },
  "t": {
