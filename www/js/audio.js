@@ -590,6 +590,19 @@
     tone(783.99, { dur: 0.9, vol: 0.36, delay: 0.44 });
   }
 
+  // Toddl opening: the same chime, as a hello. The app shells allow
+  // sound straight away; a browser holds the speakers until the first
+  // touch, so there the chime rings with that touch instead.
+  function hello() {
+    if (!settings.sound || !ensureContext()) return;
+    if (ctx.state === 'running') { chime(); return; }
+    ctx.addEventListener('statechange', function once() {
+      if (ctx.state !== 'running') return;
+      ctx.removeEventListener('statechange', once);
+      chime();
+    });
+  }
+
   // Descending starlit sparkle for slipping into the galaxy night.
   function nightChime() {
     tone(1046.5, { dur: 1.0, vol: 0.30 });
@@ -1023,6 +1036,7 @@
     place: place,
     drift: drift,
     chime: chime,
+    hello: hello,
     nightChime: nightChime,
     sleighBells: sleighBells,
     setNightMode: setNightMode,
