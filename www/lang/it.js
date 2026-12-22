@@ -298,7 +298,7 @@ ToddlLang.add({
   "Shapes": "Forme",
   "Colors": "Colori",
   "Garden": "Giardino",
-  "Piano": "Pianoforte",
+  "Piano": "Piano",
   "ABC": "ABC",
   "Blocks": "Cubetti",
   "grown-ups — hold": "adulti — tieni premuto",
