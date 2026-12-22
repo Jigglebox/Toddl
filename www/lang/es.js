@@ -32,8 +32,7 @@ ToddlLang.add({
   ],
   "wrap": "¡{}!",
   "say": {
-   "i": ["Í", "Hi", "Y", "Ih"],
-   "pea": ["Chí-charo", "Chícharo.", "Chíicharo", "CHÍcharo"]
+   "i": ["Í", "Hi", "Y", "Ih"]
   },
   "voice": "https://storage.googleapis.com/chatterbox-demo-samples/mtl_prompts/es_f1.flac"
  },
@@ -71,7 +70,7 @@ ToddlLang.add({
   "summer": "verano",
   "autumn": "otoño",
   "winter": "invierno",
-  "pea": "chícharo",
+  "pea": "arveja",
   "lettuce": "lechuga",
   "carrot": "zanahoria",
   "tomato": "tomate",
@@ -311,7 +310,8 @@ ToddlLang.add({
    "arboldenavidad"
   ],
   "pea": [
-   "chicharo"
+   "arveja",
+   "arbeja"
   ],
   "cupcake": [
    "pastelito"
