@@ -65,6 +65,22 @@ def gap(x, sr, end0, start1):
     return lo + k * hop + hop
 
 
+def tail(x, sr, last_start):
+    """Sample index where the last word ends: the first real pause (150 ms) after it
+    begins. The model sometimes adds a breath, a hum or a second try after the word,
+    which the speech checker does not always write down; this cuts it off."""
+    import numpy as np
+    hop = int(sr * 0.01)
+    peak = np.max(np.abs(x)) + 1e-9
+    quiet = 0
+    for j in range(int((last_start + 0.12) * sr), len(x) - 2 * hop, hop):
+        level = 20 * np.log10(np.sqrt(np.mean(x[j:j + 2 * hop] ** 2) + 1e-12) / peak)
+        quiet = quiet + 1 if level < -35 else 0
+        if quiet >= 15:
+            return j - 11 * hop  # keep 40 ms of the pause for the fade-out
+    return len(x)
+
+
 def tone(heard):
     end = heard.rstrip()[-1:]
     return {'!': 1, '?': -1}.get(end, 0)
@@ -100,7 +116,7 @@ def words(repo, lang=None):
 def prompt(slug, lang=None):
     if lang is not None:
         # tts.say: a spelling just for the voice model, where the real one misleads it
-        text = lang['tts'].get('say', {}).get(slug) or lang.get('speak', {}).get(slug) or lang['words'][slug]
+        text = lang.get('speak', {}).get(slug) or lang['words'][slug]
         return lang['tts'].get('wrap', '{}!').format(text[0].upper() + text[1:])
     if slug in LETTERS:
         return LETTERS[slug]
@@ -207,7 +223,11 @@ def main():
         with tempfile.TemporaryDirectory() as tmp:
             for i in range(a.takes):
                 torch.manual_seed(1000 + i)
-                wav = say(f'{carrier} {text}', exaggeration=a.exaggeration,
+                # tts.say: spellings to try just for the voice model, where the real
+                # one misleads it (a lone Spanish "I" comes out as English "eye")
+                tries = (lang or {}).get('tts', {}).get('say', {}).get(slug)
+                spoken = lang['tts']['wrap'].format(tries[i % len(tries)]) if tries else text
+                wav = say(f'{carrier} {spoken}', exaggeration=a.exaggeration,
                           cfg_weight=a.cfg, temperature=0.8)
                 full = os.path.join(tmp, f'{i}-full.wav')
                 ta.save(full, wav, tts.sr)
@@ -224,8 +244,9 @@ def main():
                 if cut is None:
                     continue
                 path = os.path.join(tmp, f'{i}.wav')
-                ta.save(path, wav[:, cut:], tts.sr)
-                take.update(path=path, ok=True, dur=(wav.shape[-1] - cut) / tts.sr)
+                end = tail(wav[0].numpy(), tts.sr, ws[-1].start) if lang is not None else wav.shape[-1]
+                ta.save(path, wav[:, cut:end], tts.sr)
+                take.update(path=path, ok=True, dur=(end - cut) / tts.sr)
             good = [t for t in takes if t['ok']]
             if not good:
                 report[slug] = {'text': text, 'verified': False, 'heard': [t['heard'] for t in takes]}

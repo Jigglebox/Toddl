@@ -9,7 +9,7 @@ ToddlLang.add({
  "name": "Español",
  "locale": "es-MX",
  "packVersion": 1,
- "packMb": 0.7,
+ "packMb": 0.5,
  "alphabet": "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ",
  "letterSlugs": {
   "Ñ": "enye"
@@ -32,7 +32,7 @@ ToddlLang.add({
   ],
   "wrap": "¡{}!",
   "say": {
-   "i": "Iii"
+   "i": ["Í", "Hi", "Y", "Ih"]
   },
   "voice": "https://storage.googleapis.com/chatterbox-demo-samples/mtl_prompts/es_f1.flac"
  },
@@ -185,7 +185,8 @@ ToddlLang.add({
    "i",
    "y",
    "ii",
-   "ih"
+   "ih",
+   "hi"
   ],
   "j": [
    "jota",
