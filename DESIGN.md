@@ -389,6 +389,37 @@ the row shows the version and the button is hidden. The sideloaded test
 APK is built with `server.url` pointing at the live site (CI only), so its
 Update button works like the web app's.
 
+## Languages
+
+English is built in. Every other language is free and is two things:
+
+- **Text** (`www/lang/<code>.js`, a few KB, inside the app): the words
+  Toddl shows, what the voice says for each line, the alphabet (Spanish
+  adds Ñ to the ABC game), note names for the piano (Do Re Mi), and the
+  grown-ups menu. The English text in the markup and code is the lookup
+  key, so a missing translation just shows English.
+- **A voice pack** (`packs/<code>/*.mp3`, built into one
+  `packs/<code>.pack` file on the website at deploy time, under 1 MB):
+  every spoken line in that language. Packs are **never inside the store
+  apps** and are downloaded only when a grown-up picks the language, on
+  the first-launch card or in Grown-ups > Settings > Language. After that
+  the pack is a file on the device and the language works offline.
+
+Rules:
+
+- Nothing is downloaded until a grown-up picks a language. The download
+  is one plain file request to Toddl's own website and sends nothing.
+- A language only switches on once its voices are safely on the device;
+  a failed download leaves everything as it was and says so.
+- A grown-up's own recordings (Your voice) are kept per language, so
+  "dog" recorded in English never answers for "perro". The birthday
+  message is the same in every language.
+- Changing the language reloads the page, so nothing has to re-render.
+
+Adding a language: write `www/lang/<code>.js` (copy `es.js`), list it in
+`index.html` and `sw.js`, put `<code>: all` in `tools/voice/redo.txt` on
+a branch to render its voices, and check `tools/voice/report-<code>.json`.
+
 ## Toddler-proofing
 
 - Pinch-zoom, double-tap zoom, long-press menus, scrolling and text

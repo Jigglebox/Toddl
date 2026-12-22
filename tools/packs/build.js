@@ -3,7 +3,7 @@
    (layout described in www/js/packs.js). Run by the Pages deploy; the
    store apps never bundle packs.
 
-     node tools/packs/build.js www/packs
+     node tools/packs/build.js www/packs [source folder]
 */
 'use strict';
 var fs = require('fs');
@@ -11,7 +11,7 @@ var path = require('path');
 var crypto = require('crypto');
 
 var root = path.join(__dirname, '..', '..');
-var src = path.join(root, 'packs');
+var src = path.resolve(process.argv[3] || path.join(root, 'packs'));   // optional: another source folder
 var out = path.resolve(process.argv[2] || path.join(root, 'www', 'packs'));
 fs.mkdirSync(out, { recursive: true });
 
