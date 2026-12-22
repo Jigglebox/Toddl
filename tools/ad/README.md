@@ -18,8 +18,13 @@ Output lands in `$AD_OUT` (default `/tmp/ad/out`):
   the copy or the order there.
 
 Footage is the plain, non-seasonal look, with Your voice switched on
-the way the tester switch does it. Sound is the app's own: its
-music-box lullaby, its taps and pops, and the words it speaks.
+the way the tester switch does it.
+
+The soundtrack is the Piano game itself: capture.js plays Twinkle
+Twinkle in time on the real keys, and that one take runs under the
+whole ad. Any piano footage is shown at the ad's own clock, so when
+the piano appears, the keys on screen are the notes being heard. The
+taps, pops and spoken words of the other shots sit on top.
 
 To put a real voice on the "Dog!" moment, save a recording as
 `tools/ad/voice/dog.wav` (or .mp3 / .m4a) and run compose.py again.
