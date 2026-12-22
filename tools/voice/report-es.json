@@ -1019,16 +1019,22 @@
  },
  "snowman": {
   "text": "¡Muñeco de nieve!",
-  "take": 0,
+  "take": 2,
   "verified": true,
-  "final_dur": 1.911,
+  "final_dur": 1.07,
   "heard": [
    "¡Mira, muñeco de nieve!",
    "¡Mira! ¡Muñeco de nieve!",
    "¡Mira, muñeco de nieve!",
    "¡Mira, muñeco de nieve!",
    "Mira, muñeco de nieve.",
-   "Mira, muñeco de nieve."
+   "Mira, muñeco de nieve.",
+   "Mira, muñeco de nieve.",
+   "Mira, muñeco de nieve.",
+   "Mira, muñeco de nieve, la saco muñere.",
+   "¡Mira, muñeco de nieve!",
+   "¡Mira! ¡Muñeco de nieve! ¡De ahí!",
+   "¡Mira muñeco de nieve! ¡Espectimente!"
   ]
  },
  "spring": {
