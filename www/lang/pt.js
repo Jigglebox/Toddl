@@ -24,6 +24,14 @@ ToddlLang.add({
    "olhar"
   ],
   "wrap": "{}!",
+  "say": {
+   "i": [
+    "I",
+    "Í",
+    "Ih",
+    "Y"
+   ]
+  },
   "voice": "https://storage.googleapis.com/chatterbox-demo-samples/mtl_prompts/pt_m1.flac"
  },
  "words": {
@@ -169,7 +177,8 @@ ToddlLang.add({
   "i": [
    "i",
    "ih",
-   "y"
+   "y",
+   "e"
   ],
   "j": [
    "j",
@@ -261,6 +270,12 @@ ToddlLang.add({
   "broccoli": [
    "brócoli",
    "brocolis"
+  ],
+  "autumn": [
+   "otono"
+  ],
+  "sled": [
+   "trinó"
   ],
   "mittens": [
    "luva"

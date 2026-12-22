@@ -24,6 +24,20 @@ ToddlLang.add({
    "guardo"
   ],
   "wrap": "{}!",
+  "say": {
+   "dog": [
+    "Cane.",
+    "Càne",
+    "Cane",
+    "Ca-ne"
+   ],
+   "summer": [
+    "Estate.",
+    "Estàte",
+    "Estate",
+    "Es-tate"
+   ]
+  },
   "voice": "https://storage.googleapis.com/chatterbox-demo-samples/mtl_prompts/it_m1.flac"
  },
  "words": {

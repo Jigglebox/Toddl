@@ -23,6 +23,14 @@ ToddlLang.add({
    "regardes"
   ],
   "wrap": "{} !",
+  "say": {
+   "m": [
+    "Aime",
+    "Emme",
+    "Ème",
+    "Aime."
+   ]
+  },
   "voice": "https://storage.googleapis.com/chatterbox-demo-samples/mtl_prompts/fr_f1.flac"
  },
  "words": {
@@ -212,7 +220,8 @@ ToddlLang.add({
    "emme",
    "em",
    "aime",
-   "aiment"
+   "aiment",
+   "aimes"
   ],
   "n": [
    "n",
@@ -304,7 +313,40 @@ ToddlLang.add({
    "coeur"
   ],
   "pea": [
-   "petitspois"
+   "petitspois",
+   "petitpoids",
+   "petitspoids"
+  ],
+  "bird": [
+   "oiseaux"
+  ],
+  "flower": [
+   "fleurs"
+  ],
+  "four": [
+   "4",
+   "4"
+  ],
+  "pumpkin": [
+   "s’ytrouille",
+   "citrouilles"
+  ],
+  "reindeer": [
+   "reine",
+   "rennes",
+   "rhen",
+   "reines"
+  ],
+  "summer": [
+   "ettes",
+   "etes"
+  ],
+  "one": [
+   "hein",
+   "1"
+  ],
+  "tree": [
+   "arbres"
   ],
   "mittens": [
    "moufle"
@@ -343,17 +385,11 @@ ToddlLang.add({
   "ice-cream": [
    "glaces"
   ],
-  "one": [
-   "1"
-  ],
   "two": [
    "2"
   ],
   "three": [
    "3"
-  ],
-  "four": [
-   "4"
   ],
   "five": [
    "5"

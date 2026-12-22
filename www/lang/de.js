@@ -22,9 +22,31 @@ ToddlLang.add({
    "schaut",
    "schaue",
    "schauen",
-   "show"
+   "show",
+   "ciao",
+   "tschau"
   ],
   "wrap": "{}!",
+  "say": {
+   "q": [
+    "Ku",
+    "Kuh",
+    "Q",
+    "Kuu"
+   ],
+   "u": [
+    "Uuh",
+    "U",
+    "Uh",
+    "Uhh"
+   ],
+   "pumpkin": [
+    "Kürbis",
+    "Kürbiss",
+    "Kürbis.",
+    "Kürr-bis"
+   ]
+  },
   "voice": "https://storage.googleapis.com/chatterbox-demo-samples/mtl_prompts/de_f1.flac"
  },
  "words": {
@@ -68,7 +90,7 @@ ToddlLang.add({
   "blueberry": "Blaubeere",
   "pumpkin": "Kürbis",
   "broccoli": "Brokkoli",
-  "cabbage": "Kohl",
+  "cabbage": "Kohlkopf",
   "orange": "Orange",
   "christmas-tree": "Weihnachtsbaum",
   "santa": "Weihnachtsmann",
@@ -223,7 +245,8 @@ ToddlLang.add({
    "q",
    "ku",
    "kuh",
-   "qu"
+   "qu",
+   "coup"
   ],
   "r": [
    "r",
@@ -245,7 +268,8 @@ ToddlLang.add({
   "u": [
    "u",
    "uh",
-   "uhu"
+   "uhu",
+   "uuh"
   ],
   "v": [
    "v",
@@ -281,6 +305,16 @@ ToddlLang.add({
    "broccoli",
    "brokoli"
   ],
+  "heart": [
+   "hertz"
+  ],
+  "stocking": [
+   "weihnachtstrumpf"
+  ],
+  "three": [
+   "3",
+   "3"
+  ],
   "happy-birthday": [
    "allesgutezumgeburtstag"
   ],
@@ -312,9 +346,6 @@ ToddlLang.add({
   ],
   "two": [
    "2"
-  ],
-  "three": [
-   "3"
   ],
   "four": [
    "4"

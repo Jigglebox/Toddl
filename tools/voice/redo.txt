@@ -5,7 +5,7 @@
 #   es: missing           only the Spanish clips that have no file yet
 #   es: perro-slug-names  named clips, by their English line name (dog, b, enye)
 # Leave only comments here to render nothing.
-fr: all
-de: all
-pt: all
-it: all
+fr: bird flower four m one pea pumpkin reindeer summer tree
+de: balloon bird broccoli c cabbage cookie elf heart pumpkin q reindeer stocking three u w
+pt: autumn blueberry i sled
+it: dog summer
