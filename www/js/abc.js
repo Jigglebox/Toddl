@@ -53,9 +53,16 @@
     W: { w: 104, s: ['M6 0 L28 100', 'M28 100 L52 24', 'M52 24 L76 100', 'M76 100 L98 0'] },
     X: { w: 76,  s: ['M8 0 L68 100', 'M68 0 L8 100'] },
     Y: { w: 76,  s: ['M6 0 L38 52', 'M70 0 L38 52', 'M38 52 V100'] },
-    Z: { w: 74,  s: ['M8 0 H66', 'M66 0 L8 100', 'M8 100 H66'] }
+    Z: { w: 74,  s: ['M8 0 H66', 'M66 0 L8 100', 'M8 100 H66'] },
+    // letters other alphabets add (Spanish \u00d1: an N under a wave)
+    '\u00d1': { w: 80, s: ['M12 100 V0', 'M12 0 L68 100', 'M68 100 V0', 'M22 -17 C31 -29 49 -9 58 -21'] }
   };
-  var ORDER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  // The alphabet of the grown-up's chosen language, and what to call
+  // each letter's voice line.
+  var ALPHABET = ToddlLang.alphabet().filter(function (l) { return LETTERS[l.ch]; });
+  var ORDER = ALPHABET.map(function (l) { return l.ch; });
+  function lineFor(i) { return ALPHABET[((i % ORDER.length) + ORDER.length) % ORDER.length].slug; }
+  function warmLetters() { ToddlAudio.warm([lineFor(index), lineFor(index + 1)]); }
 
   var PEN = 14;              // stroke width, in letter units
   var PAD = 30;              // room around the letter for glow and the hat
@@ -384,7 +391,7 @@
     holder.classList.add('is-done');
     ToddlAudio.chime();
     if (window.ToddlTheme) ToddlTheme.twinkle();
-    ToddlAudio.say(letter, { interrupt: true });
+    ToddlAudio.say(lineFor(index), { interrupt: true });
     starBurst();
 
     index = (index + 1) % ORDER.length;
@@ -417,7 +424,7 @@
       updateChips(true);
       updateWheel();
       buildLetter(ORDER[index], true);
-      ToddlAudio.warm([ORDER[index].toLowerCase(), ORDER[(index + 1) % ORDER.length].toLowerCase()]);
+      warmLetters();
     }, 380);
   }
 
@@ -551,7 +558,7 @@
     updateChips(true);
     updateWheel();
     buildLetter(ORDER[index], true);
-    ToddlAudio.warm([ORDER[index].toLowerCase(), ORDER[(index + 1) % ORDER.length].toLowerCase()]);
+    warmLetters();
     if (window.ToddlFlow) ToddlFlow.extend();
   }
 
@@ -589,7 +596,7 @@
     stage.addEventListener('pointerup', onUp);
     stage.addEventListener('pointercancel', onUp);
 
-    ToddlAudio.warm([ORDER[index].toLowerCase(), ORDER[(index + 1) % ORDER.length].toLowerCase()]);
+    warmLetters();
     // wait a frame so the stage has real dimensions
     window.requestAnimationFrame(function () {
       if (!stage) return;

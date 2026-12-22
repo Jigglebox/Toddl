@@ -71,7 +71,7 @@
       return;
     }
 
-    var first = 'Happy Birthday';
+    var first = ToddlLang.t('Happy Birthday');
     var second = name ? name + '!' : '!';
     text.innerHTML = '<span class="bday-words">' + letters(first, 0) + '</span>' +
       (name ? ' ' : '') + '<span class="bday-words">' + letters(second, first.length) + '</span>';
@@ -79,7 +79,7 @@
     var len = first.length + second.length + 1;
     text.style.fontSize = len > 20 ? (20 / len).toFixed(3) + 'em' : '';
     title.setAttribute('role', 'button');
-    title.setAttribute('aria-label', 'Happy Birthday' + (name ? ' ' + name : '') + '. Press to hear your message.');
+    title.setAttribute('aria-label', first + (name ? ' ' + name : '') + '. ' + ToddlLang.t('Press to hear your message.'));
 
     if (!balloons) {
       balloons = document.createElement('div');

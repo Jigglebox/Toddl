@@ -14,6 +14,7 @@
    game can choose one instantly; the audio is never in there.
 
    Each line can have several takes; the game picks one at random.
+   Takes are kept per language (see key() below).
    A line with no takes falls back to Toddl's built-in voice.
    ============================================================ */
 
@@ -68,18 +69,18 @@
         return fs.writeFile({ path: path, data: b64, directory: DIR, recursive: true });
       });
     },
-    // Read the file back into memory and play it from there: a file://
-    // link (convertFileSrc) doesn't load when the app runs from a web
-    // address, as the test app does. A take is only ~100 KB.
-    url: function (fs, path) {
+    // Read the file back into memory: a file:// link (convertFileSrc)
+    // doesn't load when the app runs from a web address, as the test
+    // app does. A take is only ~100 KB.
+    read: function (fs, path, type) {
       return fs.readFile({ path: path, directory: DIR }).then(function (r) {
         var data = r && r.data;
-        if (data && typeof data !== 'string') return URL.createObjectURL(data);   // a Blob
+        if (data && typeof data !== 'string') return data;   // a Blob
         var bin = atob(String(data || ''));
         var bytes = new Uint8Array(bin.length);
         for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
         if (!bytes.length) throw new Error('empty');
-        return URL.createObjectURL(new Blob([bytes], { type: 'audio/wav' }));
+        return new Blob([bytes], { type: type || 'audio/wav' });
       });
     },
     remove: function (fs, path) {
@@ -117,10 +118,10 @@
     put: function (_, path, blob) {
       return idb('readwrite', function (s) { return s.put(blob, path); });
     },
-    url: function (_, path) {
+    read: function (_, path) {
       return idb('readonly', function (s) { return s.get(path); }).then(function (blob) {
         if (!blob) throw new Error('missing');
-        return URL.createObjectURL(blob);
+        return blob;
       });
     },
     remove: function (_, path) {
@@ -150,15 +151,13 @@
     });
   }
 
+  // put / read / remove a file by path, wherever this device keeps them.
   function store() {
     var fs = nativeOk() ? nativeFs() : null;
-    if (!fs) {
-      return {
-        put: function (path, blob) { return webStore.put(null, path, blob); },
-        url: function (path) { return webStore.url(null, path); },
-        remove: function (path) { return webStore.remove(null, path); }
-      };
+    function web(op) {
+      return function (path, arg) { return webStore[op](null, path, arg); };
     }
+    if (!fs) return { put: web('put'), read: web('read'), remove: web('remove') };
     return {
       put: function (path, blob) {
         return inTime(nativeStore.put(fs, path, blob)).catch(function () {
@@ -166,9 +165,9 @@
           return webStore.put(null, path, blob);
         });
       },
-      url: function (path) {
-        return inTime(nativeStore.url(fs, path)).catch(function () {
-          return webStore.url(null, path);
+      read: function (path, type) {
+        return inTime(nativeStore.read(fs, path, type)).catch(function () {
+          return webStore.read(null, path);
         });
       },
       remove: function (path) {
@@ -186,9 +185,9 @@
   function resolveUrl(slug, id) {
     var k = slug + '/' + id;
     if (urls[k]) return Promise.resolve(urls[k]);
-    return store().url(fileName(slug, id)).then(function (u) {
-      urls[k] = u;
-      return u;
+    return store().read(fileName(slug, id)).then(function (blob) {
+      urls[k] = URL.createObjectURL(blob);
+      return urls[k];
     });
   }
 
@@ -245,17 +244,28 @@
     return Promise.all(jobs);
   }
 
+  // A grown-up records each language separately: "dog" said in English
+  // must never answer for "perro". English keeps the plain line name;
+  // other languages are filed under their own folder. The birthday
+  // message is the grown-up's own words, so it is the same everywhere.
+  function key(slug) {
+    var lang = window.ToddlLang ? ToddlLang.code() : 'en';
+    return (lang === 'en' || slug === 'birthday-message') ? slug : lang + '/' + slug;
+  }
+
   window.ToddlVoices = {
     MAX_TAKES: MAX_TAKES,
-    takes: takes,
-    count: function (slug) { return takes(slug).length; },
+    takes: function (slug) { return takes(key(slug)); },
+    count: function (slug) { return takes(key(slug)).length; },
     recordedLines: function () { return Object.keys(index).filter(function (s) { return takes(s).length; }); },
-    url: resolveUrl,
-    pick: pick,
-    add: add,
-    remove: remove,
+    url: function (slug, id) { return resolveUrl(key(slug), id); },
+    pick: function (slug) { return pick(key(slug)); },
+    add: function (slug, blob) { return add(key(slug), blob); },
+    remove: function (slug, id) { return remove(key(slug), id); },
     removeAll: removeAll,
     onChange: function (fn) { listeners.push(fn); },
+    // the same on-device file store, for the language voice packs
+    files: store,
     ready: loadAll()
   };
 })();

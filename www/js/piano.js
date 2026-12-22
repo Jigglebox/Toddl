@@ -176,7 +176,7 @@
     // A soft title pill so grown-ups know which tune the glow spells.
     var title = document.createElement('div');
     title.className = 'song-title';
-    title.textContent = '♪ ' + song.name;
+    title.textContent = '♪ ' + ToddlLang.t(song.name);
     stage.appendChild(title);
     window.setTimeout(function () {
       if (title.parentNode) title.parentNode.removeChild(title);
@@ -287,7 +287,8 @@
 
       var label = document.createElement('div');
       label.className = 'piano-key-label';
-      label.textContent = key.letter;
+      // note names follow the language (C D E, or Do Re Mi)
+      label.textContent = (ToddlLang.current().notes || {})[key.letter] || key.letter;
       el.appendChild(label);
 
       el.addEventListener('pointerdown', function (e) {

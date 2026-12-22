@@ -160,6 +160,16 @@
     <p>turn me sideways</p>
   </div>
 
+  <!-- First launch: a grown-up picks the language (filled in by main.js) -->
+  <section id="lang-pick" class="lang-pick" role="dialog" aria-modal="true" aria-labelledby="lang-pick-title" hidden>
+    <div class="lang-card">
+      <h2 class="lang-pick-title" id="lang-pick-title"></h2>
+      <p class="lang-pick-note" id="lang-pick-note"></p>
+      <div class="lang-pick-list" id="lang-pick-list"></div>
+      <p class="lang-pick-status" id="lang-pick-status" role="status"></p>
+    </div>
+  </section>
+
   <!-- Home button, shown on game screens -->
   <button id="btn-home" class="home-button" aria-label="Go home" hidden>
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -257,6 +267,10 @@
               <button class="toggle" id="toggle-music" role="switch" aria-checked="true" aria-label="Soft lullaby"><span class="toggle-knob"></span></button>
             </div>
           </div>
+          <h3 class="parents-subhead">Language</h3>
+          <p class="parents-note">Toddl speaks and shows its words in the language you pick. Every language is free. Its voices are downloaded only when you choose it, and then stay on this device.</p>
+          <div class="setting-list" id="lang-list"></div>
+          <p class="parents-note pack-status" id="lang-status" role="status"></p>
           <h3 class="parents-subhead">Screen</h3>
           <div class="setting-list">
             <div class="setting-row">
@@ -435,12 +449,17 @@
     </div>
   </section>
 
+  <!-- languages: English is built in; each other one is a small text file here
+       plus a voice pack downloaded only when a grown-up chooses it -->
+  <script src="js/lang.js?v=__TODDL_VERSION__"></script>
+  <script src="lang/es.js?v=__TODDL_VERSION__"></script>
   <script src="js/audio.js?v=__TODDL_VERSION__"></script>
   <script src="js/haptics.js?v=__TODDL_VERSION__"></script>
   <script src="js/wakelock.js?v=__TODDL_VERSION__"></script>
   <script src="js/theme.js?v=__TODDL_VERSION__"></script>
   <script src="js/store.js?v=__TODDL_VERSION__"></script>
   <script src="js/voices.js?v=__TODDL_VERSION__"></script>
+  <script src="js/packs.js?v=__TODDL_VERSION__"></script>
   <script src="js/recorder.js?v=__TODDL_VERSION__"></script>
   <script src="js/birthday.js?v=__TODDL_VERSION__"></script>
   <script src="js/scenery.js?v=__TODDL_VERSION__"></script>

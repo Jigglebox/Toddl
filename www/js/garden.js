@@ -615,7 +615,7 @@
     }
     var title = document.createElement('div');
     title.className = 'song-title';
-    title.textContent = season.charAt(0).toUpperCase() + season.slice(1);
+    title.textContent = ToddlLang.label(season);
     stage.appendChild(title);
     later(function () { if (title.parentNode) title.parentNode.removeChild(title); }, 3200);
     later(function () { if (stage) ToddlAudio.say(season); }, 600);
