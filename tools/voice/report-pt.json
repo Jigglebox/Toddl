@@ -621,16 +621,22 @@
  },
  "lettuce": {
   "text": "Alface!",
-  "take": 2,
+  "take": 4,
   "verified": true,
-  "final_dur": 0.181,
+  "final_dur": 0.591,
   "heard": [
    "Olha! Ao fácil!",
    "Olha, alfá.",
-   "Olha, alface!",
-   "Olha, alfa!",
    "Olha, alfácio!",
-   "Olha, alface..."
+   "Olha, alfa!",
+   "Olha, alface!",
+   "Olha, alface!",
+   "Olha, alfa...",
+   "Olha, alfa!",
+   "Olha, alfaz.",
+   "Olha, alfa!",
+   "Olha, alfa!",
+   "Olha, alfá!"
   ]
  },
  "lollipop": {

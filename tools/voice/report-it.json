@@ -581,16 +581,22 @@
  },
  "k": {
   "text": "Cappa!",
-  "take": 5,
+  "take": 4,
   "verified": true,
-  "final_dur": 0.195,
+  "final_dur": 0.224,
   "heard": [
    "Guarda, cappa!",
+   "Guarda, capa!",
+   "Guarda, cappa!",
+   "guarda cappa",
+   "Guarda, cappa!",
+   "Guarda, capa!",
+   "Guarda cappa!",
    "Guarda, cappa!",
    "Guarda, cappa!",
    "guarda cappa",
    "Guarda, cappa!",
-   "Guarda, capa!"
+   "Guarda, cappa!"
   ]
  },
  "l": {

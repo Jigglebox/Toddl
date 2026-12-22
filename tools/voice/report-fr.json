@@ -71,15 +71,21 @@
  },
  "balloon": {
   "text": "Ballon !",
-  "take": 0,
+  "take": 10,
   "verified": true,
-  "final_dur": 2.208,
+  "final_dur": 1.124,
   "heard": [
    "Regarde Ballon !",
    "Regarde. Ballon. Ballon.",
    "Regarde, baron !",
    "Regarde Ballon.",
    "Regarde Bannon.",
+   "Regarde Ballon.",
+   "Regarde Ballon",
+   "Regarde Ballon !",
+   "Regarde. Ballons.",
+   "Regarde Ballon",
+   "Regarde ! Ballon !",
    "Regarde Ballon."
   ]
  },
@@ -161,16 +167,22 @@
  },
  "boat": {
   "text": "Bateau !",
-  "take": 5,
+  "take": 0,
   "verified": true,
-  "final_dur": 3.428,
+  "final_dur": 0.536,
   "heard": [
    "Regarde, bateau.",
-   "Regarde, bâtous !",
+   "Regarde Batou !",
    "Regarde, bateau, bateau.",
    "Regarde, bateau, bateau.",
    "Regarde bateau.",
-   "Regarde, bateau !"
+   "Regarde, bateau.",
+   "Regarde, bateau !",
+   "Regarde, bateau.",
+   "Regarde bateau.",
+   "Regarde bateau.",
+   "Regarde, bâtous.",
+   "Regarde, bateau, bateau."
   ]
  },
  "broccoli": {
@@ -301,16 +313,22 @@
  },
  "circle": {
   "text": "Cercle !",
-  "take": 0,
+  "take": 7,
   "verified": true,
-  "final_dur": 2.19,
+  "final_dur": 0.656,
   "heard": [
    "Regarde, cercle !",
    "Regarde, cercle.",
    "Regarde, cercle.",
    "Regarde Cercle.",
-   "Regarde cercle.",
-   "Regarde, cercle. Cercle."
+   "Regarde CERCLE",
+   "Regarde, cercle, cercle",
+   "Regarde, cercle.",
+   "Regarde, cercle.",
+   "Regarde, serre -que.",
+   "Regarde, cercle, cercle 1.",
+   "Regarde, cercle.",
+   "Regarde, cercle, cercle"
   ]
  },
  "cookie": {
@@ -385,16 +403,22 @@
  },
  "elf": {
   "text": "Lutin !",
-  "take": 2,
+  "take": 3,
   "verified": true,
-  "final_dur": 3.311,
+  "final_dur": 0.537,
   "heard": [
    "Regarde l 'utin.",
    "Regarde Lutain !",
    "Regarde, lutin !",
    "Regarde l 'utin.",
    "Regarde l 'utin, l 'utin.",
-   "Regarde, l 'utin, l 'utin, l 'utin..."
+   "Regarde, l 'utin, l 'utin, l 'utin...",
+   "Regarde, l 'utin, l 'utin.",
+   "Regarde l 'utin !",
+   "Regarde. Lutain. Lutain.",
+   "Regarde, luttin, luttin.",
+   "Regarde l 'utin.",
+   "Regarde, Lutin, Lutin, elle est lée, elle..."
   ]
  },
  "f": {
@@ -441,22 +465,22 @@
  },
  "flower": {
   "text": "Fleur !",
-  "take": 3,
+  "take": 10,
   "verified": true,
-  "final_dur": 1.48,
+  "final_dur": 0.325,
   "heard": [
    "Regarde, fleurs, fleurs.",
    "Regarde, fleur, fleur.",
-   "Regarde, fleur, fleur.",
-   "Regarde, fleurs !",
    "Regarde, fleurs, fleurs.",
-   "Regarde, fureur.",
-   "Regarde, fleur.",
+   "Regardes, fleurs !",
+   "Regarde, fleurs, fleurs.",
+   "Regarde, fureur !",
+   "Regarde, fleurs !",
    "Regardez, fleurs, fleurs.",
-   "Regarde, fleurs, fleurs.",
+   "regarde fleurs fleurs",
    "Regarde, fleurs, fleurs, pourquoi ?",
-   "Regarde, fleurs !",
-   "Regarde, fleurs, fleurs !"
+   "Regarde, fleurs.",
+   "Regarde, fleurs ! Fleurs !"
   ]
  },
  "four": {
@@ -635,16 +659,22 @@
  },
  "lollipop": {
   "text": "Sucette !",
-  "take": 2,
+  "take": 4,
   "verified": true,
-  "final_dur": 1.637,
+  "final_dur": 0.59,
   "heard": [
    "Regarde, suis -ce que...",
    "Regarde. Suicite.",
    "Regardes, sucette !",
    "Regarde Su7",
    "Regarde, sucette.",
-   "Regarde, sucette !"
+   "Regarde, sucette !",
+   "Regarde Su7",
+   "Regarde Su7.",
+   "Regarde Su7.",
+   "Regarde Su7.",
+   "Regarde Suissette. Suissette.",
+   "Regarde Su7"
   ]
  },
  "m": {
@@ -863,22 +893,22 @@
  },
  "pumpkin": {
   "text": "Citrouille !",
-  "take": 6,
+  "take": 8,
   "verified": true,
-  "final_dur": 2.952,
+  "final_dur": 0.728,
   "heard": [
-   "Regarde, c 'est trouille.",
+   "Regarde, c 'est trouille !",
    "Regarde, c 'est Trouille !",
    "Regarde, c 'est trouillé.",
    "Regarde, s 'y trouille.",
    "Regarde, citrouille, citrouille, prends -ci.",
    "Regarde, s 'y trouille.",
    "Regarde, s 'y trouille !",
-   "Regardes, c 'est qu 'au Dieu.",
-   "Regarde, citrouille.",
+   "Regarde, c 'est qu 'au Dieu !",
+   "Regarde, citrouille !",
    "Regarde, s 'y trouille.",
    "Regarde, c 'est fouillé.",
-   "Regarde, si trouille."
+   "Regarde, citrouille !"
   ]
  },
  "q": {
@@ -897,16 +927,22 @@
  },
  "r": {
   "text": "Erre !",
-  "take": 5,
+  "take": 10,
   "verified": true,
-  "final_dur": 1.5,
+  "final_dur": 0.382,
   "heard": [
    "Regarde, R, R.",
    "Regarde ! Erre ! Erre !",
    "Regarde, R. R.",
    "Regarde, erre, erre!",
    "Regarde, air.",
-   "Regarde -erre !"
+   "Regarde -erre !",
+   "Regarde, R, R.",
+   "Regarde, R.",
+   "Regardez, erre, erre.",
+   "Regarde ! Erre ! Erre !",
+   "Regarde, erre !",
+   "Regarde ! Erre !"
   ]
  },
  "red": {
@@ -1279,14 +1315,20 @@
  },
  "x": {
   "text": "Ixe !",
-  "take": 1,
+  "take": 3,
   "verified": true,
-  "final_dur": 1.988,
+  "final_dur": 0.483,
   "heard": [
    "Regarde. X.",
-   "Regarde ! X !",
-   "Regarde, X.",
+   "Regarde, iksa !",
+   "Regarde X.",
    "Regarde X",
+   "Regardez X.",
+   "Regarde x",
+   "Regarde. Diggs.",
+   "Regarde. X -te.",
+   "Regardez X.",
+   "Regarde X.",
    "Regardez X.",
    "Regarde, X."
   ]

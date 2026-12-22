@@ -311,16 +311,22 @@
  },
  "christmas-tree": {
   "text": "Weihnachtsbaum!",
-  "take": 3,
+  "take": 10,
   "verified": true,
-  "final_dur": 0.341,
+  "final_dur": 0.909,
   "heard": [
    "Schau Weihnachtsbaum!",
    "Schau Weihnachtsbaum!",
    "Schau, Weihnachtsbaum!",
    "Schau, Weihnachtsbaum!",
    "Schau, Weihnachtsbaum!",
-   "Schau Weihnachtsbaum!"
+   "Schau Weihnachtsbaum!",
+   "Schau, Weihnachtsbaum!",
+   "Ciao, Weihnachtsbaum!",
+   "Ciao, Weihnachtsbaum!",
+   "Ciao, by Nutspawn!",
+   "Ciao, Weihnachtsbaum!",
+   "Tschau, Weihnachtsbaum!"
   ]
  },
  "circle": {
@@ -1241,20 +1247,22 @@
  },
  "u": {
   "text": "Uh!",
-  "verified": false,
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.376,
   "heard": [
    "Ciao!",
-   "Schau, wuuu",
-   "Schau guu!",
-   "Ciao!",
-   "Ciao!",
-   "Ciao.",
-   "Ciao!",
+   "Schau, uu!",
    "Ciao, uu, uu.",
    "Ciao!",
    "Ciao!",
    "Ciao!",
-   "Ciao!"
+   "Ciao!",
+   "Schau, uu!",
+   "Ciao, uu, uu",
+   "Ciao!",
+   "Ciao!",
+   "Ciao, uf uf!"
   ]
  },
  "v": {
