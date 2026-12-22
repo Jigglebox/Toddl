@@ -5,7 +5,3 @@
 #   es: missing           only the Spanish clips that have no file yet
 #   es: perro-slug-names  named clips, by their English line name (dog, b, enye)
 # Leave only comments here to render nothing.
-fr: balloon boat circle elf flower lollipop pumpkin r x
-pt: lettuce
-de: christmas-tree u
-it: k
