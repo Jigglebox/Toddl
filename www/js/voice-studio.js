@@ -349,9 +349,12 @@
     }).catch(function (err) {
       recBtn.disabled = false;
       var denied = err && (err.name === 'NotAllowedError' || err.name === 'SecurityError');
+      var missing = err && (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError');
       say(denied
         ? 'Toddl needs the microphone to record. Allow it in your device\u2019s Settings, under Toddl, then try again.'
-        : 'The microphone could not be opened. Please try again.');
+        : missing
+          ? 'This device has no microphone, so it can\u2019t record. Toddl keeps using its own voice.'
+          : 'The microphone could not be opened. Please try again.');
     });
   }
 

@@ -38,4 +38,6 @@
     <!-- Grown-ups can record their own voice (kept in app files, never backed up) -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <!-- Recording is optional, so devices with no microphone can still install -->
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
 </manifest>
