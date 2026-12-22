@@ -576,21 +576,23 @@
   ]
  },
  "i": {
-  "text": "¡Iii!",
-  "verified": false,
+  "text": "¡I!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.4,
   "heard": [
-   "¡Mira! ¡Cel!",
-   "¡Mira! ¡No!",
-   "¡Mira! ¡Chó! ¡Porí!",
-   "¡Mira! ¡No!",
-   "¡Mira, nois! ¡Ah, mal!",
-   "Y es no, no, que si nos están en su mano, si no es...",
-   "¡Mira! ¡No!",
-   "¡Mira! ¡Só! ¡A...",
-   "¡Mira se!",
-   "¡Mira! ¡No!",
-   "¡Mira, Sai!",
-   "Mira, no, se..."
+   "¡Mira y...",
+   "¡Mira! ¡Ay!",
+   "¡Mira y!",
+   "¡Mira y!",
+   "¡Mira! ¡Y!",
+   "¡Mira! ¡Y!",
+   "Mira, y, ¡ah!",
+   "¡Mira! ¡Ah!",
+   "¡Mira y!",
+   "¡Mira! ¡Ay!",
+   "mira y",
+   "mira y"
   ]
  },
  "ice-cream": {
@@ -845,9 +847,7 @@
  },
  "pea": {
   "text": "¡Chícharo!",
-  "take": 9,
-  "verified": true,
-  "final_dur": 1.39,
+  "verified": false,
   "heard": [
    "mira chicharo, chicharo",
    "Mira Chicharó.",
