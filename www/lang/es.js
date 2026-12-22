@@ -32,7 +32,8 @@ ToddlLang.add({
   ],
   "wrap": "¡{}!",
   "say": {
-   "i": ["Í", "Hi", "Y", "Ih"]
+   "i": ["Í", "Hi", "Y", "Ih"],
+   "pea": ["Chí-charo", "Chícharo.", "Chíicharo", "CHÍcharo"]
   },
   "voice": "https://storage.googleapis.com/chatterbox-demo-samples/mtl_prompts/es_f1.flac"
  },
