@@ -31,6 +31,9 @@ ToddlLang.add({
    "mirad"
   ],
   "wrap": "¡{}!",
+  "say": {
+   "i": "Iii"
+  },
   "voice": "https://storage.googleapis.com/chatterbox-demo-samples/mtl_prompts/es_f1.flac"
  },
  "words": {

@@ -49,7 +49,7 @@ jobs:
         run: bash tools/voice/plan.sh
       - name: Render
         if: steps.plan.outputs.only != ''
-        run: python tools/voice/generate.py --out build/voice --lang ${{ steps.plan.outputs.lang }} --shard ${{ matrix.shard }} --shards 10 --only ${{ steps.plan.outputs.only }}
+        run: python tools/voice/generate.py --out build/voice --lang ${{ steps.plan.outputs.lang }} --shard ${{ matrix.shard }} --shards 10 --takes ${{ steps.plan.outputs.takes }} --only ${{ steps.plan.outputs.only }}
       - uses: actions/upload-artifact@v4
         with:
           name: voice-${{ matrix.shard }}
@@ -60,19 +60,34 @@ jobs:
 
   commit:
     needs: render
+    # keep what did render even if one batch failed or timed out
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: voice-*
-          path: build/voice
-          merge-multiple: true
       - id: plan
         env:
           IN_LANG: ${{ github.event.inputs.lang }}
           IN_ONLY: ${{ github.event.inputs.only }}
         run: bash tools/voice/plan.sh
+      - name: Collect an earlier run's clips
+        if: steps.plan.outputs.collect != ''
+        uses: actions/download-artifact@v4
+        with:
+          pattern: voice-*
+          path: build/voice
+          merge-multiple: true
+          run-id: ${{ steps.plan.outputs.collect }}
+          github-token: ${{ github.token }}
+      # this run's clips last, so a redo wins over the earlier take
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: voice-*
+          path: build/voice
+          merge-multiple: true
       - env:
           DIR: ${{ steps.plan.outputs.dir }}
           CODE: ${{ steps.plan.outputs.lang }}

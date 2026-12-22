@@ -99,7 +99,8 @@ def words(repo, lang=None):
 
 def prompt(slug, lang=None):
     if lang is not None:
-        text = lang.get('speak', {}).get(slug) or lang['words'][slug]
+        # tts.say: a spelling just for the voice model, where the real one misleads it
+        text = lang['tts'].get('say', {}).get(slug) or lang.get('speak', {}).get(slug) or lang['words'][slug]
         return lang['tts'].get('wrap', '{}!').format(text[0].upper() + text[1:])
     if slug in LETTERS:
         return LETTERS[slug]
@@ -178,6 +179,10 @@ def main():
         torch.load = lambda *args, **kw: load(*args, **{'map_location': 'cpu', **kw})
         from chatterbox.mtl_tts import ChatterboxMultilingualTTS
         tts = ChatterboxMultilingualTTS.from_pretrained(device='cpu')
+        # A take that rambles on would otherwise run to 40 s of speech and
+        # minutes of CPU. "Look! Word!" needs two seconds; stop at six.
+        infer = tts.t3.inference
+        tts.t3.inference = lambda *args, **kw: infer(*args, **{**kw, 'max_new_tokens': 150})
         asr = WhisperModel('small', device='cpu', compute_type='int8')
         carrier = lang['tts']['carrier']
         carrier_ok = {norm(x) for x in lang['tts']['carrierOk']}
