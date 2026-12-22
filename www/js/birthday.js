@@ -3,12 +3,13 @@
 
    While it is on, the home title reads "Happy Birthday <name>!"
    in big candy letters, a pair of balloons bob beside it, and the
-   grown-up's recorded birthday message plays:
-     - once when Toddl opens, and
-     - whenever the child presses the title. The letters sink into
-       the page under the finger like a soft key, then spring back
-       up in a little wave with a puff of confetti. There is no
-       button shape around them; the words themselves are the key.
+   grown-up's recorded birthday message plays whenever the child
+   presses the title. The letters sink into the page under the
+   finger like a soft key, then spring back up in a little wave
+   with a puff of confetti. There is no button shape around them;
+   the words themselves are the key, so every few seconds they
+   press themselves in and spring back, silently, to show that
+   they can be pushed.
    With no recording yet, Toddl's own "Happy birthday" plays.
    ============================================================ */
 
@@ -122,20 +123,29 @@
 
   var pressed = false;
 
+  function sink() {
+    title.classList.remove('is-released');
+    title.classList.add('is-pressed');
+  }
+
+  function spring() {
+    title.classList.remove('is-pressed');
+    void title.offsetWidth;                 // restart the spring-back
+    title.classList.add('is-released');
+  }
+
   title.addEventListener('pointerdown', function (e) {
     if (!ToddlTheme.birthdayActive() || !e.isPrimary) return;
     pressed = true;
-    title.classList.remove('is-released');
-    title.classList.add('is-pressed');
+    sink();
+    hintSoon();
     if (window.ToddlHaptics) ToddlHaptics.impact('LIGHT');
   });
 
   function lift(fire) {
     if (!pressed) return;
     pressed = false;
-    title.classList.remove('is-pressed');
-    void title.offsetWidth;                 // restart the spring-back
-    title.classList.add('is-released');
+    spring();
     if (fire) {
       ToddlAudio.unlock();
       playMessage();
@@ -150,28 +160,34 @@
     if (e.animationName === 'bday-spring') title.classList.remove('is-released');
   });
 
-  /* ---------- on opening Toddl ----------
-     The app shells allow sound straight away; a browser waits for
-     the first touch, so the message plays then instead. */
+  /* ---------- the hint ----------
+     Nobody is touching the title: it clicks itself in and springs
+     back, the same move as a real press but with no sound and no
+     confetti. A real press puts the next hint off. */
 
-  function greet() {
-    if (!ToddlTheme.birthdayActive()) return;
-    playMessage().then(function (ok) {
-      if (ok) { confetti(); return; }
-      document.addEventListener('pointerdown', function once(e) {
-        document.removeEventListener('pointerdown', once, true);
-        if (title.contains(e.target)) return;     // the press plays it anyway
-        ToddlAudio.unlock();
-        playMessage();
-      }, true);
-    });
+  var HINT_FIRST = 1500, HINT_EVERY = 5000, HINT_HOLD = 280;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hintTimer = null;
+
+  function hintSoon(wait) {
+    window.clearTimeout(hintTimer);
+    hintTimer = null;
+    if (still || !ToddlTheme.birthdayActive()) return;
+    hintTimer = window.setTimeout(hint, wait || HINT_EVERY);
   }
+
+  function hint() {
+    hintSoon();
+    if (pressed || document.hidden || !home.classList.contains('is-active')) return;
+    sink();
+    window.setTimeout(function () { if (!pressed) spring(); }, HINT_HOLD);
+  }
+
+  ToddlTheme.onChange(function () { hintSoon(HINT_FIRST); });
+  hintSoon(HINT_FIRST);
 
   ToddlTheme.onChange(render);
   render();
-  (ToddlVoices.ready || Promise.resolve()).then(function () {
-    window.setTimeout(greet, 600);
-  });
 
   window.ToddlBirthday = { LINE: LINE, play: playMessage, balloon: balloonSvg };
 })();

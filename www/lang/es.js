@@ -376,7 +376,7 @@ ToddlLang.add({
   "Your add-on. Green hats beside the red ones.": "Tu complemento. Gorros verdes junto a los rojos.",
   "Birthday": "Cumpleaños",
   "Birthday theme": "Tema de cumpleaños",
-  "Your add-on. “Happy Birthday” on the home screen, and your message plays when Toddl opens and when the title is pressed.": "Tu complemento. «Feliz cumpleaños» en la pantalla de inicio, y tu mensaje suena al abrir Toddl y al presionar el título.",
+  "Your add-on. “Happy Birthday” on the home screen, and your message plays when the title is pressed.": "Tu complemento. «Feliz cumpleaños» en la pantalla de inicio, y tu mensaje suena al presionar el título.",
   "Child’s name": "Nombre del niño o la niña",
   "Shown as “Happy Birthday": "Se muestra como «¡Feliz cumpleaños",
   "name": "nombre",

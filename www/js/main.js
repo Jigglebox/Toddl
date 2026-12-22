@@ -763,6 +763,9 @@
     };
   })();
 
+  // Toddl says hello with the round-finished chime.
+  ToddlAudio.hello();
+
   // First interaction anywhere unlocks audio (mobile autoplay policy)
   // and is the cleanest possible gesture to request motion access.
   document.addEventListener('pointerdown', function unlockOnce() {
