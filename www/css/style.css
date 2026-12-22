@@ -3018,3 +3018,60 @@ html[data-theme="christmas"] #screen-blocks .game-stage { background: #dde9f4; }
   .studio-hint { margin-bottom: 6px; }
 }
 #tester-tools { margin-top: 22px; }
+
+/* ============ Languages ============
+   First launch: one calm card over the home screen where a grown-up
+   picks the language. Later the same choice sits in Grown-ups >
+   Settings as ordinary rows. */
+
+.lang-pick {
+  position: fixed;
+  inset: 0;
+  z-index: 90;               /* above the games, below "turn me sideways" */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+           max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: rgba(250, 246, 239, 0.94);
+}
+
+.lang-card {
+  width: min(560px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 22px 24px 18px;
+  border-radius: var(--radius-big);
+  background: #fffdf8;
+  box-shadow: var(--card-shadow);
+  text-align: center;
+  touch-action: pan-y;
+}
+
+.lang-pick-title { font-size: 1.5rem; color: var(--ink); }
+.lang-pick-note { margin: 6px 0 14px; color: var(--ink-soft); font-size: 0.9rem; }
+
+.lang-pick-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.lang-choice {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--cream-deep);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.lang-choice.is-suggested { background: linear-gradient(165deg, #fff8e8 0%, #f5e4bf 100%); }
+.lang-choice .setting-hint { font-size: 0.72em; }
+
+.lang-pick-status { min-height: 1.4em; margin-top: 12px; color: var(--ink); font-weight: 600; font-size: 0.9rem; }
+
+.lang-current { flex: 0 0 auto; color: var(--sage-deep); font-weight: 700; font-size: 0.95rem; }
+.is-lang-busy .lang-choice,
+.is-lang-busy #lang-list button { pointer-events: none; opacity: 0.55; }

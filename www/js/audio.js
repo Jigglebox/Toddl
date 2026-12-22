@@ -764,8 +764,9 @@
   /* ---------- Spoken words ----------
      Every word in the app ships as a pre-recorded natural voice
      clip (audio/words/*.mp3) — calm, warm, and consistent on
-     every device. System speech synthesis is only a fallback
-     for words that have no clip. */
+     every device. Other languages play the same lines from their
+     downloaded voice pack (packs.js). System speech synthesis is
+     only a fallback for words that have no clip. */
 
   // Every line Toddl can say, grouped the way the grown-ups'
   // voice recorder lists them. The first groups are warmed at first
@@ -792,7 +793,7 @@
     // the Birthday theme's vocabulary
     { group: 'Birthday', words: ['cake', 'cupcake', 'balloon', 'party-hat', 'ice-cream', 'lollipop'] },
     // the alphabet, by letter name
-    { group: 'Letters', words: 'abcdefghijklmnopqrstuvwxyz'.split('') }
+    { group: 'Letters', words: ToddlLang.alphabet().map(function (l) { return l.slug; }) }
   ];
 
   var WORD_CLIPS = [];
@@ -810,15 +811,25 @@
   var currentClip = null;
   var speaking = false;
 
-  function slugFor(word) {
-    return String(word).toLowerCase().trim().replace(/\s+/g, '-');
+  var slugFor = ToddlLang.slugFor;
+  var ENGLISH = ToddlLang.code() === 'en';
+
+  // Where a line's built-in clip lives: bundled with the app in
+  // English, inside the downloaded voice pack in any other language
+  // (null until that pack is on the device).
+  function clipSrc(slug) {
+    if (WORD_CLIPS.indexOf(slug) === -1) return null;
+    if (ENGLISH) return 'audio/words/' + slug + '.mp3';
+    return window.ToddlPacks ? ToddlPacks.url(slug) : null;
   }
 
   function clipFor(word) {
     var slug = slugFor(word);
-    if (WORD_CLIPS.indexOf(slug) === -1) return null;
-    if (!clipCache[slug]) {
-      var audio = new Audio('audio/words/' + slug + '.mp3');
+    var src = clipSrc(slug);
+    if (!src) return null;
+    if (!clipCache[slug] || clipCache[slug].toddlSrc !== src) {
+      var audio = new Audio(src);
+      audio.toddlSrc = src;
       audio.preload = 'auto';
       clipCache[slug] = audio;
     }
@@ -904,7 +915,7 @@
     var bestScore = -1;
     for (var i = 0; i < voices.length; i++) {
       var v = voices[i];
-      if (v.lang && v.lang.toLowerCase().indexOf('en') !== 0) continue;
+      if (v.lang && v.lang.toLowerCase().indexOf(ToddlLang.code()) !== 0) continue;
       var name = (v.name || '').toLowerCase();
       var score = 0;
       // Neural/premium voices advertise themselves in the name.
@@ -937,9 +948,13 @@
     if (speaking && !opts.interrupt) return Promise.resolve(false);
     try {
       window.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(word);
+      // other languages: the word itself, in a voice of that language
+      // (never an English voice reading it)
+      var u = new SpeechSynthesisUtterance(ENGLISH ? word : ToddlLang.speak(word));
       var voice = pickVoice();
       if (voice) u.voice = voice;
+      else if (!ENGLISH) return Promise.resolve(false);
+      u.lang = voice ? voice.lang : ToddlLang.locale();
       u.rate = 0.9;    // near-natural pace; over-slowing sounds robotic
       u.pitch = 1.0;
       u.volume = 0.9;
@@ -1024,8 +1039,7 @@
     LINES: LINES,
     // the built-in clip for a line, to compare with a grown-up's take
     builtIn: function (slug) {
-      var c = clipFor(BORROWS[slug] || slug);
-      return c ? c.src : null;
+      return clipSrc(BORROWS[slug] || slug);
     },
     getSetting: function (key) { return settings[key]; },
     setSetting: function (key, value) {

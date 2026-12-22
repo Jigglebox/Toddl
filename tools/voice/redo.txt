@@ -1,3 +1,8 @@
-# Clip names to re-render on the next push to a branch, space-separated (e.g. "c pea").
-# Leave only comments here to re-render every clip.
-cake cupcake balloon party-hat ice-cream lollipop
+# What the "Regenerate voice clips" workflow renders on the next push that
+# changes this file (never on main). One line: <language>: <clips>
+#   en: cake cupcake      re-render these English clips (www/audio/words)
+#   es: all               every clip of the Spanish voice pack (packs/es)
+#   es: missing           only the Spanish clips that have no file yet
+#   es: perro-slug-names  named clips, by their English line name (dog, b, enye)
+# Leave only comments here to render nothing.
+es: all

@@ -398,7 +398,7 @@
     if (!text) return;
     var bubble = document.createElement('div');
     bubble.className = 'speech-bubble';
-    bubble.textContent = text;
+    bubble.textContent = ToddlLang.t(text);
     bubble.addEventListener('animationend', function () {
       if (bubble.parentNode) bubble.parentNode.removeChild(bubble);
     });

@@ -31,6 +31,11 @@ jobs:
       - name: Stamp the build version
         run: bash resources/stamp-version.sh
 
+      # Downloadable voice packs live on the site only, never inside the
+      # store apps: packs/<code>/*.mp3 -> www/packs/<code>.pack
+      - name: Build the voice packs
+        run: node tools/packs/build.js www/packs
+
       - uses: actions/configure-pages@v5
         with:
           enablement: true

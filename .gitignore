@@ -19,3 +19,4 @@ ios/DerivedData/
 *.p12
 *.mobileprovision
 android/keystore.properties
+www/packs/

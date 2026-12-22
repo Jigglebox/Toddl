@@ -7,6 +7,8 @@
 (function () {
   'use strict';
 
+  var T = ToddlLang.t;
+
   var GAMES = {
     bubbles: { module: function () { return window.ToddlBubbles; }, stage: 'stage-bubbles' },
     shapes:  { module: function () { return window.ToddlShapes; },  stage: 'stage-shapes' },
@@ -348,9 +350,9 @@
   function birthdayMessageStatus() {
     var n = ToddlVoices.count('birthday-message');
     document.getElementById('birthday-message-status').textContent = n
-      ? (n === 1 ? 'Recorded.' : n + ' takes recorded. Toddl picks one at random.')
-      : 'Not recorded yet. Until then Toddl says \u201cHappy birthday\u201d.';
-    document.getElementById('btn-birthday-record').textContent = n ? 'Change' : 'Record';
+      ? (n === 1 ? T('Recorded.') : T('{n} takes recorded. Toddl picks one at random.', { n: n }))
+      : T('Not recorded yet. Until then Toddl says \u201cHappy birthday\u201d.');
+    document.getElementById('btn-birthday-record').textContent = n ? T('Change') : T('Record');
   }
 
   function syncThemePanel() {
@@ -363,7 +365,7 @@
     document.getElementById('voice-tools').hidden = !ToddlTheme.owns('voice');
     document.getElementById('voice-locked').hidden = ToddlTheme.owns('voice');
     if (document.activeElement !== birthdayName) birthdayName.value = t.childName;
-    document.getElementById('birthday-name-preview').textContent = t.childName || 'name';
+    document.getElementById('birthday-name-preview').textContent = t.childName || T('name');
     birthdayMessageStatus();
 
     var allOwned = true;
@@ -394,7 +396,7 @@
   // The store's own prices, and what's already bought on this account.
   function refreshStore() {
     if (!ToddlStore.available()) {
-      packSay(NO_STORE);
+      packSay(T(NO_STORE));
       return;
     }
     packSay('');
@@ -423,7 +425,7 @@
 
   var nameTimer = null;
   birthdayName.addEventListener('input', function () {
-    document.getElementById('birthday-name-preview').textContent = birthdayName.value.trim() || 'name';
+    document.getElementById('birthday-name-preview').textContent = birthdayName.value.trim() || T('name');
     if (nameTimer) window.clearTimeout(nameTimer);
     nameTimer = window.setTimeout(function () { ToddlTheme.setChildName(birthdayName.value); }, 400);
   });
@@ -438,21 +440,21 @@
   eachPack(function (card, pack) {
     onTap(card.querySelector('.pack-buy'), function () {
       if (buying) return;
-      if (!ToddlStore.available()) { packSay(NO_STORE, card); return; }
+      if (!ToddlStore.available()) { packSay(T(NO_STORE), card); return; }
       buying = true;
-      packSay('Opening the store…', card);
+      packSay(T('Opening the store…'), card);
       ToddlStore.buy(pack).then(function (ok) {
         buying = false;
         if (ok) {
           ToddlTheme.setOwned(pack, true);
           syncThemePanel();
-          packSay(PACK_THANKS[pack], card);
+          packSay(T(PACK_THANKS[pack]), card);
         } else {
-          packSay('The purchase is not complete yet. Nothing has been unlocked.', card);
+          packSay(T('The purchase is not complete yet. Nothing has been unlocked.'), card);
         }
       }).catch(function () {
         buying = false;
-        packSay('The purchase did not go through, and nothing was charged.', card);
+        packSay(T('The purchase did not go through, and nothing was charged.'), card);
       });
     });
   });
@@ -460,14 +462,14 @@
   onTap(btnRestore, function () {
     if (buying) return;
     buying = true;
-    packSay('Looking for your purchases…');
+    packSay(T('Looking for your purchases…'));
     ToddlStore.restore().then(function (mine) {
       buying = false;
-      packSay(grant(mine) ? 'Welcome back! Your add-ons are restored.'
-        : 'No earlier purchase was found on this account.');
+      packSay(grant(mine) ? T('Welcome back! Your add-ons are restored.')
+        : T('No earlier purchase was found on this account.'));
     }).catch(function () {
       buying = false;
-      packSay('The store could not be reached. Please try again later.');
+      packSay(T('The store could not be reached. Please try again later.'));
     });
   });
 
@@ -476,6 +478,99 @@
   if (ToddlStore.available()) {
     ToddlStore.owned().then(grant).catch(function () { /* no store reachable */ });
   }
+
+  /* ---------- Language ----------
+     English is built in. Any other language is free: picking it
+     downloads that language's voices once (packs.js), and from then
+     on Toddl speaks and shows its words in it, offline too. Nothing is
+     downloaded until a grown-up picks a language, here or on the
+     first-launch card. The page reloads to apply a new language. */
+
+  var REOPEN_KEY = 'toddl-reopen';
+  var langBusy = false;
+
+  function packSize(lang) {
+    return (lang.packMb || 1).toLocaleString(lang.locale || lang.code, { maximumFractionDigits: 1 }) + ' MB';
+  }
+
+  // statusEl hears about progress in the language being picked, so a
+  // grown-up who doesn't read English can follow it.
+  function chooseLanguage(code, statusEl, reopenTab) {
+    if (langBusy) return;
+    var tl = function (text, vars) { return ToddlLang.tIn(code, text, vars); };
+    function apply() {
+      ToddlLang.set(code);
+      try {
+        if (reopenTab) sessionStorage.setItem(REOPEN_KEY, reopenTab);
+      } catch (e) { /* just lands on the home screen */ }
+      window.location.reload();
+    }
+    if (ToddlPacks.has(code)) { apply(); return; }
+    langBusy = true;
+    document.body.classList.add('is-lang-busy');
+    statusEl.textContent = tl('Downloading the voices\u2026');
+    ToddlPacks.download(code, function (p) {
+      statusEl.textContent = tl('Downloading the voices\u2026 {p}%', { p: Math.round(p * 100) });
+    }).then(apply, function () {
+      langBusy = false;
+      document.body.classList.remove('is-lang-busy');
+      statusEl.textContent = tl('The download did not finish. Check the internet connection and try again.');
+    });
+  }
+
+  function langHint(lang, own) {
+    var tl = function (text, vars) { return own ? ToddlLang.tIn(lang.code, text, vars) : T(text, vars); };
+    if (lang.code === 'en') return tl('Built in');
+    return ToddlPacks.has(lang.code) ? tl('Voices are on this device')
+      : tl('Free download \u00b7 {size}', { size: packSize(lang) });
+  }
+
+  (function buildLanguageRows() {
+    var list = document.getElementById('lang-list');
+    var status = document.getElementById('lang-status');
+    ToddlLang.list().forEach(function (lang) {
+      var current = lang.code === ToddlLang.code();
+      var row = document.createElement('div');
+      row.className = 'setting-row';
+      row.innerHTML = '<span class="setting-name">' + lang.name +
+        ' <span class="setting-hint">' + langHint(lang, false) + '</span></span>' +
+        (current ? '<span class="lang-current">\u2713 ' + T('In use') + '</span>'
+          : '<button class="parents-update pack-buy" data-lang="' + lang.code + '">' +
+            (ToddlPacks.has(lang.code) ? T('Use') : T('Download')) + '</button>');
+      list.appendChild(row);
+      var btn = row.querySelector('button');
+      if (btn) onTap(btn, function () { chooseLanguage(lang.code, status, 'sound'); });
+    });
+  })();
+
+  // First launch: ask before anything else. The card speaks the
+  // device's own language when Toddl has it.
+  (function firstLaunch() {
+    if (ToddlLang.chosen()) return;
+    var pick = document.getElementById('lang-pick');
+    var device = ToddlLang.deviceCode();
+    document.getElementById('lang-pick-title').textContent = ToddlLang.tIn(device, 'Choose your language');
+    document.getElementById('lang-pick-note').textContent =
+      ToddlLang.tIn(device, 'For grown-ups. You can change it later in the grown-ups menu, under Settings.');
+    var status = document.getElementById('lang-pick-status');
+    var listEl = document.getElementById('lang-pick-list');
+    ToddlLang.list().forEach(function (lang) {
+      var b = document.createElement('button');
+      b.className = 'lang-choice' + (lang.code === device ? ' is-suggested' : '');
+      b.setAttribute('data-lang', lang.code);
+      b.innerHTML = lang.name + '<span class="setting-hint">' + langHint(lang, true) + '</span>';
+      listEl.appendChild(b);
+      onTap(b, function () {
+        if (lang.code === ToddlLang.code()) {      // English: nothing to fetch or reload
+          ToddlLang.set(lang.code);
+          pick.hidden = true;
+          return;
+        }
+        chooseLanguage(lang.code, status, null);
+      });
+    });
+    pick.hidden = false;
+  })();
 
   /* ---------- Suggestions ----------
      Behind the grown-ups gate like everything else here. Sending hands
@@ -501,12 +596,11 @@
   onTap(btnIdeas, function () {
     var note = ideasText.value.trim();
     if (!note) return;
-    var body = note + '\n\n--\nToddl version ' + VERSION;
+    var body = note + '\n\n--\nToddl version ' + VERSION + ' (' + ToddlLang.code() + ')';
     window.location.href = 'mailto:' + IDEAS_TO +
       '?subject=' + encodeURIComponent('Toddl suggestion') +
       '&body=' + encodeURIComponent(body);
-    ideasStatus.textContent = 'Opening your email app. If nothing opens, email ' +
-      IDEAS_TO + ' directly. Thank you!';
+    ideasStatus.textContent = T('Opening your email app. If nothing opens, email {to} directly. Thank you!', { to: IDEAS_TO });
   });
 
   /* ---------- Grown-ups menu scrolling ----------
@@ -710,8 +804,7 @@
 
   // Store apps serve their bundled files from localhost; the sideloaded
   // test APK loads the live site and keeps the Update button.
-  var IS_NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform &&
-    window.Capacitor.isNativePlatform()) && /^localhost$/.test(location.hostname);
+  var IS_NATIVE = ToddlPacks.storeApp;
 
   var VERSION = (function () {
     var m = document.querySelector('meta[name="toddl-version"]');
@@ -732,8 +825,8 @@
     Object.keys(ToddlStore.PACKS).forEach(function (pack) {
       var row = document.createElement('div');
       row.className = 'setting-row';
-      row.innerHTML = '<span class="setting-name">' + (PACK_NAMES[pack] || pack) +
-        ' <span class="setting-hint">Unlocked without buying</span></span>' +
+      row.innerHTML = '<span class="setting-name">' + T(PACK_NAMES[pack] || pack) +
+        ' <span class="setting-hint">' + T('Unlocked without buying') + '</span></span>' +
         '<button class="toggle" id="toggle-own-' + pack + '" role="switch" aria-checked="false" aria-label="Unlock ' +
         (PACK_NAMES[pack] || pack) + '"><span class="toggle-knob"></span></button>';
       testerList.appendChild(row);
@@ -755,32 +848,32 @@
   if (IS_NATIVE && btnUpdate) {
     btnUpdate.style.display = 'none';
     var hint = btnUpdate.parentNode.querySelector('.setting-hint');
-    if (hint) hint.textContent = 'Updates arrive through the app store.';
+    if (hint) hint.textContent = T('Updates arrive through the app store.');
   }
 
   function checkForUpdate() {
     if (!updateStatus) return;
-    if (IS_NATIVE) { updateStatus.textContent = 'Version ' + VERSION; return; }
-    updateStatus.textContent = 'Checking for updates…';
+    if (IS_NATIVE) { updateStatus.textContent = T('Version {v}', { v: VERSION }); return; }
+    updateStatus.textContent = T('Checking for updates…');
     btnUpdate.classList.remove('is-ready');
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         var latest = j && j.version;
         if (latest && latest !== VERSION) {
-          updateStatus.textContent = 'Update available: ' + latest + ' (you have ' + VERSION + ')';
+          updateStatus.textContent = T('Update available: {latest} (you have {v})', { latest: latest, v: VERSION });
           btnUpdate.classList.add('is-ready');
         } else {
-          updateStatus.textContent = 'You have the latest version (' + VERSION + ')';
+          updateStatus.textContent = T('You have the latest version ({v})', { v: VERSION });
         }
       })
       .catch(function () {
-        updateStatus.textContent = 'Offline — version ' + VERSION;
+        updateStatus.textContent = T('Offline — version {v}', { v: VERSION });
       });
   }
 
   function applyUpdate() {
-    if (updateStatus) updateStatus.textContent = 'Updating…';
+    if (updateStatus) updateStatus.textContent = T('Updating…');
     var steps = [];
     if (window.caches) {
       steps.push(caches.keys().then(function (keys) {
@@ -799,6 +892,21 @@
   }
 
   if (btnUpdate) onTap(btnUpdate, applyUpdate);
+
+  // Static markup (and the recorder's, built before this file ran)
+  // goes into the chosen language in one pass.
+  ToddlLang.apply(document.body);
+
+  // Back from changing the language in the grown-ups menu: land where
+  // the grown-up was.
+  try {
+    var reopen = sessionStorage.getItem(REOPEN_KEY);
+    if (reopen) {
+      sessionStorage.removeItem(REOPEN_KEY);
+      openParents();
+      showParentsTab(reopen);
+    }
+  } catch (e) { /* home screen is fine */ }
 
   // Back from an update: tidy the address again.
   if (/[?&]u=/.test(window.location.search) && window.history.replaceState) {

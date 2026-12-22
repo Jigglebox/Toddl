@@ -302,7 +302,7 @@
     var word = document.createElement('div');
     word.className = 'pop-reveal-word';
     word.style.fontSize = Math.max(18, Math.round(bubble.size * 0.16)) + 'px';
-    word.textContent = bubble.theme.word;
+    word.textContent = ToddlLang.word(bubble.theme.word);
     reveal.appendChild(emoji);
     reveal.appendChild(word);
     reveal.style.left = (bubble.x + bubble.size * 0.12) + 'px';
@@ -661,7 +661,7 @@
     // A quiet word for the grown-ups, and for the child
     var title = document.createElement('div');
     title.className = 'song-title';
-    title.textContent = 'The North Pole';
+    title.textContent = ToddlLang.t('The North Pole');
     stage.appendChild(title);
     window.setTimeout(function () { remove(title); }, 3200);
     window.setTimeout(function () {
