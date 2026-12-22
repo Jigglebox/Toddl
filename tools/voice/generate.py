@@ -258,7 +258,7 @@ def main():
                     continue
                 if norm(''.join(w.word for w in ws[1:])) not in accepted(slug, lang):
                     continue
-                if lang is not None and not stress_ok(''.join(w.word for w in ws[1:]), slug, lang):
+                if lang is not None and lang['tts'].get('stress') and not stress_ok(''.join(w.word for w in ws[1:]), slug, lang):
                     continue
                 cut = gap(wav[0].numpy(), tts.sr, ws[0].end, ws[1].start)
                 if cut is None:

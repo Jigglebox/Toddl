@@ -3,8 +3,9 @@ name: Regenerate voice clips
 # Renders word clips with Chatterbox TTS and commits them back to the branch
 # that triggered the run: English clips into www/audio/words (never Nathen's
 # own happy-birthday.mp3), another language's into packs/<code>/ for its
-# downloadable voice pack. What to render is one line in tools/voice/redo.txt
-# (or the inputs below when started by hand from the Actions tab).
+# downloadable voice pack. What to render is listed in tools/voice/redo.txt,
+# one line per language (or the inputs below when started by hand from the
+# Actions tab). Languages render side by side.
 
 on:
   push:
@@ -29,12 +30,28 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.plan.outputs.jobs }}
+      any: ${{ steps.plan.outputs.any }}
+      collect: ${{ steps.plan.outputs.collect }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        env:
+          IN_LANG: ${{ github.event.inputs.lang }}
+          IN_ONLY: ${{ github.event.inputs.only }}
+        run: python3 tools/voice/plan.py
+
   render:
+    needs: plan
+    if: needs.plan.outputs.any == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
-      matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.jobs) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -42,45 +59,32 @@ jobs:
           python-version: '3.11'
       - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg
       - run: pip install --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts faster-whisper
-      - id: plan
-        env:
-          IN_LANG: ${{ github.event.inputs.lang }}
-          IN_ONLY: ${{ github.event.inputs.only }}
-        run: bash tools/voice/plan.sh
       - name: Render
-        if: steps.plan.outputs.only != ''
-        run: python tools/voice/generate.py --out build/voice --lang ${{ steps.plan.outputs.lang }} --shard ${{ matrix.shard }} --shards 10 --takes ${{ steps.plan.outputs.takes }} --only ${{ steps.plan.outputs.only }}
+        run: python tools/voice/generate.py --out build/voice/${{ matrix.lang }} --lang ${{ matrix.lang }} --shard ${{ matrix.shard }} --shards ${{ matrix.shards }} --takes ${{ matrix.takes }} --only ${{ matrix.only }}
       - uses: actions/upload-artifact@v4
         with:
-          name: voice-${{ matrix.shard }}
-          path: |
-            build/voice/*.mp3
-            build/voice/report-*.json
+          name: voice-${{ matrix.lang }}-${{ matrix.shard }}
+          path: build/voice
           if-no-files-found: ignore
 
   commit:
-    needs: render
+    needs: [plan, render]
     # keep what did render even if one batch failed or timed out
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && needs.plan.outputs.any == 'true' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
       actions: read
     steps:
       - uses: actions/checkout@v4
-      - id: plan
-        env:
-          IN_LANG: ${{ github.event.inputs.lang }}
-          IN_ONLY: ${{ github.event.inputs.only }}
-        run: bash tools/voice/plan.sh
       - name: Collect an earlier run's clips
-        if: steps.plan.outputs.collect != ''
+        if: needs.plan.outputs.collect != ''
         uses: actions/download-artifact@v4
         with:
           pattern: voice-*
           path: build/voice
           merge-multiple: true
-          run-id: ${{ steps.plan.outputs.collect }}
+          run-id: ${{ needs.plan.outputs.collect }}
           github-token: ${{ github.token }}
       # this run's clips last, so a redo wins over the earlier take
       - uses: actions/download-artifact@v4
@@ -88,19 +92,11 @@ jobs:
           pattern: voice-*
           path: build/voice
           merge-multiple: true
-      - env:
-          DIR: ${{ steps.plan.outputs.dir }}
-          CODE: ${{ steps.plan.outputs.lang }}
-        run: |
-          mkdir -p "$DIR"
-          cp build/voice/*.mp3 "$DIR"/ 2>/dev/null || true
-          REPORT=tools/voice/last-report.json
-          [ "$CODE" = en ] || REPORT="tools/voice/report-$CODE.json"
-          REPORT="$REPORT" python3 -c "import glob,json,os; p=os.environ['REPORT']; r=json.load(open(p,encoding='utf-8')) if os.path.exists(p) else {}; [r.update(json.load(open(f,encoding='utf-8'))) for f in sorted(glob.glob('build/voice/report-*.json'))]; json.dump(dict(sorted(r.items())), open(p,'w',encoding='utf-8'), indent=1, ensure_ascii=False)"
+      - run: |
+          python3 tools/voice/plan.py commit
           git config user.name 'github-actions[bot]'
           git config user.email '41898333+github-actions[bot]@users.noreply.github.com'
-          git add "$DIR" "$REPORT"
           git diff --cached --quiet && { echo 'nothing new'; exit 0; }
-          git commit -m "Voice: render $CODE clips with Chatterbox TTS"
+          git commit -m "Voice: render clips with Chatterbox TTS"
           git pull --rebase
           git push
