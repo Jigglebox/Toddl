@@ -36,7 +36,7 @@ function pageSetup(o) {
     localStorage.setItem('toddl-theme', JSON.stringify({ christmas: false, owned: { voice: true } }));
     localStorage.setItem('toddl-settings', JSON.stringify({ sound: true, voice: true, music: o.music }));
   } catch (e) { /* ok */ }
-  const log = window.__ad = { plays: [], chunks: [], recStart: null, mr: null };
+  const log = window.__ad = { plays: [], chunks: [], recEnd: null, mr: null };
   const connect = AudioNode.prototype.connect, taps = new WeakMap();
   AudioNode.prototype.connect = function (dest) {
     if (dest instanceof AudioDestinationNode) {
@@ -45,8 +45,7 @@ function pageSetup(o) {
         tap = dest.context.createMediaStreamDestination(); taps.set(dest.context, tap);
         const mr = log.mr = new MediaRecorder(tap.stream, { mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 192000 });
         mr.ondataavailable = e => log.chunks.push(e.data);
-        mr.onstart = () => { log.recStart = Date.now(); };
-        mr.start();
+        mr.start(); log.ctx = dest.context; log.c0 = dest.context.currentTime;
       }
       connect.call(this, tap);
     }
@@ -133,11 +132,14 @@ async function session(o, fn) {
     const audio = await page.evaluate(() => new Promise(done => {
       const L = window.__ad; if (!L.mr) return done(null);
       L.mr.onstop = () => { const r = new FileReader(); r.onload = () => done(r.result.split(',')[1]); r.readAsDataURL(new Blob(L.chunks)); };
-      L.mr.stop();
+      L.recEnd = Date.now(); L.cEnd = L.ctx.currentTime - L.c0; L.mr.stop();
     })).catch(() => null);
+    const L = await page.evaluate(() => ({ plays: window.__ad.plays, recEnd: window.__ad.recEnd, cEnd: window.__ad.cEnd })).catch(() => ({ plays: [] }));
+    // Silence is left out of the recording (compose.py puts it back from
+    // the timestamps), so place it by the audio clock, counted back from the end.
     if (audio) fs.writeFileSync(path.join(dir, 'audio.webm'), Buffer.from(audio, 'base64'));
-    const L = await page.evaluate(() => ({ plays: window.__ad.plays, recStart: window.__ad.recStart })).catch(() => ({ plays: [] }));
-    fs.writeFileSync(path.join(dir, 'meta.json'), JSON.stringify({ times, marks, audioStart: L.recStart / 1000,
+    const audioStart = audio ? L.recEnd / 1000 - L.cEnd : null;
+    fs.writeFileSync(path.join(dir, 'meta.json'), JSON.stringify({ times, marks, audioStart,
       plays: L.plays.map(p => ({ t: p.t / 1000, src: p.src.replace(url, '') })) }));
     await browser.close(); srv.close();
     console.log(o.name, 'frames', n, n ? 'seconds ' + (times[n - 1] - times[0]).toFixed(1) : '', 'clips', L.plays.length, audio ? 'audio' : 'no audio');
@@ -220,15 +222,30 @@ const SCENES = {
     await a.page.mouse.up(); await a.fingerOff(); await a.wait(1200); await a.stop();
   } },
 
-  // Follow the shimmer through the song.
+  // The ad's soundtrack: Twinkle Twinkle played in time on the real
+  // piano, start to finish, so the piano shot is in step with the music.
   piano: { run: async a => {
-    await a.open('piano'); await a.wait(1800);
-    await a.start(); await a.wait(600);
-    for (let i = 0; i < 12; i++) {
-      const k = await a.page.locator('.piano-key.is-hint').first().boundingBox().catch(() => null); if (!k) break;
-      await a.tap(k.x + k.width / 2, k.y + k.height * 0.72, 140); await a.wait(330);
+    const BEAT = 600, PHRASE = 7;                // six short notes and a long one per line
+    for (let i = 0; i < 60; i++) {
+      await a.open('piano'); await a.wait(900);
+      if (/Twinkle/.test(await a.page.locator('#stage-piano .song-title').textContent())) break;
+      await a.page.click('#btn-home', { force: true }); await a.wait(700);
     }
-    await a.fingerOff(); await a.wait(1000); await a.stop();
+    // a visit normally moves on after 26 notes; the whole song is 42
+    await a.page.evaluate(() => { window.ToddlFlow.next = () => {}; });
+    const keys = await a.page.evaluate(() => [...document.querySelectorAll('.piano-key')].map(k => { const r = k.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height * 0.72 }; }));
+    const steps = [0, 0, 4, 4, 5, 5, 4, 3, 3, 2, 2, 1, 1, 0, 4, 4, 3, 3, 2, 2, 1, 4, 4, 3, 3, 2, 2, 1, 0, 0, 4, 4, 5, 5, 4, 3, 3, 2, 2, 1, 1, 0];
+    await a.wait(1500); await a.start(); await a.wait(700);
+    await a.glide(keys[0].x, keys[0].y);
+    const t0 = Date.now() + 300;
+    for (let n = 0; n < steps.length; n++) {
+      const due = t0 + (Math.floor(n / PHRASE) * (PHRASE + 1) + n % PHRASE) * BEAT, k = keys[steps[n]];
+      await a.glide(k.x, k.y, Math.max(60, Math.min(260, due - Date.now() - 60)));
+      await a.wait(Math.max(0, due - Date.now()));
+      if (n === 0) a.mark('first-note');
+      await a.page.mouse.down(); await a.wait(130); await a.page.mouse.up();
+    }
+    await a.wait(900); await a.fingerOff(); await a.wait(2600); await a.stop();
   } },
 
   abc: { run: async a => {

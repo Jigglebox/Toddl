@@ -5,8 +5,8 @@
     python3 tools/ad/compose.py --still 4.5        one frame per size, to check a moment
     python3 tools/ad/compose.py --only 9x16-soon   just one video
 
-The whole ad is the STORY list below: what footage plays when, and
-which words sit above and below it. Sizes and endings are tables too,
+The whole ad is the STORY list below: what plays when, and which
+words sit above and below it. Sizes and endings are tables too,
 so a new aspect ratio or a new last line is one entry.
 """
 import argparse, bisect, glob, json, os, subprocess, sys
@@ -21,11 +21,11 @@ FPS = 30
 INK, SOFT, RED, SAGE, CREAM, WHITE = '#574f47', '#8a8178', '#d4635a', '#7f9a6c', '#faf6ef', '#fffdf9'
 
 # name: canvas, then where the headline, the footage card and the caption sit
-# (centre y), and the card's width. 9:16 keeps clear of the TikTok/Reels
+# (centre y), the card's width, and the games grid (columns, tile width, centre y). 9:16 keeps clear of the TikTok/Reels
 # buttons: nothing in the top 150 px or the bottom 370 px.
 SIZES = {
-    '9x16': dict(w=1080, h=1920, head=420, card=990, card_w=984, cap=1470, mid=880),
-    '4x5':  dict(w=1080, h=1350, head=215, card=715, card_w=860, cap=1200, mid=660),
+    '9x16': dict(w=1080, h=1920, head=420, card=990, card_w=984, cap=1470, mid=880, cols=2, tile=400, grid=1085),
+    '4x5':  dict(w=1080, h=1350, head=215, card=715, card_w=860, cap=1172, mid=660, cols=3, tile=330, grid=800),
 }
 
 # The last line of the ad. Toddl is not in the stores yet: use 'soon'
@@ -35,36 +35,43 @@ ENDINGS = {
     'now':  'Free on the App Store and Google Play',
 }
 
-# Footage shots: scene, where in the capture it starts, how long it shows.
+# One entry per shot, and few of them: each idea gets one unhurried
+# shot. scene, where in the capture it starts, how long it shows.
 #   speed  plays faster (those shots are silent)     crop  x0,y0,x1,y1 of the capture
-#   say    words the app speaks in this shot that should be heard
-# Words: head (above the card), cap (below it), tag (small pill above the
-# headline). A list is a line; a line is plain text or (text, colour) pieces.
-REC = (18, 110, 782, 490)       # the recorder's card inside the 800x600 capture
+#   grid   several games playing side by side, each (scene, start, name)
+#   live   (or a grid start of None) footage that runs on the ad's own clock:
+#          the piano, whose playing is the soundtrack
+# Words: head (above the card), cap (below it), sub (small pill under the
+# caption), tag (small pill above the headline). A list is a line; a line
+# is plain text or (text, colour) pieces.
+REC = (18, 110, 782, 490)      # the recorder's card inside the 800x600 capture
+ADDON = 'YOUR VOICE ADD-ON'
 STORY = [
-    dict(scene='recorder', src=0.5, dur=2.5, crop=REC, sound=False, tag='YOUR VOICE ADD-ON',
-         head=['The toddler game', [('that talks in ', INK), ('your voice', RED)]],
-         cap=['Tap record. Say the word.']),
-    dict(scene='recorder', src=3.0, dur=1.3, speed=2.0, crop=REC, sound=False, keep=True),
-    dict(scene='recorder', src=5.62, dur=1.9, crop=REC, sound=False, keep=True),
-    dict(scene='recorder', src=8.3, dur=2.6, crop=REC, sound=False, tag='YOUR VOICE ADD-ON',
-         head=['Mom. Dad. Grandma.', 'Grandpa. Anyone.'],
-         cap=['Recordings stay on your device.', 'Never uploaded.']),
-    dict(scene='bubbles', src=1.0, dur=4.3, tag='YOUR VOICE ADD-ON',
-         head=['They pop a bubble', [('and hear ', INK), ('you', RED), (' say it', INK)]],
-         cap=[[('\u201cDog!\u201d', RED)]], cap_at=1.3, cap_size=120),
-    dict(scene='shapes', src=1.15, dur=1.6, label='Shapes', head=['7 calm games', 'for ages 1 to 3']),
-    dict(scene='colors', src=2.0, dur=1.5, label='Colors', keep=True),
-    dict(scene='garden', src=3.5, dur=1.7, label='Garden', keep=True),
-    dict(scene='piano', src=0.9, dur=1.9, label='Piano', keep=True),
-    dict(scene='abc', src=0.7, dur=1.8, label='ABC', keep=True),
-    dict(scene='blocks', src=0.0, dur=1.3, label='Blocks', keep=True, zoom=0.06),
-    dict(scene=None, dur=3.6, head=['Made calm', 'on purpose'],
+    # the game first, so the idea lands before the how
+    dict(scene='bubbles', src=4.7, dur=4.0,
+         head=['What if their favorite game', [('spoke in ', INK), ('your voice?', RED)]]),
+    # one continuous take of the recorder: ready, 3-2-1, recording, saved
+    dict(scene='recorder', src=1.2, dur=6.4, speed=1.42, crop=REC, sound=False, tag=ADDON,
+         head=[[('1. ', RED), ('Record a word', INK)]],
+         cap=['Mom, Dad, Grandma, Grandpa.', 'It takes a few seconds.']),
+    dict(scene='bubbles', src=0.2, dur=4.5, tag=ADDON,
+         head=[[('2. ', RED), ('They pop a bubble', INK)], [('and hear ', INK), ('you', RED)]],
+         cap=[[('\u201cDog!\u201d', RED)]], cap_at=2.2, cap_size=120, sub='IN YOUR VOICE'),
+    # the reveal: the song under the whole ad is the Piano game, in step
+    dict(scene='piano', live=True, dur=3.9,
+         head=['Hear that song?', [('They\u2019re playing it', RED)]],
+         cap=['Follow the glow, play a real song.']),
+    dict(dur=4.6, head=['7 calm games', 'for ages 1 to 3'],
+         grid=[('shapes', 1.0, 'Shapes'), ('colors', 1.8, 'Colors'), ('garden', 3.2, 'Garden'),
+               ('piano', None, 'Piano'), ('abc', 0.6, 'ABC'), ('blocks', 0.0, 'Blocks')]),
+    dict(dur=3.5, head=['Made calm', 'on purpose'],
          points=['No ads', 'No scores or timers', 'Works offline', 'Nothing collected']),
-    dict(scene=None, dur=3.4, end=True),
+    dict(dur=3.6, end=True),
 ]
-BED = dict(scene='music', src=5.8, gain_db=13)     # the app's own music-box lullaby, from just before a note
-XFADE = 0.22
+# The soundtrack is the Piano game itself, playing one song under the
+# whole ad. LEAD is how long before its first note the ad begins.
+BED = dict(scene='piano', mark='first-note', lead=0.35, gain_db=0)
+XFADE = 0.4
 
 t = 0.0
 for s in STORY:
@@ -140,26 +147,30 @@ def scene(name):
         _scenes[name] = m
     return _scenes[name]
 
-def card(shot, local, card_w):
-    """The footage frame for this moment as a rounded card with a shadow."""
-    m = scene(shot['scene'])
-    src_t = shot['src'] + local * shot.get('speed', 1.0)
+def live(now):
+    """Where the soundtrack's footage is at this moment of the ad."""
+    m = scene(BED['scene'])
+    return next(k['t'] for k in m['marks'] if k['label'] == BED['mark']) - m['t0'] - BED['lead'] + now
+
+def card(scene_name, src_t, w, crop=None, zoom=0.0, r=46, edge=8):
+    """One moment of footage as a rounded card with a white edge and a shadow."""
+    m = scene(scene_name)
     i = max(0, min(len(m['files']) - 1, bisect.bisect_right(m['rel'], src_t) - 1))
     im = Image.open(m['files'][i]).convert('RGB')
-    if shot.get('crop'): im = im.crop(shot['crop'])
-    if shot.get('zoom'):                                         # slow push-in on a still
-        z = shot['zoom'] * local / shot['dur']; w, h = im.size
-        im = im.crop((int(w * z / 2), int(h * z / 2), int(w - w * z / 2), int(h - h * z / 2)))
-    cw, ch = card_w, int(card_w * im.height / im.width)
+    if crop: im = im.crop(crop)
+    if zoom:                                                     # slow push-in on a still
+        iw, ih = im.size
+        im = im.crop((int(iw * zoom / 2), int(ih * zoom / 2), int(iw - iw * zoom / 2), int(ih - ih * zoom / 2)))
+    cw, ch = w, int(w * im.height / im.width)
     im = im.resize((cw, ch), Image.LANCZOS)
-    key, pad, r = (cw, ch), 70, 46
+    key, pad = (cw, ch), 70
     if key not in _mask:
         mk = Image.new('L', (cw, ch), 0); ImageDraw.Draw(mk).rounded_rectangle((0, 0, cw - 1, ch - 1), radius=r, fill=255)
         _mask[key] = mk
         sh = Image.new('RGBA', ((cw + pad * 2) // 4, (ch + pad * 2) // 4), (96, 80, 60, 0))
         ImageDraw.Draw(sh).rounded_rectangle((pad // 4, pad // 4 + 5, (pad + cw) // 4, (pad + ch) // 4 + 5), radius=r // 4, fill=(96, 80, 60, 70))
         sh = sh.filter(ImageFilter.GaussianBlur(5)).resize((cw + pad * 2, ch + pad * 2))
-        ImageDraw.Draw(sh).rounded_rectangle((pad - 8, pad - 8, pad + cw + 7, pad + ch + 7), radius=r + 8, fill=WHITE)
+        ImageDraw.Draw(sh).rounded_rectangle((pad - edge, pad - edge, pad + cw + edge - 1, pad + ch + edge - 1), radius=r + edge, fill=WHITE)
         _shadow[key] = sh
     out = _shadow[key].copy()
     out.paste(im, (pad, pad), _mask[key])
@@ -185,20 +196,15 @@ class Ad:
         self.L = L = SIZES[size]; self.ending = ENDINGS[ending]
         self.bg = background(L['w'], L['h'])
         self.cache = {}
-        self.last_card = None
 
     def art(self, key, make):
         if key not in self.cache: self.cache[key] = make()
         return self.cache[key]
 
     def words(self, canvas, shot, i, now):
-        """Headline, tag and caption. A 'keep' shot carries the words of the one before."""
+        """Headline, tag and caption of this shot."""
         L, W = self.L, self.L['w']
-        owner = i
-        while STORY[owner].get('keep'): owner -= 1
-        last = owner
-        while last + 1 < len(STORY) and STORY[last + 1].get('keep'): last += 1
-        o = STORY[owner]; start, stop = o['t0'], STORY[last]['t0'] + STORY[last]['dur']
+        o, owner = shot, i; start, stop = o['t0'], o['t0'] + o['dur']
         k = ease((now - start) / 0.4) * ease((stop - now) / 0.25)
         rise = (1 - ease((now - start) / 0.4)) * 26
         if o.get('head'):
@@ -212,9 +218,8 @@ class Ad:
             kc = ease((now - at) / 0.3) * ease((stop - now) / 0.25)
             cap = self.art(('cap', owner), lambda: text_block(o['cap'], o.get('cap_size', 56), W - 160, 800, SOFT))
             put(canvas, cap, W / 2, L['cap'], kc, (1 - ease((now - at) / 0.3)) * 20)
-        if shot.get('label'):
-            kl = ease((now - shot['t0']) / 0.2) * ease((shot['t0'] + shot['dur'] - now) / 0.15)
-            put(canvas, self.art(('label', shot['label']), lambda: pill(shot['label'], 62, INK, WHITE, (54, 22))), W / 2, L['cap'], kl)
+            if o.get('sub'):
+                put(canvas, self.art(('sub', o['sub']), lambda: pill(o['sub'], 34, WHITE, SAGE)), W / 2, L['cap'] + cap.height / 2 + 34, kc)
 
     def points(self, canvas, shot, now):
         L, W = self.L, self.L['w']; local = now - shot['t0']; out = ease((shot['dur'] - local) / 0.25)
@@ -241,44 +246,63 @@ class Ad:
         while font(size, 900).getlength(self.ending) > self.L['w'] - 190: size -= 2
         return pill(self.ending, size, WHITE, SAGE, (42, 26))
 
+    def visual(self, shot, local):
+        """What this shot shows under its words: a footage card, the games grid, or nothing."""
+        L = self.L; now = shot['t0'] + local
+        if shot.get('scene'):
+            at = live(now) if shot.get('live') else shot['src'] + local * shot.get('speed', 1.0)
+            return [(card(shot['scene'], at, L['card_w'], shot.get('crop')), L['w'] / 2, L['card'])]
+        out = []
+        for n, (name, src, label) in enumerate(shot.get('grid', [])):
+            still = len(scene(name)['files']) < 60                 # Blocks is a still: push in slowly
+            c = card(name, live(now) if src is None else src + (0 if still else local), L['tile'], zoom=0.07 * local / shot['dur'] if still else 0, r=26, edge=5)
+            th = c.height - 140; gap = 34; cols = L['cols']; rows = -(-len(shot['grid']) // cols)
+            x = L['w'] / 2 + (n % cols - (cols - 1) / 2) * (L['tile'] + gap)
+            y = L['grid'] + (n // cols - (rows - 1) / 2) * (th + gap + 26)
+            out.append((c, x, y))
+            out.append((self.art(('name', label), lambda label=label: pill(label, 34, INK, WHITE, (26, 10))), x, y + th / 2 + 2))
+        return out
+
     def frame(self, now):
-        L = self.L; canvas = self.bg.copy()
+        canvas = self.bg.copy()
         i = max(n for n, s in enumerate(STORY) if s['t0'] <= now + 1e-6)
         shot = STORY[i]; local = now - shot['t0']
         k = ease(local / XFADE) if i else 1.0
-        if k < 1 and self.last_card is not None: put(canvas, self.last_card, L['w'] / 2, L['card'], 1 - k if not shot['scene'] else 1.0)
-        if shot['scene']:
-            c = card(shot, local, L['card_w']); put(canvas, c, L['w'] / 2, L['card'], k)
-            if local + 1.5 / FPS >= shot['dur']: self.last_card = c
-        if shot.get('points'): self.words(canvas, shot, i, now); self.points(canvas, shot, now)
-        elif shot.get('end'): self.end(canvas, shot, now)
-        else: self.words(canvas, shot, i, now)
+        if k < 1:                                                  # the shot before, fading out
+            prev = STORY[i - 1]
+            for im, x, y in self.visual(prev, prev['dur']): put(canvas, im, x, y, 1 - k)
+        for im, x, y in self.visual(shot, local): put(canvas, im, x, y, k)
+        if shot.get('end'): self.end(canvas, shot, now)
+        else:
+            self.words(canvas, shot, i, now)
+            if shot.get('points'): self.points(canvas, shot, now)
         return canvas.convert('RGB')
 
 
 # ---------- sound ----------
 
 def soundtrack(path):
-    """The app's lullaby under the app's own sounds from each shot, with
+    """The piano's song under the app's own sounds from each shot, with
     the words it spoke. tools/ad/voice/<word>.wav or .mp3 replaces a word
     with a real recording (a parent's 'Dog!')."""
     ins, chains, mix = [], [], []
     def add(file, flt):
         ins.extend(['-i', file]); n = len(mix)
-        chains.append(f'[{n}:a]aresample=48000,aformat=channel_layouts=stereo,{flt}[a{n}]'); mix.append(f'[a{n}]')
+        chains.append(f'[{n}:a]aresample=48000:async=1:first_pts=0,aformat=channel_layouts=stereo,{flt}[a{n}]'); mix.append(f'[a{n}]')   # async: put back skipped silence
     m = scene(BED['scene'])
     add(os.path.join(WORK, 'frames', BED['scene'], 'audio.webm'),
-        f"atrim=start={BED['src']},asetpts=PTS-STARTPTS,volume={BED['gain_db']}dB,afade=t=in:d=0.05,afade=t=out:st={TOTAL - 1.2}:d=1.2")
+        f"atrim=start={live(0) - (m['audioStart'] - m['t0']):.3f},asetpts=PTS-STARTPTS,volume={BED['gain_db']}dB,afade=t=out:st={TOTAL - 1.0}:d=1.0")
     for s in STORY:
-        if not s['scene'] or s.get('sound') is False or s.get('speed'): continue
-        m = scene(s['scene']); ms = int(s['t0'] * 1000)
+        if not s.get('scene') or s.get('sound') is False or s.get('speed') or s.get('live'): continue
+        name, src = s['scene'], s['src']
+        m = scene(name); ms = int(s['t0'] * 1000)
         if m.get('audioStart') and m['times']:
-            a0 = s['src'] - (m['audioStart'] - m['t0'])        # this shot's start inside the recording
-            if a0 >= 0 and os.path.exists(os.path.join(WORK, 'frames', s['scene'], 'audio.webm')):
-                add(os.path.join(WORK, 'frames', s['scene'], 'audio.webm'),
+            a0 = src - (m['audioStart'] - m['t0'])        # this shot's start inside the recording
+            if a0 >= 0 and os.path.exists(os.path.join(WORK, 'frames', name, 'audio.webm')):
+                add(os.path.join(WORK, 'frames', name, 'audio.webm'),
                     f"atrim=start={a0:.3f}:end={a0 + s['dur']:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.04,afade=t=out:st={s['dur'] - 0.12:.3f}:d=0.12,adelay={ms}:all=1")
         for p in m['plays']:
-            at = p['t'] - m['t0'] - s['src']; word = os.path.basename(p['src']).split('.')[0]
+            at = p['t'] - m['t0'] - src; word = os.path.basename(p['src']).split('.')[0]
             if not (0 <= at < s['dur'] - 0.25) or 'audio/words/' not in p['src']: continue
             own = [f for f in (os.path.join(HERE, 'voice', word + e) for e in ('.wav', '.mp3', '.m4a')) if os.path.exists(f)]
             add(own[0] if own else os.path.join(WORDS, word + '.mp3'), f"volume={'3dB' if own else '0dB'},adelay={int((s['t0'] + at) * 1000)}:all=1")
@@ -309,7 +333,6 @@ if __name__ == '__main__':
         for s, e in combos:
             ad = Ad(s, e)
             for ts in args.still:
-                for n in range(max(0, int((ts - 0.4) * FPS)), int(ts * FPS)): ad.frame(n / FPS)   # warm the crossfade
                 ad.frame(ts).save(os.path.join(OUT, f'still-{s}-{e}-{ts:05.1f}.jpg'), quality=88)
         sys.exit()
     audio = os.path.join(OUT, 'soundtrack.wav'); soundtrack(audio)
