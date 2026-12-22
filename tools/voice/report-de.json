@@ -221,20 +221,22 @@
  },
  "cabbage": {
   "text": "Kohlkopf!",
-  "verified": false,
+  "take": 10,
+  "verified": true,
+  "final_dur": 0.61,
   "heard": [
-   "Ciao, cool cuts!",
+   "Schau, Kuh wird kapft.",
    "Schau, cool Kopf!",
    "Ciao, cool Cups!",
-   "Schau, Koelkatz!",
-   "Schau, cool, kopf!",
+   "Schau, Koelkaps!",
+   "Schau, Kohlkopf!",
    "Schau, cool Kopf!",
-   "Schau, ich hole dir die Kupfe.",
+   "Schaue, Kuh und Kupf!",
    "Ciao! Cool Kopf!",
    "Schau, Kojkov!",
    "Ciao, cool Cups!",
    "Schau, cool Kopf!",
-   "Ciao, cool cup!"
+   "Ciao, Kohlkopf!"
   ]
  },
  "cake": {
@@ -893,20 +895,22 @@
  },
  "q": {
   "text": "Kuh!",
-  "verified": false,
+  "take": 7,
+  "verified": true,
+  "final_dur": 0.507,
   "heard": [
    "Ciao, cool!",
    "Ciao, cool!",
-   "Ciao, a bai bai.",
-   "Schau cool!",
-   "Schau cool!",
-   "Schau, cool!",
+   "Ciao, cool!",
    "Schau.",
+   "Schau cool!",
+   "Ciao, cool!",
+   "Ciao, cool!",
+   "Ciao! Q!",
    "Ciao, cool!",
    "Ciao, cool!",
    "Ciao, cool!",
-   "Ciao!",
-   "Ciao, cool!"
+   "Schau, ich..."
   ]
  },
  "r": {
@@ -939,7 +943,9 @@
  },
  "reindeer": {
   "text": "Rentier!",
-  "verified": false,
+  "take": 5,
+  "verified": true,
+  "final_dur": 0.632,
   "heard": [
    "Schau, wasn't here.",
    "Schau. Hint hier.",
@@ -1238,13 +1244,13 @@
   "verified": false,
   "heard": [
    "Ciao!",
-   "Schau!",
-   "Trau!",
+   "Schau, wuuu",
+   "Schau guu!",
    "Ciao!",
    "Ciao!",
-   "Schau!",
+   "Ciao.",
    "Ciao!",
-   "Ciao!",
+   "Ciao, uu, uu.",
    "Ciao!",
    "Ciao!",
    "Ciao!",
