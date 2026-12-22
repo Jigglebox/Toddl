@@ -1,0 +1,280 @@
+{
+ "apple": {
+  "text": "¡Manzana!",
+  "take": 6,
+  "verified": true,
+  "final_dur": 1.381,
+  "heard": [
+   "¡Mira manzana, mira manzana!",
+   "¡Mira, manzana!",
+   "¡Mira Manzana!",
+   "¡Mira, manzana!",
+   "mira manzana manzana",
+   "Mira Manzana",
+   "¡Mira Manzana!",
+   "¡Mira manzana y las ca...",
+   "Mira manzana, rica, ay",
+   "¡Mira! ¡Manzana!",
+   "Mira Manzana",
+   "Mira manzana, manzana"
+  ]
+ },
+ "broccoli": {
+  "text": "¡Brócoli!",
+  "take": 9,
+  "verified": true,
+  "final_dur": 1.306,
+  "heard": [
+   "¡Mira Broccoli!",
+   "¡Mira, brócoli!",
+   "¡Mira, Broccoli!",
+   "Mira, Broccoli, Aventuzados, Sebordades, Nada, Soles, Traciova.",
+   "Mira, Brocoli.",
+   "Mira Broccoli",
+   "¡Mira Broccoli!",
+   "Mira Broccoli.",
+   "¡Mira Broccoli!",
+   "¡Mira, Brocoli!",
+   "¡Mira! ¡Brópoli!",
+   "¡Mira Broccoli!"
+  ]
+ },
+ "cupcake": {
+  "text": "¡Pastelito!",
+  "take": 11,
+  "verified": true,
+  "final_dur": 1.336,
+  "heard": [
+   "¡Mira, pastelito!",
+   "¡Mira! ¡Pastelito!",
+   "¡Mira pastelito!",
+   "¡Mira, pastelito!",
+   "Mira pastelito y es abase en la siomai.",
+   "¡Mira pastelito y tantarías!",
+   "¡Mira! ¡Pastelito! ¡Nida por come que encamino de sei! ¡Azaleis otros!",
+   "mira pastelito",
+   "¡Mira pastelito!",
+   "¡Mira! ¡Pastelito! ¡En plazo bien! ¡Salatanto de mi diéso! Después decía...",
+   "¡Mira pastelito! ¡Mira sarafes!",
+   "¡Mira, pastelito!"
+  ]
+ },
+ "f": {
+  "text": "¡Efe!",
+  "take": 6,
+  "verified": true,
+  "final_dur": 0.543,
+  "heard": [
+   "¡Mira F!",
+   "¡Mira, F!",
+   "¡Mira, F!",
+   "Mira F.",
+   "Mira F.",
+   "¡Mira, F!",
+   "¡Mira, F!",
+   "¡Mira F!",
+   "¡Mira, F!",
+   "¡Mira, F!",
+   "¡Mira, F!",
+   "¡Mira, F!"
+  ]
+ },
+ "green": {
+  "text": "¡Verde!",
+  "take": 10,
+  "verified": true,
+  "final_dur": 0.75,
+  "heard": [
+   "¡Mira verde!",
+   "¡Mira! ¡verde!",
+   "¡Mira! ¡Verdé! ¡Mármira! ¡Paraes!",
+   "tira verde",
+   "Mira, verde, ah, verde.",
+   "Quiera Verde.",
+   "¡Mira verde!",
+   "¡Mira verde!",
+   "Mira verde a cientos otros ese en la noche y es adosopresente.",
+   "¡Mira, verde!",
+   "¡Mira verde!",
+   "¡Mira verde!"
+  ]
+ },
+ "i": {
+  "text": "¡Iii!",
+  "verified": false,
+  "heard": [
+   "¡Mira! ¡Cel!",
+   "¡Mira! ¡No!",
+   "¡Mira! ¡Chó! ¡Porí!",
+   "¡Mira! ¡No!",
+   "¡Mira, nois! ¡Ah, mal!",
+   "Y es no, no, que si nos están en su mano, si no es...",
+   "¡Mira! ¡No!",
+   "¡Mira! ¡Só! ¡A...",
+   "¡Mira se!",
+   "¡Mira! ¡No!",
+   "¡Mira, Sai!",
+   "Mira, no, se..."
+  ]
+ },
+ "ice-cream": {
+  "text": "¡Helado!",
+  "take": 8,
+  "verified": true,
+  "final_dur": 1.545,
+  "heard": [
+   "Mira el lado, el lado",
+   "¡Mira! ¡El lado! ¡El lado tu...",
+   "Mira, helado, helado.",
+   "Mira el lado.",
+   "¡Mira, helado, helado!",
+   "Mira, helado, helado",
+   "Mira, helado, helado.",
+   "Mira el lado, amacés hacer sotro, el lado...",
+   "¡Mira, helado!",
+   "¡Mira! ¡El lado!",
+   "Mira, helado, helado",
+   "¡Mira el lado!"
+  ]
+ },
+ "o": {
+  "text": "¡O!",
+  "take": 3,
+  "verified": true,
+  "final_dur": 0.801,
+  "heard": [
+   "¡Mira! ¡Oh!",
+   "¡Mira! ¡Oh! ¡Ah!",
+   "¡Mira, oh, nah!",
+   "¡Mira! ¡Oh!",
+   "¡Mira! ¡Oh!",
+   "¡Mira! ¡Oh! ¡50 de cientos de Jerozotros!",
+   "¡Mira! ¡Oh!",
+   "¡Mira! ¡Oh!",
+   "¡Mira, oh!",
+   "¡Mira! ¡Oh!",
+   "¡Mira! ¡Oh!",
+   "¡Mira! ¡Oh!"
+  ]
+ },
+ "pea": {
+  "text": "¡Chícharo!",
+  "take": 9,
+  "verified": true,
+  "final_dur": 1.39,
+  "heard": [
+   "mira chicharo, chicharo",
+   "Mira Chicharó.",
+   "Mira chicharó, chicharó.",
+   "Mira chicharro.",
+   "Mira Chicharó.",
+   "Mira, chicharro, chicharro.",
+   "¡Mira Chicharón!",
+   "Mira, chicharó, haz que no es sei y eres tosquevare, y dijo haz de ispale.",
+   "Mira Chicharó.",
+   "¡Mira Chicharó!",
+   "Mira, chicharro.",
+   "Mira Chicharó."
+  ]
+ },
+ "spring": {
+  "text": "¡Primavera!",
+  "take": 0,
+  "verified": true,
+  "final_dur": 1.337,
+  "heard": [
+   "¡Mira primavera!",
+   "¡Mira primavera! ¡Me ha!",
+   "¡Mira primavera, primavera!",
+   "y mavera. Primavera.",
+   "Mira, primavera y a.",
+   "y es Mira Primavera.",
+   "¡Mira, primavera! ¡Nera subí este seis rasbados!",
+   "¡Mira, primavera!",
+   "¡Mira Primavera! ¡Más pacíeis! ¡Sinleis este emprecado!",
+   "¡Mira primavera!",
+   "¡Mira! ¡Primavera! ¡vera!",
+   "¡Mira, primavera!"
+  ]
+ },
+ "square": {
+  "text": "¡Cuadrado!",
+  "take": 8,
+  "verified": true,
+  "final_dur": 0.668,
+  "heard": [
+   "Mira, cuadrado, disquenturas entrasados.",
+   "Mira cuadrado y así él da.",
+   "Mira, cuadrado, navado.",
+   "mira cuadrado",
+   "Mira cuadrado.",
+   "Mira, cuadrado, data moizo, más 100 muestros, es mira.",
+   "Mira cuadrado, geste a todo este fuego, nada exce, para sí está mí, a ir.",
+   "mira, cuadrado, afal, asin, jecho, asin",
+   "¡Mira, cuadrado!",
+   "Mira, cuadrado.",
+   "Mira, cuadrado, chata hora.",
+   "¡Mira cuadrado!"
+  ]
+ },
+ "triangle": {
+  "text": "¡Triángulo!",
+  "take": 6,
+  "verified": true,
+  "final_dur": 1.299,
+  "heard": [
+   "¡Mira! ¡Triángulo!",
+   "¡Mira! ¡Triángulo!",
+   "¡Mira! ¡Triángulo!",
+   "¡Mira! Triángulo. ¡Ya!",
+   "¡Mira, triángulo!",
+   "ya triángulo.",
+   "¡Mira Triángulo!",
+   "Mira. Triángulo.",
+   "¡Mira, triángulo!",
+   "¡Mira! ¡Triángulo!",
+   "¡Mira, triángulo!",
+   "¡Mira Triángulo!"
+  ]
+ },
+ "y": {
+  "text": "¡I griega!",
+  "take": 11,
+  "verified": true,
+  "final_dur": 0.998,
+  "heard": [
+   "Mira y griega, uno por ahí señal, ni a otras, o so por es.",
+   "¡Mira y griega! ¡Táctaba!",
+   "Mira y griega.",
+   "¡Mira! ¡Aguiega!",
+   "¡Mira, hay griega!",
+   "¡Mira y griega! ¡Kipe!",
+   "mira y griega",
+   "¡Mira, griega, cintaros, mas...",
+   "¡Mira y griega! ¡Hacía gusta! ¡Qué bocellados! ¡Y no sé hora!",
+   "¡Mira, hay griega!",
+   "Mira y griega ha competido su lado sociales esto que temo sin",
+   "mira y griega"
+  ]
+ },
+ "z": {
+  "text": "¡Zeta!",
+  "take": 8,
+  "verified": true,
+  "final_dur": 1.522,
+  "heard": [
+   "mira Z",
+   "¡Mira, zeta! ¡No para ello se, señoros!",
+   "mira Z",
+   "ir a z y en baraseas que el ceí haceas.",
+   "mira Z",
+   "mira z mis a b y el",
+   "mira Z Z",
+   "¡Mira Ceta!",
+   "mira, zeta",
+   "mira, zeta",
+   "Mira, se ta, se ta",
+   "mira Z"
+  ]
+ }
+}
