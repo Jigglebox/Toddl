@@ -35,12 +35,12 @@ ToddlLang.add({
     "Q."
    ],
    "u": [
-    "Uuuh",
-    "Uh, U",
-    "Huh",
-    "Uh.",
-    "Uuu",
-    "Ouh"
+    "Uu",
+    "Uu.",
+    "U, u",
+    "Uuh",
+    "U.",
+    "Uhu"
    ],
    "pumpkin": [
     "Kürbis",
