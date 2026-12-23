@@ -1,0 +1,50 @@
+name: Retry iOS build
+
+# GitHub cancels a job when none of its Mac runners picks it up within 15
+# minutes ("The job was not acquired by Runner of type hosted"). That says
+# nothing about the code, so start the job again rather than fail the run.
+on:
+  workflow_run:
+    workflows: ['Build mobile apps']
+    types: [completed]
+
+permissions:
+  actions: write
+
+jobs:
+  retry:
+    name: Re-run jobs no runner picked up
+    if: github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN: repos/${{ github.repository }}/actions/runs/${{ github.event.workflow_run.id }}
+      JOBS: repos/${{ github.repository }}/actions/jobs
+      MAX_RETRIES: 3
+    steps:
+      - name: Re-run and wait, up to MAX_RETRIES times
+        run: |
+          # A job that never reached a runner is cancelled with no runner name
+          unclaimed() {
+            gh api "$RUN/jobs?per_page=100" --jq \
+              '.jobs[] | select(.conclusion == "cancelled" and (.runner_name // "") == "") | .id'
+          }
+          for attempt in $(seq 1 "$MAX_RETRIES"); do
+            ids=$(unclaimed)
+            if [ -z "$ids" ]; then
+              echo "No job is waiting on a runner. Nothing to retry."
+              exit 0
+            fi
+            for id in $ids; do
+              echo "Retry $attempt of $MAX_RETRIES: re-running job $id"
+              gh api -X POST "$JOBS/$id/rerun"
+            done
+            # Let the run leave "completed" before polling for the new result
+            sleep 60
+            until [ "$(gh api "$RUN" --jq .status)" = completed ]; do sleep 60; done
+          done
+          if [ -n "$(unclaimed)" ]; then
+            echo "::error::No runner picked the job up after $MAX_RETRIES retries. Run the workflow again later."
+            exit 1
+          fi
