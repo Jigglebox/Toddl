@@ -21,6 +21,11 @@ Android to the Play **internal testing** track. The version name comes
 from `package.json`, the build number from the workflow run number.
 Leave *play_status* on `draft` until the app has been published once.
 
+A merge to `main` builds Android only. The iOS job runs when the workflow
+is started by hand, because GitHub's Mac runners are often busy. If no Mac
+picks the job up within GitHub's 15 minutes, *Retry iOS build* starts it
+again, up to three times.
+
 Repository secrets it needs (*Settings → Secrets and variables → Actions*):
 
 | Secret | What it is |

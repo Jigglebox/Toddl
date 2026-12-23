@@ -2,8 +2,8 @@ name: Build mobile apps
 
 on:
   push:
-    # main only: the working branch always carries the same commit, and
-    # building twice just queued two macOS jobs for one change
+    # main only: the working branch always carries the same commit. A push
+    # builds Android alone; the iOS job needs a manual run
     branches: ['main']
   workflow_dispatch:
     inputs:
@@ -149,6 +149,10 @@ jobs:
 
   ios:
     name: iOS (simulator build, or App Store upload when publishing)
+    # Only when run by hand: GitHub's Mac runners are scarce, and a merge to
+    # main that waited 15 minutes for one just failed the whole run. If no
+    # Mac picks the job up, retry-ios.yml runs it again.
+    if: github.event_name == 'workflow_dispatch'
     runs-on: macos-latest
     env:
       # Publishing iOS needs the App Store Connect key; without it this job
