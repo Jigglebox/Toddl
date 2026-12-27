@@ -491,16 +491,22 @@
  },
  "h": {
   "text": "Aitch!",
-  "take": 2,
+  "take": 0,
   "verified": true,
-  "final_dur": 0.544,
+  "final_dur": 0.562,
   "heard": [
-   "Wow, each!",
-   "Wow. Age!",
-   "Wow! Aitch!",
-   "Whoa, ouch.",
-   "Wow age",
-   "Wow what age"
+   "Wow! H!",
+   "Wow! H",
+   "How? Age?",
+   "Wow, H.",
+   "Wow, Ich!",
+   "Wow 8",
+   "Glau H.",
+   "Wow. Ike!",
+   "Oh, H.",
+   "Wow. H.",
+   "Wow, age!",
+   "H"
   ]
  },
  "heart": {
