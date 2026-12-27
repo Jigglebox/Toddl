@@ -36,7 +36,7 @@ LETTERS = {
 ALSO_OK = {
     'a': ['ay', 'hey', 'eh', 'a', 'ae'], 'b': ['bee', 'be'], 'c': ['see', 'sea'],
     'd': ['dee'], 'e': ['eee', 'ee', 'e'], 'f': ['eff', 'ef'], 'g': ['gee', 'jee'],
-    'h': ['aitch', 'h', 'age'], 'i': ['eye', 'i', 'aye'], 'j': ['jay'], 'k': ['kay', 'ok', 'okay'],
+    'h': ['aitch', 'h'], 'i': ['eye', 'i', 'aye'], 'j': ['jay'], 'k': ['kay', 'ok', 'okay'],
     'l': ['ell', 'el', 'l'], 'm': ['em', 'm'], 'n': ['en', 'n', 'and'], 'o': ['oh', 'o'],
     'p': ['pee', 'pea'], 'q': ['cue', 'queue', 'q'], 'r': ['are', 'r'],
     's': ['ess', 'yes', 's'], 't': ['tee', 'tea'], 'u': ['you', 'u'], 'v': ['vee'],
@@ -46,6 +46,9 @@ ALSO_OK = {
     'christmas-tree': ['christmastree'], 'north-pole': ['northpole'], 'teddy-bear': ['teddybear'],
     'stocking': ['stalking'],  # same sound in most US accents
 }
+# Spellings to take turns with, just for the voice model, where the usual one
+# misleads it: "Aitch" came out as "eye-tch" (the "ai" of "aisle").
+SAY = {'h': ['H', 'Aych', 'Eightch']}
 CARRIER = 'Wow!'  # a lone word makes the model ramble, so say "Wow! Dog!" and keep only "Dog!"
 CARRIER_OK = {'wow', 'whoa', 'woah', 'wo', 'wah', 'ow'}
 
@@ -243,8 +246,9 @@ def main():
                 torch.manual_seed(1000 + i)
                 # tts.say: spellings to try just for the voice model, where the real
                 # one misleads it (a lone Spanish "I" comes out as English "eye")
-                tries = (lang or {}).get('tts', {}).get('say', {}).get(slug)
-                spoken = lang['tts']['wrap'].format(tries[i % len(tries)]) if tries else text
+                tries = SAY.get(slug) if lang is None else lang['tts'].get('say', {}).get(slug)
+                wrap = '{}!' if lang is None else lang['tts']['wrap']
+                spoken = wrap.format(tries[i % len(tries)]) if tries else text
                 wav = say(f'{carrier} {spoken}', exaggeration=a.exaggeration,
                           cfg_weight=a.cfg, temperature=0.8)
                 full = os.path.join(tmp, f'{i}-full.wav')
