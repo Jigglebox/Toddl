@@ -17,8 +17,9 @@
   <span class="mark-ok">&#10003;</span> if it sounds right or
   <span class="mark-no">&#10007;</span> if it does not, and add a note
   where something is off (the word, the pronunciation, the stress, the
-  sound). Your marks are saved on this device as you go. When you
-  finish, send them with the buttons at the bottom.</p>
+  sound). You can stop at any point and carry on later on this device:
+  every mark, note and your name are saved as you go and sent to
+  Toddl's developer, and to nobody else.</p>
 
   <div class="review-bar">
     <label>Language
@@ -27,20 +28,13 @@
     <label>Your name
       <input id="review-name" type="text" autocomplete="name" placeholder="So we know who to thank">
     </label>
-    <p id="review-progress" class="review-progress" aria-live="polite"></p>
+    <p class="review-progress"><span id="review-progress" aria-live="polite"></span>
+      <span id="review-saved" class="review-saved" aria-live="polite"></span></p>
   </div>
 
   <p id="review-status" class="review-status" hidden></p>
   <div id="review-lines"></div>
 
-  <h2>Send your review</h2>
-  <p>This sends the marks and notes for the language shown above.</p>
-  <div class="review-send">
-    <button id="review-email" type="button">Email it</button>
-    <button id="review-share" type="button" hidden>Share it</button>
-    <button id="review-copy" type="button">Copy it</button>
-  </div>
-  <p id="review-sent" class="review-status" aria-live="polite" hidden></p>
   <p><button id="review-clear" type="button" class="review-quiet">Clear my marks for this language</button></p>
   <p><a href="./">Back to Toddl</a></p>
 </main>
@@ -53,6 +47,7 @@
 <script src="js/audio.js"></script>
 <script src="js/voices.js"></script>
 <script src="js/packs.js"></script>
+<script src="review.common.js"></script>
 <script src="review.js"></script>
 </body>
 </html>

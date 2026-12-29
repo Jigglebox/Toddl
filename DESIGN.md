@@ -428,9 +428,14 @@ French, German, Portuguese (Brazil) and Italian.
 with a play button, an approve / reject mark and a note, so a native
 speaker can check a voice pack; `?lang=es` opens it on one language.
 It reads the same line list, language files and `.pack` files as the
-app. Marks stay in the tester's browser until they email, share or
-copy the report. Its source is `tools/review/`; only the Pages deploy
-copies it into the site, so the store apps never contain it. To try it
+app. Every mark, note and the tester's name is kept in their browser
+and saved as they go to Toddl's review storage (a Supabase project of
+its own; tables and functions in `tools/review/schema.sql`), so a
+half-finished review is still seen. Testers can write but not read.
+`review.results.html` shows all reviews live to whoever holds the
+results key (`#key=...` once, then kept in that browser). Its source is
+`tools/review/`; only the Pages deploy copies it into the site, so the
+store apps never contain it and never talk to the storage. To try it
 locally: `node tools/packs/build.js www/packs && cp tools/review/review.* www/`.
 
 ## Toddler-proofing
