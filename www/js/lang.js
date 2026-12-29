@@ -14,6 +14,8 @@
      ToddlLang.speak('b')                    what the voice says
      ToddlLang.alphabet()                    [{ ch: 'A', slug: 'a' }, ...]
      ToddlLang.apply(root)                   translate static markup
+   label, speak and alphabet take a language code as a last argument
+   to answer for another language than the current one.
 
    The English text IS the key, so the markup and code stay
    readable and a missing translation simply shows English.
@@ -49,6 +51,9 @@
 
   function cur() { return packs[code] || packs.en; }
 
+  // The language asked for by code, or the current one.
+  function pick(c) { return (c && packs[c]) || cur(); }
+
   function slugFor(word) {
     return String(word).toLowerCase().trim().replace(/\s+/g, '-');
   }
@@ -75,9 +80,9 @@
     return hit != null ? hit : String(w);
   }
 
-  function label(w) {
+  function label(w, c) {
     var slug = slugFor(w);
-    var hit = cur().words[slug];
+    var hit = pick(c).words[slug];
     if (hit != null) return cap(hit);
     if (EN_NAMES[slug]) return EN_NAMES[slug];
     if (slug.length === 1) return slug.toUpperCase();
@@ -85,14 +90,14 @@
   }
 
   // What the voice says for a line (letters are said by name).
-  function speak(w) {
+  function speak(w, c) {
     var slug = slugFor(w);
-    var p = cur();
+    var p = pick(c);
     return (p.speak && p.speak[slug]) || p.words[slug] || String(w).replace(/-/g, ' ');
   }
 
-  function alphabet() {
-    var p = cur();
+  function alphabet(c) {
+    var p = pick(c);
     var slugs = p.letterSlugs || {};
     return (p.alphabet || AZ).split('').map(function (ch) {
       return { ch: ch, slug: slugs[ch] || ch.toLowerCase() };

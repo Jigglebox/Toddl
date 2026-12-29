@@ -140,6 +140,11 @@
     ready: ready,
     has: function (c) { return c === 'en' || !!have[c]; },
     download: download,
+    // a language's pack straight from the site, opened but not kept:
+    // { v, clips: { slug: Blob } } (the voice line review page)
+    fetch: function (c) {
+      return fetchPack(c).then(function (blob) { return open(blob, c); });
+    },
     // a playable URL for this line in the current language, or null
     url: function (slug) { return clips[slug] || null; }
   };

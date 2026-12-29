@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Toddl voice line review</title>
+  <link rel="stylesheet" href="css/page.css">
+  <link rel="stylesheet" href="review.css">
+</head>
+<body>
+<!-- A tool for testers, on the website only: the Pages deploy copies
+     tools/review/ into the site; the store apps never contain it. -->
+<main>
+  <h1>Toddl voice line review</h1>
+  <p class="updated">Listen to each line, then mark it
+  <span class="mark-ok">&#10003;</span> if it sounds right or
+  <span class="mark-no">&#10007;</span> if it does not, and add a note
+  where something is off (the word, the pronunciation, the stress, the
+  sound). Your marks are saved on this device as you go. When you
+  finish, send them with the buttons at the bottom.</p>
+
+  <div class="review-bar">
+    <label>Language
+      <select id="review-lang"></select>
+    </label>
+    <label>Your name
+      <input id="review-name" type="text" autocomplete="name" placeholder="So we know who to thank">
+    </label>
+    <p id="review-progress" class="review-progress" aria-live="polite"></p>
+  </div>
+
+  <p id="review-status" class="review-status" hidden></p>
+  <div id="review-lines"></div>
+
+  <h2>Send your review</h2>
+  <p>This sends the marks and notes for the language shown above.</p>
+  <div class="review-send">
+    <button id="review-email" type="button">Email it</button>
+    <button id="review-share" type="button" hidden>Share it</button>
+    <button id="review-copy" type="button">Copy it</button>
+  </div>
+  <p id="review-sent" class="review-status" aria-live="polite" hidden></p>
+  <p><button id="review-clear" type="button" class="review-quiet">Clear my marks for this language</button></p>
+  <p><a href="./">Back to Toddl</a></p>
+</main>
+<script src="js/lang.js"></script>
+<script src="lang/es.js"></script>
+<script src="lang/fr.js"></script>
+<script src="lang/de.js"></script>
+<script src="lang/pt.js"></script>
+<script src="lang/it.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/voices.js"></script>
+<script src="js/packs.js"></script>
+<script src="review.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+/* Voice line review (testers' tool); builds on page.css */
+.mark-ok { color: #3f8f55; font-weight: 700; }
+.mark-no { color: #c2483d; font-weight: 700; }
+
+.review-bar { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap;
+  gap: 8px 16px; align-items: end; padding: 10px 0; background: #faf6ef;
+  border-bottom: 1px solid rgba(91, 84, 76, 0.15); }
+.review-bar label { display: flex; flex-direction: column; font-size: 13px; color: #8a8177; }
+.review-bar select, .review-bar input, .review-note { font: inherit; color: inherit;
+  background: #fff; border: 1px solid rgba(91, 84, 76, 0.25); border-radius: 8px;
+  padding: 8px 10px; min-height: 44px; box-sizing: border-box; font-size: 16px; }
+.review-bar input { width: 220px; max-width: 100%; }
+.review-progress { flex-basis: 100%; margin: 0; font-size: 14px; }
+.review-status { color: #8a8177; }
+
+.review-line { display: grid; grid-template-columns: 48px 1fr 48px 48px; gap: 6px 8px;
+  align-items: center; padding: 10px 8px; margin: 0 -8px; border-top: 1px solid rgba(91, 84, 76, 0.1); }
+.review-line.is-ok { background: rgba(63, 143, 85, 0.07); }
+.review-line.is-no { background: rgba(194, 72, 61, 0.07); }
+.review-word { font-size: 20px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.review-hint { display: block; font-size: 13px; font-weight: 400; color: #8a8177; }
+.review-note { grid-column: 2 / -1; width: 100%; }
+
+.review-line button, .review-send button, .review-quiet { font: inherit; cursor: pointer;
+  border: 1px solid rgba(91, 84, 76, 0.25); border-radius: 10px; background: #fff;
+  color: #5b544c; min-height: 44px; }
+.review-line button { width: 48px; height: 48px; padding: 0; font-size: 22px; line-height: 1; }
+.review-line .review-play { color: #7f9db8; }
+.review-line.is-playing .review-play { background: #7f9db8; border-color: #7f9db8; color: #fff; }
+.review-line .review-ok { color: #3f8f55; }
+.review-line .review-no { color: #c2483d; }
+.review-line .review-ok[aria-pressed="true"] { background: #3f8f55; border-color: #3f8f55; color: #fff; }
+.review-line .review-no[aria-pressed="true"] { background: #c2483d; border-color: #c2483d; color: #fff; }
+.review-line button:disabled { opacity: 0.4; cursor: default; }
+
+.review-send { display: flex; flex-wrap: wrap; gap: 8px; }
+.review-send button { padding: 8px 18px; font-weight: 600; }
+.review-quiet { padding: 6px 12px; font-size: 14px; color: #8a8177; }

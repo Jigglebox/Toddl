@@ -36,6 +36,10 @@ jobs:
       - name: Build the voice packs
         run: node tools/packs/build.js www/packs
 
+      # The voice line review page for testers is on the site only too
+      - name: Add the voice line review page
+        run: cp tools/review/review.* www/
+
       - uses: actions/configure-pages@v5
         with:
           enablement: true

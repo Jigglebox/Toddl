@@ -784,7 +784,7 @@
   // Every line Toddl can say, grouped the way the grown-ups'
   // voice recorder lists them. The first groups are warmed at first
   // touch; the rest load on demand.
-  var LINES = [
+  var GROUPS = [
     { group: 'Things and animals', eager: true, words: [
       'dog', 'cat', 'bird', 'fish', 'turtle', 'apple', 'banana',
       'strawberry', 'flower', 'tree', 'star', 'moon', 'car', 'boat',
@@ -804,10 +804,16 @@
       'penguin', 'elf', 'ornament', 'north-pole',
       'happy-birthday'] },   // the snowman, once his hat lands
     // the Birthday theme's vocabulary
-    { group: 'Birthday', words: ['cake', 'cupcake', 'balloon', 'party-hat', 'ice-cream', 'lollipop'] },
-    // the alphabet, by letter name
-    { group: 'Letters', words: ToddlLang.alphabet().map(function (l) { return l.slug; }) }
+    { group: 'Birthday', words: ['cake', 'cupcake', 'balloon', 'party-hat', 'ice-cream', 'lollipop'] }
   ];
+
+  // The groups plus the alphabet, by letter name, of one language
+  // (the current one unless a code is given).
+  function linesFor(code) {
+    return GROUPS.concat([{ group: 'Letters',
+      words: ToddlLang.alphabet(code).map(function (l) { return l.slug; }) }]);
+  }
+  var LINES = linesFor();
 
   var WORD_CLIPS = [];
   var EAGER_CLIPS = 0;
@@ -1051,6 +1057,7 @@
     say: say,
     warm: warm,
     LINES: LINES,
+    linesFor: linesFor,
     // the built-in clip for a line, to compare with a grown-up's take
     builtIn: function (slug) {
       return clipSrc(BORROWS[slug] || slug);
