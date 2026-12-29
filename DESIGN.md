@@ -422,6 +422,17 @@ a branch to render its voices (one line per language; they render side by
 side), and check `tools/voice/report-<code>.json`. Toddl has Spanish,
 French, German, Portuguese (Brazil) and Italian.
 
+### Voice line review (testers)
+
+`review.html` on the website lists every spoken line of each language
+with a play button, an approve / reject mark and a note, so a native
+speaker can check a voice pack; `?lang=es` opens it on one language.
+It reads the same line list, language files and `.pack` files as the
+app. Marks stay in the tester's browser until they email, share or
+copy the report. Its source is `tools/review/`; only the Pages deploy
+copies it into the site, so the store apps never contain it. To try it
+locally: `node tools/packs/build.js www/packs && cp tools/review/review.* www/`.
+
 ## Toddler-proofing
 
 - Pinch-zoom, double-tap zoom, long-press menus, scrolling and text

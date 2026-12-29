@@ -20,3 +20,6 @@ ios/DerivedData/
 *.mobileprovision
 android/keystore.properties
 www/packs/
+
+# Copied from tools/review/ by the Pages deploy; never in the store apps
+www/review.*
