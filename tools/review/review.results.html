@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Toddl voice review results</title>
+  <link rel="stylesheet" href="css/page.css">
+  <link rel="stylesheet" href="review.css">
+</head>
+<body>
+<!-- For Toddl's developer: what the testers have marked so far, live.
+     Needs the results key; on the website only, never in the store apps. -->
+<main>
+  <h1>Toddl voice review results</h1>
+  <p id="results-updated" class="updated" aria-live="polite"></p>
+
+  <form id="results-key-form" hidden>
+    <label>Results key
+      <input id="results-key" type="password" autocomplete="off">
+    </label>
+    <button type="submit">Open</button>
+  </form>
+
+  <div id="results"></div>
+  <p><a href="review.html">The review page testers use</a></p>
+</main>
+<script src="js/lang.js"></script>
+<script src="lang/es.js"></script>
+<script src="lang/fr.js"></script>
+<script src="lang/de.js"></script>
+<script src="lang/pt.js"></script>
+<script src="lang/it.js"></script>
+<script src="js/audio.js"></script>
+<script src="review.common.js"></script>
+<script src="review.results.js"></script>
+</body>
+</html>

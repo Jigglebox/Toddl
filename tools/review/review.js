@@ -7,17 +7,20 @@
    hears exactly what ships. Each line gets a play button, an
    approve / reject mark and a note.
 
-   Marks stay in this browser (localStorage) until the tester sends
-   them: by email, the device's share sheet, or copy and paste.
-   Nothing is uploaded by the page itself.
+   Every mark and note is kept in this browser (localStorage) and
+   saved to Toddl's review storage as the tester goes, so a review
+   that stops halfway is still seen (review.results.html). A save
+   that fails, say offline, is tried again until it gets through.
    ============================================================ */
 
 (function () {
   'use strict';
 
-  var SEND_TO = 'instinctengineer@gmail.com';
-  var KEY = 'toddl-review';     // { name, marks: { code: { slug: { mark: 'ok'|'no', note } } } }
-  var OK = 'ok', NO = 'no';
+  // { id, name, marks: { code: { slug: { mark: 'ok'|'no', note } } },
+  //   unsent: { code: { slug: true } }, nameUnsent }
+  var KEY = 'toddl-review';
+  var OK = ToddlReview.OK, NO = ToddlReview.NO;
+  var el = ToddlReview.el;
 
   var state = { name: '', marks: {} };
   try {
@@ -25,25 +28,36 @@
     if (saved && typeof saved.marks === 'object') state = saved;
   } catch (e) { /* nothing saved yet */ }
 
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, function () {
+      return Math.floor(Math.random() * 16).toString(16);
+    });
+  }
+
+  // First visit, or marks made before saving existed: send everything.
+  if (!state.id) {
+    state.id = uuid();
+    state.unsent = {};
+    Object.keys(state.marks).forEach(function (c) {
+      state.unsent[c] = {};
+      Object.keys(state.marks[c]).forEach(function (slug) { state.unsent[c][slug] = true; });
+    });
+  }
+  state.unsent = state.unsent || {};
+
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode */ }
   }
 
   function $(id) { return document.getElementById(id); }
 
-  function el(tag, cls, text) {
-    var n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (text != null) n.textContent = text;
-    return n;
-  }
-
   var langSel = $('review-lang');
   var nameBox = $('review-name');
   var list = $('review-lines');
   var status = $('review-status');
   var progress = $('review-progress');
-  var sent = $('review-sent');
+  var savedNote = $('review-saved');
 
   var code = 'en';
   var lines = [];               // [{ slug, group, shown, said, english }]
@@ -60,9 +74,77 @@
     var e = entry(slug);
     Object.keys(change).forEach(function (k) { e[k] = change[k]; });
     if (!e.mark && !e.note) delete marks()[slug]; else marks()[slug] = e;
+    unsent(code)[slug] = true;
     save();
     showProgress();
+    syncSoon();
   }
+
+  /* ---------- saving to the review storage ---------- */
+
+  function unsent(c) { return state.unsent[c] || (state.unsent[c] = {}); }
+
+  var packs = {};               // code -> pack version heard in this visit
+  var syncing = false;
+  var syncTimer = null;
+
+  function pending() {
+    return !!state.nameUnsent || Object.keys(state.unsent).some(function (c) {
+      return Object.keys(state.unsent[c]).length;
+    });
+  }
+
+  function showSaved(failed) {
+    savedNote.textContent = failed ? 'Not saved yet. Check the internet connection; this page keeps trying.'
+      : pending() ? 'Saving\u2026' : 'All your marks are saved.';
+    savedNote.classList.toggle('is-failed', !!failed);
+  }
+
+  function syncSoon(ms) {
+    showSaved();
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(sync, ms == null ? 800 : ms);
+  }
+
+  // One call per language with unsent lines. What was sent is only
+  // ticked off if the tester has not changed it again meanwhile.
+  function sync() {
+    clearTimeout(syncTimer);
+    if (syncing || !pending()) { showSaved(); return; }
+    syncing = true;
+    var name = state.name || '';
+    var codes = Object.keys(state.unsent).filter(function (c) { return Object.keys(state.unsent[c]).length; });
+    if (!codes.length) codes = [code];          // only the name changed
+    var calls = codes.map(function (c) {
+      var sentNow = {};
+      var list = Object.keys(unsent(c)).map(function (slug) {
+        var e = (state.marks[c] || {})[slug] || {};
+        sentNow[slug] = JSON.stringify(e);
+        return { slug: slug, mark: e.mark || '', note: e.note || '' };
+      });
+      return ToddlReview.rpc('save_voice_review', {
+        p_tester: state.id, p_name: name, p_lang: c, p_pack: packs[c] || '', p_marks: list
+      }).then(function () {
+        Object.keys(sentNow).forEach(function (slug) {
+          if (JSON.stringify((state.marks[c] || {})[slug] || {}) === sentNow[slug]) delete unsent(c)[slug];
+        });
+      });
+    });
+    Promise.all(calls).then(function () {
+      if ((state.name || '') === name) delete state.nameUnsent;
+      syncing = false;
+      save();
+      if (pending()) syncSoon(); else showSaved();
+    }, function () {
+      syncing = false;
+      save();
+      showSaved(true);
+      syncTimer = setTimeout(sync, 15000);
+    });
+  }
+
+  window.addEventListener('online', function () { syncSoon(0); });
+  window.addEventListener('pagehide', function () { if (pending()) sync(); });
 
   function count(mark) {
     return lines.filter(function (l) { return entry(l.slug).mark === mark; }).length;
@@ -76,21 +158,7 @@
 
   /* ---------- the lines of one language ---------- */
 
-  function buildLines() {
-    lines = [];
-    ToddlAudio.linesFor(code).forEach(function (g) {
-      g.words.forEach(function (slug) {
-        var shown = ToddlLang.label(slug, code);
-        var said = ToddlLang.speak(slug, code);
-        lines.push({
-          slug: slug, group: g.group, shown: shown,
-          // only where the voice says something other than what is shown (letter names)
-          said: said.toLowerCase() === shown.toLowerCase() ? '' : said,
-          english: code === 'en' ? '' : ToddlLang.label(slug, 'en')
-        });
-      });
-    });
-  }
+  function buildLines() { lines = ToddlReview.lines(code); }
 
   function src(slug) {
     if (code === 'en') return 'audio/words/' + slug + '.mp3';
@@ -192,7 +260,6 @@
     code = c;
     list.lang = ToddlLang.get(c).locale || c;
     buildLines();
-    sent.hidden = true;
     try { history.replaceState(null, '', '?lang=' + c); } catch (e) { /* file: pages */ }
     if (c === 'en') { say(''); render(); return; }
     list.textContent = '';
@@ -201,6 +268,7 @@
     ToddlPacks.fetch(c).then(function (p) {
       if (code !== c) return;       // the tester moved on meanwhile
       pack = p;
+      packs[c] = p.v;
       say('');
       render();
     }, function () {
@@ -209,75 +277,6 @@
       render();                     // marks and notes still show; play is off
     });
   }
-
-  /* ---------- sending ---------- */
-
-  function report() {
-    var lang = ToddlLang.get(code);
-    var by = { ok: [], no: [], noted: [], todo: [] };
-    lines.forEach(function (l) {
-      var e = entry(l.slug);
-      var text = l.slug + ' \u201C' + (l.said || l.shown) + '\u201D' + (e.note ? ': ' + e.note : '');
-      if (e.mark === NO) by.no.push('\u2717 ' + text);
-      else if (e.mark === OK && e.note) by.noted.push('\u2713 ' + text);
-      else if (e.mark === OK) by.ok.push(l.slug);
-      else if (e.note) by.noted.push('? ' + text);
-      else by.todo.push(l.slug);
-    });
-    var out = [
-      'Toddl voice review: ' + lang.name + ' (' + code + ')' + (pack ? ', pack ' + pack.v : ''),
-      'Tester: ' + (state.name || 'not given'),
-      (lines.length - by.todo.length) + ' of ' + lines.length + ' reviewed: ' +
-        count(OK) + ' approved, ' + count(NO) + ' rejected'
-    ];
-    function section(title, items, sep) {
-      if (items.length) out.push('', title, items.join(sep));
-    }
-    section('REJECTED', by.no, '\n');
-    section('NOTES', by.noted, '\n');
-    section('APPROVED', by.ok, ', ');
-    section('NOT REVIEWED', by.todo, ', ');
-    return out.join('\n');
-  }
-
-  function subject() { return 'Toddl voice review: ' + ToddlLang.get(code).name; }
-
-  function told(text) {
-    sent.textContent = text;
-    sent.hidden = false;
-  }
-
-  $('review-email').addEventListener('click', function () {
-    window.location.href = 'mailto:' + SEND_TO + '?subject=' + encodeURIComponent(subject()) +
-      '&body=' + encodeURIComponent(report());
-    told('Opening your email app. If nothing opens, use Copy it and send the text to ' + SEND_TO + '.');
-  });
-
-  if (navigator.share) {
-    $('review-share').hidden = false;
-    $('review-share').addEventListener('click', function () {
-      navigator.share({ title: subject(), text: report() }).catch(function () { /* closed */ });
-    });
-  }
-
-  $('review-copy').addEventListener('click', function () {
-    var text = report();
-    function fallback() {
-      var box = el('textarea');
-      box.value = text;
-      document.body.appendChild(box);
-      box.select();
-      var done = false;
-      try { done = document.execCommand('copy'); } catch (e) { /* not allowed */ }
-      document.body.removeChild(box);
-      told(done ? 'Copied. Paste it into a message to ' + SEND_TO + '.' : 'Copying is not allowed here. Use Email it.');
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () {
-        told('Copied. Paste it into a message to ' + SEND_TO + '.');
-      }, fallback);
-    } else fallback();
-  });
 
   var clearBtn = $('review-clear');
   var clearArmed = false;
@@ -289,9 +288,11 @@
     }
     clearArmed = false;
     clearBtn.textContent = 'Clear my marks for this language';
+    Object.keys(marks()).forEach(function (slug) { unsent(code)[slug] = true; });
     delete state.marks[code];
     save();
     render();
+    syncSoon(0);
   });
 
   /* ---------- start ---------- */
@@ -304,10 +305,17 @@
   langSel.addEventListener('change', function () { show(langSel.value); });
 
   nameBox.value = state.name || '';
-  nameBox.addEventListener('input', function () { state.name = nameBox.value.trim(); save(); });
+  nameBox.addEventListener('input', function () {
+    state.name = nameBox.value.trim();
+    state.nameUnsent = true;
+    save();
+    syncSoon(1500);
+  });
 
   // ?lang=es opens straight on a language, so each tester gets their own link
   var asked = (/[?&]lang=([a-z-]+)/.exec(location.search) || [])[1];
   langSel.value = ToddlLang.get(asked) ? asked : ToddlLang.code();
   show(langSel.value);
+  save();
+  syncSoon(0);
 })();
