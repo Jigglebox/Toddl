@@ -46,7 +46,9 @@ def plan():
         whole = only in ('all', 'missing')
         # a redo of a few stubborn clips gets twice the takes to choose from
         batches = BATCHES if whole else min(BATCHES, len(only.split()))
-        jobs += [{'lang': code, 'only': only, 'takes': 6 if only == 'all' else 12,
+        # ... and seeds of its own (the run number), or it would render the takes it had before
+        seed = 1000 if whole else 1000 + 100 * (int(os.environ.get('GITHUB_RUN_NUMBER', 0)) % 10000)
+        jobs += [{'lang': code, 'only': only, 'takes': 6 if only == 'all' else 12, 'seed': seed,
                   'shard': i, 'shards': batches} for i in range(batches)]
     out = {'jobs': json.dumps({'include': jobs}), 'any': str(bool(jobs)).lower(), 'collect': collect}
     with open(os.environ.get('GITHUB_OUTPUT', os.devnull), 'a') as f:

@@ -5,3 +5,6 @@
 #   es: missing           only the Spanish clips that have no file yet
 #   es: perro-slug-names  named clips, by their English line name (dog, b, enye)
 # Leave only comments here to render nothing.
+de: b bell blueberry broccoli cabbage cake cupcake dog f g green heart l north-pole o orange party-hat q red reindeer spring square stocking tomato yellow
+fr: b cookie flower heart l lollipop north-pole o pumpkin s santa snowman star strawberry teddy-bear tree
+it: banana car carrot cat cookie happy-birthday heart red

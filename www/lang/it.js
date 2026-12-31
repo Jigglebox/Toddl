@@ -4,7 +4,7 @@ ToddlLang.add({
  "code": "it",
  "name": "Italiano",
  "locale": "it-IT",
- "packVersion": 1,
+ "packVersion": 2,
  "packMb": 0.5,
  "notes": {
   "C": "Do",

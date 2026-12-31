@@ -60,7 +60,7 @@ jobs:
       - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg
       - run: pip install --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts faster-whisper
       - name: Render
-        run: python tools/voice/generate.py --out build/voice/${{ matrix.lang }} --lang ${{ matrix.lang }} --shard ${{ matrix.shard }} --shards ${{ matrix.shards }} --takes ${{ matrix.takes }} --only ${{ matrix.only }}
+        run: python tools/voice/generate.py --out build/voice/${{ matrix.lang }} --lang ${{ matrix.lang }} --shard ${{ matrix.shard }} --shards ${{ matrix.shards }} --takes ${{ matrix.takes }} --seed ${{ matrix.seed }} --only ${{ matrix.only }}
       - uses: actions/upload-artifact@v4
         with:
           name: voice-${{ matrix.lang }}-${{ matrix.shard }}

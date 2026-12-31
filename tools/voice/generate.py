@@ -68,10 +68,15 @@ def gap(x, sr, end0, start1):
     return lo + k * hop + hop
 
 
-def tail(x, sr, last_start):
-    """Sample index where the last word ends: the first real pause (150 ms) after it
-    begins. The model sometimes adds a breath, a hum or a second try after the word,
-    which the speech checker does not always write down; this cuts it off."""
+def tail(x, sr, last_start, last_end):
+    """Sample index where the last word ends: the first real pause after it begins.
+    The model sometimes adds a breath, a hum or a second try after the word, which
+    the speech checker does not always write down; this cuts it off.
+
+    A pause inside the word is not its end: the held "tt" of Italian "gatto" is
+    150 ms of silence, and cutting there left "ga". So until a little after
+    the checker says the word is over the pause must last 300 ms, after that 150 ms. Quiet means
+    42 dB under the peak, so a soft last sound ("Eff", French "c\u0153ur") is kept."""
     import numpy as np
     hop = int(sr * 0.01)
     peak = np.max(np.abs(x)) + 1e-9
@@ -80,9 +85,10 @@ def tail(x, sr, last_start):
         level = 20 * np.log10(np.sqrt(np.mean(x[j:j + 2 * hop] ** 2) + 1e-12) / peak)
         spoke += level > -25
         # only a pause that follows real speech counts (the word's timing can be a little off)
-        quiet = quiet + 1 if level < -35 and spoke >= 8 else 0
-        if quiet >= 15:
-            return j - 11 * hop  # keep 40 ms of the pause for the fade-out
+        quiet = quiet + 1 if level < -42 and spoke >= 8 else 0
+        need = 30 if j < (last_end + 0.2) * sr else 15
+        if quiet >= need:
+            return j - (need - 10) * hop  # keep 100 ms of the pause: room for the ending to die away
     return len(x)
 
 
@@ -159,6 +165,34 @@ def accepted(slug, lang=None):
     return {norm(x) for x in said if x}
 
 
+# How lively each take is said: (exaggeration, cfg weight), taking turns. The
+# first is the usual excited voice. The calmer ones are there because a native
+# listener found some excited takes sing-song, over-stressed or English-sounding
+# although the checker had written the right word.
+STYLES = [None, (0.6, 0.4), (0.5, 0.5)]
+SLOW_STYLE = (0.6, 0.3)  # a lower cfg weight slows the pacing
+
+
+def alone(asr, path, code, ok):
+    """How a finished take sounds with nothing around it and no language given:
+    how sure the checker is that it is this language (an English-sounding
+    "Glocke" scores low) and whether it still writes the right word."""
+    segs, info = asr.transcribe(path, beam_size=5)
+    text = ''.join(s.text for s in segs)
+    native = dict(info.all_language_probs or []).get(code, 0.0)
+    if not info.all_language_probs and info.language == code:
+        native = info.language_probability
+    return round(native, 3), text.strip(), norm(text) in ok
+
+
+def score(t, med, slow):
+    """Higher is better. Sounding native counts most, then how sure the checker
+    was of the word, said as an exclamation and never as a question."""
+    length = t['dur'] / med - 1
+    return (t['native'] + 0.5 * t['sure'] + 0.3 * t['alone'] + 0.3 * tone(t['heard'])
+            + (0.5 * length if slow else -0.3 * abs(length)))
+
+
 def ff(*args):
     return subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-y', *args],
                           capture_output=True, text=True, check=True)
@@ -168,8 +202,9 @@ def finish(src, dst, target_lufs):
     """Trim silence, high-pass, set loudness, limit, encode like the human clips."""
     with tempfile.TemporaryDirectory() as tmp:
         trimmed = os.path.join(tmp, 't.wav')
+        # the end is trimmed more gently than the start, so a soft last sound stays whole
         trim = ('silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.02,'
-                'areverse,silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.04,areverse')
+                'areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.08,areverse')
         ff('-i', src, '-af', f'highpass=f=80,{trim}', '-ac', '1', '-ar', '48000', trimmed)
         # loop the clip so words under 0.4 s still get a real loudness reading
         meas = ff('-stream_loop', '5', '-i', trimmed, '-af', 'ebur128', '-f', 'null', '-').stderr
@@ -177,7 +212,7 @@ def finish(src, dst, target_lufs):
         gain = target_lufs - lufs
         dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
                                     '-of', 'csv=p=0', trimmed], capture_output=True, text=True).stdout)
-        fade = f'afade=t=in:d=0.01,afade=t=out:st={max(dur - 0.04, 0):.3f}:d=0.04'
+        fade = f'afade=t=in:d=0.01,afade=t=out:st={max(dur - 0.06, 0):.3f}:d=0.06'
         ff('-i', trimmed, '-af', f'volume={gain:.2f}dB,alimiter=limit=0.7:level=false,{fade}',
            '-ac', '1', '-ar', '48000', '-codec:a', 'libmp3lame', '-b:a', '64k', dst)
         return lufs, gain, dur
@@ -195,6 +230,8 @@ def main():
     ap.add_argument('--cfg', type=float, default=0.4)
     ap.add_argument('--lufs', type=float, default=-20.0)
     ap.add_argument('--lang', default='en')
+    ap.add_argument('--seed', type=int, default=1000,
+                    help='first take\'s seed; a redo passes another so it does not render the same takes again')
     a = ap.parse_args()
 
     import torch
@@ -241,16 +278,23 @@ def main():
     for slug in todo:
         text = prompt(slug, lang)
         takes = []
+        # tts.slow: lines a listener found rushed; say them calmer and keep the longest good take
+        slow = lang is not None and slug in lang['tts'].get('slow', [])
         with tempfile.TemporaryDirectory() as tmp:
             for i in range(a.takes):
-                torch.manual_seed(1000 + i)
+                torch.manual_seed(a.seed + i)
                 # tts.say: spellings to try just for the voice model, where the real
                 # one misleads it (a lone Spanish "I" comes out as English "eye")
                 tries = SAY.get(slug) if lang is None else lang['tts'].get('say', {}).get(slug)
                 wrap = '{}!' if lang is None else lang['tts']['wrap']
                 spoken = wrap.format(tries[i % len(tries)]) if tries else text
-                wav = say(f'{carrier} {spoken}', exaggeration=a.exaggeration,
-                          cfg_weight=a.cfg, temperature=0.8)
+                # every spelling gets every style in turn
+                style = None if lang is None else STYLES[i // len(tries or [0]) % len(STYLES)]
+                if slow and style:
+                    style = SLOW_STYLE
+                exaggeration, cfg = style or (a.exaggeration, a.cfg)
+                wav = say(f'{carrier} {spoken}', exaggeration=exaggeration,
+                          cfg_weight=cfg, temperature=0.8)
                 full = os.path.join(tmp, f'{i}-full.wav')
                 ta.save(full, wav, tts.sr)
                 segs, _ = asr.transcribe(full, language=a.lang, beam_size=5, word_timestamps=True)
@@ -268,14 +312,19 @@ def main():
                 if cut is None:
                     continue
                 path = os.path.join(tmp, f'{i}.wav')
-                end = tail(wav[0].numpy(), tts.sr, ws[-1].start) if lang is not None else wav.shape[-1]
+                end = tail(wav[0].numpy(), tts.sr, ws[-1].start, ws[-1].end) if lang is not None else wav.shape[-1]
                 # too short for its letters (cut off) or far too long (extra sounds
                 # after the word that the checker did not write down)
                 n = len(norm(text))
-                if end - cut < max(0.2, 0.045 * n) * tts.sr or (lang is not None and end - cut > (0.5 + 0.15 * n) * tts.sr):
+                least = max(0.2, 0.045 * n) if lang is None else max(0.3, 0.06 * n)
+                if end - cut < least * tts.sr or (lang is not None and end - cut > (0.6 + 0.15 * n) * tts.sr):
                     continue
                 ta.save(path, wav[:, cut:end], tts.sr)
                 take.update(path=path, ok=True, dur=(end - cut) / tts.sr)
+                if lang is not None:
+                    native, text_alone, same = alone(asr, path, a.lang, accepted(slug, lang))
+                    take.update(native=native, alone=same, heard_alone=text_alone,
+                                sure=round(statistics.mean(w.probability for w in ws[1:]), 3))
             good = [t for t in takes if t['ok']]
             if not good:
                 report[slug] = {'text': text, 'verified': False, 'heard': [t['heard'] for t in takes]}
@@ -283,11 +332,22 @@ def main():
                 continue
             # Prefer takes Whisper hears as exclaimed ("Dog!"), never as questions ("Dog?"),
             # then the one closest to the typical length (drops drawn-out or clipped takes).
+            # Another language's takes are ranked by score() instead.
             med = statistics.median(t['dur'] for t in good)
-            best = min(good, key=lambda t: (-tone(t['heard']), abs(t['dur'] - med)))
+            if lang is None:
+                best = min(good, key=lambda t: (-tone(t['heard']), abs(t['dur'] - med)))
+            else:
+                for t in good:
+                    t['score'] = round(score(t, med, slow), 3)
+                best = max(good, key=lambda t: t['score'])
             lufs, gain, dur = finish(best['path'], os.path.join(a.out, f'{slug}.mp3'), a.lufs)
         report[slug] = {'text': text, 'take': best['i'], 'verified': best['ok'], 'final_dur': round(dur, 3),
                         'heard': [t['heard'] for t in takes]}
+        if lang is not None:
+            # why this take won: the numbers behind score() for every usable take
+            report[slug].update(seed=a.seed, takes=[
+                {k: t[k] for k in ('i', 'score', 'native', 'sure', 'alone', 'heard_alone')} | {'dur': round(t['dur'], 2)}
+                for t in good])
         print(slug, json.dumps(report[slug]), flush=True)
     with open(os.path.join(a.out, f'report-{a.shard}.json'), 'w', encoding='utf-8') as f:
         json.dump(report, f, indent=1, ensure_ascii=False)
