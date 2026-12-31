@@ -7,7 +7,7 @@
    of that language. Everything between the parentheses is plain JSON. */
 ToddlReview.redone = ({
  "de": {
-  "at": "2026-12-31T21:00:00Z",
+  "at": "2026-12-31T20:40:00Z",
   "lines": {
    "b": "Not long enough stress on ending for standalone letter",
    "bell": "Amer. Pron.",
@@ -37,7 +37,7 @@ ToddlReview.redone = ({
   }
  },
  "fr": {
-  "at": "2026-12-31T21:00:00Z",
+  "at": "2026-12-31T20:40:00Z",
   "lines": {
    "b": "Wrong pron",
    "cookie": "Ending cut off",
@@ -58,7 +58,7 @@ ToddlReview.redone = ({
   }
  },
  "it": {
-  "at": "2026-12-31T21:00:00Z",
+  "at": "2026-12-31T20:40:00Z",
   "lines": {
    "banana": "Weird pron.",
    "car": "Cut off",
