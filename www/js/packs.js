@@ -28,7 +28,7 @@
     window.Capacitor.isNativePlatform()) && /^localhost$/.test(location.hostname);
   var BASE = STORE_APP ? 'https://jigglebox.github.io/Toddl/packs/' : 'packs/';
 
-  var KEY = 'toddl-packs';          // { code: version } for packs on this device
+  var KEY = 'toddl-packs';          // { code: packVersion } for packs on this device
   var have = {};
   try { have = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { /* none yet */ }
 
@@ -79,9 +79,11 @@
   }
 
   // The file, with onProgress(0..1) where the browser can report it.
+  // The language file's packVersion goes up when its voices are recorded again.
+  function version(code) { return (ToddlLang.get(code) || {}).packVersion || 1; }
+
   function fetchPack(code, onProgress) {
-    var lang = ToddlLang.get(code);
-    var url = BASE + code + '.pack?v=' + ((lang && lang.packVersion) || 1);
+    var url = BASE + code + '.pack?v=' + version(code);
     return fetch(url, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' })
       .then(function (r) {
         if (!r.ok) throw new Error('http ' + r.status);
@@ -110,7 +112,7 @@
     return fetchPack(code, onProgress).then(function (blob) {
       return open(blob, code).then(function (pack) {
         return files().put(path(code), blob).then(function () {
-          have[code] = pack.v || 1;
+          have[code] = version(code);
           saveHave();
           if (code === ToddlLang.code()) use(pack);
         });
@@ -126,13 +128,16 @@
 
   // At launch: open the current language's pack. If its file has gone
   // missing (the system cleared storage), fetch the same pack again;
-  // until then audio.js falls back to the device's own speech.
+  // until then audio.js falls back to the device's own speech. If the
+  // voices on this device are an older recording, play them now and
+  // fetch the new ones quietly for the lines said after that.
+  function again() { return download(code).catch(function () { /* offline: try next launch */ }); }
   var ready = Promise.resolve();
   var code = ToddlLang.code();
   if (code !== 'en') {
-    ready = load(code).catch(function () {
-      return download(code).catch(function () { /* offline: try next launch */ });
-    });
+    ready = load(code).then(function () {
+      if (have[code] !== version(code)) again();
+    }, again);
   }
 
   window.ToddlPacks = {

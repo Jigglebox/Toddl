@@ -50,5 +50,11 @@
     return n;
   }
 
-  window.ToddlReview = { rpc: rpc, lines: lines, el: el, OK: 'ok', NO: 'no' };
+  // If the line was recorded again (review.redone.js): { at, note }, else null.
+  function redone(code, slug) {
+    var r = (ToddlReview.redone || {})[code];
+    return r && slug in r.lines ? { at: r.at, note: r.lines[slug] } : null;
+  }
+
+  window.ToddlReview = { rpc: rpc, lines: lines, el: el, redoneFor: redone, OK: 'ok', NO: 'no' };
 })();

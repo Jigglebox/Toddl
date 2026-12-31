@@ -11,12 +11,17 @@
    saved to Toddl's review storage as the tester goes, so a review
    that stops halfway is still seen (review.results.html). A save
    that fails, say offline, is tried again until it gets through.
+
+   Lines recorded again since the tester marked them (review.redone.js)
+   come first and ask for a fresh mark; the old one stays stored until
+   the tester gives it.
    ============================================================ */
 
 (function () {
   'use strict';
 
-  // { id, name, marks: { code: { slug: { mark: 'ok'|'no', note } } },
+  // { id, name, marks: { code: { slug: { mark: 'ok'|'no', note, redo } } },
+  //   (redo: which new recording the mark is for, see review.redone.js)
   //   unsent: { code: { slug: true } }, nameUnsent }
   var KEY = 'toddl-review';
   var OK = ToddlReview.OK, NO = ToddlReview.NO;
@@ -67,13 +72,26 @@
   var playingRow = null;
 
   function marks() { return state.marks[code] || (state.marks[code] = {}); }
-  function entry(slug) { return marks()[slug] || {}; }
+  // True if the line was recorded again since the tester marked it.
+  function stale(slug) {
+    var e = marks()[slug];
+    var r = ToddlReview.redoneFor(code, slug);
+    return !!(e && r && e.redo !== r.at);
+  }
+  // A mark for an old recording does not count for the new one.
+  function entry(slug) { return stale(slug) ? {} : marks()[slug] || {}; }
 
   // Keep only entries that say something, so a cleared line is unreviewed again.
   function setEntry(slug, change) {
+    var old = stale(slug);
     var e = entry(slug);
     Object.keys(change).forEach(function (k) { e[k] = change[k]; });
-    if (!e.mark && !e.note) delete marks()[slug]; else marks()[slug] = e;
+    var r = ToddlReview.redoneFor(code, slug);
+    if (r) e.redo = r.at;
+    if (!e.mark && !e.note) {
+      if (old) return;            // nothing new said: the mark for the old recording stays
+      delete marks()[slug];
+    } else marks()[slug] = e;
     unsent(code)[slug] = true;
     save();
     showProgress();
@@ -152,13 +170,25 @@
 
   function showProgress() {
     var ok = count(OK), no = count(NO);
+    var again = lines.filter(function (l) { return l.again && !entry(l.slug).mark; }).length;
     progress.textContent = (ok + no) + ' of ' + lines.length + ' reviewed: ' +
-      ok + ' approved, ' + no + ' rejected';
+      ok + ' approved, ' + no + ' rejected' +
+      (again ? ' \u00B7 ' + again + (again === 1 ? ' new recording' : ' new recordings') + ' to check' : '');
   }
 
   /* ---------- the lines of one language ---------- */
 
-  function buildLines() { lines = ToddlReview.lines(code); }
+  var AGAIN = 'New recordings: please listen again';
+
+  // For a tester who has already been through this language, the lines
+  // recorded again since go first, in a group of their own.
+  function buildLines() {
+    lines = ToddlReview.lines(code);
+    var been = Object.keys(marks()).length > 0;
+    var first = lines.filter(function (l) { return been && ToddlReview.redoneFor(code, l.slug); });
+    first.forEach(function (l) { l.group = AGAIN; l.again = ToddlReview.redoneFor(code, l.slug).note; });
+    lines = first.concat(lines.filter(function (l) { return !l.again; }));
+  }
 
   function src(slug) {
     if (code === 'en') return 'audio/words/' + slug + '.mp3';
@@ -197,6 +227,7 @@
     var hint = [];
     if (line.said) hint.push('says \u201C' + line.said + '\u201D');
     if (line.english && line.english !== line.shown) hint.push('English: ' + line.english);
+    if (line.again) hint.push('recorded again after the note \u201C' + line.again + '\u201D');
     if (playBtn.disabled) hint.push('no clip in this pack');
     if (hint.length) word.appendChild(el('span', 'review-hint', hint.join(' \u00B7 ')));
 

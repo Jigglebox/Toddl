@@ -66,22 +66,28 @@
     var by = {};
     rows.forEach(function (r) { by[r.slug] = r; });
     var last = rows.reduce(function (a, r) { return r.updated_at > a ? r.updated_at : a; }, '');
-    var groups = { no: [], noted: [], ok: [], todo: [] };
+    function redo(l) { return ToddlReview.redoneFor(code, l.slug); }
+    var groups = { again: [], no: [], noted: [], ok: [], todo: [] };
     lines.forEach(function (l) {
       var r = by[l.slug];
       if (!r || (!r.mark && !r.note)) groups.todo.push(l);
+      // marked before the line was recorded again: not reviewed, as far as the new clip goes
+      else if (redo(l) && new Date(r.updated_at) < new Date(redo(l).at)) groups.again.push(l);
       else if (r.mark === NO) groups.no.push(l);
-      else if (r.note) groups.noted.push(l);
+      // an approved new recording is listed too, so a fix is seen to have worked
+      else if (r.note || redo(l)) groups.noted.push(l);
       else groups.ok.push(l);
     });
-    var done = lines.length - groups.todo.length;
-    var okCount = lines.filter(function (l) { return by[l.slug] && by[l.slug].mark === OK; }).length;
+    var done = lines.length - groups.todo.length - groups.again.length;
+    var okCount = groups.noted.concat(groups.ok).filter(function (l) { return by[l.slug].mark === OK; }).length;
 
     var box = el('section', 'results-tester');
     box.appendChild(el('h3', '', rows[0].name || 'No name given'));
     box.appendChild(el('p', 'results-meta',
       done + ' of ' + lines.length + ' reviewed' + (done < lines.length ? ' (not finished)' : '') +
-      ': ' + okCount + ' approved, ' + groups.no.length + ' rejected \u00B7 last mark ' + ago(last) +
+      ': ' + okCount + ' approved, ' + groups.no.length + ' rejected' +
+      (groups.again.length ? ', ' + groups.again.length + ' recorded again and waiting for a recheck' : '') +
+      ' \u00B7 last mark ' + ago(last) +
       (rows[0].pack ? ' \u00B7 pack ' + rows[0].pack : '') + ' \u00B7 tester ' + id.slice(0, 8)));
 
     function noted(list, cls, glyph) {
@@ -93,12 +99,20 @@
         li.appendChild(el('span', r.mark ? cls : 'mark-note', (r.mark ? glyph : '?') + ' '));
         li.appendChild(el('strong', '', lineText(l)));
         if (r.note) li.appendChild(document.createTextNode(': ' + r.note));
+        // a fresh mark on a line that was recorded again: what it was recorded again for
+        if (list !== groups.again && redo(l)) {
+          li.appendChild(el('span', 'review-hint', 'new recording; the old one got \u201C' + redo(l).note + '\u201D'));
+        }
         ul.appendChild(li);
       });
       box.appendChild(ul);
     }
     noted(groups.no, 'mark-no', '\u2717');
     noted(groups.noted, 'mark-ok', '\u2713');
+    if (groups.again.length) {
+      box.appendChild(el('p', 'results-meta', 'Recorded again, waiting for a recheck (marks are for the old recording):'));
+      noted(groups.again, 'mark-no', '\u2717');
+    }
 
     [['Approved with no note', groups.ok], ['Not reviewed yet', groups.todo]].forEach(function (g) {
       if (!g[1].length) return;
