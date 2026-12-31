@@ -43,16 +43,79 @@
  },
  "b": {
   "text": "Beh!",
-  "take": 4,
+  "take": 6,
   "verified": true,
-  "final_dur": 0.225,
+  "final_dur": 0.389,
   "heard": [
+   "Schau, B.",
+   "Ciao! Bei! Ah!",
+   "Schaubi!",
+   "Schaubi!",
    "Schau be!",
-   "Ciao. Peace.",
-   "Ciao.",
    "Ciao, B.",
-   "Schau B.",
-   "So be."
+   "Schau be!",
+   "Ciao B!",
+   "Schau, B.",
+   "Ciao. Peace.",
+   "Ciao B!",
+   "Schaubi."
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 0.33,
+    "native": 0.002,
+    "sure": 0.27,
+    "alone": true,
+    "heard_alone": "B",
+    "dur": 0.57
+   },
+   {
+    "i": 4,
+    "score": 0.68,
+    "native": 0.031,
+    "sure": 0.112,
+    "alone": true,
+    "heard_alone": "B.",
+    "dur": 0.41
+   },
+   {
+    "i": 5,
+    "score": 0.261,
+    "native": 0.004,
+    "sure": 0.242,
+    "alone": true,
+    "heard_alone": "be.",
+    "dur": 0.65
+   },
+   {
+    "i": 6,
+    "score": 0.73,
+    "native": 0.007,
+    "sure": 0.275,
+    "alone": true,
+    "heard_alone": "be.",
+    "dur": 0.4
+   },
+   {
+    "i": 7,
+    "score": 0.675,
+    "native": 0.014,
+    "sure": 0.136,
+    "alone": true,
+    "heard_alone": "be.",
+    "dur": 0.41
+   },
+   {
+    "i": 8,
+    "score": 0.463,
+    "native": 0.003,
+    "sure": 0.335,
+    "alone": true,
+    "heard_alone": "B",
+    "dur": 0.43
+   }
   ]
  },
  "ball": {
@@ -105,16 +168,97 @@
  },
  "bell": {
   "text": "Glocke!",
-  "take": 1,
+  "take": 8,
   "verified": true,
-  "final_dur": 0.369,
+  "final_dur": 0.512,
   "heard": [
+   "Schau! Blocke!",
    "Ciao, Glocke!",
    "Schau, Glocke!",
-   "Schau, Glocke, ey, dir aus!",
-   "Ciao! Glocke!",
+   "Schau, Glocke!",
+   "Schau, Glocke!",
+   "Schau, Glocke!",
+   "Schau, Glocke!",
    "Ciao, Glocke!",
-   "Schau, Glocke, ich bin es..."
+   "Schau, Glocke!",
+   "Schau, Klocke!",
+   "Ciao Glocke!",
+   "Schau! Blocke!"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 1,
+    "score": 0.702,
+    "native": 0.015,
+    "sure": 0.791,
+    "alone": false,
+    "heard_alone": "clock it.",
+    "dur": 0.54
+   },
+   {
+    "i": 2,
+    "score": 0.786,
+    "native": 0.077,
+    "sure": 0.943,
+    "alone": false,
+    "heard_alone": "Glock it.",
+    "dur": 0.67
+   },
+   {
+    "i": 3,
+    "score": 0.855,
+    "native": 0.075,
+    "sure": 0.988,
+    "alone": false,
+    "heard_alone": "Glocker.",
+    "dur": 0.58
+   },
+   {
+    "i": 4,
+    "score": 0.818,
+    "native": 0.129,
+    "sure": 0.784,
+    "alone": false,
+    "heard_alone": "o'clock.",
+    "dur": 0.56
+   },
+   {
+    "i": 5,
+    "score": 0.744,
+    "native": 0.008,
+    "sure": 0.953,
+    "alone": false,
+    "heard_alone": "clock it.",
+    "dur": 0.48
+   },
+   {
+    "i": 6,
+    "score": 0.832,
+    "native": 0.061,
+    "sure": 0.958,
+    "alone": false,
+    "heard_alone": "clock it.",
+    "dur": 0.54
+   },
+   {
+    "i": 7,
+    "score": 1.04,
+    "native": 0.307,
+    "sure": 0.871,
+    "alone": false,
+    "heard_alone": "o'clock.",
+    "dur": 0.55
+   },
+   {
+    "i": 8,
+    "score": 1.398,
+    "native": 0.337,
+    "sure": 0.992,
+    "alone": true,
+    "heard_alone": "Glocke.",
+    "dur": 0.62
+   }
   ]
  },
  "bird": {
@@ -153,16 +297,97 @@
  },
  "blueberry": {
   "text": "Blaubeere!",
-  "take": 4,
+  "take": 8,
   "verified": true,
-  "final_dur": 0.749,
+  "final_dur": 0.704,
   "heard": [
-   "Schau, blau Bier!",
-   "Ciao, Blaubierge!",
-   "Ciao! Blau beer.",
-   "Schau, blaue Beere!",
+   "Ciao, blau Bier!",
+   "Ciao, Blaubeere!",
    "Schau, Blaubeere!",
+   "Schau, Blaubeere!",
+   "Schau, Blaubeere!",
+   "Schau, Blaubeere!",
+   "Schau, Blaubeer.",
+   "Ciao, blau -biewer.",
+   "Schau, Blaubeere!",
+   "Schau, blau Beere!",
+   "Schau, Blaubeer wird...",
    "Schau, Blaubeere!"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 1,
+    "score": 0.682,
+    "native": 0.151,
+    "sure": 0.509,
+    "alone": false,
+    "heard_alone": "blau-beerre.",
+    "dur": 0.81
+   },
+   {
+    "i": 2,
+    "score": 1.592,
+    "native": 0.631,
+    "sure": 0.729,
+    "alone": true,
+    "heard_alone": "Blaubeere.",
+    "dur": 0.74
+   },
+   {
+    "i": 3,
+    "score": 1.549,
+    "native": 0.633,
+    "sure": 0.64,
+    "alone": true,
+    "heard_alone": "blau-beere",
+    "dur": 0.74
+   },
+   {
+    "i": 4,
+    "score": 1.284,
+    "native": 0.366,
+    "sure": 0.668,
+    "alone": true,
+    "heard_alone": "Blaubeere.",
+    "dur": 0.79
+   },
+   {
+    "i": 5,
+    "score": 1.4,
+    "native": 0.817,
+    "sure": 0.645,
+    "alone": false,
+    "heard_alone": "Blaubere.",
+    "dur": 0.85
+   },
+   {
+    "i": 8,
+    "score": 1.907,
+    "native": 0.885,
+    "sure": 0.844,
+    "alone": true,
+    "heard_alone": "Blau-Beere",
+    "dur": 0.75
+   },
+   {
+    "i": 9,
+    "score": 1.645,
+    "native": 0.722,
+    "sure": 0.646,
+    "alone": true,
+    "heard_alone": "blau-beere.",
+    "dur": 0.75
+   },
+   {
+    "i": 11,
+    "score": 1.639,
+    "native": 0.671,
+    "sure": 0.736,
+    "alone": true,
+    "heard_alone": "blau-beere.",
+    "dur": 0.75
+   }
   ]
  },
  "boat": {
@@ -181,22 +406,43 @@
  },
  "broccoli": {
   "text": "Brokkoli!",
-  "take": 3,
+  "take": 0,
   "verified": true,
-  "final_dur": 0.627,
+  "final_dur": 0.667,
   "heard": [
-   "Ciao Poccoli!",
+   "Ciao! Broccoli!",
+   "Ciao Boccoli!",
+   "Ciao Broccoli!",
+   "Schau, Brokuli!",
+   "Ciao Broccoli!",
+   "Ciao, pokuli!",
    "Ciao, Poccoli!",
    "Ciao Broccoli!",
-   "Ciao, broccoli!",
+   "Schau, Broccoli!",
+   "Ciao Boccoli!",
    "Ciao Broccoli!",
-   "Ciao Broccoli",
-   "Ciao! Poccoli!",
-   "Ciao Broccoli!",
-   "Tschau, Prokoli!",
-   "Ciao Broccoli!",
-   "Ciao Poccoli!",
-   "Ciao Poccoli!"
+   "Ciao, poacoli!"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 1.089,
+    "native": 0.043,
+    "sure": 0.907,
+    "alone": true,
+    "heard_alone": "Broccoli",
+    "dur": 0.81
+   },
+   {
+    "i": 8,
+    "score": 0.539,
+    "native": 0.07,
+    "sure": 0.354,
+    "alone": false,
+    "heard_alone": "Bacoolie!",
+    "dur": 0.77
+   }
   ]
  },
  "c": {
@@ -220,37 +466,211 @@
   ]
  },
  "cabbage": {
-  "text": "Kohlkopf!",
-  "take": 10,
+  "text": "Kohl!",
+  "take": 1,
   "verified": true,
-  "final_dur": 0.61,
+  "final_dur": 0.459,
   "heard": [
-   "Schau, Kuh wird kapft.",
-   "Schau, cool Kopf!",
-   "Ciao, cool Cups!",
-   "Schau, Koelkaps!",
-   "Schau, Kohlkopf!",
-   "Schau, cool Kopf!",
-   "Schaue, Kuh und Kupf!",
-   "Ciao! Cool Kopf!",
-   "Schau, Kojkov!",
-   "Ciao, cool Cups!",
-   "Schau, cool Kopf!",
-   "Ciao, Kohlkopf!"
+   "Ciao, cool!",
+   "Ciao, cool!",
+   "Schau, cool!",
+   "Ciao, cool!",
+   "Ciao, cool!",
+   "Schau, korre!",
+   "Ciao, Kory!",
+   "Ciao, Kory!",
+   "Ciao, cool!",
+   "Ciao, cool!",
+   "Ciao, cool!",
+   "Schau, korin!"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 1.049,
+    "native": 0.038,
+    "sure": 0.864,
+    "alone": true,
+    "heard_alone": "cool.",
+    "dur": 0.54
+   },
+   {
+    "i": 1,
+    "score": 1.097,
+    "native": 0.037,
+    "sure": 0.961,
+    "alone": true,
+    "heard_alone": "cool.",
+    "dur": 0.47
+   },
+   {
+    "i": 2,
+    "score": 0.603,
+    "native": 0.052,
+    "sure": 0.604,
+    "alone": false,
+    "heard_alone": "call it.",
+    "dur": 0.42
+   },
+   {
+    "i": 3,
+    "score": 0.975,
+    "native": 0.082,
+    "sure": 0.771,
+    "alone": true,
+    "heard_alone": "cool",
+    "dur": 0.66
+   },
+   {
+    "i": 4,
+    "score": 1.065,
+    "native": 0.04,
+    "sure": 0.892,
+    "alone": true,
+    "heard_alone": "cool.",
+    "dur": 0.47
+   },
+   {
+    "i": 8,
+    "score": 1.048,
+    "native": 0.074,
+    "sure": 0.802,
+    "alone": true,
+    "heard_alone": "cool.",
+    "dur": 0.46
+   },
+   {
+    "i": 9,
+    "score": 0.546,
+    "native": 0.014,
+    "sure": 0.518,
+    "alone": false,
+    "heard_alone": "call it.",
+    "dur": 0.55
+   },
+   {
+    "i": 10,
+    "score": 1.013,
+    "native": 0.107,
+    "sure": 0.879,
+    "alone": true,
+    "heard_alone": "Cool.",
+    "dur": 0.73
+   }
   ]
  },
  "cake": {
   "text": "Kuchen!",
-  "take": 0,
+  "take": 8,
   "verified": true,
-  "final_dur": 0.481,
+  "final_dur": 0.553,
   "heard": [
+   "Schau Kuchen!",
+   "Schau Kuchen!",
+   "Schau Kuchen",
+   "Schau, Kuchen!",
+   "Schau, Kuchen!",
+   "Schau! Kuchen!",
+   "Schau, Kuchen!",
+   "Schau, Kochen!",
    "Schau, Kuchen!",
    "Schau, Kuchen!",
    "Ciao, Kuchen!",
-   "Schau, Kuchen!",
-   "Schau, Kuchen!",
-   "Ciao, Kuchen!"
+   "Schau, Kuchen!"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 1.309,
+    "native": 0.413,
+    "sure": 0.607,
+    "alone": true,
+    "heard_alone": "Kuchen.",
+    "dur": 0.61
+   },
+   {
+    "i": 1,
+    "score": 1.586,
+    "native": 0.742,
+    "sure": 0.551,
+    "alone": true,
+    "heard_alone": "Kuchen.",
+    "dur": 0.69
+   },
+   {
+    "i": 3,
+    "score": 0.736,
+    "native": 0.163,
+    "sure": 0.628,
+    "alone": false,
+    "heard_alone": "庫恆",
+    "dur": 0.71
+   },
+   {
+    "i": 4,
+    "score": 1.664,
+    "native": 0.68,
+    "sure": 0.802,
+    "alone": true,
+    "heard_alone": "Kuchen",
+    "dur": 0.66
+   },
+   {
+    "i": 5,
+    "score": 1.604,
+    "native": 0.719,
+    "sure": 0.872,
+    "alone": true,
+    "heard_alone": "Kuchen.",
+    "dur": 0.94
+   },
+   {
+    "i": 6,
+    "score": 1.504,
+    "native": 0.541,
+    "sure": 0.76,
+    "alone": true,
+    "heard_alone": "Kuchen.",
+    "dur": 0.59
+   },
+   {
+    "i": 8,
+    "score": 1.833,
+    "native": 0.822,
+    "sure": 0.836,
+    "alone": true,
+    "heard_alone": "Kuchen.",
+    "dur": 0.61
+   },
+   {
+    "i": 9,
+    "score": 1.666,
+    "native": 0.722,
+    "sure": 0.712,
+    "alone": true,
+    "heard_alone": "Kuchen.",
+    "dur": 0.6
+   },
+   {
+    "i": 10,
+    "score": 1.767,
+    "native": 0.792,
+    "sure": 0.813,
+    "alone": true,
+    "heard_alone": "Kuchen.",
+    "dur": 0.56
+   },
+   {
+    "i": 11,
+    "score": 1.677,
+    "native": 0.708,
+    "sure": 0.752,
+    "alone": true,
+    "heard_alone": "Kuchen.",
+    "dur": 0.64
+   }
   ]
  },
  "candle": {
@@ -367,14 +787,68 @@
   "text": "Muffin!",
   "take": 1,
   "verified": true,
-  "final_dur": 0.542,
+  "final_dur": 0.57,
   "heard": [
-   "Ciao! Muffin!",
-   "Schau Muffin.",
+   "Schau Muffin!",
    "Schau, Muffin!",
    "Schau, Muffin!",
-   "Schau, Muffin!",
-   "Ciao Muffin!"
+   "Schau Muffin",
+   "Ciao Maffin!",
+   "Ciao Muffin.",
+   "Ciao, Maffin!",
+   "Schau Muffin!",
+   "Schau, Maffin!",
+   "Schau Muffin!",
+   "Ciao Muffin!",
+   "Show Muffin"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 1.027,
+    "native": 0.094,
+    "sure": 0.693,
+    "alone": true,
+    "heard_alone": "muffin.",
+    "dur": 0.69
+   },
+   {
+    "i": 1,
+    "score": 1.141,
+    "native": 0.175,
+    "sure": 0.786,
+    "alone": true,
+    "heard_alone": "muffin.",
+    "dur": 0.6
+   },
+   {
+    "i": 3,
+    "score": 0.698,
+    "native": 0.113,
+    "sure": 0.688,
+    "alone": true,
+    "heard_alone": "muffin.",
+    "dur": 0.79
+   },
+   {
+    "i": 6,
+    "score": 1.008,
+    "native": 0.104,
+    "sure": 0.609,
+    "alone": true,
+    "heard_alone": "muffin.",
+    "dur": 0.66
+   },
+   {
+    "i": 8,
+    "score": 0.872,
+    "native": 0.031,
+    "sure": 0.518,
+    "alone": true,
+    "heard_alone": "muffin.",
+    "dur": 0.62
+   }
   ]
  },
  "d": {
@@ -393,16 +867,106 @@
  },
  "dog": {
   "text": "Hund!",
-  "take": 4,
+  "take": 0,
   "verified": true,
-  "final_dur": 0.39,
+  "final_dur": 0.434,
   "heard": [
    "Schau, Hund!",
+   "Ciao, Hund!",
    "Schau, Hund!",
-   "Schau rund.",
    "Schau Hund!",
    "Schau, Hund!",
-   "Schau! Wund!"
+   "Schauhund!",
+   "Schau, Hund!",
+   "Schau, Hund!",
+   "Schau, Hund!",
+   "Schau, Hund!",
+   "Schau, Hund!",
+   "Schau! Hund! Hand!"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 1.715,
+    "native": 0.684,
+    "sure": 0.924,
+    "alone": true,
+    "heard_alone": "Hund.",
+    "dur": 0.52
+   },
+   {
+    "i": 1,
+    "score": 1.352,
+    "native": 0.689,
+    "sure": 0.861,
+    "alone": false,
+    "heard_alone": "und",
+    "dur": 0.71
+   },
+   {
+    "i": 2,
+    "score": 1.156,
+    "native": 0.433,
+    "sure": 0.949,
+    "alone": false,
+    "heard_alone": "Rund.",
+    "dur": 0.48
+   },
+   {
+    "i": 4,
+    "score": 0.699,
+    "native": 0.235,
+    "sure": 0.463,
+    "alone": false,
+    "heard_alone": "RUND.",
+    "dur": 0.45
+   },
+   {
+    "i": 6,
+    "score": 1.091,
+    "native": 0.345,
+    "sure": 0.892,
+    "alone": false,
+    "heard_alone": "HUNT.",
+    "dur": 0.58
+   },
+   {
+    "i": 7,
+    "score": 1.624,
+    "native": 0.667,
+    "sure": 0.859,
+    "alone": true,
+    "heard_alone": "Hund.",
+    "dur": 0.44
+   },
+   {
+    "i": 8,
+    "score": 1.299,
+    "native": 0.614,
+    "sure": 0.946,
+    "alone": false,
+    "heard_alone": "und",
+    "dur": 0.75
+   },
+   {
+    "i": 9,
+    "score": 1.381,
+    "native": 0.637,
+    "sure": 0.93,
+    "alone": false,
+    "heard_alone": "Kund.",
+    "dur": 0.62
+   },
+   {
+    "i": 10,
+    "score": 1.154,
+    "native": 0.384,
+    "sure": 0.939,
+    "alone": false,
+    "heard_alone": "And that's all for now. Thank you for watching. I'll see you in the next video. Bye-bye.",
+    "dur": 0.58
+   }
   ]
  },
  "e": {
@@ -441,16 +1005,97 @@
  },
  "f": {
   "text": "Eff!",
-  "take": 1,
+  "take": 9,
   "verified": true,
-  "final_dur": 0.212,
+  "final_dur": 0.577,
   "heard": [
-   "Ciao, F",
-   "Schau! F!",
-   "Ciao, F",
+   "Schau, F!",
+   "Ciao! F!",
    "Schau F",
+   "Schau. F.",
+   "Schau, F.",
+   "Schau. F.",
+   "Schau, es...",
    "Schau F",
-   "Sau, F."
+   "Schau F!",
+   "Schau, F!",
+   "Ciao! F!",
+   "Schau! F!"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 1.02,
+    "native": 0.068,
+    "sure": 0.731,
+    "alone": true,
+    "heard_alone": "F",
+    "dur": 0.52
+   },
+   {
+    "i": 1,
+    "score": 0.866,
+    "native": 0.193,
+    "sure": 0.262,
+    "alone": true,
+    "heard_alone": "F",
+    "dur": 0.65
+   },
+   {
+    "i": 3,
+    "score": 0.83,
+    "native": 0.153,
+    "sure": 0.815,
+    "alone": true,
+    "heard_alone": "F.",
+    "dur": 0.49
+   },
+   {
+    "i": 4,
+    "score": 0.656,
+    "native": 0.039,
+    "sure": 0.782,
+    "alone": true,
+    "heard_alone": "F",
+    "dur": 0.41
+   },
+   {
+    "i": 5,
+    "score": 0.708,
+    "native": 0.035,
+    "sure": 0.873,
+    "alone": true,
+    "heard_alone": "F.",
+    "dur": 0.43
+   },
+   {
+    "i": 9,
+    "score": 1.047,
+    "native": 0.096,
+    "sure": 0.784,
+    "alone": true,
+    "heard_alone": "F",
+    "dur": 0.62
+   },
+   {
+    "i": 10,
+    "score": 0.99,
+    "native": 0.076,
+    "sure": 0.7,
+    "alone": true,
+    "heard_alone": "F.",
+    "dur": 0.61
+   },
+   {
+    "i": 11,
+    "score": 0.634,
+    "native": 0.059,
+    "sure": 0.577,
+    "alone": false,
+    "heard_alone": "S",
+    "dur": 0.57
+   }
   ]
  },
  "fish": {
@@ -511,30 +1156,174 @@
  },
  "g": {
   "text": "Geh!",
-  "take": 0,
+  "take": 11,
   "verified": true,
-  "final_dur": 0.44,
+  "final_dur": 0.484,
   "heard": [
    "Schau! Geh!",
-   "Ciao, gay.",
+   "Ciao! Kei!",
+   "Schau! Keh!",
+   "Schau, Geh!",
+   "Ciao!",
    "Ciao.",
-   "Ciao, Geh!",
-   "Schau! Geh!",
-   "So."
+   "Ciao. Geh.",
+   "Schau. Geh.",
+   "Schau, Geh!",
+   "Ciao, G .E.",
+   "Ciao!",
+   "Schau! Geh!"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 0.643,
+    "native": 0.024,
+    "sure": 0.771,
+    "alone": false,
+    "heard_alone": "K.",
+    "dur": 0.66
+   },
+   {
+    "i": 3,
+    "score": 0.586,
+    "native": 0.028,
+    "sure": 0.516,
+    "alone": false,
+    "heard_alone": "key.",
+    "dur": 0.54
+   },
+   {
+    "i": 6,
+    "score": 0.559,
+    "native": 0.014,
+    "sure": 0.568,
+    "alone": true,
+    "heard_alone": "G.",
+    "dur": 0.47
+   },
+   {
+    "i": 7,
+    "score": 0.454,
+    "native": 0.056,
+    "sure": 0.908,
+    "alone": false,
+    "heard_alone": "key.",
+    "dur": 0.64
+   },
+   {
+    "i": 8,
+    "score": 0.601,
+    "native": 0.06,
+    "sure": 0.515,
+    "alone": false,
+    "heard_alone": "key.",
+    "dur": 0.51
+   },
+   {
+    "i": 9,
+    "score": 0.288,
+    "native": 0.127,
+    "sure": 0.4,
+    "alone": false,
+    "heard_alone": "aie",
+    "dur": 0.47
+   },
+   {
+    "i": 11,
+    "score": 0.757,
+    "native": 0.073,
+    "sure": 0.868,
+    "alone": false,
+    "heard_alone": "key.",
+    "dur": 0.63
+   }
   ]
  },
  "green": {
   "text": "Grün!",
-  "take": 5,
+  "take": 10,
   "verified": true,
-  "final_dur": 0.396,
+  "final_dur": 0.508,
   "heard": [
-   "Ciao, Grün!",
    "Ciao! Grün!",
    "Ciao! Grün!",
-   "Ciao! Grüen!",
-   "Schau, glün!",
-   "Schau! Grün!"
+   "Schau, grün!",
+   "Schau, grün.",
+   "Ciao! Grün!",
+   "Schau, klühen!",
+   "Schau, Glühn!",
+   "Ciao, klühen!",
+   "Schau, Grün!",
+   "Ciao, glün!",
+   "Ciao! Grün!",
+   "Ciao, glüh 'n! Applikoi 'zi e fortbiat!"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 1.127,
+    "native": 0.392,
+    "sure": 0.902,
+    "alone": false,
+    "heard_alone": "green.",
+    "dur": 0.53
+   },
+   {
+    "i": 1,
+    "score": 0.784,
+    "native": 0.183,
+    "sure": 0.624,
+    "alone": false,
+    "heard_alone": "Goon.",
+    "dur": 0.54
+   },
+   {
+    "i": 2,
+    "score": 0.99,
+    "native": 0.331,
+    "sure": 0.719,
+    "alone": false,
+    "heard_alone": "green.",
+    "dur": 0.56
+   },
+   {
+    "i": 3,
+    "score": 0.515,
+    "native": 0.144,
+    "sure": 0.795,
+    "alone": false,
+    "heard_alone": "glune.",
+    "dur": 0.61
+   },
+   {
+    "i": 4,
+    "score": 1.031,
+    "native": 0.286,
+    "sure": 0.933,
+    "alone": false,
+    "heard_alone": "green.",
+    "dur": 0.6
+   },
+   {
+    "i": 8,
+    "score": 1.556,
+    "native": 0.572,
+    "sure": 0.778,
+    "alone": true,
+    "heard_alone": "Grün.",
+    "dur": 0.55
+   },
+   {
+    "i": 10,
+    "score": 1.89,
+    "native": 0.857,
+    "sure": 0.931,
+    "alone": true,
+    "heard_alone": "Grün.",
+    "dur": 0.62
+   }
   ]
  },
  "h": {
@@ -567,22 +1356,70 @@
  },
  "heart": {
   "text": "Herz!",
-  "take": 1,
+  "take": 2,
   "verified": true,
-  "final_dur": 0.479,
+  "final_dur": 0.558,
   "heard": [
-   "Ciao! Healths!",
-   "Schaue Hertz!",
-   "Schau, Hefts!",
+   "Schau, Herrlitz, Herrlitz!",
+   "Ciao, house!",
+   "Ciao! Herz!",
+   "Ciao, Herz.",
+   "Ciao! Herz!",
+   "Schau. Herz.",
    "Schau Herz!",
-   "Schau, Herrwitz!",
-   "So, helz!",
-   "Schau, Hewitz!",
-   "Schau, helz!",
-   "Ciao! Herz!",
-   "Ciao! Herz!",
    "Schau! Herz!",
-   "Schau, helz."
+   "Schau, Herz!",
+   "Schau. Herz.",
+   "So, herrts.",
+   "Schau Herz, Herz"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 2,
+    "score": 0.734,
+    "native": 0.009,
+    "sure": 0.86,
+    "alone": false,
+    "heard_alone": "health.",
+    "dur": 0.61
+   },
+   {
+    "i": 3,
+    "score": 0.539,
+    "native": 0.208,
+    "sure": 0.662,
+    "alone": false,
+    "heard_alone": "Healths.",
+    "dur": 0.62
+   },
+   {
+    "i": 5,
+    "score": 0.438,
+    "native": 0.019,
+    "sure": 0.876,
+    "alone": false,
+    "heard_alone": "helps.",
+    "dur": 0.66
+   },
+   {
+    "i": 7,
+    "score": 0.49,
+    "native": 0.026,
+    "sure": 0.377,
+    "alone": false,
+    "heard_alone": "pouts.",
+    "dur": 0.57
+   },
+   {
+    "i": 9,
+    "score": 0.182,
+    "native": 0.037,
+    "sure": 0.464,
+    "alone": false,
+    "heard_alone": "health.",
+    "dur": 0.8
+   }
   ]
  },
  "i": {
@@ -643,16 +1480,115 @@
  },
  "l": {
   "text": "Ell!",
-  "take": 1,
+  "take": 5,
   "verified": true,
-  "final_dur": 0.295,
+  "final_dur": 0.359,
   "heard": [
-   "Schau, L.",
+   "Schau. El.",
+   "Schau L.",
+   "Schau, El!",
+   "Schau, elle!",
+   "Ciao! El!",
+   "Schau, L!",
    "Schau, L!",
    "Schau, L.",
-   "Schau, L!",
-   "Schau, L.",
-   "Schau, er."
+   "Schau el!",
+   "Schau, El!",
+   "Ciao!",
+   "Schau, L!"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 0.48,
+    "native": 0.024,
+    "sure": 0.318,
+    "alone": true,
+    "heard_alone": "L.",
+    "dur": 0.45
+   },
+   {
+    "i": 2,
+    "score": 0.781,
+    "native": 0.094,
+    "sure": 0.193,
+    "alone": true,
+    "heard_alone": "L.",
+    "dur": 0.47
+   },
+   {
+    "i": 3,
+    "score": 0.454,
+    "native": 0.038,
+    "sure": 0.239,
+    "alone": false,
+    "heard_alone": "à l'oeil.",
+    "dur": 0.46
+   },
+   {
+    "i": 4,
+    "score": 0.913,
+    "native": 0.091,
+    "sure": 0.476,
+    "alone": true,
+    "heard_alone": "L.",
+    "dur": 0.48
+   },
+   {
+    "i": 5,
+    "score": 1.071,
+    "native": 0.345,
+    "sure": 0.364,
+    "alone": true,
+    "heard_alone": "El.",
+    "dur": 0.37
+   },
+   {
+    "i": 6,
+    "score": 0.922,
+    "native": 0.166,
+    "sure": 0.358,
+    "alone": true,
+    "heard_alone": "L",
+    "dur": 0.42
+   },
+   {
+    "i": 7,
+    "score": 0.929,
+    "native": 0.407,
+    "sure": 0.464,
+    "alone": true,
+    "heard_alone": "L.",
+    "dur": 0.44
+   },
+   {
+    "i": 8,
+    "score": 0.722,
+    "native": 0.176,
+    "sure": 0.071,
+    "alone": true,
+    "heard_alone": "L.",
+    "dur": 0.59
+   },
+   {
+    "i": 9,
+    "score": 0.816,
+    "native": 0.117,
+    "sure": 0.258,
+    "alone": true,
+    "heard_alone": "L",
+    "dur": 0.41
+   },
+   {
+    "i": 11,
+    "score": 0.507,
+    "native": 0.039,
+    "sure": 0.395,
+    "alone": false,
+    "heard_alone": "ال",
+    "dur": 0.5
+   }
   ]
  },
  "lettuce": {
@@ -741,30 +1677,111 @@
  },
  "north-pole": {
   "text": "Nordpol!",
-  "take": 4,
+  "take": 8,
   "verified": true,
-  "final_dur": 0.791,
+  "final_dur": 0.859,
   "heard": [
-   "Ciao, Nordpol!",
-   "Schau, Not -Pool!",
-   "Ciao, Nordpol!",
-   "Schau, Not -Pull!",
+   "Schau, Notpulv!",
+   "Schau, Nordpul!",
+   "Ciao. Not pull.",
+   "Schau, Norbert Poel.",
+   "Ciao, North Pole!",
+   "Ciao, not pull!",
    "Schau, Nordpol!",
-   "Schau, not poor."
+   "Tschau, Nordpul!",
+   "Tschau, Nordpol!",
+   "Ciao, Not pull!",
+   "Ciao, not pull!",
+   "Schau, Nordpol!"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 6,
+    "score": 1.443,
+    "native": 0.414,
+    "sure": 0.858,
+    "alone": true,
+    "heard_alone": "Nordpol.",
+    "dur": 0.98
+   },
+   {
+    "i": 8,
+    "score": 1.669,
+    "native": 0.624,
+    "sure": 0.921,
+    "alone": true,
+    "heard_alone": "Nordpol.",
+    "dur": 0.93
+   },
+   {
+    "i": 11,
+    "score": 1.156,
+    "native": 0.405,
+    "sure": 0.901,
+    "alone": false,
+    "heard_alone": "North Pole.",
+    "dur": 0.98
+   }
   ]
  },
  "o": {
   "text": "Oh!",
-  "take": 1,
+  "take": 6,
   "verified": true,
-  "final_dur": 0.316,
+  "final_dur": 0.487,
   "heard": [
+   "Ciao. Oh.",
+   "Ciao!",
+   "Ciao!",
+   "Ciao!",
    "Ciao!",
    "Schau, oh!",
-   "Schau! Oh!",
-   "Schau. U.",
+   "Schau, oh!",
    "Ciao!",
-   "Schau! Oh!"
+   "Schau, oh!",
+   "Ciao!",
+   "Ciao!",
+   "Ciao!"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 0.649,
+    "native": 0.005,
+    "sure": 0.695,
+    "alone": true,
+    "heard_alone": "Oh",
+    "dur": 0.49
+   },
+   {
+    "i": 5,
+    "score": 0.883,
+    "native": 0.031,
+    "sure": 0.534,
+    "alone": true,
+    "heard_alone": "Oh",
+    "dur": 0.52
+   },
+   {
+    "i": 6,
+    "score": 1.019,
+    "native": 0.01,
+    "sure": 0.825,
+    "alone": true,
+    "heard_alone": "Oh.",
+    "dur": 0.5
+   },
+   {
+    "i": 8,
+    "score": 0.945,
+    "native": 0.004,
+    "sure": 0.761,
+    "alone": true,
+    "heard_alone": "Oh",
+    "dur": 0.43
+   }
   ]
  },
  "one": {
@@ -783,16 +1800,97 @@
  },
  "orange": {
   "text": "Orange!",
-  "take": 4,
+  "take": 2,
   "verified": true,
-  "final_dur": 0.654,
+  "final_dur": 0.796,
   "heard": [
+   "Schau, orange!",
+   "Schau, Oranche!",
+   "Schau, orange!",
+   "Schau, orange!",
+   "Ciao! Orange!",
+   "Schau, Wohansch!",
+   "Schau, Orang -Schi!",
    "Ciao, orange!",
-   "Schau, orange!",
-   "Ciao, o vange!",
-   "Ciao! Uwanger!",
-   "Schau, orange!",
-   "Schau, Orangsh!"
+   "Ciao, orange!",
+   "Schau, Oranze!",
+   "Schau, O Rangsche!",
+   "Ciao! Orange!"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 0.492,
+    "native": 0.006,
+    "sure": 0.465,
+    "alone": false,
+    "heard_alone": "Oranjo.",
+    "dur": 0.85
+   },
+   {
+    "i": 2,
+    "score": 1.534,
+    "native": 0.76,
+    "sure": 0.434,
+    "alone": true,
+    "heard_alone": "orange.",
+    "dur": 0.84
+   },
+   {
+    "i": 3,
+    "score": 0.58,
+    "native": 0.025,
+    "sure": 0.538,
+    "alone": false,
+    "heard_alone": "Oranjo.",
+    "dur": 0.77
+   },
+   {
+    "i": 4,
+    "score": 1.442,
+    "native": 0.518,
+    "sure": 0.718,
+    "alone": true,
+    "heard_alone": "orange.",
+    "dur": 0.65
+   },
+   {
+    "i": 7,
+    "score": 0.527,
+    "native": 0.007,
+    "sure": 0.468,
+    "alone": false,
+    "heard_alone": "Uchansz.",
+    "dur": 0.7
+   },
+   {
+    "i": 8,
+    "score": 0.348,
+    "native": 0.011,
+    "sure": 0.111,
+    "alone": false,
+    "heard_alone": "Owangs.",
+    "dur": 0.69
+   },
+   {
+    "i": 10,
+    "score": 0.881,
+    "native": 0.478,
+    "sure": 0.43,
+    "alone": false,
+    "heard_alone": "O-Rangssche.",
+    "dur": 1.01
+   },
+   {
+    "i": 11,
+    "score": 1.027,
+    "native": 0.076,
+    "sure": 0.756,
+    "alone": true,
+    "heard_alone": "Orange.",
+    "dur": 0.67
+   }
   ]
  },
  "ornament": {
@@ -825,16 +1923,88 @@
  },
  "party-hat": {
   "text": "Partyhut!",
-  "take": 4,
+  "take": 8,
   "verified": true,
-  "final_dur": 0.836,
+  "final_dur": 0.909,
   "heard": [
-   "Ciao, Pauti -Hut!",
-   "Ciao, Partiwut!",
-   "Park die Hood.",
-   "Ciao! Poverty Hood!",
+   "Ciao! Partyhood!",
+   "Schau, Partyhood!",
+   "Schau, Parity -Hood.",
+   "Schau, Parthiehut!",
+   "Schau, Partywood!",
+   "Ciao, partyhood!",
+   "Ciao, partyhood!",
    "Schau, Party -Hut!",
-   "Ciao, Partyhood!"
+   "Schau, Party Hut!",
+   "Schau, Party Hut!",
+   "Ciao, Pauti -Hut.",
+   "Schau, Parity Hut!"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 1.236,
+    "native": 0.376,
+    "sure": 0.572,
+    "alone": true,
+    "heard_alone": "Partyhood.",
+    "dur": 0.86
+   },
+   {
+    "i": 1,
+    "score": 0.775,
+    "native": 0.145,
+    "sure": 0.667,
+    "alone": false,
+    "heard_alone": "PARTYHOOT",
+    "dur": 0.95
+   },
+   {
+    "i": 5,
+    "score": 1.04,
+    "native": 0.526,
+    "sure": 0.479,
+    "alone": false,
+    "heard_alone": "Parity Hood.",
+    "dur": 0.86
+   },
+   {
+    "i": 6,
+    "score": 1.27,
+    "native": 0.459,
+    "sure": 0.525,
+    "alone": true,
+    "heard_alone": "partyhood.",
+    "dur": 0.78
+   },
+   {
+    "i": 7,
+    "score": 1.108,
+    "native": 0.204,
+    "sure": 0.736,
+    "alone": true,
+    "heard_alone": "partyhood.",
+    "dur": 1.14
+   },
+   {
+    "i": 8,
+    "score": 1.618,
+    "native": 0.832,
+    "sure": 0.371,
+    "alone": true,
+    "heard_alone": "Party Hut",
+    "dur": 0.94
+   },
+   {
+    "i": 9,
+    "score": 0.958,
+    "native": 0.096,
+    "sure": 0.659,
+    "alone": true,
+    "heard_alone": "partyhood.",
+    "dur": 1.15
+   }
   ]
  },
  "pea": {
@@ -901,22 +2071,20 @@
  },
  "q": {
   "text": "Kuh!",
-  "take": 7,
-  "verified": true,
-  "final_dur": 0.507,
+  "verified": false,
   "heard": [
    "Ciao, cool!",
    "Ciao, cool!",
+   "Schau, cool!",
+   "Schau, cool, ah",
    "Ciao, cool!",
-   "Schau.",
-   "Schau cool!",
-   "Ciao, cool!",
-   "Ciao, cool!",
-   "Ciao! Q!",
+   "Schau, cool!",
    "Ciao, cool!",
    "Ciao, cool!",
+   "Schau, cool!",
    "Ciao, cool!",
-   "Schau, ich..."
+   "Ciao! Cool!",
+   "Schau, cool!"
   ]
  },
  "r": {
@@ -935,36 +2103,138 @@
  },
  "red": {
   "text": "Rot!",
-  "take": 5,
+  "take": 0,
   "verified": true,
-  "final_dur": 0.344,
+  "final_dur": 0.604,
   "heard": [
-   "Ciao, haut!",
+   "Schau! Rot!",
+   "Schau! Rot!",
+   "Schau Rot!",
+   "Schau Rot!",
+   "Schau! Haut!",
+   "Schau! Rot!",
    "Schau, haut!",
-   "Trau -Word.",
-   "Schau. Code.",
-   "Schau rot.",
-   "Schau! Rot!"
+   "Schau. Rot.",
+   "Schau, rot!",
+   "Ciao, haut!",
+   "Ciao! Hort!",
+   "Schau! Hort!"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 0.815,
+    "native": 0.077,
+    "sure": 0.93,
+    "alone": false,
+    "heard_alone": "wrought.",
+    "dur": 0.61
+   },
+   {
+    "i": 1,
+    "score": 0.699,
+    "native": 0.017,
+    "sure": 0.799,
+    "alone": false,
+    "heard_alone": "HORT!",
+    "dur": 0.71
+   },
+   {
+    "i": 2,
+    "score": 0.402,
+    "native": 0.055,
+    "sure": 0.094,
+    "alone": false,
+    "heard_alone": "horde.",
+    "dur": 0.67
+   },
+   {
+    "i": 3,
+    "score": 0.492,
+    "native": 0.181,
+    "sure": 0.12,
+    "alone": false,
+    "heard_alone": "vote.",
+    "dur": 0.56
+   },
+   {
+    "i": 5,
+    "score": 0.498,
+    "native": 0.145,
+    "sure": 0.204,
+    "alone": false,
+    "heard_alone": "Oh",
+    "dur": 0.78
+   },
+   {
+    "i": 7,
+    "score": 0.404,
+    "native": 0.035,
+    "sure": 0.9,
+    "alone": false,
+    "heard_alone": "Hort.",
+    "dur": 0.49
+   },
+   {
+    "i": 8,
+    "score": 0.52,
+    "native": 0.106,
+    "sure": 0.3,
+    "alone": false,
+    "heard_alone": "",
+    "dur": 0.75
+   }
   ]
  },
  "reindeer": {
   "text": "Rentier!",
-  "take": 5,
+  "take": 4,
   "verified": true,
-  "final_dur": 0.632,
+  "final_dur": 0.762,
   "heard": [
-   "Schau, wasn't here.",
-   "Schau. Hint hier.",
-   "Trau, vent hier.",
-   "Schau, ventier.",
-   "Show Rentier",
-   "Schau! Rantier!",
-   "Schau! Rantier!",
-   "Ciao, dann tier!",
-   "Ciao, Landier!",
-   "Ciao, rennt hier.",
-   "Schau. Ventier.",
-   "Ciao! Wendt ihr!"
+   "Schau, rennt hier.",
+   "Ciao. Rentier.",
+   "Schau, rennt hier!",
+   "Schau, rennt hier!",
+   "Schau! Rentier!",
+   "Schau. Rentier.",
+   "Schau, rennt hier!",
+   "Schau, rennt hier!",
+   "Schau, rennt hier.",
+   "Ciao, l 'inter!",
+   "Ciao, then to you.",
+   "Schau, wenn Tier."
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 1,
+    "score": 0.764,
+    "native": 0.464,
+    "sure": 0.607,
+    "alone": false,
+    "heard_alone": "Rehnt hier.",
+    "dur": 0.91
+   },
+   {
+    "i": 4,
+    "score": 1.836,
+    "native": 0.78,
+    "sure": 0.933,
+    "alone": true,
+    "heard_alone": "Rentier",
+    "dur": 0.87
+   },
+   {
+    "i": 5,
+    "score": 1.244,
+    "native": 0.816,
+    "sure": 0.857,
+    "alone": false,
+    "heard_alone": "Rehntier.",
+    "dur": 0.9
+   }
   ]
  },
  "s": {
@@ -1039,30 +2309,237 @@
  },
  "spring": {
   "text": "Frühling!",
-  "take": 3,
+  "take": 0,
   "verified": true,
-  "final_dur": 0.585,
+  "final_dur": 0.66,
   "heard": [
-   "Schau, Frühling!",
-   "Schau, Frühling!",
-   "Frau Frühling.",
-   "Schau, Frühling!",
    "Schau! Frühling!",
-   "Chao, Frühling."
+   "Schau, Frühling!",
+   "Schau! Frühling! Aber...",
+   "Schau, Frühling!",
+   "Schau, Frühling!",
+   "Schau, Frühling!",
+   "Schau, Frühling!",
+   "Schau, Frühling!",
+   "Schau, Frühling!",
+   "Schau, Frühling!",
+   "Freuling.",
+   "Schau! Frühling!"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 1.969,
+    "native": 0.893,
+    "sure": 0.96,
+    "alone": true,
+    "heard_alone": "Frühling.",
+    "dur": 0.7
+   },
+   {
+    "i": 1,
+    "score": 0.778,
+    "native": 0.097,
+    "sure": 0.84,
+    "alone": false,
+    "heard_alone": "fooling.",
+    "dur": 0.6
+   },
+   {
+    "i": 3,
+    "score": 0.827,
+    "native": 0.14,
+    "sure": 0.783,
+    "alone": false,
+    "heard_alone": "fueling.",
+    "dur": 0.68
+   },
+   {
+    "i": 4,
+    "score": 1.861,
+    "native": 0.881,
+    "sure": 0.829,
+    "alone": true,
+    "heard_alone": "Frühling.",
+    "dur": 0.61
+   },
+   {
+    "i": 5,
+    "score": 1.782,
+    "native": 0.724,
+    "sure": 0.942,
+    "alone": true,
+    "heard_alone": "Frühling.",
+    "dur": 0.72
+   },
+   {
+    "i": 6,
+    "score": 1.159,
+    "native": 0.416,
+    "sure": 0.894,
+    "alone": false,
+    "heard_alone": "Fühling.",
+    "dur": 0.7
+   },
+   {
+    "i": 7,
+    "score": 1.939,
+    "native": 0.901,
+    "sure": 0.945,
+    "alone": true,
+    "heard_alone": "Frühling.",
+    "dur": 0.77
+   },
+   {
+    "i": 8,
+    "score": 0.796,
+    "native": 0.082,
+    "sure": 0.837,
+    "alone": false,
+    "heard_alone": "fooling.",
+    "dur": 0.68
+   },
+   {
+    "i": 9,
+    "score": 1.932,
+    "native": 0.871,
+    "sure": 0.983,
+    "alone": true,
+    "heard_alone": "Frühling.",
+    "dur": 0.62
+   },
+   {
+    "i": 11,
+    "score": 1.9,
+    "native": 0.823,
+    "sure": 0.962,
+    "alone": true,
+    "heard_alone": "Frühling.",
+    "dur": 0.7
+   }
   ]
  },
  "square": {
   "text": "Quadrat!",
   "take": 0,
   "verified": true,
-  "final_dur": 0.701,
+  "final_dur": 0.674,
   "heard": [
+   "Schau, Quadrat!",
+   "Schau, Quadrat,",
+   "Show Quadrat",
+   "Schau, Quadrat!",
+   "Schau, Quadrat!",
+   "Schau! Quadrat!",
+   "Schau, Quadrat!",
+   "Schau, Quadrat!",
    "Schau, Quadrat!",
    "Schau, Quadrat!",
    "Ciao, Quadrat!",
-   "Schau, Quadrat.",
-   "Ciao. Kladvat.",
-   "So, Quadrat."
+   "Schau, Quadrat."
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 2.01,
+    "native": 0.97,
+    "sure": 0.919,
+    "alone": true,
+    "heard_alone": "Quadrat.",
+    "dur": 0.71
+   },
+   {
+    "i": 1,
+    "score": 1.66,
+    "native": 0.897,
+    "sure": 0.927,
+    "alone": true,
+    "heard_alone": "Quadrat.",
+    "dur": 0.76
+   },
+   {
+    "i": 3,
+    "score": 1.505,
+    "native": 0.475,
+    "sure": 0.86,
+    "alone": true,
+    "heard_alone": "Quadrat.",
+    "dur": 0.76
+   },
+   {
+    "i": 4,
+    "score": 1.868,
+    "native": 0.849,
+    "sure": 0.885,
+    "alone": true,
+    "heard_alone": "Quadrat.",
+    "dur": 0.82
+   },
+   {
+    "i": 5,
+    "score": 1.374,
+    "native": 0.418,
+    "sure": 0.862,
+    "alone": true,
+    "heard_alone": "Quadrat!",
+    "dur": 0.95
+   },
+   {
+    "i": 6,
+    "score": 1.856,
+    "native": 0.816,
+    "sure": 0.903,
+    "alone": true,
+    "heard_alone": "Quadrat",
+    "dur": 0.73
+   },
+   {
+    "i": 7,
+    "score": 1.588,
+    "native": 0.559,
+    "sure": 0.913,
+    "alone": true,
+    "heard_alone": "Quadrat.",
+    "dur": 0.83
+   },
+   {
+    "i": 8,
+    "score": 1.777,
+    "native": 0.744,
+    "sure": 0.882,
+    "alone": true,
+    "heard_alone": "Quadrat.",
+    "dur": 0.78
+   },
+   {
+    "i": 9,
+    "score": 1.356,
+    "native": 0.403,
+    "sure": 0.707,
+    "alone": true,
+    "heard_alone": "Quadrat.",
+    "dur": 0.76
+   },
+   {
+    "i": 10,
+    "score": 1.938,
+    "native": 0.888,
+    "sure": 0.931,
+    "alone": true,
+    "heard_alone": "Quadrat.",
+    "dur": 0.72
+   },
+   {
+    "i": 11,
+    "score": 1.545,
+    "native": 0.834,
+    "sure": 0.869,
+    "alone": true,
+    "heard_alone": "Quadrat.",
+    "dur": 0.82
+   }
   ]
  },
  "star": {
@@ -1081,22 +2558,61 @@
  },
  "stocking": {
   "text": "Weihnachtsstrumpf!",
-  "take": 0,
+  "take": 8,
   "verified": true,
-  "final_dur": 0.9,
+  "final_dur": 1.139,
   "heard": [
-   "Schau, Weihnachtstrumpf!",
-   "Schau Weihnachtsstrumpf!",
-   "Tschau Weihnachtstrumpf!",
-   "Schau Weihnachtslumpf!",
-   "Schau, Weihnachtsstrumpf!",
    "Schau, Weihnachtstumpf!",
-   "Schau, Weihnachtstrumpf!",
-   "Schau, Weihnachtstumpf!",
-   "Ciao Weihnachtstrumpf",
+   "Ciao, Weihnachtskons!",
+   "Schau Weihnachtstrumpf!",
    "Ciao, Weihnachtstumpf!",
-   "Schau, Weihnachtsstrumpf!",
-   "Ciao, Weihnachtstrumpf!"
+   "Schau Weihnachtstrumpf",
+   "Schau Weihnachtstumpf!",
+   "Schau Weihnachtstrumpf!",
+   "Schau, Weihnachtstrumpf!",
+   "Schau, Weihnachtstrumpf!",
+   "Schau Weihnachtsstrumpf",
+   "So, by Nuttstumpf.",
+   "Schau Weihnachtstrumpf!"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 2,
+    "score": 1.425,
+    "native": 0.785,
+    "sure": 0.724,
+    "alone": false,
+    "heard_alone": "bei Nachtstrumpf.",
+    "dur": 1.15
+   },
+   {
+    "i": 4,
+    "score": 1.565,
+    "native": 0.922,
+    "sure": 0.788,
+    "alone": true,
+    "heard_alone": "Weihnachtstrumpf",
+    "dur": 1.45
+   },
+   {
+    "i": 7,
+    "score": 1.955,
+    "native": 0.958,
+    "sure": 0.828,
+    "alone": true,
+    "heard_alone": "Weihnachtsstrumpf.",
+    "dur": 1.17
+   },
+   {
+    "i": 8,
+    "score": 2.01,
+    "native": 0.972,
+    "sure": 0.91,
+    "alone": true,
+    "heard_alone": "Weihnachtsstrumpf",
+    "dur": 1.31
+   }
   ]
  },
  "strawberry": {
@@ -1177,16 +2693,133 @@
  },
  "tomato": {
   "text": "Tomate!",
-  "take": 0,
+  "take": 10,
   "verified": true,
-  "final_dur": 0.609,
+  "final_dur": 0.667,
   "heard": [
+   "Schau, Tomate.",
+   "Schau, Tomate ...",
    "Schau, Tomate!",
    "Schau, Tomate!",
+   "Schau, Tomate!",
+   "Schau, Tomate.",
+   "Schau, Tomate!",
+   "Schau, Tomate.",
+   "Schau, Tomate!",
+   "Schau, Tomate.",
    "Ciao! Tomate!",
-   "Schau, Tomate.",
-   "Schau, Tomate.",
-   "Schau, Tomate."
+   "Show. Tomate."
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 1.18,
+    "native": 0.408,
+    "sure": 0.966,
+    "alone": true,
+    "heard_alone": "Tomate.",
+    "dur": 0.64
+   },
+   {
+    "i": 1,
+    "score": 1.484,
+    "native": 0.897,
+    "sure": 0.587,
+    "alone": true,
+    "heard_alone": "Tomate",
+    "dur": 0.65
+   },
+   {
+    "i": 2,
+    "score": 1.349,
+    "native": 0.31,
+    "sure": 0.964,
+    "alone": true,
+    "heard_alone": "Tomate.",
+    "dur": 0.76
+   },
+   {
+    "i": 3,
+    "score": 0.979,
+    "native": 0.217,
+    "sure": 0.929,
+    "alone": false,
+    "heard_alone": "Tomato",
+    "dur": 0.67
+   },
+   {
+    "i": 4,
+    "score": 1.646,
+    "native": 0.596,
+    "sure": 0.959,
+    "alone": true,
+    "heard_alone": "Tomate.",
+    "dur": 0.73
+   },
+   {
+    "i": 5,
+    "score": 0.796,
+    "native": 0.343,
+    "sure": 0.956,
+    "alone": false,
+    "heard_alone": "Tomato",
+    "dur": 0.72
+   },
+   {
+    "i": 6,
+    "score": 1.819,
+    "native": 0.738,
+    "sure": 0.967,
+    "alone": true,
+    "heard_alone": "Tomate",
+    "dur": 0.67
+   },
+   {
+    "i": 7,
+    "score": 0.685,
+    "native": 0.224,
+    "sure": 0.962,
+    "alone": false,
+    "heard_alone": "tomato.",
+    "dur": 0.62
+   },
+   {
+    "i": 8,
+    "score": 1.639,
+    "native": 0.579,
+    "sure": 0.925,
+    "alone": true,
+    "heard_alone": "Tomate.",
+    "dur": 0.66
+   },
+   {
+    "i": 9,
+    "score": 1.543,
+    "native": 0.77,
+    "sure": 0.969,
+    "alone": true,
+    "heard_alone": "Tomate.",
+    "dur": 0.64
+   },
+   {
+    "i": 10,
+    "score": 1.905,
+    "native": 0.905,
+    "sure": 0.958,
+    "alone": true,
+    "heard_alone": "Tomate",
+    "dur": 0.84
+   },
+   {
+    "i": 11,
+    "score": 0.894,
+    "native": 0.428,
+    "sure": 0.936,
+    "alone": false,
+    "heard_alone": "tomato.",
+    "dur": 0.66
+   }
   ]
  },
  "tree": {
@@ -1343,16 +2976,97 @@
  },
  "yellow": {
   "text": "Gelb!",
-  "take": 5,
+  "take": 0,
   "verified": true,
-  "final_dur": 0.389,
+  "final_dur": 0.562,
   "heard": [
+   "Schau, gelb!",
+   "Ciao, Gallop!",
    "Ciao, gelb!",
-   "Ciao, Keb!",
-   "Ciao! Gelb!",
+   "Schau, gelb!",
    "Schau gelb!",
-   "Schau gelb!",
-   "Schau, gelb!"
+   "Schau, kelp!",
+   "Schau, gelb!",
+   "Schau, gelb!",
+   "Schau, gelb!",
+   "Ciao, gelb!",
+   "So, Keb!",
+   "Schaar und Gelb!"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 1.16,
+    "native": 0.087,
+    "sure": 0.947,
+    "alone": true,
+    "heard_alone": "GELB.",
+    "dur": 0.6
+   },
+   {
+    "i": 2,
+    "score": 0.758,
+    "native": 0.185,
+    "sure": 0.645,
+    "alone": false,
+    "heard_alone": "KELP.",
+    "dur": 0.5
+   },
+   {
+    "i": 3,
+    "score": 0.642,
+    "native": 0.015,
+    "sure": 0.673,
+    "alone": false,
+    "heard_alone": "Go.",
+    "dur": 0.58
+   },
+   {
+    "i": 4,
+    "score": 0.787,
+    "native": 0.124,
+    "sure": 0.735,
+    "alone": false,
+    "heard_alone": "gulp.",
+    "dur": 0.59
+   },
+   {
+    "i": 6,
+    "score": 0.801,
+    "native": 0.107,
+    "sure": 0.789,
+    "alone": false,
+    "heard_alone": "gêle.",
+    "dur": 0.6
+   },
+   {
+    "i": 7,
+    "score": 0.716,
+    "native": 0.046,
+    "sure": 0.829,
+    "alone": false,
+    "heard_alone": "KELP!",
+    "dur": 0.69
+   },
+   {
+    "i": 8,
+    "score": 0.781,
+    "native": 0.108,
+    "sure": 0.846,
+    "alone": false,
+    "heard_alone": "gulp.",
+    "dur": 0.7
+   },
+   {
+    "i": 9,
+    "score": 1.072,
+    "native": 0.119,
+    "sure": 0.706,
+    "alone": true,
+    "heard_alone": "GELB!",
+    "dur": 0.6
+   }
   ]
  },
  "z": {

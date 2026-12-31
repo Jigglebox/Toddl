@@ -85,16 +85,70 @@
  },
  "banana": {
   "text": "Banana!",
-  "take": 2,
+  "take": 5,
   "verified": true,
-  "final_dur": 0.707,
+  "final_dur": 0.692,
   "heard": [
+   "Guarda banana!",
+   "Guarda, banana!",
+   "Guarda banana!",
+   "Guarda banana!",
+   "Guarda banana!",
    "Guarda, banana!",
    "Guarda banana!",
    "Guarda, banana!",
+   "Warb da banana",
    "Guarda, banana!",
    "Guarda banana!",
-   "Guarda, banana!"
+   "Guarda banana!"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 1,
+    "score": 1.067,
+    "native": 0.085,
+    "sure": 0.781,
+    "alone": true,
+    "heard_alone": "Banana",
+    "dur": 0.69
+   },
+   {
+    "i": 5,
+    "score": 1.257,
+    "native": 0.207,
+    "sure": 0.942,
+    "alone": true,
+    "heard_alone": "Banana",
+    "dur": 0.76
+   },
+   {
+    "i": 7,
+    "score": 0.765,
+    "native": 0.01,
+    "sure": 0.935,
+    "alone": false,
+    "heard_alone": "Банана.",
+    "dur": 0.68
+   },
+   {
+    "i": 9,
+    "score": 1.252,
+    "native": 0.182,
+    "sure": 0.94,
+    "alone": true,
+    "heard_alone": "banana",
+    "dur": 0.71
+   },
+   {
+    "i": 10,
+    "score": 0.937,
+    "native": 0.404,
+    "sure": 0.602,
+    "alone": false,
+    "heard_alone": "da banana!",
+    "dur": 0.87
+   }
   ]
  },
  "bell": {
@@ -239,44 +293,314 @@
  },
  "car": {
   "text": "Macchina!",
-  "take": 4,
+  "take": 6,
   "verified": true,
-  "final_dur": 0.321,
+  "final_dur": 0.61,
   "heard": [
    "Guarda, macchina!",
    "Guarda, macchina!",
    "Guarda, macchina!",
+   "Guarda, macchina!",
+   "Guarda, macchina!",
+   "Guarda macchina!",
+   "Guarda, macchina!",
+   "Guarda, macchina!",
    "guarda macchina",
-   "guarda, macchina!",
-   "Guarda, macchina!"
+   "Guarda, macchina!",
+   "Guarda, macchina!",
+   "Guarda macchina!"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 1,
+    "score": 1.609,
+    "native": 0.56,
+    "sure": 0.95,
+    "alone": true,
+    "heard_alone": "Macchina!",
+    "dur": 0.82
+   },
+   {
+    "i": 2,
+    "score": 0.983,
+    "native": 0.235,
+    "sure": 0.98,
+    "alone": false,
+    "heard_alone": "Máquina.",
+    "dur": 0.65
+   },
+   {
+    "i": 3,
+    "score": 1.352,
+    "native": 0.395,
+    "sure": 0.972,
+    "alone": true,
+    "heard_alone": "Macchina!",
+    "dur": 1.08
+   },
+   {
+    "i": 6,
+    "score": 1.872,
+    "native": 0.807,
+    "sure": 0.981,
+    "alone": true,
+    "heard_alone": "macchina.",
+    "dur": 0.69
+   },
+   {
+    "i": 7,
+    "score": 1.317,
+    "native": 0.323,
+    "sure": 0.982,
+    "alone": true,
+    "heard_alone": "Macchina!",
+    "dur": 1.0
+   },
+   {
+    "i": 10,
+    "score": 1.443,
+    "native": 0.386,
+    "sure": 0.974,
+    "alone": true,
+    "heard_alone": "macchina",
+    "dur": 0.68
+   }
   ]
  },
  "carrot": {
   "text": "Carota!",
-  "take": 1,
+  "take": 10,
   "verified": true,
-  "final_dur": 0.609,
+  "final_dur": 0.632,
   "heard": [
+   "guarda carota",
+   "guarda carota",
    "Guarda, carota!",
    "Guarda carota!",
+   "Guarda carota!",
+   "guarda carota",
+   "guarda carota",
    "Guarda, carota!",
    "Guarda, carota!",
+   "guarda carota",
    "Guarda, carota!",
-   "Guarda carota!"
+   "guarda carota"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 0.922,
+    "native": 0.226,
+    "sure": 0.838,
+    "alone": true,
+    "heard_alone": "Carota!",
+    "dur": 0.69
+   },
+   {
+    "i": 1,
+    "score": 1.14,
+    "native": 0.838,
+    "sure": 0.613,
+    "alone": false,
+    "heard_alone": "CAROTTA",
+    "dur": 0.65
+   },
+   {
+    "i": 2,
+    "score": 1.605,
+    "native": 0.596,
+    "sure": 0.884,
+    "alone": true,
+    "heard_alone": "Carota!",
+    "dur": 0.71
+   },
+   {
+    "i": 3,
+    "score": 0.829,
+    "native": 0.185,
+    "sure": 0.707,
+    "alone": false,
+    "heard_alone": "Карота!",
+    "dur": 0.62
+   },
+   {
+    "i": 4,
+    "score": 0.696,
+    "native": 0.025,
+    "sure": 0.751,
+    "alone": false,
+    "heard_alone": "Kerrota!",
+    "dur": 0.63
+   },
+   {
+    "i": 5,
+    "score": 0.906,
+    "native": 0.223,
+    "sure": 0.785,
+    "alone": true,
+    "heard_alone": "Carota.",
+    "dur": 0.66
+   },
+   {
+    "i": 6,
+    "score": 1.626,
+    "native": 0.955,
+    "sure": 0.752,
+    "alone": true,
+    "heard_alone": "carota",
+    "dur": 0.63
+   },
+   {
+    "i": 7,
+    "score": 1.657,
+    "native": 0.604,
+    "sure": 0.925,
+    "alone": true,
+    "heard_alone": "Carota!",
+    "dur": 0.62
+   },
+   {
+    "i": 8,
+    "score": 1.414,
+    "native": 0.387,
+    "sure": 0.864,
+    "alone": true,
+    "heard_alone": "Carota.",
+    "dur": 0.65
+   },
+   {
+    "i": 9,
+    "score": 1.443,
+    "native": 0.742,
+    "sure": 0.867,
+    "alone": true,
+    "heard_alone": "carota.",
+    "dur": 0.57
+   },
+   {
+    "i": 10,
+    "score": 1.837,
+    "native": 0.78,
+    "sure": 0.951,
+    "alone": true,
+    "heard_alone": "Carota.",
+    "dur": 0.68
+   },
+   {
+    "i": 11,
+    "score": 1.469,
+    "native": 0.772,
+    "sure": 0.832,
+    "alone": true,
+    "heard_alone": "carota",
+    "dur": 0.6
+   }
   ]
  },
  "cat": {
   "text": "Gatto!",
-  "take": 2,
+  "take": 5,
   "verified": true,
-  "final_dur": 0.331,
+  "final_dur": 0.636,
   "heard": [
-   "Guarda! Gatto!",
+   "guarda gatto",
+   "Guarda, gatto!",
+   "guarda, gatto!",
+   "Guarda, gatto!",
+   "guarda gatto",
+   "Guarda, gatto!",
+   "guarda gatto",
    "Guarda, gatto!",
    "Guarda, gatto!",
+   "guarda gatto",
    "Guarda, gatto!",
-   "Guarda, gatto!",
-   "Guarda, gatto!"
+   "guarda gatto"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 1.455,
+    "native": 0.861,
+    "sure": 0.709,
+    "alone": true,
+    "heard_alone": "gatto",
+    "dur": 0.55
+   },
+   {
+    "i": 1,
+    "score": 1.867,
+    "native": 0.865,
+    "sure": 0.804,
+    "alone": true,
+    "heard_alone": "Gatto!",
+    "dur": 0.69
+   },
+   {
+    "i": 2,
+    "score": 1.932,
+    "native": 0.947,
+    "sure": 0.814,
+    "alone": true,
+    "heard_alone": "Gatto",
+    "dur": 0.74
+   },
+   {
+    "i": 3,
+    "score": 1.275,
+    "native": 0.675,
+    "sure": 0.643,
+    "alone": false,
+    "heard_alone": "Gattu!",
+    "dur": 0.64
+   },
+   {
+    "i": 5,
+    "score": 2.011,
+    "native": 0.992,
+    "sure": 0.856,
+    "alone": true,
+    "heard_alone": "gatto",
+    "dur": 0.67
+   },
+   {
+    "i": 6,
+    "score": 1.605,
+    "native": 0.96,
+    "sure": 0.708,
+    "alone": true,
+    "heard_alone": "Gatto!",
+    "dur": 0.71
+   },
+   {
+    "i": 7,
+    "score": 1.611,
+    "native": 0.612,
+    "sure": 0.816,
+    "alone": true,
+    "heard_alone": "Gatto!",
+    "dur": 0.67
+   },
+   {
+    "i": 8,
+    "score": 1.593,
+    "native": 0.691,
+    "sure": 0.604,
+    "alone": true,
+    "heard_alone": "Gatto",
+    "dur": 0.69
+   },
+   {
+    "i": 10,
+    "score": 2.008,
+    "native": 0.983,
+    "sure": 0.903,
+    "alone": true,
+    "heard_alone": "Gatto!",
+    "dur": 0.75
+   }
   ]
  },
  "christmas-tree": {
@@ -309,16 +633,88 @@
  },
  "cookie": {
   "text": "Biscotto!",
-  "take": 3,
+  "take": 10,
   "verified": true,
-  "final_dur": 0.572,
+  "final_dur": 0.739,
   "heard": [
-   "Guarda, biscotto!",
+   "Guarda Biscotto!",
    "Guarda, miscotto!",
-   "guarda, biscotto",
+   "guarda biscotto",
    "Guarda, biscotto!",
    "Guarda, biscotto!",
-   "Guarda, miscotto!"
+   "Guarda, biscotto!",
+   "Guarda, biscotto!",
+   "Guarda, biscotto!",
+   "Guarda, biscotto!",
+   "Guarda, biscotto!",
+   "Guarda, biscotto!",
+   "Guarda, biscotto!"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 3,
+    "score": 2.006,
+    "native": 0.944,
+    "sure": 0.931,
+    "alone": true,
+    "heard_alone": "Biscotto",
+    "dur": 0.81
+   },
+   {
+    "i": 4,
+    "score": 1.445,
+    "native": 0.867,
+    "sure": 0.819,
+    "alone": false,
+    "heard_alone": "da biscotto!",
+    "dur": 1.18
+   },
+   {
+    "i": 5,
+    "score": 1.945,
+    "native": 0.937,
+    "sure": 0.897,
+    "alone": true,
+    "heard_alone": "Biscotto",
+    "dur": 0.93
+   },
+   {
+    "i": 6,
+    "score": 2.03,
+    "native": 0.976,
+    "sure": 0.938,
+    "alone": true,
+    "heard_alone": "biscotto.",
+    "dur": 0.78
+   },
+   {
+    "i": 7,
+    "score": 1.896,
+    "native": 0.85,
+    "sure": 0.892,
+    "alone": true,
+    "heard_alone": "Biscotto",
+    "dur": 0.82
+   },
+   {
+    "i": 9,
+    "score": 2.026,
+    "native": 0.988,
+    "sure": 0.883,
+    "alone": true,
+    "heard_alone": "Biscotto.",
+    "dur": 0.83
+   },
+   {
+    "i": 10,
+    "score": 2.034,
+    "native": 0.99,
+    "sure": 0.917,
+    "alone": true,
+    "heard_alone": "Biscotto!",
+    "dur": 0.78
+   }
   ]
  },
  "cupcake": {
@@ -511,30 +907,219 @@
  },
  "happy-birthday": {
   "text": "Buon compleanno!",
-  "take": 4,
+  "take": 5,
   "verified": true,
-  "final_dur": 1.063,
+  "final_dur": 1.12,
   "heard": [
    "Guarda, buon compleanno!",
+   "guarda buon compleanno",
    "Guarda, buon compleanno!",
-   "Guarda! Buon compleanno!",
+   "Guarda, buon compleanno!",
+   "Guarda, buon compleanno! Quanto?",
+   "Guarda, buon compleanno!",
+   "Guarda, buon compleanno!",
+   "Guarda, buon compleanno!",
+   "Guarda, buon compleanno!",
    "Guarda, buon compleanno!",
    "Guarda, buon compleanno!",
    "Guarda, buon compleanno!"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 1.828,
+    "native": 0.773,
+    "sure": 0.93,
+    "alone": true,
+    "heard_alone": "Buon compleanno!",
+    "dur": 1.25
+   },
+   {
+    "i": 1,
+    "score": 1.211,
+    "native": 0.543,
+    "sure": 0.825,
+    "alone": true,
+    "heard_alone": "Buon compleanno!",
+    "dur": 1.39
+   },
+   {
+    "i": 5,
+    "score": 2.02,
+    "native": 0.945,
+    "sure": 0.95,
+    "alone": true,
+    "heard_alone": "Buon compleanno!",
+    "dur": 1.21
+   },
+   {
+    "i": 6,
+    "score": 1.206,
+    "native": 0.47,
+    "sure": 0.952,
+    "alone": false,
+    "heard_alone": "Buen cumpleano.",
+    "dur": 1.05
+   },
+   {
+    "i": 7,
+    "score": 1.721,
+    "native": 0.692,
+    "sure": 0.913,
+    "alone": true,
+    "heard_alone": "Buon compleanno!",
+    "dur": 1.1
+   },
+   {
+    "i": 9,
+    "score": 0.95,
+    "native": 0.233,
+    "sure": 0.868,
+    "alone": false,
+    "heard_alone": "Buon cumpleano.",
+    "dur": 1.28
+   },
+   {
+    "i": 10,
+    "score": 1.967,
+    "native": 0.972,
+    "sure": 0.895,
+    "alone": true,
+    "heard_alone": "Buon compleanno!",
+    "dur": 1.0
+   },
+   {
+    "i": 11,
+    "score": 1.992,
+    "native": 0.947,
+    "sure": 0.89,
+    "alone": true,
+    "heard_alone": "Buon compleanno!",
+    "dur": 1.21
+   }
   ]
  },
  "heart": {
   "text": "Cuore!",
-  "take": 3,
+  "take": 5,
   "verified": true,
-  "final_dur": 0.504,
+  "final_dur": 0.463,
   "heard": [
    "Guarda, cuore!",
+   "Guarda cuore!",
    "Guarda, cuore!",
-   "Guarda a cuore!",
+   "Guarda, cuore!",
+   "Guarda, cuori!",
+   "Guarda, cuore!",
+   "guarda cuore",
+   "Guarda cuore!",
    "Guarda, cuore!",
    "Guarda, cuore!",
+   "guarda cuore",
    "Guarda, cuore!"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 1.981,
+    "native": 0.911,
+    "sure": 0.99,
+    "alone": true,
+    "heard_alone": "cuore.",
+    "dur": 0.65
+   },
+   {
+    "i": 1,
+    "score": 1.88,
+    "native": 0.961,
+    "sure": 0.739,
+    "alone": true,
+    "heard_alone": "cuore.",
+    "dur": 0.5
+   },
+   {
+    "i": 2,
+    "score": 1.955,
+    "native": 0.942,
+    "sure": 0.987,
+    "alone": true,
+    "heard_alone": "cuore.",
+    "dur": 0.76
+   },
+   {
+    "i": 3,
+    "score": 1.598,
+    "native": 0.563,
+    "sure": 0.979,
+    "alone": true,
+    "heard_alone": "cuore!",
+    "dur": 0.49
+   },
+   {
+    "i": 5,
+    "score": 1.99,
+    "native": 0.942,
+    "sure": 0.986,
+    "alone": true,
+    "heard_alone": "cuore.",
+    "dur": 0.51
+   },
+   {
+    "i": 6,
+    "score": 0.84,
+    "native": 0.585,
+    "sure": 0.66,
+    "alone": false,
+    "heard_alone": "Guardi!",
+    "dur": 0.75
+   },
+   {
+    "i": 7,
+    "score": 1.939,
+    "native": 0.948,
+    "sure": 0.782,
+    "alone": true,
+    "heard_alone": "cuore.",
+    "dur": 0.6
+   },
+   {
+    "i": 8,
+    "score": 1.898,
+    "native": 0.824,
+    "sure": 0.987,
+    "alone": true,
+    "heard_alone": "cuore.",
+    "dur": 0.64
+   },
+   {
+    "i": 9,
+    "score": 1.947,
+    "native": 0.895,
+    "sure": 0.983,
+    "alone": true,
+    "heard_alone": "cuore.",
+    "dur": 0.52
+   },
+   {
+    "i": 10,
+    "score": 1.382,
+    "native": 0.697,
+    "sure": 0.821,
+    "alone": true,
+    "heard_alone": "cuore",
+    "dur": 0.65
+   },
+   {
+    "i": 11,
+    "score": 1.91,
+    "native": 0.853,
+    "sure": 0.984,
+    "alone": true,
+    "heard_alone": "cuore.",
+    "dur": 0.53
+   }
   ]
  },
  "i": {
@@ -881,16 +1466,97 @@
  },
  "red": {
   "text": "Rosso!",
-  "take": 1,
+  "take": 11,
   "verified": true,
-  "final_dur": 0.652,
+  "final_dur": 0.768,
   "heard": [
+   "Guarda, rosso!",
+   "Guarda il rosso!",
+   "guarda rosso",
    "Guarda rosso!",
-   "Guarda, Rosso!",
+   "Guarda Rosso!",
+   "Guarda, rosso!",
+   "Guarda, rosso!",
    "Guarda, rosso!",
    "Guarda Rosso!",
    "Guarda, rosso!",
+   "Guarda, rosso!",
    "Guarda, rosso!"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 0.728,
+    "native": 0.097,
+    "sure": 0.733,
+    "alone": false,
+    "heard_alone": "РОССО!",
+    "dur": 0.86
+   },
+   {
+    "i": 5,
+    "score": 0.732,
+    "native": 0.068,
+    "sure": 0.783,
+    "alone": false,
+    "heard_alone": "РУССУ!",
+    "dur": 0.7
+   },
+   {
+    "i": 6,
+    "score": 1.545,
+    "native": 0.575,
+    "sure": 0.778,
+    "alone": true,
+    "heard_alone": "Rosso",
+    "dur": 0.72
+   },
+   {
+    "i": 7,
+    "score": 1.308,
+    "native": 0.354,
+    "sure": 0.785,
+    "alone": true,
+    "heard_alone": "Rosso.",
+    "dur": 0.67
+   },
+   {
+    "i": 8,
+    "score": 0.596,
+    "native": 0.009,
+    "sure": 0.668,
+    "alone": false,
+    "heard_alone": "Barol Shul",
+    "dur": 0.89
+   },
+   {
+    "i": 9,
+    "score": 1.404,
+    "native": 0.434,
+    "sure": 0.741,
+    "alone": true,
+    "heard_alone": "Rosso!",
+    "dur": 0.77
+   },
+   {
+    "i": 10,
+    "score": 1.65,
+    "native": 0.642,
+    "sure": 0.817,
+    "alone": true,
+    "heard_alone": "Rosso.",
+    "dur": 0.77
+   },
+   {
+    "i": 11,
+    "score": 1.699,
+    "native": 0.717,
+    "sure": 0.796,
+    "alone": true,
+    "heard_alone": "Rosso!",
+    "dur": 0.81
+   }
   ]
  },
  "reindeer": {

@@ -43,16 +43,115 @@
  },
  "b": {
   "text": "Bé !",
-  "take": 5,
+  "take": 7,
   "verified": true,
-  "final_dur": 0.65,
+  "final_dur": 0.439,
   "heard": [
-   "Regarde, B, B...",
-   "Regarde, bi, bi",
-   "Regarde, B, B",
+   "Regardez B.",
+   "Regarde B.",
+   "Regarde, B.",
+   "Regarde B",
+   "Regarde, B.",
+   "Regarde B et la pluie l 'arrance s 'ondissait.",
+   "Regarde, B",
    "Regarde B.",
    "Regarde B.",
-   "Regarde B"
+   "Regarde B.",
+   "Regarde B.",
+   "Regarde B."
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 0.528,
+    "native": 0.11,
+    "sure": 0.296,
+    "alone": true,
+    "heard_alone": "B.",
+    "dur": 0.49
+   },
+   {
+    "i": 2,
+    "score": 0.636,
+    "native": 0.011,
+    "sure": 0.755,
+    "alone": true,
+    "heard_alone": "B.",
+    "dur": 0.45
+   },
+   {
+    "i": 3,
+    "score": 0.299,
+    "native": 0.031,
+    "sure": 0.183,
+    "alone": true,
+    "heard_alone": "B.",
+    "dur": 0.77
+   },
+   {
+    "i": 4,
+    "score": 0.626,
+    "native": 0.22,
+    "sure": 0.284,
+    "alone": true,
+    "heard_alone": "B",
+    "dur": 0.48
+   },
+   {
+    "i": 6,
+    "score": 0.663,
+    "native": 0.075,
+    "sure": 0.67,
+    "alone": true,
+    "heard_alone": "B",
+    "dur": 0.46
+   },
+   {
+    "i": 7,
+    "score": 1.114,
+    "native": 0.475,
+    "sure": 0.684,
+    "alone": true,
+    "heard_alone": "B",
+    "dur": 0.55
+   },
+   {
+    "i": 8,
+    "score": 0.545,
+    "native": 0.341,
+    "sure": 0.436,
+    "alone": false,
+    "heard_alone": "the B.",
+    "dur": 0.57
+   },
+   {
+    "i": 9,
+    "score": 0.703,
+    "native": 0.135,
+    "sure": 0.563,
+    "alone": true,
+    "heard_alone": "B.",
+    "dur": 0.57
+   },
+   {
+    "i": 10,
+    "score": 0.307,
+    "native": 0.075,
+    "sure": 0.602,
+    "alone": false,
+    "heard_alone": "the B.",
+    "dur": 0.67
+   },
+   {
+    "i": 11,
+    "score": 0.721,
+    "native": 0.084,
+    "sure": 0.68,
+    "alone": true,
+    "heard_alone": "B",
+    "dur": 0.54
+   }
   ]
  },
  "ball": {
@@ -333,16 +432,79 @@
  },
  "cookie": {
   "text": "Biscuit !",
-  "take": 0,
+  "take": 9,
   "verified": true,
-  "final_dur": 0.537,
+  "final_dur": 0.703,
   "heard": [
+   "Regarde Biscuit.",
+   "Regarde Biscuit",
    "Regarde, biscuit !",
    "Regarde, biscuits !",
-   "Regarde, biscuit.",
+   "Regarde. Biscuit.",
+   "Regarde, biscuits !",
    "Regarde Biscuit.",
+   "Regarde Biscuit",
    "Regarde Biscuit !",
-   "Regarde, biscuits !"
+   "Regarde, biscuit !",
+   "Regarde Biscuit.",
+   "Regarde, biscuit !"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 1,
+    "score": 1.46,
+    "native": 0.86,
+    "sure": 0.697,
+    "alone": true,
+    "heard_alone": "Biscuit.",
+    "dur": 0.83
+   },
+   {
+    "i": 2,
+    "score": 1.653,
+    "native": 0.877,
+    "sure": 0.415,
+    "alone": true,
+    "heard_alone": "Biscuit.",
+    "dur": 0.64
+   },
+   {
+    "i": 4,
+    "score": 1.589,
+    "native": 0.901,
+    "sure": 0.838,
+    "alone": true,
+    "heard_alone": "Biscuit.",
+    "dur": 0.64
+   },
+   {
+    "i": 7,
+    "score": 1.356,
+    "native": 0.901,
+    "sure": 0.634,
+    "alone": true,
+    "heard_alone": "Biscuit",
+    "dur": 1.1
+   },
+   {
+    "i": 9,
+    "score": 1.781,
+    "native": 0.934,
+    "sure": 0.506,
+    "alone": true,
+    "heard_alone": "Biscuit.",
+    "dur": 0.73
+   },
+   {
+    "i": 11,
+    "score": 1.68,
+    "native": 0.891,
+    "sure": 0.391,
+    "alone": true,
+    "heard_alone": "Biscuit.",
+    "dur": 0.7
+   }
   ]
  },
  "cupcake": {
@@ -467,20 +629,86 @@
   "text": "Fleur !",
   "take": 10,
   "verified": true,
-  "final_dur": 0.325,
+  "final_dur": 0.553,
   "heard": [
-   "Regarde, fleurs, fleurs.",
-   "Regarde, fleur, fleur.",
-   "Regarde, fleurs, fleurs.",
-   "Regardes, fleurs !",
-   "Regarde, fleurs, fleurs.",
-   "Regarde, fureur !",
-   "Regarde, fleurs !",
-   "Regardez, fleurs, fleurs.",
-   "regarde fleurs fleurs",
-   "Regarde, fleurs, fleurs, pourquoi ?",
    "Regarde, fleurs.",
-   "Regarde, fleurs ! Fleurs !"
+   "Regarde, fleurs, fleurs, souffle de...",
+   "Regarde, fleurs, fleurs.",
+   "Regarde, fleurs, fleurs.",
+   "Regarde ! Fleurs ! Fleurs !",
+   "Regarde, fleurs.",
+   "Regarde, fleur !",
+   "Regarde, fleur.",
+   "Regarde, fleurs !",
+   "Regarde, fleurs.",
+   "Regarde, fleurs.",
+   "Regarde, fleur !"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 1.385,
+    "native": 0.74,
+    "sure": 0.747,
+    "alone": true,
+    "heard_alone": "Fleurs.",
+    "dur": 0.68
+   },
+   {
+    "i": 5,
+    "score": 1.445,
+    "native": 0.759,
+    "sure": 0.772,
+    "alone": true,
+    "heard_alone": "Fleur",
+    "dur": 0.75
+   },
+   {
+    "i": 6,
+    "score": 1.428,
+    "native": 0.646,
+    "sure": 0.515,
+    "alone": true,
+    "heard_alone": "Fleur ?",
+    "dur": 0.94
+   },
+   {
+    "i": 7,
+    "score": 1.133,
+    "native": 0.429,
+    "sure": 0.815,
+    "alone": true,
+    "heard_alone": "Fleurs",
+    "dur": 0.76
+   },
+   {
+    "i": 9,
+    "score": 1.159,
+    "native": 0.528,
+    "sure": 0.775,
+    "alone": true,
+    "heard_alone": "fleurs.",
+    "dur": 0.61
+   },
+   {
+    "i": 10,
+    "score": 1.518,
+    "native": 0.876,
+    "sure": 0.74,
+    "alone": true,
+    "heard_alone": "Fleurs",
+    "dur": 0.68
+   },
+   {
+    "i": 11,
+    "score": 1.276,
+    "native": 0.477,
+    "sure": 0.518,
+    "alone": true,
+    "heard_alone": "fleurs.",
+    "dur": 0.9
+   }
   ]
  },
  "four": {
@@ -561,16 +789,61 @@
  },
  "heart": {
   "text": "Cœur !",
-  "take": 4,
+  "take": 0,
   "verified": true,
-  "final_dur": 0.379,
+  "final_dur": 0.432,
   "heard": [
-   "Regarde. Coeur.",
-   "Regarde -te -queur !",
-   "Regardez.",
+   "Regarde. Cœur.",
    "Regarde. Coeur.",
    "Regarde, coeur !",
-   "Regarde. Coeur."
+   "Regarde, coeur, coeur !",
+   "Regarde. Coeur ! Coeur !",
+   "Regarde, coeur, coeur.",
+   "Regarde, coeur.",
+   "Regarde cœur, prise de",
+   "Regarde, gueuleur, gueuleur.",
+   "Regarde, coeur, no. C 'est c 'est ce pour ton brusseuse.",
+   "Regarde. Coeur.",
+   "Regarde, cœur ! Bouquerre, ne pense de mal âme et tévoir !"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 1.383,
+    "native": 0.812,
+    "sure": 0.639,
+    "alone": true,
+    "heard_alone": "cœur.",
+    "dur": 0.61
+   },
+   {
+    "i": 1,
+    "score": 1.249,
+    "native": 0.665,
+    "sure": 0.585,
+    "alone": true,
+    "heard_alone": "Coeur",
+    "dur": 0.54
+   },
+   {
+    "i": 6,
+    "score": 0.33,
+    "native": 0.148,
+    "sure": 0.45,
+    "alone": false,
+    "heard_alone": "Girl.",
+    "dur": 0.45
+   },
+   {
+    "i": 10,
+    "score": 1.111,
+    "native": 0.504,
+    "sure": 0.631,
+    "alone": true,
+    "heard_alone": "Coeur",
+    "dur": 0.51
+   }
   ]
  },
  "i": {
@@ -631,16 +904,70 @@
  },
  "l": {
   "text": "Elle !",
-  "take": 0,
+  "take": 10,
   "verified": true,
-  "final_dur": 0.277,
+  "final_dur": 0.383,
   "heard": [
-   "Regarde, elle !",
-   "Regarde, elle.",
-   "Regarde, elle.",
-   "Regarde, elle.",
    "Regarde -elle.",
-   "Regarde. Elle."
+   "Regarde, L.",
+   "Regarde, elle, elle a...",
+   "Regarde. Euh, elle...",
+   "Regarde, elle, elle...",
+   "Regarde, L.",
+   "Regarde. Elle.",
+   "Regarde. Le",
+   "Regarde ! Elle ! Elle !",
+   "Regarde, elle, elle...",
+   "Regarde, elle !",
+   "Regardes -les !"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 1.022,
+    "native": 0.526,
+    "sure": 0.462,
+    "alone": true,
+    "heard_alone": "L",
+    "dur": 0.67
+   },
+   {
+    "i": 1,
+    "score": 0.654,
+    "native": 0.19,
+    "sure": 0.327,
+    "alone": true,
+    "heard_alone": "L",
+    "dur": 0.6
+   },
+   {
+    "i": 5,
+    "score": 0.608,
+    "native": 0.124,
+    "sure": 0.519,
+    "alone": true,
+    "heard_alone": "L",
+    "dur": 0.45
+   },
+   {
+    "i": 6,
+    "score": 0.894,
+    "native": 0.466,
+    "sure": 0.256,
+    "alone": true,
+    "heard_alone": "L.",
+    "dur": 0.6
+   },
+   {
+    "i": 10,
+    "score": 1.078,
+    "native": 0.246,
+    "sure": 0.604,
+    "alone": true,
+    "heard_alone": "L.",
+    "dur": 0.74
+   }
   ]
  },
  "lettuce": {
@@ -659,22 +986,61 @@
  },
  "lollipop": {
   "text": "Sucette !",
-  "take": 4,
+  "take": 0,
   "verified": true,
-  "final_dur": 0.59,
+  "final_dur": 0.606,
   "heard": [
-   "Regarde, suis -ce que...",
-   "Regarde. Suicite.",
-   "Regardes, sucette !",
-   "Regarde Su7",
-   "Regarde, sucette.",
    "Regarde, sucette !",
-   "Regarde Su7",
+   "Regarde, Su7. Su7.",
+   "Regarde su 7.",
+   "Regarde Sucette",
+   "Regarde, je suis cette.",
+   "Regarde, sucette.",
    "Regarde Su7.",
-   "Regarde Su7.",
-   "Regarde Su7.",
-   "Regarde Suissette. Suissette.",
-   "Regarde Su7"
+   "Regarde. Su -7.",
+   "Regarde Sussette.",
+   "Regarde Su -7. Marc !",
+   "Regarde, sucette !",
+   "Regarde. Suicitte."
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 1.436,
+    "native": 0.93,
+    "sure": 0.428,
+    "alone": false,
+    "heard_alone": "Suicitte.",
+    "dur": 0.88
+   },
+   {
+    "i": 3,
+    "score": 0.734,
+    "native": 0.499,
+    "sure": 0.486,
+    "alone": false,
+    "heard_alone": "Su-sette.",
+    "dur": 0.93
+   },
+   {
+    "i": 5,
+    "score": 1.108,
+    "native": 0.954,
+    "sure": 0.477,
+    "alone": false,
+    "heard_alone": "Suits 7",
+    "dur": 0.65
+   },
+   {
+    "i": 10,
+    "score": 1.227,
+    "native": 0.898,
+    "sure": 0.373,
+    "alone": false,
+    "heard_alone": "Su-sette.",
+    "dur": 1.38
+   }
   ]
  },
  "m": {
@@ -741,30 +1107,138 @@
  },
  "north-pole": {
   "text": "Pôle Nord !",
-  "take": 5,
+  "take": 6,
   "verified": true,
-  "final_dur": 0.528,
+  "final_dur": 0.687,
   "heard": [
-   "Regarde, Paul Nord emmênait des picasés chintants, de picasés chintantantes.",
-   "Regarde Paul Nord, sauf au dix, on est trèfle et brûle.",
-   "Regarde pour le Nord.",
-   "Regarde, pour le Nord !",
-   "Regarde pour le Nord.",
-   "Regarde, Pôle Nord !"
+   "Regarde pour une heure.",
+   "Regarde, boule nord.",
+   "Regarde, Pôle Nord.",
+   "Regarde pour le Nord !",
+   "Regarde Paul Nord, ce mème à peu d 'usée d 'éternage se sent pas si de question.",
+   "Regarde, pour le nord. Pour le nord et ton...",
+   "Regarde, Pôle Nord.",
+   "Regarde, Pôle Nord.",
+   "Regarde, pour le nord, euh...",
+   "Regarde, pour le nord !",
+   "Regarde, pour une heure.",
+   "Regarde pour le nord, 6 -4 -1 ou et des chasses 6."
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 2,
+    "score": 1.257,
+    "native": 0.557,
+    "sure": 0.799,
+    "alone": true,
+    "heard_alone": "Pôle Nord.",
+    "dur": 0.67
+   },
+   {
+    "i": 6,
+    "score": 1.353,
+    "native": 0.849,
+    "sure": 0.694,
+    "alone": false,
+    "heard_alone": "Pour le Nord.",
+    "dur": 0.88
+   },
+   {
+    "i": 7,
+    "score": 1.102,
+    "native": 0.488,
+    "sure": 0.732,
+    "alone": true,
+    "heard_alone": "Pôle Nord.",
+    "dur": 0.6
+   }
   ]
  },
  "o": {
   "text": "O !",
-  "take": 4,
+  "take": 11,
   "verified": true,
-  "final_dur": 0.297,
+  "final_dur": 0.311,
   "heard": [
-   "Regarde, oh, ah !",
+   "Regarde, O.",
+   "Regarde. Ouh!",
+   "Regarde. Oh!",
    "Regarde. Oh.",
-   "Regarde, ouh !",
-   "Regarde, OU.",
-   "Regardez, oh...",
-   "Regarde. Oh."
+   "Regarde au...",
+   "Regarde. OU.",
+   "Regarde, ouh, ouh...",
+   "Regarde haut.",
+   "Regardez -vous.",
+   "Regarde ! Oh !",
+   "Regarde. Oh!",
+   "Regarde, oh!"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 0.464,
+    "native": 0.053,
+    "sure": 0.221,
+    "alone": true,
+    "heard_alone": "Oh.",
+    "dur": 0.44
+   },
+   {
+    "i": 2,
+    "score": 0.792,
+    "native": 0.048,
+    "sure": 0.41,
+    "alone": true,
+    "heard_alone": "Oh",
+    "dur": 0.53
+   },
+   {
+    "i": 3,
+    "score": 0.646,
+    "native": 0.027,
+    "sure": 0.678,
+    "alone": true,
+    "heard_alone": "O.",
+    "dur": 0.41
+   },
+   {
+    "i": 4,
+    "score": 0.527,
+    "native": 0.072,
+    "sure": 0.42,
+    "alone": true,
+    "heard_alone": "Oh",
+    "dur": 0.52
+   },
+   {
+    "i": 7,
+    "score": 0.415,
+    "native": 0.039,
+    "sure": 0.18,
+    "alone": true,
+    "heard_alone": "Oh",
+    "dur": 0.42
+   },
+   {
+    "i": 10,
+    "score": 0.345,
+    "native": 0.011,
+    "sure": 0.45,
+    "alone": false,
+    "heard_alone": "Ooh.",
+    "dur": 0.72
+   },
+   {
+    "i": 11,
+    "score": 0.923,
+    "native": 0.052,
+    "sure": 0.624,
+    "alone": true,
+    "heard_alone": "Oh",
+    "dur": 0.38
+   }
   ]
  },
  "one": {
@@ -893,22 +1367,43 @@
  },
  "pumpkin": {
   "text": "Citrouille !",
-  "take": 8,
+  "take": 0,
   "verified": true,
-  "final_dur": 0.728,
+  "final_dur": 0.724,
   "heard": [
-   "Regarde, c 'est trouille !",
-   "Regarde, c 'est Trouille !",
-   "Regarde, c 'est trouillé.",
    "Regarde, s 'y trouille.",
-   "Regarde, citrouille, citrouille, prends -ci.",
+   "Regarde si tu y es.",
+   "Regarde, c 'est trouillé, c 'est trouillé...",
+   "Regarde, citrouille !",
+   "Regarde, c 'est trouille !",
    "Regarde, s 'y trouille.",
    "Regarde, s 'y trouille !",
-   "Regarde, c 'est qu 'au Dieu !",
-   "Regarde, citrouille !",
-   "Regarde, s 'y trouille.",
-   "Regarde, c 'est fouillé.",
-   "Regarde, citrouille !"
+   "Regarde, c 'est trouille.",
+   "Regarde si trouille.",
+   "Regarde, si trouille !",
+   "Regarde, c 'est trouilleux !",
+   "Regarde, si trouille !"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 1.126,
+    "native": 0.513,
+    "sure": 0.63,
+    "alone": true,
+    "heard_alone": "S'y trouille.",
+    "dur": 0.76
+   },
+   {
+    "i": 5,
+    "score": 1.101,
+    "native": 0.484,
+    "sure": 0.637,
+    "alone": true,
+    "heard_alone": "S'y trouille.",
+    "dur": 0.75
+   }
   ]
  },
  "q": {
@@ -981,30 +1476,147 @@
  },
  "s": {
   "text": "Esse !",
-  "take": 5,
+  "take": 0,
   "verified": true,
-  "final_dur": 0.48,
+  "final_dur": 0.416,
   "heard": [
+   "Regarde. S.",
+   "Regarde « S ».",
+   "Regarde, essaie !",
+   "Regarde ça !",
+   "Regarde, essa.",
+   "Regarde, essa !",
+   "Regarde, est -ce...",
+   "Regarde, sans ?",
+   "Regardez.",
    "Regarde S.",
-   "Regarde, est -ce.",
-   "Regarde S.",
-   "Regardez -vous !",
-   "Regarde S.",
-   "Regarde S !"
+   "Regardez -vous.",
+   "Regarde, ça..."
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 0.646,
+    "native": 0.023,
+    "sure": 0.77,
+    "alone": true,
+    "heard_alone": "S.",
+    "dur": 0.57
+   },
+   {
+    "i": 1,
+    "score": 0.526,
+    "native": 0.01,
+    "sure": 0.433,
+    "alone": true,
+    "heard_alone": "S.",
+    "dur": 0.72
+   },
+   {
+    "i": 9,
+    "score": 0.57,
+    "native": 0.06,
+    "sure": 0.486,
+    "alone": true,
+    "heard_alone": "S",
+    "dur": 0.8
+   }
   ]
  },
  "santa": {
   "text": "Père Noël !",
-  "take": 1,
+  "take": 0,
   "verified": true,
-  "final_dur": 0.626,
+  "final_dur": 0.736,
   "heard": [
+   "Regarde Père Noël.",
    "Regarde, Père Noël.",
    "Regarde, Père Noël.",
+   "Regarde, Bernouelle.",
+   "Regarde, Père Noël.",
+   "Regarde, Pernouelle.",
    "Regarde, Père Noël.",
    "Regarde, Père Noël.",
-   "Regarde, Père Noël, ma passe en fils, J 'habité un mot de son amant, s 'y croit",
-   "Regarde Père Noël."
+   "Regarde, Pernoëlle.",
+   "Regarde, Père Noël.",
+   "Regarde, Père Noël.",
+   "Regarde Pernoëlle."
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 1.75,
+    "native": 0.992,
+    "sure": 0.821,
+    "alone": true,
+    "heard_alone": "Père Noël.",
+    "dur": 0.81
+   },
+   {
+    "i": 1,
+    "score": 1.641,
+    "native": 0.949,
+    "sure": 0.866,
+    "alone": true,
+    "heard_alone": "Père Noël.",
+    "dur": 0.68
+   },
+   {
+    "i": 2,
+    "score": 1.547,
+    "native": 0.877,
+    "sure": 0.835,
+    "alone": true,
+    "heard_alone": "Père Noël.",
+    "dur": 0.67
+   },
+   {
+    "i": 4,
+    "score": 0.925,
+    "native": 0.614,
+    "sure": 0.758,
+    "alone": false,
+    "heard_alone": "pernoël.",
+    "dur": 0.64
+   },
+   {
+    "i": 6,
+    "score": 1.74,
+    "native": 0.982,
+    "sure": 0.821,
+    "alone": true,
+    "heard_alone": "Père Noël.",
+    "dur": 0.81
+   },
+   {
+    "i": 7,
+    "score": 1.738,
+    "native": 0.977,
+    "sure": 0.922,
+    "alone": true,
+    "heard_alone": "Père Noël",
+    "dur": 0.74
+   },
+   {
+    "i": 9,
+    "score": 1.661,
+    "native": 0.878,
+    "sure": 0.898,
+    "alone": true,
+    "heard_alone": "Père Noël.",
+    "dur": 0.79
+   },
+   {
+    "i": 10,
+    "score": 1.68,
+    "native": 0.966,
+    "sure": 0.828,
+    "alone": true,
+    "heard_alone": "Père Noël.",
+    "dur": 0.74
+   }
   ]
  },
  "sled": {
@@ -1037,16 +1649,115 @@
  },
  "snowman": {
   "text": "Bonhomme de neige !",
-  "take": 5,
+  "take": 8,
   "verified": true,
-  "final_dur": 0.908,
+  "final_dur": 2.522,
   "heard": [
+   "Regarde ! Bonhomme de neige !",
    "Regarde, bonhomme de neige.",
    "Regarde, bonhomme de neige.",
    "Regarde, bonhomme de neige !",
+   "Regarde « Bonhomme de neige ».",
    "Regarde, bonhomme de neige !",
-   "Regarde bonhomme de neige.",
-   "Regarde ! Bonhomme de neige !"
+   "Regarde ! Bonhomme de neige !",
+   "Regarde, bonhomme de neige.",
+   "Regarde, bonhomme de neige !",
+   "Regarde, bonhomme de neige !",
+   "Regarde, bonheur de neige !",
+   "Regarde, bonhomme de neige !"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 1,
+    "score": 1.21,
+    "native": 0.655,
+    "sure": 0.96,
+    "alone": true,
+    "heard_alone": "Bonhomme de neige.",
+    "dur": 0.95
+   },
+   {
+    "i": 2,
+    "score": 1.478,
+    "native": 0.895,
+    "sure": 0.935,
+    "alone": true,
+    "heard_alone": "Bonhomme de neige.",
+    "dur": 1.09
+   },
+   {
+    "i": 3,
+    "score": 1.543,
+    "native": 0.47,
+    "sure": 0.842,
+    "alone": true,
+    "heard_alone": "bonhomme de neige.",
+    "dur": 1.91
+   },
+   {
+    "i": 4,
+    "score": 1.796,
+    "native": 0.945,
+    "sure": 0.727,
+    "alone": true,
+    "heard_alone": "Bonhomme de neige.",
+    "dur": 2.38
+   },
+   {
+    "i": 5,
+    "score": 1.839,
+    "native": 0.889,
+    "sure": 0.804,
+    "alone": true,
+    "heard_alone": "Bonhomme de neige.",
+    "dur": 1.55
+   },
+   {
+    "i": 6,
+    "score": 1.698,
+    "native": 0.832,
+    "sure": 0.689,
+    "alone": true,
+    "heard_alone": "Bonhomme de neige.",
+    "dur": 1.46
+   },
+   {
+    "i": 7,
+    "score": 1.441,
+    "native": 0.81,
+    "sure": 0.952,
+    "alone": true,
+    "heard_alone": "Bonhomme de neige.",
+    "dur": 1.23
+   },
+   {
+    "i": 8,
+    "score": 2.159,
+    "native": 0.945,
+    "sure": 0.765,
+    "alone": true,
+    "heard_alone": "Bonhomme de neige.",
+    "dur": 2.53
+   },
+   {
+    "i": 9,
+    "score": 1.922,
+    "native": 0.787,
+    "sure": 0.838,
+    "alone": true,
+    "heard_alone": "Bonhomme de neige.",
+    "dur": 2.13
+   },
+   {
+    "i": 11,
+    "score": 1.984,
+    "native": 0.866,
+    "sure": 0.839,
+    "alone": true,
+    "heard_alone": "bonhomme de neige.",
+    "dur": 2.07
+   }
   ]
  },
  "spring": {
@@ -1079,16 +1790,70 @@
  },
  "star": {
   "text": "Étoile !",
-  "take": 0,
+  "take": 5,
   "verified": true,
-  "final_dur": 0.525,
+  "final_dur": 0.667,
   "heard": [
+   "Regarde étoiles.",
    "Regarde, étoile.",
+   "Regarde, étoile !",
+   "Regarde. Étoile. Étoile.",
    "Regarde, étoile.",
-   "Regarde, étoile, la tombée est sous celui et sa tombée, une, un.",
+   "Regarde, étoile !",
+   "Regarde, étoile. Pouvez -vous ?",
+   "Regarde étoile. Don.",
    "Regarde, étoile.",
    "Regarde étoiles.",
-   "Regarde étoiles."
+   "Regarde l 'étoile.",
+   "Regarde, étoile !"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 1,
+    "score": 1.372,
+    "native": 0.93,
+    "sure": 0.885,
+    "alone": false,
+    "heard_alone": "étoiles.",
+    "dur": 0.73
+   },
+   {
+    "i": 2,
+    "score": 1.337,
+    "native": 0.455,
+    "sure": 0.588,
+    "alone": true,
+    "heard_alone": "étoile.",
+    "dur": 0.7
+   },
+   {
+    "i": 4,
+    "score": 1.322,
+    "native": 0.902,
+    "sure": 0.898,
+    "alone": false,
+    "heard_alone": "étoiles.",
+    "dur": 0.66
+   },
+   {
+    "i": 5,
+    "score": 1.531,
+    "native": 0.949,
+    "sure": 0.613,
+    "alone": false,
+    "heard_alone": "Étoiles",
+    "dur": 0.79
+   },
+   {
+    "i": 8,
+    "score": 1.509,
+    "native": 0.778,
+    "sure": 0.911,
+    "alone": true,
+    "heard_alone": "étoile.",
+    "dur": 0.79
+   }
   ]
  },
  "stocking": {
@@ -1107,16 +1872,70 @@
  },
  "strawberry": {
   "text": "Fraise !",
-  "take": 0,
+  "take": 11,
   "verified": true,
-  "final_dur": 0.456,
+  "final_dur": 0.604,
   "heard": [
-   "Regarde, fraise !",
+   "Regarde, fraise, en,",
    "Regarde, fraise.",
-   "Regarde, fraise !",
+   "Regarde, fraise, fraise.",
    "Regarde, fraise.",
-   "Regarde Frèses",
-   "Regarde, fraise !"
+   "Regardez Fréze.",
+   "Regarde, fraise !",
+   "Regarde, fraise, fraise.",
+   "Regarde, fraise. Frise!",
+   "Regarde, fraise.",
+   "Regarde fraise.",
+   "Regarde, fraise, fraise.",
+   "Regarde, fraise."
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 1,
+    "score": 1.219,
+    "native": 0.645,
+    "sure": 0.566,
+    "alone": true,
+    "heard_alone": "Fraise.",
+    "dur": 0.68
+   },
+   {
+    "i": 3,
+    "score": 1.432,
+    "native": 0.77,
+    "sure": 0.761,
+    "alone": true,
+    "heard_alone": "fraise.",
+    "dur": 0.62
+   },
+   {
+    "i": 8,
+    "score": 1.298,
+    "native": 0.636,
+    "sure": 0.77,
+    "alone": true,
+    "heard_alone": "fraise",
+    "dur": 0.71
+   },
+   {
+    "i": 9,
+    "score": 1.135,
+    "native": 0.568,
+    "sure": 0.562,
+    "alone": true,
+    "heard_alone": "Fraise.",
+    "dur": 0.63
+   },
+   {
+    "i": 11,
+    "score": 1.438,
+    "native": 0.72,
+    "sure": 0.836,
+    "alone": true,
+    "heard_alone": "fraise",
+    "dur": 0.66
+   }
   ]
  },
  "summer": {
@@ -1155,16 +1974,43 @@
  },
  "teddy-bear": {
   "text": "Nounours !",
-  "take": 0,
+  "take": 11,
   "verified": true,
-  "final_dur": 0.807,
+  "final_dur": 0.681,
   "heard": [
-   "Regarde Nounours",
-   "Regarde Nounoura.",
-   "Regarde Nounour.",
+   "Regarde nos noms !",
+   "Regarde, nonours.",
    "Regarde Nounours.",
-   "Regardes -nous -nous.",
-   "Regarde, Nounour. Nounour."
+   "Regardes, nonour !",
+   "Regarde, noonour ! Noonour !",
+   "Regarde, nous nouss !",
+   "Regarde, nous nourrçons.",
+   "Regarde, nonour, sous faveur.",
+   "Regarde ! Nounours !",
+   "Regardez, nous nous sommes.",
+   "Regarde, nous nourrçons !",
+   "Regarde Nounours."
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 2,
+    "score": 0.917,
+    "native": 0.619,
+    "sure": 0.652,
+    "alone": false,
+    "heard_alone": "de Nourse.",
+    "dur": 0.98
+   },
+   {
+    "i": 11,
+    "score": 1.074,
+    "native": 0.811,
+    "sure": 0.582,
+    "alone": false,
+    "heard_alone": "nos noirs.",
+    "dur": 0.81
+   }
   ]
  },
  "three": {
@@ -1197,22 +2043,61 @@
  },
  "tree": {
   "text": "Arbre !",
-  "take": 6,
+  "take": 1,
   "verified": true,
-  "final_dur": 0.502,
+  "final_dur": 0.507,
   "heard": [
-   "Regarde, arbre, arbre.",
-   "Regarde, arbre, arbre.",
-   "Regardez, arbre, mon pr.",
-   "Regarde, arbre ! Arbre !",
-   "Regarde, à rebore !",
-   "Regarde, arbre, arbre.",
    "Regarde, arbre !",
    "Regarde, arbre !",
-   "Regarde, arbre.",
-   "Regarde. Arbre. Arbre.",
-   "Regarde, arbre !",
-   "Regarde, arbre, arbre et yesseur."
+   "Regarde ! Arbre -le ! Arbre -le !",
+   "Regarde, arbre, arbre !",
+   "Regarde, arbre, arbre !",
+   "Regarde, arbre, arbre.",
+   "Regarde, arbre. Arbre !",
+   "Regardes, arbres.",
+   "Regarde, arbre, arbre.",
+   "Regarde, arbre, arbre !",
+   "Regarde, arbre, arbre !",
+   "Regarde, arbre !"
+  ],
+  "seed": 3400,
+  "takes": [
+   {
+    "i": 0,
+    "score": 0.923,
+    "native": 0.067,
+    "sure": 0.663,
+    "alone": true,
+    "heard_alone": "Arbre.",
+    "dur": 0.82
+   },
+   {
+    "i": 1,
+    "score": 1.538,
+    "native": 0.654,
+    "sure": 0.683,
+    "alone": true,
+    "heard_alone": "arbre.",
+    "dur": 0.53
+   },
+   {
+    "i": 7,
+    "score": 0.904,
+    "native": 0.162,
+    "sure": 0.907,
+    "alone": true,
+    "heard_alone": "Arbre.",
+    "dur": 0.63
+   },
+   {
+    "i": 11,
+    "score": 0.614,
+    "native": 0.033,
+    "sure": 0.585,
+    "alone": false,
+    "heard_alone": "Aangeboren.",
+    "dur": 0.68
+   }
   ]
  },
  "triangle": {
