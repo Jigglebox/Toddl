@@ -185,12 +185,12 @@ def alone(asr, path, code, ok):
     return round(native, 3), text.strip(), norm(text) in ok
 
 
-def score(t, med, slow):
+def score(t, med):
     """Higher is better. Sounding native counts most, then how sure the checker
-    was of the word, said as an exclamation and never as a question."""
-    length = t['dur'] / med - 1
+    was of the word, said as an exclamation and never as a question, at a
+    typical length (not drawn out, not clipped)."""
     return (t['native'] + 0.5 * t['sure'] + 0.3 * t['alone'] + 0.3 * tone(t['heard'])
-            + (0.5 * length if slow else -0.3 * abs(length)))
+            - 0.3 * abs(t['dur'] / med - 1))
 
 
 def ff(*args):
@@ -278,7 +278,7 @@ def main():
     for slug in todo:
         text = prompt(slug, lang)
         takes = []
-        # tts.slow: lines a listener found rushed; say them calmer and keep the longest good take
+        # tts.slow: lines a listener found rushed; every calmer take is said at a slower pace
         slow = lang is not None and slug in lang['tts'].get('slow', [])
         with tempfile.TemporaryDirectory() as tmp:
             for i in range(a.takes):
@@ -338,7 +338,7 @@ def main():
                 best = min(good, key=lambda t: (-tone(t['heard']), abs(t['dur'] - med)))
             else:
                 for t in good:
-                    t['score'] = round(score(t, med, slow), 3)
+                    t['score'] = round(score(t, med), 3)
                 best = max(good, key=lambda t: t['score'])
             lufs, gain, dur = finish(best['path'], os.path.join(a.out, f'{slug}.mp3'), a.lufs)
         report[slug] = {'text': text, 'take': best['i'], 'verified': best['ok'], 'final_dur': round(dur, 3),

@@ -297,7 +297,8 @@ ToddlLang.add({
    "kuuh",
    "coo",
    "ku.",
-   "kou"
+   "kou",
+   "cool"
   ],
   "r": [
    "r",
