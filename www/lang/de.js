@@ -4,7 +4,7 @@ ToddlLang.add({
  "code": "de",
  "name": "Deutsch",
  "locale": "de-DE",
- "packVersion": 1,
+ "packVersion": 2,
  "packMb": 0.4,
  "notes": {
   "C": "C",
@@ -29,10 +29,10 @@ ToddlLang.add({
   "wrap": "{}!",
   "say": {
    "q": [
+    "Kuh",
     "Kuh.",
     "Kuuh",
-    "Ku.",
-    "Q."
+    "Ku."
    ],
    "u": [
     "Uu",
@@ -47,6 +47,48 @@ ToddlLang.add({
     "Kürbiss",
     "Kürbis.",
     "Kürr-bis"
+   ],
+   "o": [
+    "Oh",
+    "Ooh",
+    "Oh.",
+    "O"
+   ],
+   "b": [
+    "Beh",
+    "Beeh",
+    "Beh.",
+    "Bee"
+   ],
+   "g": [
+    "Geh",
+    "Geeh",
+    "Geh.",
+    "Gee"
+   ],
+   "reindeer": [
+    "Renntier",
+    "Ren-Tier",
+    "Renn-Tier",
+    "Renntier."
+   ],
+   "orange": [
+    "Orange",
+    "Oransche",
+    "Orangsche",
+    "Orange."
+   ],
+   "cupcake": [
+    "Maffin",
+    "Maffin.",
+    "Mafin",
+    "Maffinn"
+   ],
+   "green": [
+    "Grün",
+    "Grühn",
+    "Grün.",
+    "Grüün"
    ]
   },
   "voice": "https://storage.googleapis.com/chatterbox-demo-samples/mtl_prompts/de_f1.flac"
@@ -92,7 +134,7 @@ ToddlLang.add({
   "blueberry": "Blaubeere",
   "pumpkin": "Kürbis",
   "broccoli": "Brokkoli",
-  "cabbage": "Kohlkopf",
+  "cabbage": "Kohl",
   "orange": "Orange",
   "christmas-tree": "Weihnachtsbaum",
   "santa": "Weihnachtsmann",
@@ -158,7 +200,8 @@ ToddlLang.add({
    "b",
    "be",
    "beh",
-   "bee"
+   "bee",
+   "beeh"
   ],
   "c": [
    "c",
@@ -190,7 +233,8 @@ ToddlLang.add({
    "g",
    "ge",
    "geh",
-   "gee"
+   "gee",
+   "geeh"
   ],
   "h": [
    "h",
@@ -235,7 +279,8 @@ ToddlLang.add({
   "o": [
    "o",
    "oh",
-   "oho"
+   "oho",
+   "ooh"
   ],
   "p": [
    "p",
@@ -252,7 +297,8 @@ ToddlLang.add({
    "kuuh",
    "coo",
    "ku.",
-   "kou"
+   "kou",
+   "cool"
   ],
   "r": [
    "r",
@@ -320,11 +366,9 @@ ToddlLang.add({
    "hertz"
   ],
   "cabbage": [
-   "coolkopf",
-   "kohlkopf"
+   "cool"
   ],
   "reindeer": [
-   "rantier",
    "renntier"
   ],
   "stocking": [
@@ -355,7 +399,11 @@ ToddlLang.add({
    "teddy-bär"
   ],
   "cupcake": [
-   "muffins"
+   "muffin",
+   "muffins",
+   "maffin",
+   "mafin",
+   "maffinn"
   ],
   "ice-cream": [
    "ice"
@@ -371,6 +419,14 @@ ToddlLang.add({
   ],
   "five": [
    "5"
+  ],
+  "orange": [
+   "oransche",
+   "orangsche"
+  ],
+  "green": [
+   "grühn",
+   "grüün"
   ]
  },
  "ui": {

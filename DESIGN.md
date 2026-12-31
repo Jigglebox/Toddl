@@ -438,6 +438,20 @@ results key (`#key=...` once, then kept in that browser). Its source is
 store apps never contain it and never talk to the storage. To try it
 locally: `node tools/packs/build.js www/packs && cp tools/review/review.* www/`.
 
+Fixing what a tester rejects: put the lines in `tools/voice/redo.txt`
+(`de: dog cake`). A redo renders fresh takes in the usual excited style
+and two calmer ones, and keeps the take that sounds most native on its
+own (`score()` in `tools/voice/generate.py`; the numbers are in the
+report). Where the voice reads a word the wrong way, give it spellings
+to try in the language file's `tts.say` (German "Rentier" came out
+French until it was spelled "Renntier"); `tts.slow` lists lines that
+were rushed. Then raise the language's `packVersion`, so devices that
+already have the pack fetch the new one at their next launch, and list
+the lines in `tools/review/review.redone.js`: the review page then puts
+them first for a tester who has already been through, asking for a new
+mark, and the results view shows them as waiting for a recheck. The
+checker passing a take does not make it right; only a listener does.
+
 ## Toddler-proofing
 
 - Pinch-zoom, double-tap zoom, long-press menus, scrolling and text

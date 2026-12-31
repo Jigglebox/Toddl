@@ -4,7 +4,7 @@ ToddlLang.add({
  "code": "fr",
  "name": "Français",
  "locale": "fr-FR",
- "packVersion": 1,
+ "packVersion": 2,
  "packMb": 0.5,
  "notes": {
   "C": "Do",
@@ -29,9 +29,44 @@ ToddlLang.add({
     "Emme",
     "Ème",
     "Aime."
+   ],
+   "teddy-bear": [
+    "Nounours",
+    "Nounourse",
+    "Nounourss",
+    "Nounours."
+   ],
+   "b": [
+    "Bé",
+    "Bé.",
+    "Bée",
+    "B"
+   ],
+   "l": [
+    "Elle",
+    "Èle",
+    "Elle.",
+    "L"
+   ],
+   "s": [
+    "Esse",
+    "Èsse",
+    "Esse.",
+    "S"
+   ],
+   "o": [
+    "O",
+    "Oh",
+    "Ô",
+    "Eau"
    ]
   },
-  "voice": "https://storage.googleapis.com/chatterbox-demo-samples/mtl_prompts/fr_f1.flac"
+  "voice": "https://storage.googleapis.com/chatterbox-demo-samples/mtl_prompts/fr_f1.flac",
+  "slow": [
+   "santa",
+   "snowman",
+   "north-pole"
+  ]
  },
  "words": {
   "dog": "chien",
@@ -140,7 +175,6 @@ ToddlLang.add({
   "b": [
    "b",
    "bé",
-   "bébé",
    "bée",
    "bai",
    "baie"
@@ -213,7 +247,8 @@ ToddlLang.add({
    "elle",
    "el",
    "ailes",
-   "aile"
+   "aile",
+   "èle"
   ],
   "m": [
    "m",
@@ -236,7 +271,8 @@ ToddlLang.add({
    "eau",
    "au",
    "ho",
-   "haut"
+   "haut",
+   "ô"
   ],
   "p": [
    "p",
@@ -264,7 +300,8 @@ ToddlLang.add({
    "s",
    "esse",
    "es",
-   "ess"
+   "ess",
+   "èsse"
   ],
   "t": [
    "t",
@@ -393,6 +430,10 @@ ToddlLang.add({
   ],
   "five": [
    "5"
+  ],
+  "teddy-bear": [
+   "nounourse",
+   "nounourss"
   ]
  },
  "ui": {
