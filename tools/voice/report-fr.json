@@ -1649,114 +1649,96 @@
  },
  "snowman": {
   "text": "Bonhomme de neige !",
-  "take": 8,
+  "take": 7,
   "verified": true,
-  "final_dur": 2.522,
+  "final_dur": 1.031,
   "heard": [
-   "Regarde ! Bonhomme de neige !",
+   "Regarde, bonhomme de neige !",
    "Regarde, bonhomme de neige.",
    "Regarde, bonhomme de neige.",
+   "Regarde les bonhommes de neige.",
+   "Regarde bonhomme de neige.",
    "Regarde, bonhomme de neige !",
-   "Regarde « Bonhomme de neige ».",
-   "Regarde, bonhomme de neige !",
-   "Regarde ! Bonhomme de neige !",
+   "Regarde, bonhomme de neige, au soin !",
    "Regarde, bonhomme de neige.",
-   "Regarde, bonhomme de neige !",
-   "Regarde, bonhomme de neige !",
-   "Regarde, bonheur de neige !",
-   "Regarde, bonhomme de neige !"
+   "Regarde, bonhomme de neige.",
+   "Regarde Bonhomme de Neige.",
+   "Regarde, bonhomme de neige. Trafa caché, nalmine.",
+   "Regarde ! Bonhomme de neige !"
   ],
-  "seed": 3400,
+  "seed": 3500,
   "takes": [
    {
+    "i": 0,
+    "score": 1.613,
+    "native": 0.863,
+    "sure": 0.814,
+    "alone": true,
+    "heard_alone": "Bonhomme de neige.",
+    "dur": 2.2
+   },
+   {
     "i": 1,
-    "score": 1.21,
-    "native": 0.655,
-    "sure": 0.96,
-    "alone": true,
-    "heard_alone": "Bonhomme de neige.",
-    "dur": 0.95
-   },
-   {
-    "i": 2,
-    "score": 1.478,
-    "native": 0.895,
-    "sure": 0.935,
-    "alone": true,
-    "heard_alone": "Bonhomme de neige.",
-    "dur": 1.09
-   },
-   {
-    "i": 3,
-    "score": 1.543,
-    "native": 0.47,
-    "sure": 0.842,
-    "alone": true,
-    "heard_alone": "bonhomme de neige.",
-    "dur": 1.91
+    "score": 1.137,
+    "native": 0.706,
+    "sure": 0.971,
+    "alone": false,
+    "heard_alone": "le bonhomme de neige.",
+    "dur": 0.97
    },
    {
     "i": 4,
-    "score": 1.796,
-    "native": 0.945,
-    "sure": 0.727,
+    "score": 1.529,
+    "native": 0.796,
+    "sure": 0.868,
     "alone": true,
-    "heard_alone": "Bonhomme de neige.",
-    "dur": 2.38
+    "heard_alone": "bonhomme de neige.",
+    "dur": 1.18
    },
    {
     "i": 5,
-    "score": 1.839,
-    "native": 0.889,
-    "sure": 0.804,
-    "alone": true,
-    "heard_alone": "Bonhomme de neige.",
-    "dur": 1.55
-   },
-   {
-    "i": 6,
-    "score": 1.698,
-    "native": 0.832,
-    "sure": 0.689,
-    "alone": true,
-    "heard_alone": "Bonhomme de neige.",
-    "dur": 1.46
-   },
-   {
-    "i": 7,
-    "score": 1.441,
-    "native": 0.81,
-    "sure": 0.952,
-    "alone": true,
-    "heard_alone": "Bonhomme de neige.",
-    "dur": 1.23
-   },
-   {
-    "i": 8,
-    "score": 2.159,
-    "native": 0.945,
-    "sure": 0.765,
-    "alone": true,
-    "heard_alone": "Bonhomme de neige.",
-    "dur": 2.53
-   },
-   {
-    "i": 9,
-    "score": 1.922,
-    "native": 0.787,
+    "score": 1.627,
+    "native": 0.827,
     "sure": 0.838,
     "alone": true,
     "heard_alone": "Bonhomme de neige.",
-    "dur": 2.13
+    "dur": 2.05
+   },
+   {
+    "i": 7,
+    "score": 1.694,
+    "native": 0.919,
+    "sure": 0.953,
+    "alone": true,
+    "heard_alone": "Bonhomme de neige.",
+    "dur": 1.19
+   },
+   {
+    "i": 8,
+    "score": 1.677,
+    "native": 0.915,
+    "sure": 0.952,
+    "alone": true,
+    "heard_alone": "Bonhomme de neige.",
+    "dur": 1.13
+   },
+   {
+    "i": 9,
+    "score": 1.58,
+    "native": 0.874,
+    "sure": 0.825,
+    "alone": true,
+    "heard_alone": "Bonhomme de neige.",
+    "dur": 1.16
    },
    {
     "i": 11,
-    "score": 1.984,
-    "native": 0.866,
-    "sure": 0.839,
+    "score": 1.431,
+    "native": 0.821,
+    "sure": 0.746,
     "alone": true,
-    "heard_alone": "bonhomme de neige.",
-    "dur": 2.07
+    "heard_alone": "Bonhomme de neige !",
+    "dur": 2.62
    }
   ]
  },

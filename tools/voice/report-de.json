@@ -2071,20 +2071,97 @@
  },
  "q": {
   "text": "Kuh!",
-  "verified": false,
+  "take": 1,
+  "verified": true,
+  "final_dur": 0.424,
   "heard": [
+   "Schau, cool!",
+   "Schau, cool!",
+   "Schau cool!",
+   "Ciao, cool!",
+   "Schau, cool!",
+   "Show Cool!",
+   "Ciao, cool!",
    "Ciao, cool!",
    "Ciao, cool!",
    "Schau, cool!",
-   "Schau, cool, ah",
-   "Ciao, cool!",
-   "Schau, cool!",
-   "Ciao, cool!",
-   "Ciao, cool!",
-   "Schau, cool!",
-   "Ciao, cool!",
-   "Ciao! Cool!",
-   "Schau, cool!"
+   "Schau, cool, cool.",
+   "Schau cool."
+  ],
+  "seed": 3500,
+  "takes": [
+   {
+    "i": 0,
+    "score": 1.011,
+    "native": 0.034,
+    "sure": 0.899,
+    "alone": true,
+    "heard_alone": "cool.",
+    "dur": 0.59
+   },
+   {
+    "i": 1,
+    "score": 1.066,
+    "native": 0.014,
+    "sure": 0.91,
+    "alone": true,
+    "heard_alone": "cool.",
+    "dur": 0.48
+   },
+   {
+    "i": 3,
+    "score": 0.91,
+    "native": 0.048,
+    "sure": 0.618,
+    "alone": true,
+    "heard_alone": "cool.",
+    "dur": 0.4
+   },
+   {
+    "i": 4,
+    "score": 0.955,
+    "native": 0.019,
+    "sure": 0.88,
+    "alone": true,
+    "heard_alone": "Cool.",
+    "dur": 0.64
+   },
+   {
+    "i": 6,
+    "score": 0.797,
+    "native": 0.025,
+    "sure": 0.641,
+    "alone": true,
+    "heard_alone": "cool",
+    "dur": 0.71
+   },
+   {
+    "i": 7,
+    "score": 0.998,
+    "native": 0.024,
+    "sure": 0.754,
+    "alone": true,
+    "heard_alone": "cool.",
+    "dur": 0.47
+   },
+   {
+    "i": 8,
+    "score": 0.992,
+    "native": 0.006,
+    "sure": 0.879,
+    "alone": true,
+    "heard_alone": "Cool.",
+    "dur": 0.39
+   },
+   {
+    "i": 9,
+    "score": 1.051,
+    "native": 0.007,
+    "sure": 0.944,
+    "alone": true,
+    "heard_alone": "cool.",
+    "dur": 0.43
+   }
   ]
  },
  "r": {
