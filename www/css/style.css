@@ -2584,7 +2584,8 @@ html[data-theme="christmas"] #screen-blocks .game-stage { background: #dde9f4; }
 }
 
 /* A second group in the same section gets breathing room above it */
-.setting-list + .parents-subhead { margin-top: 22px; }
+.setting-list + .parents-subhead,
+.pack-restore + .parents-subhead { margin-top: 22px; }
 
 /* ============ Birthday theme ============
    The title's letters are the key: candy-coloured, raised on a
@@ -3071,6 +3072,33 @@ html[data-theme="christmas"] #screen-blocks .game-stage { background: #dde9f4; }
 .lang-choice .setting-hint { font-size: 0.72em; }
 
 .lang-pick-status { min-height: 1.4em; margin-top: 12px; color: var(--ink); font-weight: 600; font-size: 0.9rem; }
+
+/* The first-launch welcome for grown-ups borrows the card too. */
+.welcome-tips { margin: 0 0 16px; padding: 0; text-align: left; font-size: 0.95rem; }
+.welcome-tips li { padding-left: 1.2em; position: relative; }
+.welcome-tips li::before { content: "\2022"; position: absolute; left: 0.2em; color: var(--sage-deep); }
+.welcome .lang-card { width: min(720px, 100%); }
+.welcome .lang-choice { display: inline-block; padding: 12px 34px; }
+/* The card can't scroll (touch scrolling is swallowed app-wide), so on
+   a small phone everything tightens until the button fits. */
+@media (max-height: 430px) {
+  .welcome { padding: 8px; }
+  .welcome .lang-card { padding: 12px 18px; }
+  .welcome .lang-pick-title { font-size: 1.15rem; }
+  .welcome .lang-pick-note { margin: 2px 0 8px; font-size: 0.78rem; }
+  .welcome-tips { margin-bottom: 10px; font-size: 0.78rem; line-height: 1.3; }
+  .welcome-tips li + li { margin-top: 4px; }
+  .welcome .lang-choice { padding: 8px 30px; font-size: 1rem; }
+}
+
+/* "Leave Toddl?" borrows the language card. Keep playing is the big,
+   easy target; Leave is the small one a stray finger is less likely
+   to find. */
+.exit-ask { z-index: 95; }
+.exit-ask .lang-card { width: min(420px, 100%); }
+.exit-ask-actions { display: grid; gap: 10px; margin-top: 16px; }
+.exit-ask-actions .lang-choice.is-suggested { padding: 18px 14px; font-size: 1.25rem; }
+.exit-ask-actions .lang-choice:not(.is-suggested) { justify-self: center; padding: 8px 22px; font-size: 0.95rem; }
 
 .lang-current { flex: 0 0 auto; color: var(--sage-deep); font-weight: 700; font-size: 0.95rem; }
 .is-lang-busy .lang-choice,

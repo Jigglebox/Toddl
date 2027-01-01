@@ -452,7 +452,26 @@ them first for a tester who has already been through, asking for a new
 mark, and the results view shows them as waiting for a recheck. The
 checker passing a take does not make it right; only a listener does.
 
+**Welcome.** On first launch, once the language is settled, one card
+tells the grown-up three things (pick a game or Shuffle play, hold the
+grown-ups button for settings, how to lock the screen). *Start playing*
+closes it for good (`toddl-welcomed` in `localStorage`). There is no
+tutorial for the child: the games explain themselves.
+
+**Rate and Share.** Support Toddl ends with *Rate Toddl* and *Share
+Toddl*. Rate opens the app's own store page (Google Play on Android, the
+App Store's review sheet on iOS; hidden on the website). Share opens the
+system share sheet (`@capacitor/share`) with one line about Toddl and the
+store link. Both sit behind the gate like every other way out of the app,
+and Toddl never prompts for a rating by itself.
+
 ## Toddler-proofing
+
+- Android Back (`@capacitor/app`) steps out one layer at a time: the
+  recorder, then a game or the grown-ups menu back to the home screen.
+  On the home screen it asks "Leave Toddl?" with a big *Keep playing* and
+  a small *Leave*; the question closes itself after 8 seconds, so a stray
+  swipe never closes the app.
 
 - Pinch-zoom, double-tap zoom, long-press menus, scrolling and text
   selection are all suppressed, and every raw touch gesture is swallowed
