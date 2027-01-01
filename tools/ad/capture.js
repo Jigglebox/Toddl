@@ -5,7 +5,11 @@
    times and every word clip the app played.
 
    node tools/ad/capture.js            every scene
-   node tools/ad/capture.js bubbles    just the named ones               */
+   node tools/ad/capture.js bubbles    just the named ones
+
+   tools/store/shots.py reuses these scenes for the store screenshots:
+   AD_VIEW=960x540@2 sets the screen for scenes that name no size, and
+   AD_STILLS=1 saves a PNG every half second instead of filming.         */
 const { chromium } = require('playwright');
 const fs = require('fs'), http = require('http'), path = require('path');
 
@@ -14,6 +18,8 @@ const WORK = process.env.AD_WORK || '/tmp/ad';
 const MIME = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml',
   webp: 'image/webp', png: 'image/png', mp3: 'audio/mpeg', json: 'application/json',
   webmanifest: 'application/json', wasm: 'application/wasm' };
+// AD_VIEW=<width>x<height>@<scale>: the screen for scenes that name no size
+const VIEW = (m => m ? { w: +m[1], h: +m[2], scale: +(m[3] || 1) } : {})(/^(\d+)x(\d+)(?:@([\d.]+))?$/.exec(process.env.AD_VIEW || ''));
 const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
 
 function serve() {
@@ -33,6 +39,7 @@ function serve() {
    every clip played, and a soft dot that stands in for a fingertip. */
 function pageSetup(o) {
   try {
+    localStorage.setItem('toddl-lang', 'en');   // answers the first-launch language question
     localStorage.setItem('toddl-theme', JSON.stringify({ christmas: false, owned: { voice: true } }));
     localStorage.setItem('toddl-settings', JSON.stringify({ sound: true, voice: true, music: o.music }));
   } catch (e) { /* ok */ }
@@ -72,7 +79,9 @@ function pageSetup(o) {
 }
 
 async function session(o, fn) {
-  o = Object.assign({ w: 1000, h: 750, scale: 1, music: false, finger: true, gl: false, tries: 1 }, o);
+  o = Object.assign({ w: 1000, h: 750, scale: 1 }, VIEW, { music: false, finger: true, gl: false, tries: 1 }, o);
+  const stills = !!process.env.AD_STILLS;
+  if (stills) o.finger = false;                 // a fingertip frozen mid-move reads as a stray dot
   const srv = await serve();
   const browser = await chromium.launch({ args: ['--use-fake-device-for-media-stream',
     '--use-fake-ui-for-media-stream', '--autoplay-policy=no-user-gesture-required'].concat(o.gl ? GL : []) });
@@ -89,12 +98,20 @@ async function session(o, fn) {
   const times = [], marks = []; let n = 0, cdp = null, on = false;
   const box = async sel => { const b = await page.locator(sel).first().boundingBox(); return { x: b.x + b.width / 2, y: b.y + b.height / 2, b }; };
   const a = {
-    page, dir, box, wait: ms => page.waitForTimeout(ms),
+    page, dir, box, w: o.w, h: o.h, wait: ms => page.waitForTimeout(ms),
     mark: label => marks.push({ label, t: Date.now() / 1000 }),
     reload: async () => { await page.goto(url); await page.waitForTimeout(800); },
     open: async game => { await page.click(`[data-game=${game}]`, { force: true }); await page.waitForTimeout(600); },
     start: async () => {
-      cdp = await ctx.newCDPSession(page); on = true;
+      on = true;
+      if (stills) {                               // store screenshots: sharp PNGs, a couple a second
+        a.shooting = (async () => { while (on) {
+          await page.screenshot({ path: path.join(dir, String(n++).padStart(5, '0') + '.png') }).catch(() => {});
+          await page.waitForTimeout(450);
+        } })();
+        return;
+      }
+      cdp = await ctx.newCDPSession(page);
       cdp.on('Page.screencastFrame', f => {
         cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {});
         if (!on) return;
@@ -103,7 +120,7 @@ async function session(o, fn) {
       });
       await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 93, everyNthFrame: 1 });
     },
-    stop: async () => { on = false; await cdp.send('Page.stopScreencast'); },
+    stop: async () => { on = false; if (stills) await a.shooting; else await cdp.send('Page.stopScreencast'); },
     glide: async (x, y, ms = 450) => {            // move the fingertip without touching
       const from = a.at || { x: x + 120, y: y + 160 }, steps = Math.max(6, Math.round(ms / 25));
       for (let i = 1; i <= steps; i++) { const k = i / steps, e = k * k * (3 - 2 * k);
@@ -142,7 +159,7 @@ async function session(o, fn) {
     fs.writeFileSync(path.join(dir, 'meta.json'), JSON.stringify({ times, marks, audioStart,
       plays: L.plays.map(p => ({ t: p.t / 1000, src: p.src.replace(url, '') })) }));
     await browser.close(); srv.close();
-    console.log(o.name, 'frames', n, n ? 'seconds ' + (times[n - 1] - times[0]).toFixed(1) : '', 'clips', L.plays.length, audio ? 'audio' : 'no audio');
+    console.log(o.name, 'frames', n, times.length ? 'seconds ' + (times[times.length - 1] - times[0]).toFixed(1) : '', 'clips', L.plays.length, audio ? 'audio' : 'no audio');
   }
 }
 
@@ -167,13 +184,13 @@ const SCENES = {
 
   // Pop the dog first, then two more.
   bubbles: { run: async a => {
-    const onScreen = () => a.page.evaluate(() => [...document.querySelectorAll('#stage-bubbles .bubble:not(.is-popping)')].map(b => {
+    const onScreen = () => a.page.evaluate(([w, h]) => [...document.querySelectorAll('#stage-bubbles .bubble:not(.is-popping)')].map(b => {
       const r = b.getBoundingClientRect();
       return { word: b.querySelector('.bubble-content').textContent, x: r.x + r.width / 2, y: r.y + r.height / 2, r: r.width / 2 };
-    }).filter(b => b.y - b.r > 20 && b.y + b.r < 730 && b.x - b.r > 0 && b.x + b.r < 1000));
+    }).filter(b => b.y - b.r > 20 && b.y + b.r < h - 20 && b.x - b.r > 0 && b.x + b.r < w), [a.w, a.h]);
     for (let i = 0; i < 40; i++) {
       await a.open('bubbles'); await a.wait(1500);
-      if ((await onScreen()).some(b => b.word === '\u{1F436}' && b.y > 250)) break;
+      if ((await onScreen()).some(b => b.word === '\u{1F436}' && b.y > a.h / 3)) break;
       await a.reload();
     }
     await a.start(); await a.wait(1500);
