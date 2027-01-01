@@ -452,6 +452,12 @@ them first for a tester who has already been through, asking for a new
 mark, and the results view shows them as waiting for a recheck. The
 checker passing a take does not make it right; only a listener does.
 
+**Welcome.** On first launch, once the language is settled, one card
+tells the grown-up three things (pick a game or Shuffle play, hold the
+grown-ups button for settings, how to lock the screen). *Start playing*
+closes it for good (`toddl-welcomed` in `localStorage`). There is no
+tutorial for the child: the games explain themselves.
+
 **Rate and Share.** Support Toddl ends with *Rate Toddl* and *Share
 Toddl*. Rate opens the app's own store page (Google Play on Android, the
 App Store's review sheet on iOS; hidden on the website). Share opens the

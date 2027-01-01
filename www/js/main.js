@@ -564,6 +564,7 @@
         if (lang.code === ToddlLang.code()) {      // English: nothing to fetch or reload
           ToddlLang.set(lang.code);
           pick.hidden = true;
+          showWelcome();
           return;
         }
         chooseLanguage(lang.code, status, null);
@@ -571,6 +572,28 @@
     });
     pick.hidden = false;
   })();
+
+  /* ---------- Welcome ----------
+     Once, after the language is settled: one card that tells the
+     grown-up how Toddl works. Start playing is the skip, and it never
+     comes back. The child gets no tutorial; the games explain
+     themselves. */
+
+  var WELCOME_KEY = 'toddl-welcomed';
+
+  function showWelcome() {
+    var card = document.getElementById('welcome');
+    try {
+      if (localStorage.getItem(WELCOME_KEY)) return;
+    } catch (e) { return; }            // can't remember it, so don't nag every launch
+    card.hidden = false;
+    onTap(document.getElementById('btn-welcome-done'), function () {
+      card.hidden = true;
+      try { localStorage.setItem(WELCOME_KEY, '1'); } catch (e) { /* private mode */ }
+    });
+  }
+
+  if (ToddlLang.chosen()) showWelcome();
 
   /* ---------- Suggestions ----------
      Behind the grown-ups gate like everything else here. Sending hands
