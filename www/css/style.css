@@ -2584,7 +2584,8 @@ html[data-theme="christmas"] #screen-blocks .game-stage { background: #dde9f4; }
 }
 
 /* A second group in the same section gets breathing room above it */
-.setting-list + .parents-subhead { margin-top: 22px; }
+.setting-list + .parents-subhead,
+.pack-restore + .parents-subhead { margin-top: 22px; }
 
 /* ============ Birthday theme ============
    The title's letters are the key: candy-coloured, raised on a
@@ -3071,6 +3072,15 @@ html[data-theme="christmas"] #screen-blocks .game-stage { background: #dde9f4; }
 .lang-choice .setting-hint { font-size: 0.72em; }
 
 .lang-pick-status { min-height: 1.4em; margin-top: 12px; color: var(--ink); font-weight: 600; font-size: 0.9rem; }
+
+/* "Leave Toddl?" borrows the language card. Keep playing is the big,
+   easy target; Leave is the small one a stray finger is less likely
+   to find. */
+.exit-ask { z-index: 95; }
+.exit-ask .lang-card { width: min(420px, 100%); }
+.exit-ask-actions { display: grid; gap: 10px; margin-top: 16px; }
+.exit-ask-actions .lang-choice.is-suggested { padding: 18px 14px; font-size: 1.25rem; }
+.exit-ask-actions .lang-choice:not(.is-suggested) { justify-self: center; padding: 8px 22px; font-size: 0.95rem; }
 
 .lang-current { flex: 0 0 auto; color: var(--sage-deep); font-weight: 700; font-size: 0.95rem; }
 .is-lang-busy .lang-choice,

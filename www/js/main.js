@@ -603,6 +603,96 @@
     ideasStatus.textContent = T('Opening your email app. If nothing opens, email {to} directly. Thank you!', { to: IDEAS_TO });
   });
 
+  /* ---------- Rate and Share ----------
+     Behind the grown-ups gate, like every other way out of the app.
+     Each store app points at its own store page; the website shares
+     its own address and has nothing to rate. Nothing is prompted:
+     a grown-up has to come here and tap. */
+
+  var PLATFORM = (function () {
+    var C = window.Capacitor;
+    return (C && C.getPlatform && C.getPlatform()) || 'web';
+  })();
+
+  // A Capacitor plugin, or null in a browser.
+  function nativePlugin(name) {
+    var C = window.Capacitor;
+    return (PLATFORM !== 'web' && C.Plugins && C.Plugins[name]) || null;
+  }
+
+  var STORE_PAGE = {
+    android: 'https://play.google.com/store/apps/details?id=com.jigglebox.toddl',
+    ios: 'https://apps.apple.com/app/id6849971460'
+  }[PLATFORM];
+  var shareStatus = document.getElementById('share-status');
+
+  document.getElementById('row-rate').hidden = !STORE_PAGE;
+
+  onTap(document.getElementById('btn-rate'), function () {
+    // Capacitor hands a link to another site to the system, which
+    // opens it in the store app.
+    window.location.href = STORE_PAGE + (PLATFORM === 'ios' ? '?action=write-review' : '');
+  });
+
+  onTap(document.getElementById('btn-share'), function () {
+    var what = {
+      title: 'Toddl',
+      text: T('Toddl: calm games for toddlers, with no ads.'),
+      url: STORE_PAGE || window.location.href.split(/[?#]/)[0],
+      dialogTitle: T('Share Toddl')
+    };
+    var plugin = nativePlugin('Share');
+    var sharer = plugin || (navigator.share ? navigator : null);
+    shareStatus.textContent = '';
+    if (sharer) {
+      // closing the share sheet without sending rejects; that's fine
+      sharer.share(what).catch(function () { /* nothing was shared */ });
+      return;
+    }
+    var copied = navigator.clipboard && navigator.clipboard.writeText
+      ? navigator.clipboard.writeText(what.text + ' ' + what.url) : Promise.reject();
+    copied.then(function () {
+      shareStatus.textContent = T('Link copied. Paste it into a message.');
+    }, function () {
+      shareStatus.textContent = what.url;
+    });
+  });
+
+  /* ---------- Android Back ----------
+     Back steps out one layer at a time: the recorder, then a game or
+     the grown-ups menu, and only on the home screen does it offer to
+     leave, behind a question, so one stray swipe never closes Toddl.
+     The question goes away by itself if nobody answers. */
+
+  var exitAsk = document.getElementById('exit-ask');
+  var exitTimer = null;
+
+  function showExitAsk(on) {
+    if (exitTimer) { window.clearTimeout(exitTimer); exitTimer = null; }
+    exitAsk.hidden = !on;
+    if (on) exitTimer = window.setTimeout(function () { showExitAsk(false); }, 8000);
+  }
+
+  function onBack() {
+    var studio = document.querySelector('.studio');
+    if (!exitAsk.hidden) showExitAsk(false);
+    else if (studio && !studio.hidden) ToddlStudio.close();
+    else if (!document.getElementById('screen-home').classList.contains('is-active')) goHome();
+    else showExitAsk(true);
+  }
+
+  onTap(document.getElementById('btn-exit-stay'), function () { showExitAsk(false); });
+  onTap(document.getElementById('btn-exit-leave'), function () {
+    showExitAsk(false);
+    var app = nativePlugin('App');
+    if (app) app.exitApp();
+  });
+
+  (function () {
+    var app = PLATFORM === 'android' && nativePlugin('App');
+    if (app) app.addListener('backButton', onBack);
+  })();
+
   /* ---------- Grown-ups menu scrolling ----------
      The whole app suppresses native touch gestures, so a long section
      scrolls through its own pointer-drag code — deterministic on

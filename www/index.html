@@ -170,6 +170,17 @@
     </div>
   </section>
 
+  <!-- Android Back on the home screen asks before leaving (main.js) -->
+  <section id="exit-ask" class="lang-pick exit-ask" role="dialog" aria-modal="true" aria-labelledby="exit-ask-title" hidden>
+    <div class="lang-card">
+      <h2 class="lang-pick-title" id="exit-ask-title">Leave Toddl?</h2>
+      <div class="exit-ask-actions">
+        <button id="btn-exit-stay" class="lang-choice is-suggested">Keep playing</button>
+        <button id="btn-exit-leave" class="lang-choice">Leave</button>
+      </div>
+    </div>
+  </section>
+
   <!-- Home button, shown on game screens -->
   <button id="btn-home" class="home-button" aria-label="Go home" hidden>
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -404,6 +415,19 @@
           </div>
           <p class="parents-note pack-status" id="pack-status" role="status"></p>
           <button id="btn-restore" class="pack-restore">Restore purchases</button>
+
+          <h3 class="parents-subhead">Spread the word</h3>
+          <div class="setting-list">
+            <div class="setting-row" id="row-rate">
+              <span class="setting-name">Rate Toddl <span class="setting-hint">A rating helps other families find Toddl.</span></span>
+              <button id="btn-rate" class="parents-update pack-buy" aria-label="Rate Toddl">Rate</button>
+            </div>
+            <div class="setting-row">
+              <span class="setting-name">Share Toddl <span class="setting-hint">Send a link to a friend or family.</span></span>
+              <button id="btn-share" class="parents-update pack-buy" aria-label="Share Toddl">Share</button>
+            </div>
+          </div>
+          <p class="parents-note pack-status" id="share-status" role="status"></p>
         </div>
 
         <div class="parents-tabpanel" id="tab-ideas" role="tabpanel" hidden>
